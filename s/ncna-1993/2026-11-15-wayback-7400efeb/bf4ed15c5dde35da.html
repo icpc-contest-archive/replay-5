@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/97/prob_g.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1997 ACM Finals, Problem G - Spreadsheet Tracking</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/97/prob_g.html">http://karrels.org/Ed/ACM/97/prob_g.html (2023-10-02 12:22)</a> (Wayback snapshot 2023-10-02 12:22; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/prob_g.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/97/prob_g.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="f96d7ee2ee6820f6.html">Problem H</a>
+ | <a href="89d00c4c2488ab9a.html">1997 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002122241/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h3>The Twenty-first Annual ACM International Collegiate</h3>
+<h1>Programming Contest Finals</h1>
+<h4>sponsored by</h4>
+<img src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/microsoft.gif">
+<p>
+<font face="Arial,Helvetica" size=+3>Problem G<br>
+<font size=+2>Spreadsheet Tracking
+</font></font></h2>
+</center>
+
+Data in spreadsheets are stored in cells, which are organized in rows
+(<em>r</em>) and columns (<em>c</em>). Some operations on spreadsheets
+can be applied to single cells (<em>r</em>,<em>c</em>), while others
+can be applied to entire rows or columns. Typical cell operations
+include inserting and deleting rows or columns and exchanging cell
+contents.
+<p>
+
+Some spreadsheets allow users to mark collections of rows or columns
+for deletion, so the entire collection can be deleted at once. Some
+(unusual) spreadsheets allow users to mark collections of rows or
+columns for insertions too.  Issuing an insertion command results in
+new rows or columns being inserted before each of the marked rows or
+columns. Suppose, for example, the user marks rows 1 and 5 of the
+spreadsheet on the left for deletion. The spreadsheet then shrinks to
+the one on the right.
+<p>
+
+<table align=center>
+<td><img alt="spreadsheet 1" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet1.gif">
+<td><img alt="spreadsheet 2" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet2.gif">
+</table>
+
+If the user subsequently marks columns 3, 6, 7, and 9 for deletion,
+the spreadsheet shrinks to this.
+
+<center>
+<img alt="spreadsheet 3" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet3.gif">
+</center>
+<p>
+
+If the user marks rows 2, 3 and 5 for insertion, the spreadsheet grows
+to the one on the left. If the user then marks column 3 for insertion,
+the spreadsheet grows to the one in the middle. Finally, if the user
+exchanges the contents of cell (1,2) and cell (6,5), the spreadsheet
+looks like the one on the right.
+<p>
+
+<table>
+<td><img alt="spreadsheet 4" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet4.gif">
+<td><img alt="spreadsheet 5" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet5.gif">
+<td><img alt="spreadsheet 6" src="https://web.archive.org/web/20231002122241/http://karrels.org/Ed/ACM/97/sheet6.gif">
+</table>
+
+You must write tracking software that determines the final location of
+data in spreadsheets that result from row, column, and exchange
+operations similar to the ones illustrated here.
+
+<h3>Input and Output</h3>
+The input consists of a sequence of spreadsheets, operations on those
+spreadsheets, and queries about them. Each spreadsheet definition
+begins with a pair of integers specifying its initial number of rows
+(<em>r</em>) and columns (<em>c</em>), followed by an integer
+specifying the number (<em>n</em>) of spreadsheet operations. Row and
+column labeling begins with 1.  The maximum number of rows or columns
+of each spreadsheet is limited to 50. The following <em>n</em> lines
+specify the desired operations.
+<p>
+An operation to exchange the contents of cell (<em>r</em><sub>1</sub>,
+<em>c</em><sub>1</sub>) with the contents of cell
+(<em>r</em><sub>2</sub>, <em>c</em><sub>2</sub>) is given by:
+
+<code><blockquote>
+EX   <em>r</em><sub>1</sub> <em>c</em><sub>1</sub> <em>r</em><sub>2</sub> <em>c</em><sub>2</sub>
+</blockquote></code>
+
+The four insert and delete commands--DC (delete columns), DR (delete
+rows), IC (insert columns), and IR (insert rows)--are given by:
+<blockquote>
+    &lt;<em>command</em>&gt; <em>A</em>  <em>x</em><sub>1</sub> 
+    <em>x</em><sub>2</sub> ... <em>x<sub>A</sub></em>
+</blockquote>
+where &lt;<em>command</em>&gt; is one of the four commands; <em>A</em>
+is a positive integer less than 10, and <em>x</em><sub>1</sub>,
+... <em>x<sub>A</sub></em> are the labels of the columns or rows to be
+deleted or inserted before. For each insert and delete command, the
+order of the rows or columns in the command has no significance.
+Within a single delete or insert command, labels will be unique.
+<p>
+
+The operations are followed by an integer which is the number of
+queries for the spreadsheet. Each query consists of positive integers
+<em>r</em> and <em>c</em>, representing the row and column number of a
+cell in the original spreadsheet. For each query, your program must
+determine the current location of the data that was originally in cell
+(<em>r</em>,<em>c</em>). The end of input is indicated by a row
+consisting of a pair of zeros for the spreadsheet dimensions.
+<p>
+
+For each spreadsheet, your program must output its sequence number
+(starting at 1). For each query, your program must output the original
+cell location followed by the final location of the data or the word
+GONE if the contents of the original cell location were destroyed as a
+result of the operations. Separate output from different spreadsheets
+with a blank line.
+<p>
+
+The data file will not contain a sequence of commands that will cause
+the spreadsheet to exceed the maximum size.
+<p>
+
+<table>
+<td>
+<h3>Sample Input</h3>
+<pre>
+7 9
+5
+DR   2  1 5
+DC  4  3 6 7 9
+IC  1  3
+IR  2  2 4
+EX 1 2 6 5
+4
+4 8
+5 5
+7 8
+6 5
+0 0
+</pre>
+
+<td width=50>
+<td valign=top>
+<h3>Output for the Sample Output</h3>
+<pre>
+Spreadsheet #1
+Cell data in (4,8) moved to (4,6)
+Cell data in (5,5) GONE
+Cell data in (7,8) moved to (7,6)
+Cell data in (6,5) moved to (1,2)
+</pre>
+</table>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 6, 1997
+</body>
+</html>

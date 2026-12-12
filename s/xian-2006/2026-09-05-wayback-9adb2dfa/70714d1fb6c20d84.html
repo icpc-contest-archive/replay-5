@@ -1,0 +1,116 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1089">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>玩水珠的V8</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/submitpage.php?id=1089">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1089">http://acm.xidian.edu.cn/problem.php?id=1089 (2019-07-22 12:56)</a> (Wayback snapshot 2019-07-22 12:56; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/problem.php?id=1089">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1089">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1089. -- 玩水珠的V8</title><center><h2>1089: 玩水珠的V8</h2><span class=green>时间限制: </span>2 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>88&nbsp;&nbsp;<span class=green>解决: </span>19<br>[<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/submitpage.php?id=1089">提交</a>][<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/problemstatus.php?id=1089">状态</a>][<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1089">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>V8最近每天23:33时都会抬头以45&deg;角仰视天空&mdash;&mdash;老天爷你什么时候才下雨，我们都要中暑啦？！？！或许是老天爷被V8大晚上在阳台上求雨的诚意所感动，忽然&ldquo;pia&rdquo;的一声，有且仅有一颗硕大的小水珠砸在V8的额头上、水花四溅（我们暂且不讨论此水珠的大小形状及来历）。又因为最近V8长期钻研棋盘，V8灵光一闪而过，便开始在棋盘上愉快地玩小水珠了&hellip;&hellip;<br />
+现在，有一个n*m大小的棋盘（设左上角为（1,1），右下角为（n，m）），初始时有k个大水珠，其位置在（xi，yi）、大小为sizei（0&lt;sizei&lt;5）。当大水珠的大小大于4时，大水珠会炸裂并一分为四个不计大小的小水珠分别向上下左右四个方向移动（其中：小水珠每个单位时间移动一个单位距离；小水珠移动到棋盘外时消失而不是反弹；两个小水珠相遇不会相撞、不会合成一个大（新）水珠，而是保持各自的运动趋势不变；大水珠不会移动；小水珠遇到大水珠时会被大水珠吸收，此时小水珠消失，大水珠大小增加，增加的大小为吸收的小水珠的数量，例如一个位置在（3,3）大小为2的大水珠某时刻吸收了来自于上下左三个方向的小水珠，其大小变成5，并炸裂，如果某种情况下大水珠吸收了小水珠之后大小小于等于4，大水珠只是增加大小并不会炸裂），现在调皮的V8在t==0时在一个不存在大水珠的点（x，y）放置一个炸裂的大水珠，V8想知道经过经过T个单位时间后，这k个大水珠的状态。</p>
+<p></p></div><h2>输入</h2><div class=content><p>多组数据，请处理到文件结束。每组数据第一行四个整数，分别为n，m，k，T（1&lt;=n，m,k，&lt;=100, 1&lt;=T&lt;=10000），分别表示棋盘的大小、大水珠的数量、询问的时间。接下来k行，每行三个整数，xi,yi,sizei(数据保证大水珠在棋盘内，大水珠初始大小为小于5的正数)，表示第i个水珠的横纵坐标及其大小。最后一行两个整数x，y，表示V8放置的炸裂的大水珠的横纵坐标。</p>
+<p></p></div><h2>输出</h2><div class=content><p>每组数据k行。每行两个整数，Ai，Bi。Ai==0表示该大水珠会炸裂，并且是在Bi时间炸裂（Bi&lt;=T）,Ai==1表示该大水珠不会炸裂，Bi表示最后的该水珠的大小。</p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>4 4 5 10
+2 1 4
+2 3 3
+2 4 4
+3 1 2
+4 3 4
+4 4</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>0 5
+0 3
+0 2
+1 3
+0 1
+</span></pre><h2>提示</h2>
+			<div class=content><p><p>&nbsp;请弄清楚大小水珠的区别；大水珠只要能炸裂，分裂的四个小水珠都一样的。</p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/problemset.php?search=2015多校%20HDU5336">2015多校 HDU5336</a></p></div><center>[<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/submitpage.php?id=1089">提交</a>][<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/problemstatus.php?id=1089">状态</a>][<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1089">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722125643/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722125643/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

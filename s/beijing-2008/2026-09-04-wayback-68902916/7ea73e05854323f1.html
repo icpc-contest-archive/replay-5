@@ -1,0 +1,175 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1005">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BJTU OnlineJudge -- ACM/ICPC Contest version 2008</title>
+<link href="https://web.archive.org/web/20081003205104/http://acm.bjtu.edu.cn:80/OnlineJudge/style.css" rel="stylesheet" type="text/css" />
+<style>
+#problem
+{
+	background:#eee;
+} 
+h4
+{
+	padding-left:5px;
+}
+h2
+{
+	text-align:center;
+	margin-bottom:5px;
+	margin-top:0px;
+}
+p.center
+{
+	margin-top:0.2em;
+	margin-bottom:0.2em;
+	text-align:center;
+	color:green;
+	font-weight:bold;
+}
+
+.p_sub
+{
+	text-align:center;
+}
+
+.p_sub a
+{
+	border:1px solid #ddd;
+	text-decoration:none;
+	color:#000;
+	padding:8px;
+	
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:hover
+{
+	background:#ff0;
+}
+
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1005">http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1005 (2008-10-03 20:51)</a> (Wayback snapshot 2008-10-03 20:51; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20081003205104/http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1005">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1005">live</a></div>
+
+	ï»¿
+	<!--Barner: Fify -->
+    <div id="head">
+    </div> 
+    <!-- -->
+
+<h3 style="text-align:right;float:right;">ACM/ICPC 2008 Asia Beijing Regional Contest Online<BR></h3>
+
+
+<!-- if the user hasn't logged in -->
+<form id="login" method="post" action="https://web.archive.org/web/20081003205104/http://acm.bjtu.edu.cn:80/OnlineJudge/Login?action=submit" >
+      <p><label> Team : </label> <input class="text" type="text" name="user" id="user" /></p>
+      <p><label> Pass : </label> <input class="text" type="password" name="pass" id="pass" /><input name="" type="submit" value="Login" id="btn" /></p>
+</form>
+
+<!-- end if -->
+
+    <!-- -->
+    <ul id="nav">
+    	<li><a href="b606f28726e64258.html">News</a></li>
+        <li><a href="3fb94307f2a3de9c.html">Problem</a></li>
+        <li><a href="2eba4c6a8114e69b.html">Status</a></li>
+        <li><a href="1d49d5ed0682a054.html">My Status</a></li>
+        <li><a href="389386ca43f38d4f.html" target="_blank">Team Rank</a></li>
+        <li><a href="05ef2f82fa80e661.html">FAQ</a></li>
+        <li>2008-10-04 04:51:04</li>
+    </ul>
+
+    
+    <h3>Problem&nbsp;&nbsp;1005</h3>
+    
+    <h2>Supermarket
+</h2>
+    
+    
+    <p class="center">Time Limit : 1000MS&nbsp;&nbsp;&nbsp;Memory Limit : 65536Kb
+</p>
+    <p class="center">Accepted : 9&nbsp;&nbsp;&nbsp;Submit : 53
+</p>
+ 	
+ 	<div id="problem">
+<h4>Description</h4>
+<p>Louty wants to go shopping in a mall. His mother has given him a list of items which he should buy. But this is a new mall, and Louty doesn't know the location of those items in the shopping list, so he had to ask the salesmen for the location of those items.<br>
+<br>
+It is a great shopping mall. There is one (and only one) special salesman for every item in its location, and he/she knows all the locations of items in Louty's shopping list. Of course, there is a salesman at the entrance. All these salesmen are very nice: the i-th saleman will tell Louty Ki locations of items when Louty randomly chooses Ki  items to ask whose locations are unknown to him at that moment (we can suppose that every unknown items has the same possibility to be chosen). In addition, the i-th salesman is always waiting at the location of the i-th item.<br>
+<br>
+When Louty gets some locations, he will plan a best route to travel all of them and to buy what he needs. For example, If he has known the locations of item A, B, C when he is at D location, furthermore, he knows that the route "D-&gt;A-&gt;B-&gt;C-&gt;exit" is shorter than "D-&gt;B-&gt;C-&gt;A-&gt;exit" and any other routes, then he will choose A as his next destination. If two routes have the same distance, he should choose the route whose next location's id is smaller. But when he gets some other locations of items at A, he may update his route. The distance from (x1, y1) to (x2, y2) is | x1 - x2 | + | y1 - y2 |.<br>
+<br>
+Now, Louty want to know the expect length of routes should he travel today.<br>
+<br>
+
+</p>
+
+<h4>Input</h4>
+<p>Input contains multiple test cases. In each case: <br>
+Line 1: The number of goods in shopping list, n (1 &lt;= n &lt;= 11). <br>
+Line 2: The number of locations salesman in the entrance can tell me, at least 1. <br>
+Line 3 - n+2: The number of locations i-th salesman can tell me, at least 1. <br>
+Line n+3: The location (coordinate) of the entrance (0 &lt;= x, y &lt;= 100000). <br>
+Line n+4 - 2n+3: The location (coordinate) of the each goods (0 &lt;= x, y &lt;= 100000). <br>
+Line 2n+4: The location (coordinate) of the exit (0 &lt;= x, y &lt;= 100000). <br>
+ <br>
+</p>
+
+<h4>Output</h4>
+<p>The expectation with the fraction rounded to 4 decimal places of my supermarket tour.
+
+</p>
+
+<h4>Sample Input</h4>
+<p>
+2<br>
+1<br>
+1<br>
+1<br>
+0 0<br>
+1 1
+2 2
+3 3
+
+</p>
+
+<h4>Sample Output</h4>
+<p>
+8.0000<br>
+<br>
+</p>
+<h4>Hint</h4>
+<p>When Louty is at the entrance, if he asks the location of item 1, he will make a route: "entrance -> item 1 -> exit ". So he will go to location of item 1 firstly. Then he asks the location of item 2 for the salesman 1, and he will buy out all items when he arrives at the location of item 2. At last Louty exits. Total distance is 6.<br>
+<br>
+But if he asks the location of item 2 firstly, he will make a route: "entrance -> item 2 -> exit". Then he will ask the location of item 1 for the salesman 2, at last exit. Total distance is 10.<br>
+<br>
+So the expectation is 8.<br>
+</p>
+</div>
+ 	<p class="p_sub"><a href="https://web.archive.org/web/20081003205104/http://acm.bjtu.edu.cn:80/OnlineJudge/submit?pid=1005">Submit</a></p>
+    <div id="bottom">
+    <p>BJTU Online Judge For ACM/ICPC 2008 Special version 0.2</p>
+    </div> 
+</body>
+
+</html>

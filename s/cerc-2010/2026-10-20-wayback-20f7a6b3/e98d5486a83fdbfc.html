@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://cepc10.ii.uni.wroc.pl/solutions.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../../_assets/8a/8a4fd04ac98d22d9a7ab35eea17bd2e03a59da710a6452bbdd88cc9ea52f8182.css" type="text/css" />
+<link rel="stylesheet" href="../../_assets/8a/8a33b399ecd3c92aca715933138dce55182f604ba996449456a8bc68f8264d09.css" type="text/css" />
+<link rel="shortcut icon" href="https://web.archive.org/web/20110924083741/http://www.ii.uni.wroc.pl/favicon.ico" />
+<meta http-equiv="content-language" content="en" />
+<meta name="distribution" content="global" />
+<meta name="robots" content="follow,index" />
+<meta name="description" content="Official site of the Central European Regional Programming Contest 2010 that will be held on November 19-21, 2010 in the Institute of Computer Science of the University of Wrocław" />
+<meta name="keywords" content="programming,contest,CEPC,CERC,ICPC" />
+<title>CERC'10: Solutions</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://cepc10.ii.uni.wroc.pl/solutions.html">http://cepc10.ii.uni.wroc.pl/solutions.html (2011-09-24 08:37)</a> (Wayback snapshot 2011-09-24 08:37; website copy, 58 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2010.html">cerc-2010</a> &middot; <a href="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/solutions.html">wayback</a> &middot; <a href="http://cepc10.ii.uni.wroc.pl/solutions.html">live</a></div>
+
+<table class="main">
+<tr>
+<td class="body-header" colspan="3"><h1 class="cepc">CERC'10</h1>
+November 19–21, 2010<br />
+Wrocław, Poland</td>
+</tr>
+<tr>
+<td class="menu">
+<ul class="menu">
+<li><a href="7c7eb17c66dc14c8.html">Main</a></li>
+<li><a href="7526a39601646813.html">Standings</a></li>
+<li><a href="ebf3e40f8742703d.html">Problems</a></li>
+<li class="selected">Solutions</li>
+<li><a href="64cdfb1e02565ede.html">Photo galleries</a></li>
+<li><a href="eabe0caefdf7d609.html">Checklist</a></li>
+<li><a href="eb46db7bbd76e8aa.html">Important dates</a></li>
+<li><a href="5e6de6dc32171c93.html">Fees</a></li>
+<li><a href="08fcba47e5a40565.html">Invoices</a></li>
+<li><a href="11ac768f74569ca0.html">Travel hints</a></li>
+<li><a href="b79fc92012cb696f.html">Accommodation</a></li>
+<li><a href="4a2c343acb9af622.html">Venue</a></li>
+<li><a href="7043eb699f4481bb.html">Aquapark</a></li>
+<li><a href="ce0fa1825db22c8f.html">General rules</a></li>
+<li><a href="73eb1fe799867e9e.html">Technical rules</a></li>
+<li><a href="9676999f7fea3d4c.html">Registration</a></li>
+<li><a href="a0c607469c80bc71.html">Schedule</a></li>
+<li><a href="315cce668a8483bb.html">Award Ceremony</a></li>
+<li><a href="9178ef04e1b7c0c8.html">Sponsors</a></li>
+<li><a href="b14c54fa7e2723c4.html">News</a></li>
+<li><a href="694cba3a80172842.html">Previous contests</a></li>
+<li><a href="mailto:cepc@cs.uni.wroc.pl">Contact</a></li>
+</ul>
+</td>
+<td class="contents" colspan="2">
+<h2>Solutions' Sketches</h2>
+
+<h3>Presentation</h3>
+<p>
+The <a href="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/prezentacja.pdf">presentation</a> of the <a href="ebf3e40f8742703d.html">problem set</a>
+solutions, given during the contest.
+</p>
+
+<h3>Sketches</h3>
+<p>
+Below, we present solution sketches for all the <a href="ebf3e40f8742703d.html">problems</a>.
+They are by no
+means meant to be a comprehensive description, but you should be able to get
+the general idea in case you are stuck with any task.
+</p>
+
+<h3>A: Ardenia</h3>
+
+<p>
+In this task, you are to compute a distance between two segments in three
+dimensional space.  Let P<sub>0</sub> and P<sub>1</sub> be the endpoints of the
+first segment and Q<sub>0</sub> and Q<sub>1</sub> be the endpoints of the
+second one. Start by finding linear functions P and Q, such that P(0) =
+P<sub>0</sub>, P(1) = P<sub>1</sub>, Q(0) = Q<sub>0</sub>, and Q(1) =
+Q<sub>1</sub>.   We also use P and Q for denoting segments and use p and q for
+the corresponding vectors, i.e., p = P(1) - P(0) and q = Q(1) - Q(0).
+</p>
+<p>
+First, we need a geometric primitives for computing the distance between a
+point A and a segment P. Observe that the distance is the minimum  of the
+function d(P(x),A), where d is the distance between two points and x is from
+range [0,1]. Programming this primitive boils down to a simple function
+minimization. As a matter of fact, we may extend this approach to solve the
+actual problem: we have to find the minimum of d(P(x), Q(y)), where x and y are
+both from [0,1].  This can be also computed using calculus (slightly more
+involved than in the previous case). 
+</p>
+<p>
+Below we present more algebraic approach (whose advantage is that it works also
+in higher dimensions).  First, we check whether the segments are parallel. If
+so, the task reduces to finding the points-to-segment distances and checking
+some boundary cases. Otherwise, for non-parallel segments, we will find the
+pair of the closest points P(x), Q(y), where x and y are arbitrary real numbers. 
+We use the fact that the for non-parallel segments, these points are unique 
+and segment (P(x),Q(y)) is perpendicular both to P and to Q. By writing 
+this segment as a vector w = P(x) - Q(y), we obtain that w · p = 0 and w · q = 0. 
+This gives us two equations with two variables, x and y. 
+After having computed x and y, it is sufficient to check whether 
+P(x) and Q(y) lie in segments P and Q (i.e., whether x and y belong to [0,1]) 
+or outside of them. In the latter case, the distance is minimized at some endpoint. 
+</p>
+
+<h3>B: Beasts</h3>
+<p>
+Boundary of the upper (lower) gray region is called the upper (lower) envelope
+of a given set of lines. In the problem you are asked to find the distance between
+these two envelopes. Let's start with finding the envelopes themselves. As the
+situation is clearly symmetric, we can focus on finding the upper envelope,
+represented as a sequence of segments, with the leftmost and the rightmost
+segments half-infinite.
+</p>
+<p>
+Start with transforming all equations into the form y=Ax+B, and observe that if
+one traverses the envelope from left to right, the encountered segments belong
+to lines with (strictly) increasing A coefficients. This suggest that 
+we might try to sort the lines according to these coefficients and add them
+one-by-one, updating the current envelope. We start with the envelope of
+the first two lines computed naively. Then, adding a line whose A
+coefficient is larger than the coefficient of all already processed lines
+requires:
+</p>
+<ol>
+<li>removing a (possibly empty) suffix of the current list of segments
+describing the envelope, </li>
+<li> splitting the rightmost segment into two parts, and removing the right
+one, </li>
+<li> adding a new half-infinite segment starting at the intersection point.
+</li>
+</ol>
+<p>
+These steps are illustrated on the following picture.
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/b.png" alt="hull"/>
+</p>
+<p>
+Assuming the segments are kept in a left-to-right sorted list, all these
+operations can be performed in constant time. We only need a few geometric
+primitives: checking if a point lies on the right side of a line, and computing
+the intersection of two lines (which you probably have already prewritten).
+</p>
+<p>
+Now the problem reduces to finding the distance between two sets of segments.
+It is not difficult to see that the smallest distance is achieved for a pair of
+points p,q such that either p or q is an endpoint of some segment. So, for each
+endpoint of the upper (lower) envelope segment we should find the closest point
+on the lower (upper) envelope. The envelopes can be thought of as convex
+polygons so you might use a generic distance-to-convex-polygon procedure. Here
+the situation is slightly less involved, though, and you can use a single
+binary search. Alternatively, you can observe that moving from left-to-right on
+one envelope results in moving the optimal point on the other one from
+left-to-right as well, and get a linear time for this part of the problem.
+</p>
+<p>
+The total complexity is O(n log n) because we need to sort the lines according 
+to their angles.
+</p>
+
+<h3>C: Casting Spells</h3>
+<p>
+We are asked to find the longest subword of the form
+ww<sup>R</sup>ww<sup>R</sup>, or, in other words, the longest even palindrome
+composed of two smaller even palindromes. Knowing that we will look for an even
+palindromic subword, it makes sense to start with a succinct description of all
+such subwords. If the given word is s[1..n], we would like to calculate, for
+each i=1,2,...,n, the largest k, such that s[i]=s[i-1], s[i+1]=s[i-2], ...,
+s[i+k]=s[i-1-k]. We call this value of k=r(i) the palindromic radius at i. As
+you might already know, it is possible to compute all these values in linear
+time using the Manacher's algorithm. Do not worry if you have not, though: the
+time limits were set to allow a more direct O(n log n) procedure to pass: for
+each i do a binary search for the largest k; to check a single k, use hashing to
+verify the equality of the corresponding two fragments of s in constant time.
+</p>
+<p>
+After computing all r(i), we are left with the following task: for each
+i=1,2,...,n compute the largest k &le; r(i) such that there is j inside
+[i-k/2,i-1] for which j+r(j)&ge; i. Number i corresponds to the center of a
+potential ww<sup>R</sup>ww<sup>R</sup>, and i-j is the length of w. This task
+can be solved with a single left-to-right sweep: we store all potential values
+of j ordered according to j+r(j) in a structure allowing fast inserts,
+removals, and successor queries. To process a given i, we first insert i-1 into
+the structure, then remove all j for which j+r(j)&lt;i, and find the successor
+of i-k/2, if any. This successor corresponds to the longest possible w for the
+current i. Implementing the structure as a balanced search tree results in O(n
+log n) running time.
+</p>
+<p>
+It turns out that it is possible to improve the running time using union-find
+data structure. We leave it as an interesting exercise for the reader.
+</p>
+
+<h3>D: Defense Lines</h3>
+<p>
+Let A[1..n] be the given sequence. In the following, by a subsequence we mean a
+contiguous subsequence.  First we perform some preprocessing, which can be done in
+linear time: for any i, we compute <em>starting[i]</em>: the length of the
+longest increasing (contiguous) subsequence starting at i and
+<em>ending[i]</em>: the length of the longest increasing subsequence ending at i.
+</p>
+<p>
+Then, we sweep A from left to right.  When we process entry A[i] = y, the
+potential solution we want to consider is the longest subsequence within
+A[1..i-1] ending at a value smaller than y (denoted <em>best(y)</em>) plus
+starting[i].
+</p>
+<p>
+For computing best(y), we maintain a set M of pairs (x,len), sorted by the
+pairs' first elements.  It can be implemented for example by a binary tree or
+STL set.  A pair (x,len) means that the there exists an increasing subsequence
+(within the prefix of A processed so far) of length len ending with value x.
+For any x, we just store the length of the longest such subsequence.
+</p>
+<p>
+Further, we observe that we do not have to remember all such pairs, as some of
+them are definitely better than the other.  More specifically, if we have two
+pairs (x<sub>1</sub>, len<sub>1</sub>) and (x<sub>2</sub>, len<sub>2</sub>),
+where x<sub>1</sub> &le; x<sub>2</sub> and len<sub>1</sub> &ge;
+len<sub>2</sub>, then we say that pair (x<sub>2</sub>, len<sub>2</sub>) is
+<em>dominated</em> by pair (x<sub>2</sub>, len<sub>2</sub>).  It does not make
+sense to store any dominated pair in set M.  Therefore, we may assume that
+since pairs are sorted in the order of increasing values of x, then the
+corresponding lengths are increasing as well.
+</p>
+<p>
+In the set M, the required pair can be found by binary search.  Further, M
+can be updated as follows: while processing entry A[i], we try to
+insert pair p = (A[i], ending[i]) into M taking care of the following issues:
+(i) we do not insert p if it is dominated, and (ii) we purge all pairs from M
+that are dominated by p.  Access to M can be performed in logarithmic time and
+all candidates for purging create contiguous subset of M, so their processing
+can be done in amortized constant time.
+</p>
+<p>
+In total, the whole solution can be implemented in O(n log n) time.
+</p>
+
+<h3>E: Enter The Dragon</h3>
+<p>
+We go through the forecast from left to right. For each rainfall over lake
+t<sub>i</sub> we must find a non-rainy day j with j&lt;i, and
+order the dragon to drink from the lake t<sub>i</sub> on the j-th day. The
+question is which j should we choose if there are many possibilities. Well,
+it makes sense the choose j as small as possible. On the other hand, if we
+simply choose the smallest not-yet-used j, it might be incorrect: consider the
+sequence 0 0 1 0 1 0 1 2, the second 1 must be assigned a 0 occurring after
+the first 1. A better (and correct) idea is that we should choose j as small
+as possible, but occurring after the previous occurrence of t<sub>i</sub>,
+if any.
+</p>
+<p>
+To implement this solution we need a structure to perform two types of operations:
+inserting a number, and finding successor. STL's set is enough for that, resulting
+in O(n log n) running time. It is also possible to use union-find here and get a
+slightly better running time of O(n log* n).
+</p>
+
+<h3>F: Fields and Farmers</h3>
+<p>
+The process of adding fields to make the parcel final by iterating steps 1-3
+will be called finding the <em>strange hull</em> of a given initial set of fields.
+The problem requires you to count the subsets of the initial fields having the
+same strange hull, which suggests that we should begin with finding its efficient
+characterization.
+</p>
+<p>
+First, note that if x coordinates of all initial fields are between
+x<sub>min</sub> and x<sub>max</sub>, so are the coordinates of all fields in
+the hull. In other words, if there are no initial fields with centers on some
+side of a x=a line, there are no such fields in the hull as well. The same
+applies to any line y=a, y=x+a, y=-x+a (but fails to be true for other lines!).
+We claim that in fact this is a characterization of all fields of the strange
+hull: it contains all fields, such that there is no line of the form x=a, y=a,
+y=x+a, y=-x+a such that all initial points are on the other side.  In other
+words, after calculating the minimum and maximum values of x, y, x-y, x+y for
+all initial fields (x,y), the hull contains all fields (x,y), such that adding
+(x,y) does not change those minimum and maximum values. Hence, its
+boundary consists of at most 8 segments as shown on the picture:
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/f1.png" alt="hull" height="250"/>
+</p>
+<p>
+Consider the situation on two neighbouring segments of the boundary: say that
+(x0,y0) lies on the segment corresponding to y=y0, and (x1,y1) on the segment
+corresponding to y=x+y1-x1. If (x0,y0) is not on the y=x+y1-x1 as well,
+y=x+y0-x0 is above (x1,y1).  Hence the segment connecting (x0,y0) and (x1,y1)
+intersects the inner part of (x0+1,y0), see picture:
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/f2.png" alt="adding" height="150"/>
+</p>
+<p>
+By iterating the same argument again and again, we get (x0,y0) placed on
+y=x+y1-x1, then the segment intersects all fields between (x0,y0) and
+(x1,y1). Having the boundary, it is easy to see that all fields inside are in
+the strange hull as well.
+</p>
+<p>
+So far, so good. But we still haven't solved the original problem! But now we
+know that all subsets with the same minimum and maximum values of x, y, x-y and
+x+y should be counted. This can be seen as the following question: given n
+bitmasks of size 8, count the subsets with the bitwise OR equal to 11111111.
+This can be solved in a straightforward manner, using the inclusion-exclusion
+principle.
+</p>
+
+<h3>G: Game</h3>
+<p>
+Checking who won the tic-tac-toe was the simplest task in this problem set. 
+Yes, no catch here, just a couple of if-then-else constructs.
+</p>
+
+<h3>H: Hanging Hats</h3>
+<p>
+The problem requires developing a data structure for storing a set S of 2D
+points and performing a few operations. To simplify the solution, we transform
+the problem as follows: S initially contains all points given in the input,
+each of them colored <font color="red">red</font>.  Then, we need to perform a
+few operations efficiently:
+</p>
+<ol>
+<li>color a given point <font color="green">green</font>;</li>
+<li>enumerate all points contained in the region bounded from above by 
+  y=a(x-x0)+y0 and y=-a(x-x0)+y0, with a being either 1 or 2;</li>
+<li>erase point from S;</li>
+<li>output the current number of <font color="green">green</font> points in S.</li>
+</ol>
+<p>
+Then, we are able to solve the original problem: for each point given in the
+input, we first check if it belongs to S. If not, we output FAIL, otherwise
+we change its color to <font color="green">green</font>, then enumerate and
+remove all points contained in its region. Note that each point will be
+enumerated (and removed) at most once, so if we can enumerate in O(k log n),
+where k is the number of points inside the region, and erase a single point in
+O(log n), the whole running time will be just O(n log n).
+</p>
+<p>
+Thus, in fact, the main difficulty is how to design a structure for enumerating
+points contained in a region. Lets focus on the case of a=1 first. To make
+things simpler, rotate the plane by 135 degrees. Then the question reduces to
+enumerating points <em>dominated</em> by a given (x0,y0), which is a fairly
+well-known task (you can use priority search tree to get O(k+logn) here). But
+we still have to cope with a=2 somehow. Fortunately, it is not that different
+from a=1: we can rotate and stretch the plane so that the region we are
+interested in becomes a rectangle! In other words, there is a linear
+transformation which reduces the problem to dominance queries as well. 
+An idea of such a transformation is depicted below.
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/h.png" alt="transformation"/>
+</p>
+<p>
+The only remaining problem is that we can have a few points with a=1, and a few
+with a=2, and the transformations for those two cases are clearly different.
+To deal with this difficulty we build two separate structures S(1) and S(2).
+Both of them contain all points from the input in the very beginning, and S(a)
+allows us to quickly enumerate points contained in a region bounded by
+y=a(x-x0)+y0 and y=-a(x-x0)+y0. If during the enumeration we take care to erase
+points from both structures, the total running time will be O(n log n).
+</p>
+
+<h4>Alternative solution</h4>
+
+<p>
+Below is the alternative solution kindly pointed to us by
+Professor <a href="https://web.archive.org/web/20110924083741/http://www.cs.cmu.edu/~sleator/">Danny Sleator</a>.
+</p>
+
+<p>
+There's an O(n log^2 n) algorithm that uses the standard set API.  (As
+opposed to the O(n log n) algorithm that uses a customized 2-d query
+range-query data structure.)  This is explained below.
+</p>
+
+<p>
+We keep two set data structures (ordered by x-coordinate).  The wide
+and the narrow. The algorithm takes three passes over the input data.
+In pass 1, we insert the points one by one into the wide or narrow
+data structure (and it's a FAIL point if it's below the profile of
+either the wide or narrow).  And as a by-product of pass 1, we keep two
+arrays of versions of the wide and narrow profile sets, indexed by
+time.  (Note here I am exploiting the persistence of data structures in
+this functional language.)  For each point I also generate a kill list
+of points (of the same wideness - so far) that that point causes to be
+deleted.
+</p>
+
+<p>
+So far, we have not accounted for wide points that are obscured by
+future narrow ones, and vice versa.  So in the 2nd pass, we process
+the points in time order (again) and for each wide one we do a binary
+search on the array of narrow profiles, and vice versa.  This gives
+the earliest point of the other wideness that (if it exists) dominates
+this point.  This search is O(log^2 n).  We add the point being
+processed to the kill list of the point that causes it to die.
+</p>
+
+<p>
+In the 3rd pass we again process the non-FAIL points in time order.
+In this case we also keep a set S of visible points at all times.
+When a point p is processed we insert it into S.  Then we remove all
+the points on p's kill list from S.  (It might try to remove a point
+twice, once from a wide kill list once from a narrow, but this is
+irrelevant.)  At each point in time the size of S is the value we need
+to output.
+</p>
+
+<h3>I: Insults</h3>
+<p>
+Given a well-bracketed word w[1..n], your task is to find the lexicographically
+next well-bracketed word. One type of brackets is created by letters <em>a</em>
+and <em>e</em>, another one by letters <em>i</em> and <em>o</em>.  We describe a
+solution on an example: let w = <em>aaioee</em>.  We try to find to find the
+lexicographically first well-bracketed word starting with the following prefix:
+</p>
+<ul>
+<li>w[1..5]<em>i</em> = <em>aaioei</em></li>
+<li>w[1..5]<em>o</em> = <em>aaioeo</em></li>
+<li>w[1..4]<em>i</em> = <em>aaioi</em></li>
+<li>w[1..4]<em>o</em> = <em>aaioo</em></li>
+<li>w[1..2]<em>o</em> = <em>aao</em></li>
+<li>w[1..1]<em>e</em> = <em>ae</em></li>
+<li>w[1..1]<em>i</em> = <em>ai</em></li>
+<li>w[1..1]<em>o</em> = <em>ao</em></li>
+<li><em>e</em></li>
+<li><em>i</em></li>
+<li><em>o</em></li>
+</ul>
+<p>
+We stop sweeping these prefixes when we succeed to find such word. 
+The word sets described by these prefixes cover all words which are lexicographically
+later than w. 
+</p>
+<p>
+But how to find a well-bracketed word starting with a given prefix of length k?
+First, we compute the brackets' imbalance after reading such prefix, i.e., we
+put <em>a</em> and <em>i</em> on stack when we read them and we pop them from
+stack, when we read <em>e</em> and <em>o</em>, respectively. Let f be the
+number of stack elements after reading the prefix.
+</p>
+<p>
+Then, we check whether using the remaining n-k places we can balance f brackets
+that are already on stack. If f &gt; n-k, then it is not possible. Otherwise,
+it is possible, and the lexicographically smallest word consists of the prefix,
+followed by the (possibly empty) string <em>a</em><sup>(n-k-f)/2</sup>
+<em>e</em><sup>(n-k-f)/2</sup>, and finally a sequence of f characters which
+balances the stack.
+</p>
+<p>
+As we can compute the stack contents for each prefix in the incremental way, 
+the total runtime is O(n).
+</p>
+
+<h3>J: Justice for all</h3>
+
+<p>
+You have to construct a bipartite graph, whose each part has at most 200 nodes
+and the number of perfect matchings is at exactly n. Nodes of the first part are
+called knights and nodes of the second one are called horses.
+</p>
+<p>
+We show how to construct such a graph G<sub>n</sub> with n perfect matchings
+and an additional property: it has two distinguished nodes, one knight and one
+horse, and if they are both removed from the graph, then it has exactly one
+perfect matching.  Constructing G<sub>1</sub> is easy (K and H are
+distinguished nodes).
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/j1.png" alt="G_1"/>
+</p>
+<p>
+Now it remains to show how &mdash; on the basis of G<sub>n</sub> &mdash; to
+construct graphs G<sub>n+1</sub> and G<sub>2n</sub>.  K and H denote the
+distinguished nodes in G<sub>n</sub>, whereas K' and H' in the newly
+constructed graph (G<sub>n+1</sub> or G<sub>2n</sub>, respectively).
+</p>
+<p align="center">
+<img src="https://web.archive.org/web/20110924083741/http://cepc10.ii.uni.wroc.pl/j2.png" alt="G_n"/>
+</p>
+<p>
+Checking that these graphs indeed satisfy the given condition is left as an
+easy exercise.  The solution is obtained by iteratively applying these
+constructions. 
+</p>
+
+<h4>Alternative solution</h4>
+
+<p>
+Below is the alternative solution kindly pointed to us by
+Professor <a href="https://web.archive.org/web/20110924083741/http://www.cs.cmu.edu/~sleator/">Danny Sleator</a>.
+</p>
+
+<p>
+Just messing around with counting matchings, I tried this kind of
+graph, where each node i on the left is connected to i and i+1 and i-1
+on the right.  (We ignore out of bounds indices, so every node
+connects to 3 except the ones on the top and the bottom.)  It's easy
+to prove by induction that this gives the Fibonacci numbers.
+</p>
+
+<p>
+This leads to the idea considering what happens if you take a graph G,
+and add two more nodes to it.  Add the two nodes on the top and
+connect them together, and also to the two top nodes of G.  The number
+of matchings is a + b, where a is the number of matchings of G, and b
+is the number of matchings in G when the top two nodes are deleted (or
+matched to something else).
+</p>
+
+<p>
+So let's denote by [a,b] a graph that has a matchings and if you
+remove the two top nodes it has b matchings.  Define the operator
+A to mean adding a new connected pair to the top of the graph.
+Then A[a,b] = [a+b,a].
+</p>
+
+<p>
+On the other hand, suppose we added a pair of nodes to the top of
+[a,b] (connected to the two top nodes of the graph) that were not
+connected to each other.  Call this operator B.  Then B[a,b] = [b,a].
+</p>
+
+<p>
+Let's start with a single edge, [1,1].  Let's see what we can get.  By
+applying A repeatedly we get [2,1], [3,2], [5,3], etc. Fibonacci
+numbers.  But if we throw in some B operators we can, it turns out,
+get anything we want.
+</p>
+
+<p>
+To get any desired number, we need to reverse this process.  Say we
+want to get [n,a] for n>a.  Well if we could get [a,n-a] then we can
+apply A to it A[a,n-a] = [n,a].  How do we get [a,n-a]?  Well, if a >
+n-a, then we can do A inverse again.  So A[n-a,2a-n] = [a,n-a].  If
+a<n-a then we can construct [n-a,a], and apply B as in B[n-a,a] =
+[a,n-a].  If n and a are relatively prime then this will eventually
+result in [1,1].  All we're doing, essentially, is running the
+subtractive version of Euclid's GCD algorithm.
+</p>
+
+<p>
+Other than being relatively prime to n, how do we pick a?  If we pick
+a=1 then this process will be too slow (takes n-1 steps).  So we want
+an a that works fast.  Pick a close to n/1.618..., then the first few
+steps make huge progress (no swaps are necessary for a while).
+</p>
+
+<p>
+So my program just tests a few numbers near n/1.618 and finds the
+choice of a that leads to the smallest number of steps to [1,1].  The
+number of iterations (nodes on a side) is usually quite close to log n
+(base 1.618).  The resulting matrix is tri-diagonal.
+</p>
+
+<h3>Informal post-CERC'10 contest</h3>
+<p>
+You can find some additional <a href="https://web.archive.org/web/20110924083741/http://informatyka.wroc.pl/node/969">
+sketches of the solutions and ideas</a> (in Polish) at the webpage of <a href="https://web.archive.org/web/20110924083741/http://informatyka.wroc.pl/node/952">informal post-CERC contest</a>.
+</p>
+</td>
+</tr>
+<tr>
+<td class="body-footer-left"><a class="body-footer"
+    href="https://web.archive.org/web/20110924083741/http://icpc.baylor.edu/icpc/"><img alt="ICPC logo"
+    src="../../_assets/77/771d9861a04f64ef598b1a5c1130cc9e1e4b07a230fae4b12a65afda483853b2.png" width="241" height="112" /></a></td>
+<td class="body-footer-center"><a
+    class="body-footer" href="https://web.archive.org/web/20110924083741/http://www.ii.uni.wroc.pl/">Institute
+    of Computer Science<br />
+    University of Wrocław, Poland</a></td>
+<td class="body-footer-right"><a class="body-footer"
+    href="https://web.archive.org/web/20110924083741/http://www.ii.uni.wroc.pl/"><img alt="IIUWr logo"
+    src="../../_assets/a8/a8aca2a0d6acd7cfe3d7324454ac06076cf07e1a961dea41c3aa44d923c25d7c.png" width="192" height="112" /></a></td>
+</tr>
+<tr>
+<td colspan="3" class="address"><a href="07c1d883b1568106.html">Printer-friendly version of this page</a></td>
+</tr>
+</table>
+</body>
+</html>

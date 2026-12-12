@@ -1,0 +1,44 @@
+
+/*DIY Contest ����ر���*/
+#content #mkcon{
+	width:58%;
+	margin:20px auto 0 auto;
+}
+#content #mkcon p{
+	margin:4 auto;
+}
+#content #mkcon .timeinfo input{
+	width:40px;
+}
+#content #mkcon #diyconname{
+	width:414px;
+	margin-left:11px;
+}
+#content #mkcon #contesttype{
+	margin-left:11px;
+}
+#content #mkcon #diyyear{
+	margin-left:36px;
+}
+#content #mkcon #diylday{
+	margin-left:21px;
+}
+#content #mkpro{
+	width:60%;
+	margin:auto;
+}
+#content #mkpro h1{
+	font-size:16px;
+}
+#content #mkpro #diyspid{
+	margin-left:40px;
+	width:40px;
+}
+#content #mkpro #diytpid{
+	margin-left:87px;
+	width:40px;
+}
+#content #login{
+	margin:20px auto;
+	text-align:center;
+}

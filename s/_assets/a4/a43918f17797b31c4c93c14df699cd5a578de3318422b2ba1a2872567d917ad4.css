@@ -1,0 +1,77 @@
+#wholePage{
+    width:1070px;
+    height:850px;
+    margin:0 auto;
+}
+#topImg{
+    text-align:center;
+    margin:0 auto;
+}
+#navigation {
+    width:1065px;
+}
+#navigation a {
+    font-size:14px;
+    color:#FFFFFF;
+    text-decoration: none;
+    background-color:#003366;
+    padding:2px 35px 2px 35px;
+}
+#navigation a:hover {
+    background-color:#006699;
+    cursor:hand;
+    text-decoration: none;
+}
+#leftInfo {
+    float:left;
+}
+#leftInfo table{
+    width:250px;
+    font-size:13px;
+    background-color:#DDEDF0;
+    border:1px solid gray;
+    margin:10px 0px 10px 0px;
+}
+#leftInfo a {
+    color:black;
+    text-decoration: none;
+}
+#leftInfo a:hover {
+    color:blue;
+    cursor:hand;
+    text-decoration: none;
+}
+#rightInfo{
+    width:760px;
+    height:750px;
+    background-color:#DDEDF0;
+    margin:20px 10px 10px 10px;
+    border:1px solid gray;
+    float:right;
+    font-size:14px;
+    text-align:center;
+}
+#footer{
+    text-align: center;
+    color:#FFFFFF;
+    background-color:#154E77;
+    font-size:12px;
+    padding:5px 0px 5px 0px;
+    margin:0 auto;
+    width:1065px;
+}
+#stepInfo{
+    text-align:left;
+    font-size:14px;
+}
+#stepInfo a {
+    color:#551A8B;
+    text-decoration: none;
+    font-size:14px;
+}
+#stepInfo a:hover {
+    color:#551A8B;
+    cursor:hand;
+    text-decoration: none;
+    font-size:14px;
+}

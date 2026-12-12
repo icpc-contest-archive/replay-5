@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="zh-CN">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="zh-CN">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="zh-CN">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="zh-CN">
+<!--<![endif]-->
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>ZOJ Monthly, July 2012 解题报告 | 东北师范大学ACM集训队</title>
+<link rel="profile" href="https://web.archive.org/web/20140427102510/http://gmpg.org/xfn/11" />
+<link rel="stylesheet" type="text/css" media="all" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-content/themes/twentyeleven-nenu/style.css" />
+<link rel="pingback" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/xmlrpc.php" />
+<!--[if lt IE 9]>
+
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="东北师范大学ACM集训队 &raquo; Feed" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/feed/" />
+<link rel="alternate" type="application/rss+xml" title="东北师范大学ACM集训队 &raquo; 评论Feed" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/comments/feed/" />
+
+            
+			<link rel="alternate" type="application/rss+xml" title="东北师范大学ACM集训队 &raquo; ZOJ Monthly, July 2012 解题报告评论Feed" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/feed/" />
+<link rel='stylesheet' id='core2.1-css'  href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter2/styles/shCore.css?ver=2.1" type='text/css' media='all' />
+<link rel='stylesheet' id='theme-Default2.1-css'  href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter2/styles/shThemeDefault.css?ver=2.1" type='text/css' media='all' />
+<link rel='stylesheet' id='lightboxStyle-css'  href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-content/plugins/lightbox-plus/css/shadowed/colorbox.css?ver=2.6" type='text/css' media='screen' />
+
+
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='最短路专题' href="b57374f17ba0bf2f.html" />
+<meta name="generator" content="WordPress 3.9" />
+<link rel='canonical' href="d3a507634ad4553c.html" />
+<link rel='shortlink' href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/?p=109" />
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #f1f1f1; }
+</style>
+</head>
+
+<body class="single single-post postid-109 single-format-standard custom-background singular two-column right-sidebar">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/">http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/ (2014-04-27 10:25)</a> (Wayback snapshot 2014-04-27 10:25; website copy, 56 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/changchun-2012.html">changchun-2012</a> &middot; <a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/">wayback</a> &middot; <a href="http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/">live</a></div>
+
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup style="min-height: 130px;">
+<div style="position: absolute;  top: 25px;left: 3%;">
+<a style="color:#1982D1" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/" title="东北师范大学ACM集训队" rel="home"><img src="../../_assets/f2/f2015efc49023cec67d8dc264261fc463d2e52de55f7dbedca21346add8849ff.png" alt="ICPC LOGO" style="width: auto;height: auto;"></a></div>
+				<h1 style="margin-left: 130px;" id="site-title"><span><a style="color:#1982D1" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/" title="东北师范大学ACM集训队" rel="home">东北师范大学ACM集训队</a></span></h1>
+				<h2 style="margin-left: 130px;" id="site-description">Happy Coding~</h2>
+			</hgroup>
+
+						<a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/">
+									<img src="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-content/themes/twentyeleven/images/headers/wheel.jpg" width="1000" height="288" alt="" />
+							</a>
+			
+								<form method="get" id="searchform" action="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/">
+		<label for="s" class="assistive-text">搜索</label>
+		<input type="text" class="field" name="s" id="s" placeholder="搜索" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="搜索" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">主菜单</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="跳至主内容区域">跳至主内容区域</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="跳至副内容区域">跳至副内容区域</a></div>
+								<div class="menu-%e9%bb%98%e8%ae%a4%e8%8f%9c%e5%8d%95-container"><ul id="menu-%e9%bb%98%e8%ae%a4%e8%8f%9c%e5%8d%95" class="menu"><li id="menu-item-44" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-44"><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us">首页</a></li>
+<li id="menu-item-40" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-40"><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/coach/" >教练</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/team-member/" >集训队队员</a></li>
+<li id="menu-item-41" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41"><a href="2d1090639d9745dc.html" >历年成绩</a></li>
+<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/about/" >关于</a></li>
+</ul></div>			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					<nav id="nav-single">
+						<h3 class="assistive-text">文章导航</h3>
+						<span class="nav-previous"><a href="b57374f17ba0bf2f.html" rel="prev"><span class="meta-nav">&larr;</span> 上一篇</a></span>
+						<span class="nav-next"></span>
+					</nav><!-- #nav-single -->
+
+					
+<article id="post-109" class="post-109 post type-post status-publish format-standard hentry category-acm category-22">
+	<header class="entry-header">
+		<h1 class="entry-title">ZOJ Monthly, July 2012 解题报告</h1>
+
+				<div class="entry-meta">
+			<span class="sep">发表于</span><a href="d3a507634ad4553c.html" title="下午 7:31" rel="bookmark"><time class="entry-date" datetime="2012-07-30T19:31:04+00:00">2012 年 7 月 30 日</time></a><span class="by-author"><span class="sep">由</span><span class="author vcard"><a class="url fn n" href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/author/vici/" title="查看所有由vici发布的文章" rel="author">vici</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>A. 分析一下可以发现，这样的数的非零后缀只可能是1, 2, 5, 25, 125。所以对这些数末尾补零，读入范围后统计即可。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x7fffffff
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 1010
+using namespace std;
+typedef long long ll;
+ll dat[5] = {1, 2, 5, 25, 125};
+ll res[maxn];
+
+int main() {
+    int cnt = 0;
+    for (int i = 0; i &lt; 5; ++i) {
+        for (ll j = 1LL; dat[i] * j &lt; inf; j *= 10LL) {
+            res[cnt++] = dat[i] * j;
+        }
+    }
+    int m, n;
+    while (~scanf(&quot;%d%d&quot;, &amp;m, &amp;n)) {
+        int ret = 0;
+        for (int i = 0; i &lt; cnt; ++i) {
+            if (res[i] &gt;= m &amp;&amp; res[i] &lt;= n) ++ret;
+        }
+        printf(&quot;%d\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+<p>B. 可以用dp做，有多种方式。例如dp[i][j]代表i秒时打掉j血的最大dps，那么在转移的时候，每次都更新后面t秒的状态。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 33
+#define maxl 355
+using namespace std;
+int dp[maxl][maxl];
+struct node {
+    int t, l;
+} p[maxn];
+int main() {
+    int n, l;
+    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;l)) {
+        for (int i = 0; i &lt; n; ++i) {
+            scanf(&quot;%d%d&quot;, &amp;p[i].t, &amp;p[i].l);
+        }
+        memset(dp, 0xff, sizeof dp);
+        dp[0][0] = 0;
+        for (int i = 0; i &lt;= 350; ++i) {
+            for (int j = 0; j &lt;= l; ++j) {
+                if (dp[i][j] != -1) {
+                    int dmg;
+                    for (int k = 0; k &lt; n; ++k) {
+                        dmg = dp[i][j];
+                        for (int t = 1; t &lt;= p[k].t; ++t) {
+                            if (i + t &lt;= 350 &amp;&amp; j + dmg &lt;= l) {
+                                dp[i + t][j + dmg] = max(dp[i + t][j + dmg], dp[i][j]);
+                                dmg += dp[i][j];
+                            }
+                            else break;
+                        }
+                        dmg = dp[i][j] * p[k].t;
+                        if (i + p[k].t &lt;= 350 &amp;&amp; j + dmg &lt;= l) {
+                            dp[i + p[k].t ][j+dmg] = max(dp[i+p[k].t][j+dmg],dp[i][j]+p[k].l);
+                        }
+                    }
+                }
+            }
+        } 
+        int ret = inf;
+        for (int i = 0; i &lt;= 350; ++i) {
+           for (int j = 0; j &lt;= l; ++j) {
+                if (dp[i][j] != -1 &amp;&amp; dp[i][j] != 0) {
+                    ret = min(ret, i + ((l - j) + dp[i][j] - 1) / dp[i][j]);
+                }
+           }
+        } 
+        printf(&quot;%d\n&quot;,ret);
+    }
+    return 0;
+}</pre>
+<p>C. 神奇的公式，具体推导请问yangzx同学额。C(m + n, n) * C(q + m &#8211; p, q) &#8211; C(m + q, q) * C(n + m &#8211; p, n) 。</p>
+<p>winguse注：</p>
+<blockquote><p>如果撇开路径重叠的问题的话，A蚂蚁就有种走法C(m + n, n)，B有C(q + m &#8211; p, q)种，组合起来，根据乘法原理，就是C(m + n, n) * C(q + m &#8211; p, q)种。</p>
+<p>考虑重合的，例如：</p>
+<p><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/files/2012/07/path0.png"  rel="lightbox[109]" title="path0"><img class="size-medium wp-image-129 aligncenter" title="path0" src="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/files/2012/07/path0-300x215.png" alt="" width="300" height="215" /></a></p>
+<p>如果我画成这样：</p>
+<p><a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/files/2012/07/path1.png"  rel="lightbox[109]" title="path1"><img class="size-medium wp-image-128 aligncenter" title="path1" src="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/files/2012/07/path1-300x215.png" alt="" width="300" height="215" /></a></p>
+<p>也就是说：我们可以把原来两个目的地交换，那么，这两种曼哈顿路径是肯定相交的，所以，相交的组合数很容易就得到C(m + q, q) * C(n + m &#8211; p, n) 。然后，就是yangzx上面推导的公式了。</p></blockquote>
+<p>关于C(m, n)%mod的求法，素因子分解当然可以，不过很麻烦。由于mod是素数，有一种比较简单的方法：可以先预处理出(1) % mod， (1*2) % mod， (1*2*3) % mod， (1*2*3*4) % mod &#8230;. (1*2*3&#8230;*n) % mod，然后通过乘以逆元来计算C(m, n)。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 200200
+
+using namespace std;
+typedef long long ll;
+//http://www.math.com/students/calculators/source/prime-number.htm
+ll const mod = 100000007;
+ll fac[maxn], rev[maxn];
+ll C(int n, int m) {
+    return fac[n] * rev[m] % mod * rev[n - m] % mod;
+}
+ll powMod(ll a, ll b) {
+    ll ret = 1LL;
+    while (b) {
+        if (b &amp; 1) ret = ret * a % mod;
+        a = a * a % mod;
+        b &gt;&gt;= 1;
+    }
+    return ret;
+}
+void Cinit() {
+    fac[0] = rev[0] = 1LL;
+    for (int i = 1; i &lt; maxn; ++i) {
+        fac[i] = fac[i - 1] * i % mod;
+        rev[i] = powMod(fac[i], mod - 2);
+    }
+}
+
+int main() {
+    Cinit();
+    ll m, n, p, q;
+    while (~scanf(&quot;%lld %lld %lld %lld&quot;, &amp;m, &amp;n, &amp;p, &amp;q)) {
+        ll ret = C(m + n, n) * C(q + m - p, q) % mod;
+        ll ret2 = C(m + q, q) * C(n + m - p, n) % mod;
+        ret = (ret - ret2 + mod) % mod;
+        printf(&quot;%lld\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+<p>D. 首先，1/1+1/2+1/3+&#8230;+1/n被称为调和级数Hn，当n-&gt;oo时满足Hn &#8211; ln(n) = y。y为欧拉常数，y=0.57721566490153286。所以左边的项即为y。然后考虑右边，看起来很像组合数求和。如果a是正整数，那么就是对杨辉三角的前a行求和，显然为pow(2, a) &#8211; 1。当a不是整数或者为负时，依然可以用此公式。所以最后结果就是y * (pow(2.0,a) &#8211; 1)。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+
+using namespace std;
+double const k = 0.57721566490153286;
+int main() {
+    double a;
+    while (~scanf(&quot;%lf&quot;, &amp;a)) {
+        printf(&quot;%.12e\n&quot;, (pow(2.0, a) - 1) * k);
+    }
+    return 0;
+}</pre>
+<p>E. 树形dp。把m&gt;&gt;=1然后算单程 每次做一个m^2的背包。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 105
+#define maxm 205
+using namespace std;
+struct edges { int u, next, c; } e[maxm];
+int p[maxn], idx;
+inline void addedge(int u, int v, int c) { e[idx].u = v; e[idx]. c = c; e[idx].next = p[u]; p[u] = idx++;}
+inline void init() { idx = 0; memset(p, 0xff, sizeof p); }
+
+int dp[maxn][maxn];
+int val[maxn];
+int n, m, s;
+
+void dfs(int u, int pre) {
+    int v, c;
+    for (int i = p[u]; ~i; i = e[i].next) {
+        v = e[i].u;
+        if (v != pre) {
+            dfs(v, u);
+        }
+    }
+    dp[u][0] = val[u];
+    for (int i = p[u]; ~i; i = e[i].next) {
+        v = e[i].u;
+        c = e[i].c;
+        if (v != pre) {
+            for (int j = m; j &gt;= 0; --j) {
+                for (int k = j - c; k &gt;= 0; --k) {
+                    dp[u][j] = max(dp[u][j], dp[u][j - k - c] + dp[v][k]);
+                }
+            }
+        }
+    }
+
+}
+int main() {
+    int a, b, c;
+    while (~scanf(&quot;%d&quot;, &amp;n)) {
+        for (int i = 1; i &lt;= n; ++i) scanf(&quot;%d&quot;, &amp;val[i]);
+        init();
+        for (int i = 0; i &lt; n - 1; ++i) {
+            scanf(&quot;%d%d%d&quot;, &amp;a, &amp;b, &amp;c);
+            addedge(a, b, c);
+            addedge(b, a, c);
+        }
+        scanf(&quot;%d %d&quot;, &amp;s, &amp;m);
+        m &gt;&gt;= 1;
+        memset(dp, 0, sizeof dp);
+        dfs(s, -1);
+        int ret = 0;
+        for (int i = 0; i &lt;= m; ++i) ret = max(ret, dp[s][i]);
+        printf(&quot;%d\n&quot;, ret);
+    }    
+    return 0;
+}</pre>
+<p>F. 开始肯定是两人往左右走，分几种情况，算出长度为m的边界，然后只能先左后右，或者先右后左，讨论一下 。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 100100
+using namespace std;
+typedef long long ll;
+ll val[maxn];
+ll sum[maxn];
+
+int main() {
+    int n, p, m, t; ll ret;
+    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;p)) {
+        sum[0] = 0;
+        for (int i = 1; i &lt;= n; ++i) {
+            scanf(&quot;%lld&quot;, &amp;val[i]);
+            sum[i] = sum[i - 1] + val[i];
+        }
+        scanf(&quot;%d%d&quot;, &amp;m, &amp;t);
+        if (t == 0) { printf(&quot;%lld\n&quot;, val[p]); continue; }
+        ret = 0;
+        int l1, r1, l2, r2, l, r, t0;
+        if (m &amp; 1) {
+            m &gt;&gt;= 1;
+            if (m &gt;= t) {
+                l1 = l2 = max(1, p - t);
+                r1 = r2 = min(n, p + t);
+                t0 = 0;
+            }
+            else {
+                l1 = max(1, p - m); r1 = min(n, p + m + 1);
+                l2 = max(1, p - m - 1); r2 = min(n, p + m);
+                t0 = t - m - 1;
+            }
+            for (int i = 0; i &lt;= t0 &amp;&amp; l1 - i &gt;= 1; ++i) {
+                l = l1 - i;
+                r = min(n, r1 - i + t0 - i);
+                ret = max(ret, sum[r] - sum[l - 1]);
+                l = l2 - i;
+                r = min(n, r2 - i + t0 - i);  
+                ret = max(ret, sum[r] - sum[l - 1]);
+            }
+            for (int i = 0; i &lt;= t0 &amp;&amp; r1 + i &lt;= n; ++i) {
+                r = r1 + i;
+                l = max(1, l1 + i - t0 + i);
+                ret = max(ret, sum[r] - sum[l - 1]);
+                r = r2 + i;
+                l = max(1, l2 + i - t0 + i);
+                ret = max(ret, sum[r] - sum[l - 1]);
+            }
+        }
+        else {
+            m &gt;&gt;= 1;
+            m = min(m, t);
+            l1 = max(1, p - m); r1 = min(n, p + m);
+            t0 = t - m;
+            for (int i = 0; i &lt;= t0 &amp;&amp; l1 - i &gt;= 1; ++i) {
+                l = l1 - i;
+                r = min(n, r1 - i + t0 - i);
+                ret = max(ret, sum[r] - sum[l - 1]);
+            }
+            for (int i = 0; i &lt;= t0 &amp;&amp; r1 + i &lt;= n; ++i) {
+                r = r1 + i;
+                l = max(1, l1 + i - t0 + i);
+                ret = max(ret, sum[r] - sum[l - 1]);
+            }
+        }
+        printf(&quot;%lld\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+<p>G. 比较麻烦的dp，具体做法请问大叔吧。</p>
+<p>H. 找规律。暴力算前100个就能发现，它会出现1个0, 3个1, 5个0, 7个1&#8230;..。所以推导一下求0~n中treasure个数的公式cal(n)，最后结果为cal(b) &#8211; cal(a &#8211; 1)。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+
+using namespace std;
+typedef long long ll;
+ll cal(ll a) { //0~a中treasure的个数 
+    if (a &lt; 0) return 0;
+    ll x = (ll)sqrt(a);
+    if (x &amp; 1) return x * (x + 1) / 2;
+    else return a + 1 - x * (x + 1) / 2;
+}
+int main() {
+    ll a, b;    
+    while (~scanf(&quot;%lld %lld&quot;, &amp;a, &amp;b)) {
+        printf(&quot;%lld\n&quot;, cal(b) - cal(a - 1));
+    }
+    return 0;
+}</pre>
+<p>I. 枚举删点，然后求scc。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+
+#define maxn 105
+#define maxm 10005
+using namespace std;
+struct edges{ int u, next; } e[maxm];
+int idx, p[maxn];
+void addedge(int u,int v){ e[idx].u=v; e[idx].next=p[u]; p[u]=idx++; }
+int low[maxn],dfn[maxn],cont;
+int color[maxn],ccnt;
+int ccs[maxn];
+int stack[maxn],stop;
+bool instack[maxn];
+
+void tarjan(int u){
+    low[u]=dfn[u]=++cont;
+    stack[stop++]=u;
+    instack[u]=true;
+    int v,t;
+    for(int i=p[u];i!=-1;i=e[i].next){
+        v=e[i].u;
+        if(!dfn[v]){
+            tarjan(v);
+            low[u]=min(low[u],low[v]);
+        }
+        else if(instack[v]){
+            low[u]=min(low[u],dfn[v]);
+        }
+    }
+    if(dfn[u]==low[u]){
+        do{
+            t=stack[--stop];
+            color[t]=ccnt;
+            instack[t]=false;
+        }while(t!=u);
+        ccnt++;
+    }
+}
+
+void init(){
+    idx=cont=ccnt=stop=0;
+    memset(p,0xff,sizeof(p));
+    memset(dfn,0,sizeof(dfn));
+    memset(instack,false,sizeof(instack));
+    memset(ccs, 0, sizeof ccs);
+}
+
+struct lines {
+    int u, v;
+} l[maxm];
+int main() {
+    int n, m, a, b;
+    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m)) {
+        for (int i = 0; i &lt; m; ++i) scanf(&quot;%d%d&quot;, &amp;l[i].u, &amp;l[i].v);
+        int ret = inf;
+        for (int i = 0; i &lt; n; ++i) {
+            init();
+            for (int j = 0; j &lt; m; ++j) {
+                if (l[j].u == i || l[j].v == i) continue;
+                addedge(l[j].u, l[j].v);
+            }
+            for (int j = 0; j &lt; n; ++j) {
+                if (j == i) continue;
+                if (!dfn[j]) tarjan(j);
+            }
+            for (int j = 0; j &lt; n; ++j) {
+                if (j == i) continue;
+                ccs[ color[j] ]++;
+            }
+            int mx = 0;
+            for (int j = 0; j &lt;= ccnt; ++j) {
+                mx = max(mx, ccs[j]);
+            }
+            ret = min(ret, mx);
+        }
+        if (ret &lt;= 1) printf(&quot;0\n&quot;);
+        else printf(&quot;%d\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+<p>J. 比较经典的做法：把n分成两半，分别枚举，最后再统计。这样复杂度为 O(2 * 2^(n / 2)) 。似乎直接dfs也能过。</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 31
+#define maxm 65536
+using namespace std;
+typedef long long ll;
+ll v1[maxm], v2[maxm];
+ll l1[maxm], l2[maxm];
+int h[maxm];
+
+int main() {
+    for (int i = 0, k = 1; i &lt; 16; ++i, k &lt;&lt;= 1) h[k] = i;
+
+    int n, m, d1, d2, s1, s2, p1, p2, ret, t;
+    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m)) {
+        d1 = n &gt;&gt; 1, d2 = n - d1;
+        for (int i = 0; i &lt; d1; ++i) scanf(&quot;%lld&quot;, &amp;v1[i]);
+        for (int i = 0; i &lt; d2; ++i) scanf(&quot;%lld&quot;, &amp;v2[i]);
+
+        s1 = 1 &lt;&lt; d1, s2 = 1 &lt;&lt; d2;
+
+        l1[0] = 0; for (int i = 1; i &lt; s1; ++i) t = i &amp; -i, l1[i] = l1[i ^ t] + v1[ h[t] ];
+        l2[0] = 0; for (int i = 1; i &lt; s2; ++i) t = i &amp; -i, l2[i] = l2[i ^ t] + v2[ h[t] ];
+
+        sort(l1, l1 + s1), sort(l2, l2 + s2);
+        p1 = 0, p2 = s2 - 1;
+        ll ret = 0;
+        for (; p1 &lt; s1; ++p1) {
+            while (p2 &gt;= 0 &amp;&amp; l1[p1] + l2[p2] &gt; m) --p2;
+            if (p2 &lt; 0) break;
+            ret = max(ret, l1[p1] + l2[p2]);
+        }
+        printf(&quot;%lld\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+<p>K. DP+线段树可以过，不过略烦。可以弄一个优先队列，维护每天的{当前消费，持续到的最远天数}，从1到n扫一遍即可。</p>
+<p>&nbsp;</p>
+<pre class="brush: cpp; gutter: true">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;cstdlib&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;set&gt;
+#include &lt;map&gt;
+
+#define inf 0x3f3f3f3f
+#define Inf 0x3FFFFFFFFFFFFFFFLL
+#define maxn 50050
+using namespace std;
+typedef long long ll;
+
+struct node {
+    ll v, d;
+    node (ll _v, ll _d) { v = _v, d = _d; }
+    node () {}
+    friend bool operator &lt; (node a, node b) {
+        return a.v &gt; b.v;
+    }
+} tmp;
+priority_queue&lt;node&gt; q;
+
+ll pri[maxn], last[maxn];
+int main() {
+    int n;
+    while (~scanf(&quot;%d&quot;, &amp;n)) {
+        for (int i = 1; i &lt;= n; ++i) scanf(&quot;%lld&quot;, &amp;pri[i]);
+        for (int i = 1; i &lt;= n; ++i) scanf(&quot;%lld&quot;, &amp;last[i]);
+        while (!q.empty()) q.pop();
+        q.push(node(pri[1], last[1]));
+        ll ret = Inf;
+        for (int i = 2; i &lt;= n; ++i) {
+            tmp = q.top();
+            ret = Inf;
+            while (tmp.d &lt; i) {
+                if (tmp.d == i - 1) ret = min(ret, tmp.v);
+                q.pop();
+                if (q.empty()) break;
+                else tmp = q.top();
+            }
+            if (q.empty()) {
+                q.push( node(ret + pri[i], i + last[i] - 1) );
+            }
+            else  {
+                q.push( node(min(ret, tmp.v) + pri[i], i + last[i] - 1) );
+            }
+        }
+        ret = q.top().v;
+        printf(&quot;%lld\n&quot;, ret);
+    }
+    return 0;
+}</pre>
+			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		此条目是由<a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/author/vici/">vici</a>发表在<a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/category/acm/" title="查看acm中的全部文章" rel="category tag">acm</a>、<a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/category/acm/%e6%af%94%e8%b5%9b%e6%80%bb%e7%bb%93/" title="查看比赛总结中的全部文章" rel="category tag">比赛总结</a>分类目录的。将<a href="d3a507634ad4553c.html" title="链向ZOJ Monthly, July 2012 解题报告的固定链接" rel="bookmark">固定链接</a>加入收藏夹。		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-109 -->
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			《<span>ZOJ Monthly, July 2012 解题报告</span>》上有1条评论		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment byuser comment-author-winguse even thread-even depth-1" id="li-comment-3">
+		<article id="comment-3" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src="https://web.archive.org/web/20140427102510/http://1.gravatar.com/avatar/9cb2f8225264120dff13f48fb426bea4?s=68&amp;d=http%3A%2F%2F1.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D68&amp;r=G" class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href="https://web.archive.org/web/20140427102510/http://winguse.com" onclick="javascript:_gaq.push(['_trackEvent','outbound-commentauthor','http://winguse.com']);"  rel='external nofollow' class='url'>winguse</a></span>在<a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/comment-page-1/#comment-3"><time datetime="2012-08-05T17:02:10+00:00">2012 年 8 月 5 日下午 5:02</time></a><span class="says">说道：</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>学长真厉害～～现在Moonlight变成最强组合了～～</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/?replytocom=3#respond" onclick='return addComment.moveForm("comment-3", "3", "respond", "109")'>回复 <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+		</ol>
+
+		
+		
+	
+									<div id="respond" class="comment-respond">
+				<h3 id="reply-title" class="comment-reply-title">发表评论 <small><a rel="nofollow" id="cancel-comment-reply-link" href="d3a507634ad4553c.html#respond" style="display:none;">取消回复</a></small></h3>
+									<form action="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/wp-comments-post.php" method="post" id="commentform" class="comment-form">
+																			<p class="comment-notes">电子邮件地址不会被公开。 必填项已用<span class="required">*</span>标注</p>							<p class="comment-form-author"><label for="author">姓名 <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' /></p>
+<p class="comment-form-email"><label for="email">电子邮件 <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-required='true' /></p>
+<p class="comment-form-url"><label for="url">站点</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="cptch_block"><br />		<input type="hidden" name="cptch_result" value="ERQ=" />
+		<input type="hidden" name="cptch_time" value="1398594262" />
+		<input type="hidden" value="Version: 2.4" />
+		1 &times; 八 =  <input id="cptch_input" type="text" autocomplete="off" name="cptch_number" value="" maxlength="2" size="2" aria-required="true" required="required" style="margin-bottom:0;display:inline;font-size: 12px;width: 40px;" />	</p>												<p class="comment-form-comment"><label for="comment">评论</label> <textarea id="comment" name="comment" cols="45" rows="8" aria-required="true"></textarea></p>						<p class="form-allowed-tags">您可以使用这些<abbr title="HyperText Markup Language">HTML</abbr>标签和属性： <code>&lt;a href="https://web.archive.org/web/20140427102510/http://acm.nenu.edu.cn/us/2012/07/30/zoj-monthly-july-2012-%e8%a7%a3%e9%a2%98%e6%8a%a5%e5%91%8a/&quot;&quot;" title=&quot;&quot;&gt; &lt;abbr title=&quot;&quot;&gt; &lt;acronym title=&quot;&quot;&gt; &lt;b&gt; &lt;blockquote cite=&quot;&quot;&gt; &lt;cite&gt; &lt;code&gt; &lt;del datetime=&quot;&quot;&gt; &lt;em&gt; &lt;i&gt; &lt;q cite=&quot;&quot;&gt; &lt;strike&gt; &lt;strong&gt; </code></p>						<p class="form-submit">
+							<input name="submit" type="submit" id="submit" value="发表评论" />
+							<input type='hidden' name='comment_post_ID' value='109' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+						</p>
+						<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="e82cd6825b" /></p>
+<p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="12"/></p>					</form>
+							</div><!-- #respond -->
+			        
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<!--<a href="https://web.archive.org/web/20140427102510/http://cn.wordpress.org/" title="优雅的个人发布平台" rel="generator">自豪地采用WordPress</a>-->
+				&copy;2014 <a href="https://web.archive.org/web/20140427102510/http://www.nenu.edu.cn" title="东北师范大学主页">东北师范大学</a> <a href="https://web.archive.org/web/20140427102510/http://cs.nenu.edu.cn" title="计算机科学与信息技术学院主页">计算机科学与信息技术学院</a> 地址:长春市净月大街2555号 邮编:130117 <a href="https://web.archive.org/web/20140427102510/http://winguse.com" style="color:#eee" title="网页维护者：winguse">w</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+<!-- WP SyntaxHighlighter Ver.1.7.3 Begin -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- WP SyntaxHighlighter Ver.1.7.3 End -->
+<!-- Lightbox Plus ColorBox v2.6/1.3.32 - 2013.01.24 - Message: 0-->
+
+
+
+<!-- Start Open Web Analytics Tracker ->
+
+<!- End Open Web Analytics Code -->
+</body>
+</html>

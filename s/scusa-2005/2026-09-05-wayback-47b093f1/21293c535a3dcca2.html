@@ -1,0 +1,541 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/5.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;ctype.h&gt;</font>
+
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;vector&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;utility&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;queue&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Maximum number of columns in hex grid (1, 2, 3, ...) */</font></i>
+<b><font color=#000080>#define</font></b> COLS <font color=#993399>9</font>
+
+<i><font color=#9A1900>/* Maximum number of rows in hex gid (A, B, C, ...) */</font></i>
+<b><font color=#000080>#define</font></b> ROWS <font color=#993399>9</font>
+
+<i><font color=#9A1900>/* Total number of movement points available */</font></i>
+<b><font color=#000080>#define</font></b> MP <font color=#993399>10</font>
+
+<i><font color=#9A1900>/* Movement cost representing unreachable nodes */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>MAXCOST</font></b> <font color=#990000>(</font>std<font color=#990000>:</font><font color=#990000>:</font>numeric_limits<font color=#FF0000>&lt;int&gt;</font><font color=#990000>:</font><font color=#990000>:</font><b><font color=#000000>max</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font>
+
+<i><font color=#9A1900>/* A convenient way to represent a single coordinate */</font></i>
+<b><font color=#0000FF>typedef</font></b> pair<font color=#990000>&lt;</font><font color=#009900>int</font><font color=#990000>,</font> <font color=#009900>int</font><font color=#990000>&gt;</font> point<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Insertion operator for printing coordinates as letter/number */</font></i>
+ostream <font color=#990000>&amp;</font><b><font color=#0000FF>operator</font></b><font color=#990000>&lt;</font><font color=#990000>&lt;</font><font color=#990000>(</font>ostream <font color=#990000>&amp;</font>s<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    s <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> p<font color=#990000>.</font>first<font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> p<font color=#990000>.</font>second <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+    <b><font color=#0000FF>return</font></b> s<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Extraction operator for parsing coordinates in letter/number format */</font></i>
+istream <font color=#990000>&amp;</font><b><font color=#0000FF>operator</font></b><font color=#990000>&gt;</font><font color=#990000>&gt;</font><font color=#990000>(</font>istream <font color=#990000>&amp;</font>s<font color=#990000>,</font> point <font color=#990000>&amp;</font>p<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>char</font> c<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Parse row letter and convert to 0 based array index */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+    p<font color=#990000>.</font>first <font color=#990000>=</font> c <font color=#990000>-</font> <font color=#FF0000>'A'</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Parse column number and convert to 0 based array index */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> p<font color=#990000>.</font>second<font color=#990000>;</font>
+    p<font color=#990000>.</font>second<font color=#990000>-</font><font color=#990000>-</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Verify input is correct */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>p<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> ROWS <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>second <font color=#990000>&gt;</font><font color=#990000>=</font> COLS<font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid coordinate"</font><font color=#990000>;</font>
+        
+    <b><font color=#0000FF>return</font></b> s<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Structure representing a single hex cell on the grid */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+    <font color=#009900>char</font> terrain<font color=#990000>;</font> <i><font color=#9A1900>/* Terrain type: U, W, F, H, or M */</font></i>
+    <font color=#009900>char</font> unit<font color=#990000>;</font>    <i><font color=#9A1900>/* Unit type occupying grid: G, S, M, or '\0' if none */</font></i>
+    <font color=#009900>char</font> side<font color=#990000>;</font>    <i><font color=#9A1900>/* 0 or 1 representing which side this unit is on */</font></i>
+    
+    <i><font color=#9A1900>/* These fields are used by Dijkstra's algorithm in process_move() */</font></i>
+    <font color=#009900>char</font> visited<font color=#990000>;</font> <i><font color=#9A1900>/* True if this node has been visited already */</font></i>
+    point prev<font color=#990000>;</font>   <i><font color=#9A1900>/* Coordinate of previous cell on path or (-1,-1) for start */</font></i>
+    <font color=#009900>int</font> cost<font color=#990000>;</font>     <i><font color=#9A1900>/* Tentative shortest path cost to this node */</font></i>
+<font color=#FF0000>}</font> cell<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Array holding the representation of the entire hex grid */</font></i>
+cell grid<font color=#990000>[</font>ROWS<font color=#990000>]</font><font color=#990000>[</font>COLS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Number of cells adjacent to any other given cell; i.e. the number of</font></i>
+<i><font color=#9A1900> * different directions one can move to from a given cell.</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#000080>#define</font></b> DIRS <font color=#993399>6</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * List of all possible directions that one can move to from a given cell</font></i>
+<i><font color=#9A1900> * within the square array representation of a hexagonal grid. The directions</font></i>
+<i><font color=#9A1900> * are specified as ( row_offset, col_offset ).</font></i>
+<i><font color=#9A1900> */</font></i>
+point dir<font color=#990000>[</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font>  <font color=#993399>0</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font> <font color=#990000>)</font><font color=#990000>,</font>  <i><font color=#9A1900>/* Move left (E5 -&gt; E4) */</font></i>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font>  <font color=#993399>0</font><font color=#990000>,</font> <font color=#990000>+</font><font color=#993399>1</font> <font color=#990000>)</font><font color=#990000>,</font>  <i><font color=#9A1900>/* Move right (E5 -&gt; E6) */</font></i>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font>  <font color=#993399>0</font> <font color=#990000>)</font><font color=#990000>,</font>  <i><font color=#9A1900>/* Move up-left (E5 -&gt; D5) */</font></i>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font> <font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>  <font color=#993399>0</font> <font color=#990000>)</font><font color=#990000>,</font>  <i><font color=#9A1900>/* Move down-right (E5 -&gt; F5) */</font></i>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>+</font><font color=#993399>1</font> <font color=#990000>)</font><font color=#990000>,</font>  <i><font color=#9A1900>/* Move up-right (E5 -&gt; D6) */</font></i>
+    <b><font color=#000000>point</font></b><font color=#990000>(</font> <font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font> <font color=#990000>)</font>   <i><font color=#9A1900>/* Move down-left (E5 -&gt; F4) */</font></i>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Read in "length" characters from the input representing one row of the</font></i>
+<i><font color=#9A1900> * hex grid. The array elements filled are grid[row][col], grid[row][col+1], </font></i>
+<i><font color=#9A1900> * etc, up to "length" number of times.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#009900>int</font> row<font color=#990000>,</font> <font color=#009900>int</font> col<font color=#990000>,</font> <font color=#009900>int</font> length<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Iterate over all cells on this grid */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#990000>;</font> length<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>,</font> length<font color=#990000>-</font><font color=#990000>-</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>char</font> c<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Read in the next terrain type */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Verify terrain type is correct */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'U'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'W'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'H'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'M'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'F'</font><font color=#990000>)</font>
+            <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid terrain type"</font><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Assign to correct grid location */</font></i>
+        grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>terrain <font color=#990000>=</font> c<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Read in the terrain layout */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_grid</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Initialize all grid spaces to underwater terrain with no units present */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>terrain <font color=#990000>=</font> <font color=#FF0000>'U'</font><font color=#990000>;</font>
+            grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>unit <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+        
+    <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>     * Parse each row of the hex grid as it appears on each line of the input.</font></i>
+<i><font color=#9A1900>     * The hex grid is numbered starting with 1, but the C array starts with 0,</font></i>
+<i><font color=#9A1900>     * hence the explicit subtraction.</font></i>
+<i><font color=#9A1900>     */</font></i>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>5</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>5</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>4</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>6</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>2</font><font color=#990000>,</font> <font color=#993399>3</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>7</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>3</font><font color=#990000>,</font> <font color=#993399>2</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>8</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>4</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>9</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>5</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>8</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>6</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>7</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>7</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>6</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>parse_row</font></b><font color=#990000>(</font><font color=#993399>8</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>5</font><font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<b><font color=#000080>#ifdef</font></b> DEBUG
+<i><font color=#9A1900>/* Print out the grid array for debugging purposes */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_grid</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Print out column numbers */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"  "</font><font color=#990000>;</font>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> col <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>        
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over each row */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Print out row labels */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> row<font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Iterate over each column */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>             * If a unit occupies the cell, print unit type in lower case</font></i>
+<i><font color=#9A1900>             * and number indicating which side the unit is on.</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>unit<font color=#990000>)</font> <font color=#FF0000>{</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <b><font color=#000000>tolower</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>unit<font color=#990000>)</font><font color=#990000>;</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>side<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+                
+            <i><font color=#9A1900>/* Otherwise, print the terrain type in uppercase */</font></i>
+            <b><font color=#0000FF>else</font></b>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>terrain <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Print out the costs associated with moving to each cell for debug purposes */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_cost</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Print out column numbers */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"  "</font><font color=#990000>;</font>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> col <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>        
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over each row */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Print out row labels */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> row<font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Iterate over each column */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* If cell is unreachable print a dot */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>cost <font color=#990000>=</font><font color=#990000>=</font> MAXCOST<font color=#990000>)</font> <font color=#FF0000>{</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>". "</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+                
+            <i><font color=#9A1900>/* Otherwise, print out the cost */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>cost<font color=#990000>;</font>
+                
+                <i><font color=#9A1900>/* Print an extra space if cost is only one digit */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>cost <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>)</font>
+                    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+<b><font color=#000080>#endif</font></b>
+
+<i><font color=#9A1900>/* Parse unit lists for both sides and place units on board */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_units</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> side<font color=#990000>,</font> count<font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Parse number of units present on each side */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> count<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font> <font color=#990000>&gt;</font><font color=#990000>&gt;</font> count<font color=#990000>[</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Parse the units for each side */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>side <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> side <font color=#990000>&lt;</font> <font color=#993399>2</font><font color=#990000>;</font> side<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Parse each unit individually */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> count<font color=#990000>[</font>side<font color=#990000>]</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> unit<font color=#990000>;</font>
+            point p<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Parse unit type and location */</font></i>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> unit <font color=#990000>&gt;</font><font color=#990000>&gt;</font> p<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Verify unit type is correct */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>unit <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'G'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> unit <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'M'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> unit <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'S'</font><font color=#990000>)</font>
+                <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid unit type"</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Place unit on the board */</font></i>
+            grid<font color=#990000>[</font>p<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>p<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>.</font>unit <font color=#990000>=</font> unit<font color=#990000>;</font>
+            grid<font color=#990000>[</font>p<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>p<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>.</font>side <font color=#990000>=</font> side<font color=#990000>;</font>            
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Given a cell position (row, col) and a unit type "unit" on the side "side"</font></i>
+<i><font color=#9A1900> * passing through this cell position, return true if the adjecent cell in</font></i>
+<i><font color=#9A1900> * direction "idx" contains a stronger unit of the opposing side.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>stronger</font></b><font color=#990000>(</font><font color=#009900>int</font> row<font color=#990000>,</font> <font color=#009900>int</font> col<font color=#990000>,</font> <font color=#009900>int</font> idx<font color=#990000>,</font> <font color=#009900>char</font> unit<font color=#990000>,</font> <font color=#009900>char</font> side<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* The coordinate we are checking */</font></i>
+    point <b><font color=#000000>dest</font></b><font color=#990000>(</font>row <font color=#990000>+</font> dir<font color=#990000>[</font>idx<font color=#990000>]</font><font color=#990000>.</font>first<font color=#990000>,</font> col <font color=#990000>+</font> dir<font color=#990000>[</font>idx<font color=#990000>]</font><font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check if coordinate is on the map */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>dest<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> ROWS <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>second <font color=#990000>&gt;</font><font color=#990000>=</font> COLS<font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* The hex cell we are checking */</font></i>
+    cell <font color=#990000>&amp;</font><b><font color=#000000>cell</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>dest<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>dest<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Check if the cell has any unit or if it is a friendly unit */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font>cell<font color=#990000>.</font>unit <font color=#990000>|</font><font color=#990000>|</font> cell<font color=#990000>.</font>side <font color=#990000>=</font><font color=#990000>=</font> side<font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* If an enemy unit is present, check if it is stronger than this unit */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'G'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'S'</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'M'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'G'</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'S'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> unit <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'M'</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Otherwise, it must be a weaker or equal enemy unit */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return cost for movement to position "dest". The "final" parameter</font></i>
+<i><font color=#9A1900> * determines if this move is the last one or an intermediate move, and</font></i>
+<i><font color=#9A1900> * therefore affects how the cost is calculated. If the move is not possible,</font></i>
+<i><font color=#9A1900> * MAXCOST is returned. The "unit" and "side" arguments specify the type of</font></i>
+<i><font color=#9A1900> * unit being moved and what side that unis it on--this affects the cost</font></i>
+<i><font color=#9A1900> * calculation with respect to enemy units on the grid.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>process_cost</font></b><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>dest<font color=#990000>,</font> <font color=#009900>bool</font> final<font color=#990000>,</font> <font color=#009900>char</font> unit<font color=#990000>,</font> <font color=#009900>char</font> side<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Check if moving off the edge of the grid */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>dest<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> ROWS <font color=#990000>|</font><font color=#990000>|</font> dest<font color=#990000>.</font>second <font color=#990000>&gt;</font><font color=#990000>=</font> COLS<font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* The hex cell we are moving into */</font></i>
+    cell <font color=#990000>&amp;</font><b><font color=#000000>cell</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>dest<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>dest<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+            
+    <i><font color=#9A1900>/* The final destination cell cannot be occupied by other units */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>final<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>unit<font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Check costs specific to intermediate movement cells */</font></i>
+    <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Cannot move through cells occupied by enemy units */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>unit <font color=#990000>&amp;</font><font color=#990000>&amp;</font> cell<font color=#990000>.</font>side <font color=#990000>!</font><font color=#990000>=</font> side<font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Can't move if neighbors of destination cell have stronger units */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> DIRS<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>stronger</font></b><font color=#990000>(</font>dest<font color=#990000>.</font>first<font color=#990000>,</font> dest<font color=#990000>.</font>second<font color=#990000>,</font> i<font color=#990000>,</font> unit<font color=#990000>,</font> side<font color=#990000>)</font><font color=#990000>)</font>
+                <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Compute movement cost based on terrain type of destination cell */</font></i>
+    <b><font color=#0000FF>switch</font></b><font color=#990000>(</font>cell<font color=#990000>.</font>terrain<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>case</font></b> <font color=#FF0000>'F'</font><font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+        <b><font color=#0000FF>case</font></b> <font color=#FF0000>'W'</font><font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>2</font><font color=#990000>;</font>
+        <b><font color=#0000FF>case</font></b> <font color=#FF0000>'H'</font><font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>3</font><font color=#990000>;</font>
+        <b><font color=#0000FF>case</font></b> <font color=#FF0000>'M'</font><font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>4</font><font color=#990000>;</font>
+        <b><font color=#0000FF>case</font></b> <font color=#FF0000>'U'</font><font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>            
+    <font color=#FF0000>}</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Should never reach here */</font></i>
+    <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Comparison function object required for priority_queue in process_move() */</font></i>
+<b><font color=#0000FF>class</font></b> cost_compare <font color=#FF0000>{</font>
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <b><font color=#0000FF>inline</font></b> <font color=#009900>bool</font> <b><font color=#0000FF>operator</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <b><font color=#0000FF>const</font></b>
+        <font color=#FF0000>{</font>
+            cell <font color=#990000>&amp;</font>cell1 <font color=#990000>=</font> grid<font color=#990000>[</font>a<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>a<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+            cell <font color=#990000>&amp;</font>cell2 <font color=#990000>=</font> grid<font color=#990000>[</font>b<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>b<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+
+            <b><font color=#0000FF>return</font></b> cell1<font color=#990000>.</font>cost <font color=#990000>&gt;</font> cell2<font color=#990000>.</font>cost<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Process each move; return number of points left or -1 if move not possible */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>process_move</font></b><font color=#990000>(</font>point start<font color=#990000>,</font> point end<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Priority queue for picking the next least cost cell */</font></i>
+    priority_queue<font color=#990000>&lt;</font>point<font color=#990000>,</font> vector<font color=#FF0000>&lt;point&gt;</font><font color=#990000>,</font> cost_compare<font color=#990000>&gt;</font> queue<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* The cell containing the unit we want to move */</font></i>
+    cell <font color=#990000>&amp;</font><b><font color=#000000>start_cell</font></b><font color=#990000>(</font>grid<font color=#990000>[</font>start<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>start<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Verify the starting position has a unit to move */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font>start_cell<font color=#990000>.</font>unit<font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> MAXCOST<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Initialize data needed by Dijkstra's algorithm */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>cost <font color=#990000>=</font> MAXCOST<font color=#990000>;</font>
+            grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>visited <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+            grid<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>prev <font color=#990000>=</font> <b><font color=#000000>point</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Setup start cell info as required by Dijkstra's algorithm */</font></i>
+    grid<font color=#990000>[</font>start<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>start<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>.</font>cost <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+    queue<font color=#990000>.</font><b><font color=#000000>push</font></b><font color=#990000>(</font>start<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Keep running Dijkstra until all nodes are visited */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font><font color=#990000>!</font>queue<font color=#990000>.</font><b><font color=#000000>empty</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Remove the closest cell from the priority queue */</font></i>
+        point cur_point <font color=#990000>=</font> queue<font color=#990000>.</font><b><font color=#000000>top</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        queue<font color=#990000>.</font><b><font color=#000000>pop</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Skip this cell if it has been already visited */</font></i>
+        cell <font color=#990000>&amp;</font>cur_cell <font color=#990000>=</font> grid<font color=#990000>[</font>cur_point<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>cur_point<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cur_cell<font color=#990000>.</font>visited<font color=#990000>)</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Mark cell grid as visited */</font></i>
+        cur_cell<font color=#990000>.</font>visited <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Check all adjacent cells to this one */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> DIRS<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>int</font> cost<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* The coordinate of the adjacent cell */</font></i>
+            point <b><font color=#000000>adj_point</font></b><font color=#990000>(</font>cur_point<font color=#990000>.</font>first <font color=#990000>+</font> dir<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>first<font color=#990000>,</font>
+                cur_point<font color=#990000>.</font>second <font color=#990000>+</font> dir<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Calculate edge cost to adjacent cell */</font></i>
+            cost <font color=#990000>=</font> <b><font color=#000000>process_cost</font></b><font color=#990000>(</font>adj_point<font color=#990000>,</font> <font color=#990000>(</font>adj_point <font color=#990000>=</font><font color=#990000>=</font> end<font color=#990000>)</font><font color=#990000>,</font> start_cell<font color=#990000>.</font>unit<font color=#990000>,</font>
+                start_cell<font color=#990000>.</font>side<font color=#990000>)</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* If node is reachable, compare actual cost to tentative cost */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cost <font color=#990000>!</font><font color=#990000>=</font> MAXCOST<font color=#990000>)</font> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/* The actual adjacent cell itself */</font></i>
+                cell <font color=#990000>&amp;</font>adj_cell <font color=#990000>=</font> grid<font color=#990000>[</font>adj_point<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>adj_point<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+                
+                <i><font color=#9A1900>/* Check if real cost is smaller than tentative cost */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cur_cell<font color=#990000>.</font>cost <font color=#990000>+</font> cost <font color=#990000>&lt;</font> adj_cell<font color=#990000>.</font>cost<font color=#990000>)</font> <font color=#FF0000>{</font>
+                
+                    <i><font color=#9A1900>/* Adjust tentative cost and enqueue adjacent cell */</font></i>
+                    adj_cell<font color=#990000>.</font>cost <font color=#990000>=</font> cur_cell<font color=#990000>.</font>cost <font color=#990000>+</font> cost<font color=#990000>;</font>
+                    adj_cell<font color=#990000>.</font>prev <font color=#990000>=</font> cur_point<font color=#990000>;</font>
+                    queue<font color=#990000>.</font><b><font color=#000000>push</font></b><font color=#990000>(</font>adj_point<font color=#990000>)</font><font color=#990000>;</font>
+                <font color=#FF0000>}</font>
+                
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+<b><font color=#000080>#ifdef</font></b> DEBUG
+
+    <i><font color=#9A1900>/* Print out calculated costs for movement */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Movement costs"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <b><font color=#000000>print_cost</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* If debug output enabled, print out the path in reverse */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Movement path (in reverse): "</font><font color=#990000>;</font>
+    point <b><font color=#000000>p</font></b><font color=#990000>(</font>end<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* The start cell has a prev field of (-1, -1) */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font>p <font color=#990000>!</font><font color=#990000>=</font> <b><font color=#000000>point</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> p <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+        p <font color=#990000>=</font> grid<font color=#990000>[</font>p<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>p<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>.</font>prev<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+
+    <i><font color=#9A1900>/* Return computed cost to final destination node */</font></i>
+    <b><font color=#0000FF>return</font></b> grid<font color=#990000>[</font>end<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>end<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>.</font>cost<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> game_num<font color=#990000>,</font> game_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Throw exceptions on unexpected EOF */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit<font color=#990000>)</font><font color=#990000>;</font>
+       
+    <i><font color=#9A1900>/* Read how many games are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> game_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each puzzle separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>game_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> game_idx <font color=#990000>&lt;</font> game_num<font color=#990000>;</font> game_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>,</font> moves<font color=#990000>;</font>
+
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Game #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> game_idx <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    
+	<i><font color=#9A1900>/* Read in the terrain and unit layout */</font></i>
+        <b><font color=#000000>parse_grid</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#000000>parse_units</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Initial grid"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <b><font color=#000000>print_grid</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+        
+        <i><font color=#9A1900>/* Read in the number of moves to process */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> moves<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Process each move and print the results */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> moves<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            point start<font color=#990000>,</font> end<font color=#990000>;</font>
+            <font color=#009900>int</font> cost<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Parse the start and end points for each move */</font></i>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> start <font color=#990000>&gt;</font><font color=#990000>&gt;</font> end<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Calculate total cost of making the move */</font></i>
+            cost <font color=#990000>=</font> <b><font color=#000000>process_move</font></b><font color=#990000>(</font>start<font color=#990000>,</font> end<font color=#990000>)</font><font color=#990000>;</font>
+
+            <i><font color=#9A1900>/* Print out the move label */</font></i>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Move #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> i <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" ("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> start <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" -&gt; "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> end <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"): "</font><font color=#990000>;</font>
+                        
+            <i><font color=#9A1900>/* Check if the cost is less than allowable movement points */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cost <font color=#990000>&lt;</font><font color=#990000>=</font> MP<font color=#990000>)</font> <font color=#FF0000>{</font>
+                cell <font color=#990000>&amp;</font>start_cell <font color=#990000>=</font> grid<font color=#990000>[</font>start<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>start<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+                cell <font color=#990000>&amp;</font>end_cell <font color=#990000>=</font> grid<font color=#990000>[</font>end<font color=#990000>.</font>first<font color=#990000>]</font><font color=#990000>[</font>end<font color=#990000>.</font>second<font color=#990000>]</font><font color=#990000>;</font>
+            
+                <i><font color=#9A1900>/* Make the move for real on the grid */</font></i>
+                end_cell<font color=#990000>.</font>unit <font color=#990000>=</font> start_cell<font color=#990000>.</font>unit<font color=#990000>;</font>
+                end_cell<font color=#990000>.</font>side <font color=#990000>=</font> start_cell<font color=#990000>.</font>side<font color=#990000>;</font>
+                start_cell<font color=#990000>.</font>unit <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+            
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Successful ("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> MP <font color=#990000>-</font> cost <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" points left)"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+                <b><font color=#000000>print_grid</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Print a message if the move is not possible */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unsuccessful"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>        
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF on input */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>ee<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: Unexpected EOF on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/5.cpp.html">https://acm2005.scusa.lsu.edu/problems/5.cpp.html (2024-03-01 16:32)</a> (Wayback snapshot 2024-03-01 16:32; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301163233/https://acm2005.scusa.lsu.edu/problems/5.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/5.cpp.html">live</a></div>

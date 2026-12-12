@@ -1,0 +1,49 @@
+h1
+{
+  font-family: 'helvetica';
+  font-size: 20pt;
+}
+
+h2 
+{
+  font-family: 'arial';
+  font-size: 16pt;
+  margin-left: 5pt;
+}
+
+h3
+{
+  font-family: 'arial';
+  font-size: 12pt;
+  margin-left: 10pt;
+}
+
+
+td.rh
+{
+	font-family: "arial";
+	font-size: "10pt";
+	font-weight: "bold";	
+	background: "white";
+}
+td.rs
+{
+	font-family: "arial";
+	font-size: "10pt";
+	background: "white";
+	text-align: "left";
+}
+td.rsc
+{
+	font-family: "arial";
+	font-size: "10pt";
+	background: "white";
+	text-align: "center";
+}
+td.rn
+{
+	font-family: "arial";
+	font-size: "10pt";
+	background: "white";
+	text-align: "right";
+}

@@ -1,0 +1,10 @@
+#marqueecontainer
+{
+	position: relative;
+	width: 180px; /*marquee width */
+	height: 130px; /*marquee height */
+	background-color: ffffff;
+	overflow: hidden;
+	padding: 2px;
+	padding-left: 2px;
+}

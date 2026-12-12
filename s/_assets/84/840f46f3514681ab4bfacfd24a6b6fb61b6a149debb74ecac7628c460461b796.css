@@ -1,0 +1,70 @@
+/* CSS Document */
+BODY, TABLE, TR, TD, DIV {
+font-family : Verdana, Arial, Helvetica, sans-serif;
+font-size : 7pt;
+}
+
+A:visited {
+color : #F4A42B;
+font-weight: bold;
+text-decoration: underline;
+}
+
+A:hover {
+color : #F4A42B;
+font-weight: bold;
+text-decoration: none;
+}
+
+A:active {
+color : #F4A42B;
+font-weight: bold;
+}
+
+A {
+color : #F4A42B;
+font-weight: bold;
+text-decoration: underline;
+}
+
+#maliit {
+font-size: 7pt;
+}
+
+#malaki {
+font-size: 10pt;
+font-weight: bold;
+}
+
+#medyomalaki {
+font size: 8pt;
+}
+
+P, UL, LI {
+font-size: 8pt;
+}
+
+H1 {
+font-size: 10pt;
+font-weight: bold;
+}
+
+H2 {
+font-size: 9pt;
+font-weight: bold;
+}
+
+H3 {
+font-size: 8pt;
+font-weight: bold;
+}
+
+H4 {
+font-size: 7pt;
+font-weight: bold;
+}
+
+H5 {
+font-size: 6pt;
+font-weight: bold;
+}

@@ -1,0 +1,158 @@
+<html>
+	<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://midatl.cs.vt.edu/contest/compile.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+		<title>Compiling and Running</title>
+	</head>
+
+	<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://midatl.cs.vt.edu/contest/compile.html">http://midatl.cs.vt.edu/contest/compile.html (2005-01-20 09:23)</a> (Wayback snapshot 2005-01-20 09:23; website copy, 36 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mausa-2005.html">mausa-2005</a> &middot; <a href="https://web.archive.org/web/20050120092333/http://midatl.cs.vt.edu/contest/compile.html">wayback</a> &middot; <a href="http://midatl.cs.vt.edu/contest/compile.html">live</a></div>
+
+		<a href="#compjava">Compiling Java</a><br>
+		<a href="#runjava">Running Java</a><br>
+		<a href="#compc">Compiling C/C++</a><br>
+		<a href="#runc">Running C/C++</a><br>
+		<a href="#io">Using Standard Input and Output</a><br>
+
+		<h4><A NAME="compjava">Compiling Java</h4>
+		Compiling Java is fairly simple, with a few things to keep an eye on.
+		<br>
+		The source file name must match the class name, including capitalization.
+		Example, if you have 'd.java', the source should look like:
+
+		<pre>
+		public class d
+		{
+			public static void main(String Args[])
+			{
+
+			}
+		}
+		</pre>
+
+		And if you had 'probA.java' then the source should look like:
+
+		<pre>
+		public class probA
+		{
+			public static void main(String Args[])
+			{
+
+			}
+		}
+		</pre>
+
+		To compile simply run:
+		<pre>javac <i>src</i></pre>
+		So, for the examples above:
+		<pre>javac d.java</pre>
+		or
+		<pre>javac probA.java</pre>
+		If successful this should produce no output to the screen and create a class file.<br>
+
+		<h4><A NAME="runjava">Running Java</h4>
+		<pre>java -cp . <i>class</i></pre>
+		So, for the examples:
+		<pre>java -cp . d</pre>
+		or
+		<pre>java -cp . probA</pre>
+		Note1: this does not include the '.class' extension.  You just tell it the <br>
+		class to load.<br>
+		Note2: the '-cp .' parameter tells java to use the current directory '.' as the<br>
+		classpath.  This just means it will try to find the class you are telling it to load<br>
+		in the current directory.  Many sites will have this in the class path already, but <br>
+		adding the parameter won't hurt.<br><br>
+
+
+		<h4><A NAME="compc">Compiling C/C++</h4>
+
+		Lets suppose you have a.cpp, the command to compile it is:
+		<pre>gcc a.cpp -o a</pre>
+		This will create an executable named 'a'.  This is the command the<br>
+		judges will be using when they grade your problem.  It also works<br>
+		for .c files:
+		<pre>gcc a.c -o a</pre>
+
+		Now for some neat tricks:
+
+		<h5>Extra Warnings</h5>
+		If you compile with the parameter '-Wall' gcc will give you extra warnings.<br>
+		These warnings are not always things that need to be fixed, they are just<br>
+		things gcc finds suspicious and might indicate problems you need to fix.<br>
+		Example:<br>
+		<pre>gcc -Wall a.cpp -o a</pre>
+
+
+		<h5>Using Make</h5>
+		This just saves typing.  The 'make' command is known to many with unix/linux<br>
+		experience.  However, it is not so well known that it can perform common actions<br>
+		with needing to create a 'Makefile'.<Br>
+		<br>
+		Lets again suppose you have a.cpp or a.c in the current directory.<br>
+		The command 'make a' will detect which type of source you have and run<br>
+		gcc with an appropriate command to generate the executable 'a'.<br>
+		<br>
+		Note: depending on system configuration this method might include some<br>
+		optimizations or architecture specific options in the gcc command.  In most<br>
+		cases this will not be a problem, but it might make your program run slightly<br>
+		differently on your workstation that it does on the judge's.
+
+		<h4><A NAME="runc">Running C/C++</h4>
+		Running C or C++ programs is simple.  Once it is compiled into an executable,<br>
+		you can execute it with a command like <pre>./a</pre>
+		The './' tells your shell program to look in the current directory for <br>
+		the executable.
+
+
+		<h4><A NAME="io">Using Standard Input and Output</h4>
+		All problems in this contest will use standard input and output.<br>
+		Input data will come in on standard in and your program will be expected<br>
+		to write output to standard out.<br>
+		<br>
+		This means in Java, System.in and System.out and in C/C++, <br>
+		cin and cout or scanf() and printf() depending on your preference.<br>
+		<br>
+		When testing your programs, you can simply run the programs as described<br>
+		above and type input into it.  It should send the output to the screen.<br>
+		Alternatively, you can create and input file and send that as standard in to<br>
+		your program.  This has the advantage of being faster, since you don't have<br>
+		to type your input in for each test you do.<br>
+		<br>
+		Lets suppose your working on problem A and have created an input file named 'a.in'.<br>
+		You could execute your program with that input with a command like:
+		<pre> cat a.in | ./a </pre>
+		or
+		<pre> ./a < a.in</pre>
+		Both of these commands do the same thing, which is take the contents of 'a.in'<br>
+		and use that as the input to the program 'a'.<br>
+		This author prefers the first example, since it reads logicly from left to right.<br>
+		It basicly reads as, read file 'a.in' (cat), redirect the output of that command<br>
+		to the input of the next command (|) and the next command is './a'.<br><br>
+
+		Here is the same thing, but assuming<br>
+		you did it in java and the class name is 'a'.
+		<pre> cat a.in | java -cp a </pre>
+		or
+		<pre> java -cp a < a.in</pre>
+		Any of these examples will send the output of your program to the screen.<br>
+		If instead you wanted to send the output to a file, so you could for example<br>
+		print it out and check it on paper that could be done with a command like:<br>
+		<pre> cat a.in | ./a > a.out </pre>
+		This can be read as, read file 'a.in', redirect it to program a, send the output<br>
+		to file 'a.out'.<br>
+
+
+
+
+
+
+
+
+
+	</body>
+
+</html>

@@ -1,0 +1,48 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_java.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>prob0.java</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_java.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_java.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_java.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_java.html">live</a></div>
+
+<listing>
+import java.io.*;
+
+class Main
+{
+    static final int PROBLEM = 0; /* The problem # here */
+    static final int TEAM = 0;    /* Your team # here */
+
+    static PrintWriter out;
+    static BufferedReader in;
+
+    //
+    // main must be declared in Main ...
+    //
+    static void main(String[] args) throws Exception {
+	in=new BufferedReader(
+	    new FileReader("prob"+PROBLEM+".dat"));
+	
+	out=new PrintWriter(new BufferedWriter(
+	    new FileWriter("prob"+PROBLEM+".out")));
+	
+	out.println("Program " + PROBLEM + " by team " + TEAM);
+	
+	solve_problem();
+	
+	out.println("End of program " + PROBLEM + " by team " + TEAM);
+	
+	in.close();
+	out.close();
+    }
+
+    static void solve_problem() throws Exception {
+	// TODO: solve the problem!
+    }
+}
+</listing>
+</body>
+</html>

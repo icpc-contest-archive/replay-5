@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+ <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/php/function.mssql-init.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>Initializes a stored procedure or a remote stored procedure</title>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+ </head>
+ <body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/php/function.mssql-init.html">http://ld2009.scusa.lsu.edu/php/function.mssql-init.html (2017-10-22 18:13)</a> (Wayback snapshot 2017-10-22 18:13; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20171022181305/http://ld2009.scusa.lsu.edu/php/function.mssql-init.html">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/php/function.mssql-init.html">live</a></div>
+<div style="text-align: center;">
+ <div class="prev" style="text-align: left; float: left;"><a href="c28151ae831497c7.html">mssql_guid_string</a></div>
+ <div class="next" style="text-align: right; float: right;"><a href="b3ae582285f19f1e.html">mssql_min_error_severity</a></div>
+ <div class="up"><a href="a02ed6c4326518d1.html">Mssql Functions</a></div>
+ <div class="home"><a href="7de3154e9c661637.html">PHP Manual</a></div>
+</div><hr /><div id="function.mssql-init" class="refentry">
+ <div class="refnamediv">
+  <h1 class="refname">mssql_init</h1>
+  <p class="verinfo">(PHP 4 &gt;= 4.0.7, PHP 5, PECL odbtp:1.1.1-1.1.4)</p><p class="refpurpose"><span class="refname">mssql_init</span> &mdash; <span class="dc-title">Initializes a stored procedure or a remote stored procedure</span></p>
+
+ </div>
+ 
+ <div class="refsect1 description">
+  <h3 class="title">Description</h3>
+  <div class="methodsynopsis dc-description">
+   <span class="type">resource</span> <span class="methodname"><b><b>mssql_init</b></b></span>
+    ( <span class="methodparam"><span class="type">string</span> <tt class="parameter">$sp_name</tt></span>
+   [, <span class="methodparam"><span class="type">resource</span> <tt class="parameter">$link_identifier</tt></span>
+  ] )</div>
+
+  <p class="para rdfs-comment">
+   Initializes a stored procedure or a remote stored procedure.
+  </p>
+ </div>
+
+
+ <div class="refsect1 parameters">
+  <h3 class="title">Parameters</h3>
+  <p class="para">
+   <dl>
+
+    <dt>
+
+     <span class="term"><i><tt class="parameter">sp_name</tt></i>
+</span>
+
+     <dd>
+
+      <p class="para">
+       Stored procedure name, like <i>ownew.sp_name</i> or
+       <i>otherdb.owner.sp_name</i>. 
+      </p>
+     </dd>
+
+    </dt>
+
+    <dt>
+
+     <span class="term"><i><tt class="parameter">link_identifier</tt></i>
+</span>
+
+     <dd>
+
+      <p class="para">
+       A MS SQL link identifier, returned by 
+       <a href="71c63b1e0269c57a.html" class="function">mssql_connect()</a>.
+      </p>
+     </dd>
+
+    </dt>
+
+   </dl>
+
+  </p>
+ </div>
+
+
+ <div class="refsect1 returnvalues">
+  <h3 class="title">Return Values</h3>
+  <p class="para">
+   Returns a resource identifier &quot;statement&quot;, used in subsequent calls to
+   <a href="f58019497273d53a.html" class="function">mssql_bind()</a> and <a href="41595330810e94a4.html" class="function">mssql_execute()</a>,
+   or <b><tt>FALSE</tt></b> on errors. 
+  </p>
+ </div>
+
+
+ <div class="refsect1 seealso">
+  <h3 class="title">See Also</h3>
+  <p class="para">
+   <ul class="simplelist">
+    <li class="member"><a href="f58019497273d53a.html" class="function" rel="rdfs-seeAlso">mssql_bind()</a></li>
+    <li class="member"><a href="41595330810e94a4.html" class="function" rel="rdfs-seeAlso">mssql_execute()</a></li>
+    <li class="member"><a href="884e4a48201d5d01.html" class="function" rel="rdfs-seeAlso">mssql_free_statement()</a></li>
+   </ul>
+  </p>
+ </div>
+
+
+</div><hr /><div style="text-align: center;">
+ <div class="prev" style="text-align: left; float: left;"><a href="c28151ae831497c7.html">mssql_guid_string</a></div>
+ <div class="next" style="text-align: right; float: right;"><a href="b3ae582285f19f1e.html">mssql_min_error_severity</a></div>
+ <div class="up"><a href="a02ed6c4326518d1.html">Mssql Functions</a></div>
+ <div class="home"><a href="7de3154e9c661637.html">PHP Manual</a></div>
+</div></body></html>

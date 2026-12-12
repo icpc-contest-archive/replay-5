@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+	<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm.ustc.edu.cn/ustcoj/faq.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>Frequently Asked Questions - USTC Online Judge</title>
+		<link href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/css/blue.css" rel="stylesheet" type="text/css">
+        <link href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/css/list.css" rel="stylesheet" media="screen" type="text/css">
+	</head>
+	<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm.ustc.edu.cn/ustcoj/faq.php">https://acm.ustc.edu.cn/ustcoj/faq.php (2021-07-25 05:24)</a> (Wayback snapshot 2021-07-25 05:24; website copy, 142 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/hefei-2008.html">hefei-2008</a> &middot; <a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/faq.php">wayback</a> &middot; <a href="https://acm.ustc.edu.cn/ustcoj/faq.php">live</a></div>
+
+		<div class="logo"><img src="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/css/blue_logo.jpg"></div>		<table class="top" width="100%">
+			<tr>
+				<td class="menu">
+					[<a href="1de68adc7fc514bf.html">Home</a>|<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/train.php">Training</a>|<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/problemlist.php">Problems</a>|<a href="84fb8d196e8c2641.html">Contests</a>|<a href="4dc32c3dd8f1d3a7.html">C Language</a>]
+				</td>
+				<td class="user">
+[<a href="f13a098283a29b7b.html">Login</a>|<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/register.php">Register</a>]
+				</td>
+			</tr>
+		</table>
+		<table class="middle" width="100%" frame="hsides">
+			<tr>
+				<td class="list" valign="top">
+					<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/news.php">News</a><br><hr>
+					<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/stat.php">Statistics</a><br><hr>
+					<a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/searchuser.php">Search users</a><br><hr>
+					<a href="d23b17b4819a2756.html">F.A.Q.</a><br><hr>
+				</td>
+				<td class="content" valign="top">
+					<div class="content_title">Frequently Asked Questions</div>
+<b>1. What compilers does the online judge use?</b><br>
+The online judge runs on Debian Linux(i386) with below compilers installed:
+<table>
+	<tr class="table_title">
+		<th>Language</th>
+		<th>Compiler</th>
+		<th>Options</th>
+	</tr>
+	<tr class="table_line0">
+		<td>C/C++</td>
+		<td>GCC 4.4.5</td>
+		<td>-O2 -Wall -static -pipe</td>
+	</tr>
+	<tr class="table_line1">
+		<td>Pascal</td>
+		<td>FreePascal 2.4.0</td>
+		<td>-O2 -k-static</td>
+	</tr>
+	<tr class="table_line0">
+		<td>Java</td>
+		<td>Sun JDK 1.6.0</td>
+		<td>None</td>
+	</tr>
+</table>
+<br>
+<b>2. Show me how to solve a problem.</b><br>
+Here are sample solutions for <a href="https://web.archive.org/web/20210725052446/https://acm.ustc.edu.cn/ustcoj/problem.php?id=1000">Problem 1000</a><br>
+<pre>
+C:
+/* This also shows how to use 64-bit integer. */
+#include &lt;stdio.h&gt;
+int main()
+{
+    long long a,b;
+    while(scanf("%lld%lld",&a,&b)!=EOF) printf("%lld\n",a+b);
+    return 0;
+}
+
+C++:
+#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int a,b;
+    while(cin&gt;&gt;a&gt;&gt;b) cout&lt;&lt;a+b&lt;&lt;endl;
+    return 0;
+}
+
+Pascal:
+var a,b:integer;
+begin
+    while(not eof(input)) do
+    begin
+        readln(a,b);
+        writeln(a+b);
+    end;
+end.
+
+Java:
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args)
+    {
+        Scanner in=new Scanner(System.in);
+        while (in.hasNextInt())
+        {
+            int a=in.nextInt();
+            int b=in.nextInt();
+            System.out.println(a+b);
+        }
+    }
+}
+
+</pre>
+<b>3. What does the result in status page mean?</b><br>
+<table>
+	<tr class="table_title"><th>Result</th><th>Explanation</th></tr>
+	<tr class="table_line0">
+		<td class="table_result1">Waiting</td>
+		<td align="left">You solution will be judged soon.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result1">Compiling</td>
+		<td align="left">The system is compiling your solution now.</td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">Running</td>
+		<td align="left">Your program is running. Please wait for result.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result0">Accepted</td>
+		<td align="left">Congratulations. Your solution is correct.</td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">Presentation Error</td>
+		<td align="left">Your program has produced correct answer, but with some unnecessary spaces or new lines at the end of ouput.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result1">Wrong Answer</td>
+		<td align="left">Your program's output doesn't match judger's answer.</td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">Runtime Error</td>
+		<td align="left">Your program terminated abnormally. Possible reasons are: segment fault, divided by zero or <b>exited with code other than 0</b>.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result1">Time Limit Exceeded</td>
+		<td align="left">The CPU time your program used has exceeded limit. <b>Java has a triple time limit.</b></td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">Memory Limit Exceeded</td>
+		<td align="left">The memory your program <b>actually</b> used has exceeded limit.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result1">Output Limit Exceeded</td>
+		<td align="left">Your program has produced too much output. The limit of output is 16mb.</td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">Compile Error</td>
+		<td align="left">Failed to compile your source code. Click on the link to see compiler's output.</td>
+	</tr>
+	<tr class="table_line1">
+		<td class="table_result1">Restricted Function</td>
+		<td align="left">Your program is trying to call a function which may harm the server. Please don't do anything other than solving the problem.<br>
+		<b>It is known that Memory Limit Exceeded and Runtime Error would be judged as Restricted Function sometimes.</b></td>
+	</tr>
+	<tr class="table_line0">
+		<td class="table_result1">System Error</td>
+		<td align="left">Oops, something has gone wrong with the judger. Please report this to administrator.</td>
+	</tr>
+</table>
+				</td>
+			</tr>
+		</table>
+		<div class="bottom" align="center">University of Science and Technology of China<br>Online Judge for ACM/ICPC<br>Processed in 0.7ms with 0 query(s).</div>
+	</body>
+</html>

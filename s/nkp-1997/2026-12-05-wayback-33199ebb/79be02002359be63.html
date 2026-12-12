@@ -1,0 +1,150 @@
+<HTML>
+
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opge.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1991/Opgave E</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041111034845/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opge.html">http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opge.html (2004-11-11 03:48)</a> (Wayback snapshot 2004-11-11 03:48; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041111034845/http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opge.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opge.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1991</CENTER></H1>
+
+<H2>Opgave E - Kruiswoordraadsels</H2>
+
+Je bent aangenomen door de redactie van de Baarnse Bazuin (een klein
+lokaal krantje) om een programma te schrijven dat hen een vervelend werkje
+uit handen zal nemen : het maken (niet oplossen !) van het dagelijkse
+kruiswoord raadsel. Het programma krijgt als invoer een lijst met
+omschrijvingen en woorden die aan die omschrijvingen voldoen en de vorm
+van het kruiswoordraadsel. Als uitvoer zal het de puzzel moeten laten zien
+zoals die door de lezers ingevuld moet worden en de lijst met
+woordomschrijvingen die daar bij hoort. <P>
+
+<H2>Beschrijving van de invoer</H2>
+
+De eerste regel van de invoer bevat het aantal runs. Elke run bestaat uit
+twee delen. Het eerste deel bevat de omschrijvingen en de woordenlijst.
+Het bestaat uit een aantal omschrijvingen (minstens 1), ieder gevolgd door
+een aantal (minstens ‚‚n) woorden die aan deze omschrijving voldoen,
+gevolgd door een regel waar alleen een punt op staat. Na het laatste woord
+behorend bij de laatste omschrijving volgt een regel waar niet ‚‚n maar
+twee punten op staan. Iedere omschrijving en woord staat op een eigen
+regel en bevat alleen kleine letters, dus geen spaties of leestekens.
+Iedere omschrijving en woord is minstens twee en hoogstens twintig
+karakters lang. Er komen maximaal tien omschrijvingen voor en per
+omschrijving maximaal vijf woorden. <P>
+
+Het tweede deel beschrijft voor elke run de vorm van de puzzel. Eerst komt
+een regel met twee gehele getallen, K en R. K is het aantal kolommen van
+de puzzel, R het aantal rijen. K en R zijn minstens 1, K is hoogstens 60
+en R is hoogstens 20. <BR> Daarna komen R rijen van K karakters, punten en
+x-jes. Een punt betekent dat daar geen letter van een woord mag komen, een
+x-je betekent dat daar wel een letter van een woord moet komen. De invoer
+zal zo gevormd zijn dat er hoogstens 100 woorden ingevuld hoeven te
+worden. <P>
+
+De uitvoer moet voor elke run bestaan uit drie delen, het eerste deel is
+de ingevulde puzzel. Ook deze moet uit R rijen van K karakters bestaan
+(punten en kleine letters). Overal waar in de invoer-puzzel een punt staat
+hoort in de uitvoer-puzzel ook een punt te staan, overal waar in de
+invoer-puzzel een x staat moet in de uitvoer een letter van een van de
+woorden staan. De puzzel moet z• worden ingevuld dat van links naar rechts
+en van boven naar beneden alleen woorden uit de bijbehorende
+invoer-woordenlijst voorkomen.  Omschrijvingen mogen dus niet worden
+gebruikt, tenzij ze in de invoer ook in de woordenlijst voorkomen.
+Woorden mogen nul, ‚‚n of meerdere keren gebruikt worden. <P>
+
+Het tweede deel en derde deel zijn de omschrijvingenlijst, eerst het deel
+met de horizontale woorden, dan het deel met de vertikale woorden. Elke
+omschrijving moet op een eigen regel, voorafgegaan door het plaatsnummer
+en ‚‚n spatie. Binnen een deel moeten de omschrijvingen gesorteerd worden
+op plaatsnummer. Die nummers kan je uit de vorm van de puzzel afleiden.
+Elk woordbegin krijgt een nummer, beginnend bij 1 en oplopend van boven
+naar beneden en op een regel van links naar rechts. <P>
+
+De uitvoer van de verschillende runs zijn gescheiden door een witregel.
+<P>
+
+In het algemeen zouden er bij een invoer meerdere correcte uitvoeren
+mogelijk kunnen zijn, of misschien geen enkele. Alle test-invoeren zullen
+echter zo gekozen worden dat er precies ‚‚n correcte uitvoer is!  <P>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+1
+automerk
+honda
+porsche
+mazda
+.
+universiteit
+rul
+stanford
+vu
+virginia
+victoria
+.
+land
+nederland
+amerika
+australie
+.
+computer
+amiga
+next
+sparcstation
+.
+taal
+pascal
+modula
+.
+organisatie
+acm
+swep
+..
+20 10
+....................
+..x..xxxxx..........
+..xxx.x..x..........
+..x...x..x..........
+..x...x..x..........
+.xxxxxx..x..........
+......x..x..........
+.........xxx........
+.x..................
+xxx.................
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+....................
+..m..amiga..........
+..acm.o..m..........
+..z...d..e..........
+..d...u..r..........
+.pascal..i..........
+......a..k..........
+.........acm........
+.v..................
+rul.................
+horizontaal
+2 computer
+5 organisatie
+6 taal
+7 organisatie
+9 universiteit
+vertikaal
+1 automerk
+3 taal
+4 land
+8 universiteit
+</PRE>
+
+</BODY>
+</HTML>

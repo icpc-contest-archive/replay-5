@@ -1,0 +1,121 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/F.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem F</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/F.html">http://swerc.up.pt/2002/Data/F.html (2007-07-09 12:22)</a> (Wayback snapshot 2007-07-09 12:22; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122219/http://swerc.up.pt/2002/Data/F.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/F.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem F</H1>
+
+<H1 align="center">Timetable</H1>
+</font>
+
+<P align="justify">
+
+<P align="justify">
+You are the owner of a railway system between <it>n</it>
+cities, numbered by integers from 1 to <it>n</it>. Each train travels
+from the start station to the 
+end station according to a very specific timetable (always on time), not
+stopping anywhere between. On each station a departure timetable is
+available. Unfortunately each timetable contains only direct connections. A
+passenger that wants to travel from city <it>p</it> to city 
+<it>q</it> is not limited to
+direct connections however -- he or she can change trains. Each change
+takes zero time, but a passenger cannot change from one train to the other
+if it departs before the first one arrives. People would like to have a
+timetable of all optimal connections. A connection departing from city 
+<it>p</it> at  <it>A</it> o'clock and arriving in city 
+<it>q</it> at <it>B</it> o'clock is called optimal
+if there is no connection that begins in <it>p</it> not sooner than at 
+ <it>A</it> and ends in <it>q</it>
+ not later than at  <it>B</it>. We are only interested in connections
+that can be completed during same day.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+Write a program that:
+
+<UL>
+<LI>reads the number <it>n</it> and departure timetable for each of 
+<it>n</it> cities from the standard input,
+
+</LI>
+<LI>creates a timetable of optimal connections from city 1 to city 
+<it>n</it>,
+</LI>
+<LI>writes the answer to the standard output.
+</LI>
+</UL>
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The first line of the input contains an integer 
+<it>n</it> (<it>2 &le; n &le; 100000</it>). The following lines
+contain <it>n</it> timetables for cities <it>1, 2, ..., n</it>
+respectively. 
+
+<P align="justify">
+The first line of the timetable description contains only one integer 
+<it>m</it>.
+Each of the following m lines corresponds to one position in the timetable
+and contains: departure time  <it>A</it>, arrival time <it>B</it>
+(<it>A < B</it>) and destination city number <it>t</it> (<it>1 &le; t
+&le; n</it>) separated by single spaces.  Departure time  <it>A</it>
+and arrival time  <it>B</it> are written in format <it>hh:mm</it>,
+where <it>hh</it> are two digits representing full hours 
+(<it>00 &le; hh &le; 23</it>) and <it>mm</it> are two
+digits representing minutes (<it>00 &le; mm &le; 59</it>).  Positions in the
+timetable are given in non-decreasing order according to the departure
+times.  The number of all positions in all timetables does not exceed
+<it>1000000</it>.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+The first line of the output contains an integer 
+<it>r</it> -- 
+the number of positions in the timetable being the solution. 
+Each of the following <it>r</it> lines contains a departure time 
+ <it>A</it> and an arrival time  <it>B</it> separated by single space.
+The time format should be like in the input and positions in the timetable
+should be ordered increasingly according to the departure times. If there
+is more then one optimal connection with the same departure and arrival
+time, your program should output just one.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+3
+3
+09:00 15:00 3
+10:00 12:00 2
+11:00 20:00 3
+2
+11:30 13:00 3
+12:30 14:00 3
+0
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+2
+10:00 14:00
+11:00 20:00
+</PRE>
+
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

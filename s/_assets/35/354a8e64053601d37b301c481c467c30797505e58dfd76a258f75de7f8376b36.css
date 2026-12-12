@@ -1,0 +1,108 @@
+.ltrhd {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #003366
+}
+
+.mLink {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 11pt;
+  font-weight: bold;
+  color: #003366;
+  padding-bottom:15px;
+  text-decoration:none;
+}
+
+A.mLink:hover {
+  color: red;
+}
+
+
+.thisLink {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 11pt;
+  font-weight: bold;
+  color: red ;
+  padding-bottom:15px;
+  text-decoration:none;
+}
+
+TD.thisSec {
+  text-align: center;
+  background-color: #FFFFFF;
+  padding: 0 7 0 7 ;
+  border-style: solid none solid none ;
+  border-width: 2px ;
+  border-color: #FF0000;
+}
+
+TD.otherSec {
+  text-align: center;
+  background-color: #FFFFFF;
+  padding: 0 7 0 7 ;
+  border-style: solid none solid none ;
+  border-width: 2px ;
+  border-color: #000000 ;
+}
+
+A.thisSec {
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  font-size: xx-small;
+  color: #000000
+}
+
+
+A.otherSec  {
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  font-size: xx-small;
+  color: #000000
+}
+
+H3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: large;
+  font-weight: bold;
+  color: RED
+}
+
+A.TTLink {
+  font-family: "Courier New", Courier; Arial;
+}
+
+.ITDate {
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: underline ;
+  color: green
+}
+
+.ITWhen {
+  color: black
+}
+
+.ITWhat {
+  color: black
+}
+
+A.TRANS {
+ color: black;
+ text-decoration: underline;
+}
+
+A.TRANS:hover {
+ color: blue ;
+}
+
+
+A.TTRANS {
+ color: black;
+ font-family:  "Courier New" , monospace ;
+ font-size: 80%;
+ text-decoration: underline;
+}
+
+A.TTRANS:hover {
+ color: blue ;
+}

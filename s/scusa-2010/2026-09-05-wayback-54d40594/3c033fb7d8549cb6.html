@@ -1,0 +1,106 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2010.scusa.lsu.edu/c_guide/2.1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+C Guide--2.1 assert.h
+</title>
+<!-- Changed by: eric huss, 12-Mar-1997 -->
+</head>
+<body text="#000000" bgcolor="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2010.scusa.lsu.edu/c_guide/2.1.html">http://ld2010.scusa.lsu.edu/c_guide/2.1.html (2024-11-13 16:31)</a> (Wayback snapshot 2024-11-13 16:31; website copy, 134 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2010.html">scusa-2010</a> &middot; <a href="https://web.archive.org/web/20241113163100/http://ld2010.scusa.lsu.edu/c_guide/2.1.html">wayback</a> &middot; <a href="http://ld2010.scusa.lsu.edu/c_guide/2.1.html">live</a></div>
+
+
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="https://web.archive.org/web/20241113163100/http://ld2010.scusa.lsu.edu/c_guide/1.7.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+1.7 Preprocessing Directives</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="b39691b3fb59b3c9.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.2 ctype.h</a></td>
+</tr>
+</table>
+</center>
+<hr>
+
+<h1>2.1  assert.h</h1>
+<p>
+     The assert header is used for debugging purposes.
+<p>
+Macros:
+<blockquote><code><b>
+     assert();
+</b></code></blockquote>
+External References:
+<blockquote><code><b>
+     NDEBUG
+</b></code></blockquote>
+<a name="assert"></a>
+<h2>2.1.1     assert</h2>
+<p>
+Declaration:
+<blockquote><code><b>
+     void assert(int </b></code><i>expression</i><code><b>);</b></code>
+</blockquote>
+     The assert macro allows diagnostic information to be written to the standard error file.
+<p>
+     If expression evaluates to 0 (false), then the expression, sourcecode filename, and line
+number are sent to the standard error, and then calls the abort function.  If the identifier
+<code><b>NDEBUG</b></code> ("no debug") is defined with <code><b>#define NDEBUG</b></code> then the macro assert does nothing.
+<p>
+Common error outputting is in the form:
+<blockquote><code><b>
+     Assertion failed:</code></b><i> expression</i><code><b>, file</b></code> <i>filename</i><code><b>, line</b></code><i> line-number</i>
+</blockquote>
+Example:
+<blockquote><code><b><pre>
+#include&lt;assert.h&gt;
+
+void open_record(char *record_name)
+{
+  assert(record_name!=NULL);
+  /* Rest of code */
+}
+
+int main(void)
+{
+  open_record(NULL);
+}
+
+</pre></b></code></blockquote>
+<hr>
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="https://web.archive.org/web/20241113163100/http://ld2010.scusa.lsu.edu/c_guide/1.7.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+1.7 Preprocessing Directives</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="b39691b3fb59b3c9.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.2 ctype.h</a></td>
+</tr>
+</table>
+</center>
+
+</body>
+</html>

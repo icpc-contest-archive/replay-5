@@ -1,0 +1,305 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/8.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;vector&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;limits&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;string&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* For debug only: assertion macro for verifying input data */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>e<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><font color=#990000>(</font>e<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>throw</font></b> <b><font color=#000080>#e;</font></b> <font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* A graph edge points to another graph node and has an associated cost */</font></i>
+<b><font color=#0000FF>class</font></b> edge<font color=#990000>;</font>
+<b><font color=#0000FF>class</font></b> node <font color=#FF0000>{</font>
+<b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+    <b><font color=#000000>node</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>num</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>visited</font></b><font color=#990000>(</font><b><font color=#0000FF>false</font></b><font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+
+    <font color=#009900>int</font> num<font color=#990000>;</font>            <i><font color=#9A1900>/* Room number */</font></i>
+    <font color=#009900>bool</font> visited<font color=#990000>;</font>       <i><font color=#9A1900>/* True if visited during depth first search */</font></i>
+    vector<font color=#FF0000>&lt;edge&gt;</font> edges<font color=#990000>;</font> <i><font color=#9A1900>/* List of outgoing doors from this room */</font></i>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A graph node has a flow capacity and a list of outgoing edges */</font></i>
+<b><font color=#0000FF>class</font></b> edge <font color=#FF0000>{</font>
+<b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+    <b><font color=#000000>edge</font></b><font color=#990000>(</font><font color=#009900>bool</font> cp<font color=#990000>,</font> node <font color=#990000>*</font>r<font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>panel</font></b><font color=#990000>(</font>cp<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>locked</font></b><font color=#990000>(</font><b><font color=#0000FF>false</font></b><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>room</font></b><font color=#990000>(</font>r<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+
+    <font color=#009900>bool</font> panel<font color=#990000>;</font>   <i><font color=#9A1900>/* True if this side of the door has a control panel */</font></i>
+    <font color=#009900>bool</font> locked<font color=#990000>;</font>  <i><font color=#9A1900>/* True if this door has been locked */</font></i>
+    node <font color=#990000>*</font>room<font color=#990000>;</font>   <i><font color=#9A1900>/* Pointer to room on the other side of this door */</font></i>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* The current data set encoded into graph form */</font></i>
+vector<font color=#FF0000>&lt;node&gt;</font> house<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Panic room number */</font></i>
+<font color=#009900>int</font> panic_num<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Parse one input data set into graph format and store in global "house"</font></i>
+<i><font color=#9A1900> * variable. Each door is represented in the graph as a pair of directed edges</font></i>
+<i><font color=#9A1900> * between two rooms, with one edge marked as having the control panel.</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * This function also adds a special "master intruder" room which has doors</font></i>
+<i><font color=#9A1900> * with control panels leading from it to all other rooms in which an intruder</font></i>
+<i><font color=#9A1900> * starts. Consolidating the individual intruders like this makes the</font></i>
+<i><font color=#9A1900> * underlaying maximum network flow problem easier.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * The panic room number is stored in the global "panic_num".</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    vector<font color=#990000>&lt;</font>node <font color=#990000>*</font><font color=#990000>&gt;</font> intruders<font color=#990000>;</font> 
+    <font color=#009900>int</font> room_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Clear out any previous data set */</font></i>
+    house<font color=#990000>.</font><b><font color=#000000>clear</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Get the total room count and the panic room number */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> room_num <font color=#990000>&gt;</font><font color=#990000>&gt;</font> panic_num<font color=#990000>;</font>
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>room_num <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>1</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> room_num <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>20</font><font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>panic_num <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> panic_num <font color=#990000>&lt;</font> room_num<font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Preallocate all graph nodes; the +1 is for the intruder node */</font></i>
+    house<font color=#990000>.</font><b><font color=#000000>resize</font></b><font color=#990000>(</font>room_num <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rooms in data set */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> room <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> room <font color=#990000>&lt;</font> room_num<font color=#990000>;</font> room<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> door_num<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Assign room number to graph node */</font></i>
+        house<font color=#990000>[</font>room<font color=#990000>]</font><font color=#990000>.</font>num <font color=#990000>=</font> room<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Keep track of rooms with intruders in them */</font></i>
+        string s<font color=#990000>;</font>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> s<font color=#990000>;</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>s <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>"I"</font> <font color=#990000>|</font><font color=#990000>|</font> s <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>"NI"</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>s <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>"I"</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            intruders<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font><font color=#990000>&amp;</font>house<font color=#990000>[</font>room<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Read in the door count */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> door_num<font color=#990000>;</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>door_num <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> door_num <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>20</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Create directed edges between rooms connected by a door */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> door_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> door_idx <font color=#990000>&lt;</font> door_num<font color=#990000>;</font> door_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>int</font> num<font color=#990000>;</font>
+            
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> num<font color=#990000>;</font>
+            <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>num <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> num <font color=#990000>&lt;</font> room_num<font color=#990000>)</font><font color=#990000>;</font>
+            house<font color=#990000>[</font>room<font color=#990000>]</font><font color=#990000>.</font>edges<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font> <b><font color=#000000>edge</font></b><font color=#990000>(</font><b><font color=#0000FF>true</font></b><font color=#990000>,</font> <font color=#990000>&amp;</font>house<font color=#990000>[</font>num<font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            house<font color=#990000>[</font>num<font color=#990000>]</font><font color=#990000>.</font>edges<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font> <b><font color=#000000>edge</font></b><font color=#990000>(</font><b><font color=#0000FF>false</font></b><font color=#990000>,</font> <font color=#990000>&amp;</font>house<font color=#990000>[</font>room<font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Add a "master intruder" node that points to all other intruders */</font></i>
+    house<font color=#990000>[</font>room_num<font color=#990000>]</font><font color=#990000>.</font>num <font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> intruders<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        house<font color=#990000>[</font>room_num<font color=#990000>]</font><font color=#990000>.</font>edges<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font> <b><font color=#000000>edge</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> intruders<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Recursively perform a depth first search starting at "room" and trying to</font></i>
+<i><font color=#9A1900> * reach the panic room.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Returns -1 if the panic room can be reached by moving only through</font></i>
+<i><font color=#9A1900> * unlockable doors (i.e. the control panels are always on the intruders side).</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Returns 1 if the path to the panic room passed through at least one lockable</font></i>
+<i><font color=#9A1900> * door. In that case, all the locable doors on this path are permanently</font></i>
+<i><font color=#9A1900> * locked so this path cannot be considered again.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Returns 0 if the panic room cannot be reached at all because all the doors</font></i>
+<i><font color=#9A1900> * on the path are locked (and the control panel is on the other side) or</font></i>
+<i><font color=#9A1900> * there are no doors at all between "room" and the panic room.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>search</font></b><font color=#990000>(</font>node <font color=#990000>*</font>room<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    vector<font color=#FF0000>&lt;edge&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator door<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Finish the current path if the panic room is reached */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>room<font color=#990000>-</font><font color=#990000>&gt;</font>num <font color=#990000>=</font><font color=#990000>=</font> panic_num<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Mark this room as visited to avoid cycles in the depth first search */</font></i>
+    room<font color=#990000>-</font><font color=#990000>&gt;</font>visited <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Explore all edges (i.e. doors) leading out of this room */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>door <font color=#990000>=</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> door <font color=#990000>&lt;</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>door<font color=#990000>)</font> <font color=#FF0000>{</font>
+
+        <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>         * Only explore rooms not already visited on the current path and</font></i>
+<i><font color=#9A1900>         * only go through doors with a CP or doors not yet locked.</font></i>
+<i><font color=#9A1900>         */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>room<font color=#990000>-</font><font color=#990000>&gt;</font>visited <font color=#990000>&amp;</font><font color=#990000>&amp;</font> <font color=#990000>(</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>panel <font color=#990000>|</font><font color=#990000>|</font> <font color=#990000>!</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>locked<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Recursively explore the next room in depth first order */</font></i>
+            <font color=#009900>int</font> rc <font color=#990000>=</font> <b><font color=#000000>search</font></b><font color=#990000>(</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>room<font color=#990000>)</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* If this door lead to the panic room, back out of current path */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>rc<font color=#990000>)</font> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>                 * If this door has no CP, lock it and return 1 since at least</font></i>
+<i><font color=#9A1900>                 * one door on this path would have to be locked to keep the</font></i>
+<i><font color=#9A1900>                 * intruder out.</font></i>
+<i><font color=#9A1900>                 */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>panel<font color=#990000>)</font> <font color=#FF0000>{</font>
+                    door<font color=#990000>-</font><font color=#990000>&gt;</font>locked <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+                    rc <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+                <font color=#FF0000>}</font>
+                
+                <i><font color=#9A1900>/* Return cost of reaching panic room on this path */</font></i>
+                <b><font color=#0000FF>return</font></b> rc<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Ignore this path since it never reached the panic room */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Compute the maximum network flow between the "master intruder" node and the</font></i>
+<i><font color=#9A1900> * panic room. Each door the intruder must pass through which has a control</font></i>
+<i><font color=#9A1900> * panel on the other side is treated as an edge with flow capacity of 1. Any</font></i>
+<i><font color=#9A1900> * doors where the intruder has access to the control panel are treated as</font></i>
+<i><font color=#9A1900> * edges with infinite flow capacity.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * The total number of doors to be locked exactly equals the max network flow</font></i>
+<i><font color=#9A1900> * between the "master intruder" node and the panic room. In other words, this</font></i>
+<i><font color=#9A1900> * is the minimum cut necessary in the graph to disconnect the panic room</font></i>
+<i><font color=#9A1900> * from the intruder.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * This uses the Ford-Fulkerson algorithm which repeatetly searches for a</font></i>
+<i><font color=#9A1900> * flow augmenting path between the two nodes. When no more such paths can be</font></i>
+<i><font color=#9A1900> * found, then the maximum network flow has been computed.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>maxflow</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> rc<font color=#990000>,</font> count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* The "master intruder" is always the last room added by parse_input() */</font></i>
+    node <font color=#990000>*</font>master <font color=#990000>=</font> <font color=#990000>&amp;</font>house<font color=#990000>[</font>house<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>     * Keep exploring paths to panic room until either all the doors have</font></i>
+<i><font color=#9A1900>     * been locked or the panic room can be reached by doors that cannot be</font></i>
+<i><font color=#9A1900>     * locked (i.e. the control panels are always facing the intruders)</font></i>
+<i><font color=#9A1900>     */</font></i>
+    <b><font color=#0000FF>do</font></b> <font color=#FF0000>{</font>
+        <i><font color=#9A1900>/* Reset visited flags for depth first search */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> house<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            house<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>visited <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    
+        rc <font color=#990000>=</font> <b><font color=#000000>search</font></b><font color=#990000>(</font>master<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>rc <font color=#990000>=</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            count <font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            count <font color=#990000>+</font><font color=#990000>=</font> rc<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+    <font color=#FF0000>}</font> <b><font color=#0000FF>while</font></b><font color=#990000>(</font>rc <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Return max network flow or -1 if there is a panic room breach */</font></i>
+    <b><font color=#0000FF>return</font></b> count<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<b><font color=#000080>#ifdef</font></b> DEBUG
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Print out the graph stored in "house" using the Graphiviz language. This</font></i>
+<i><font color=#9A1900> * data can be fed into the "dot" program to produce a visual graph layout.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_graph</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    vector<font color=#FF0000>&lt;node&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator room<font color=#990000>;</font>
+    vector<font color=#FF0000>&lt;edge&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator door<font color=#990000>;</font>
+
+    cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"digraph G {"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Loop over every room (node) in the graph */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>room <font color=#990000>=</font> house<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> room <font color=#990000>&lt;</font> house<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>room<font color=#990000>)</font> <font color=#FF0000>{</font>    
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>num<font color=#990000>;</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font>panic_num <font color=#990000>=</font><font color=#990000>=</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>num <font color=#990000>?</font> <font color=#FF0000>" [shape=box];"</font> <font color=#990000>:</font> <font color=#FF0000>";"</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Loop over every door (edge) in this room */</font></i> 
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>door <font color=#990000>=</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> door <font color=#990000>&lt;</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>door<font color=#990000>)</font> <font color=#FF0000>{</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> room<font color=#990000>-</font><font color=#990000>&gt;</font>num <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" -&gt; "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> door<font color=#990000>-</font><font color=#990000>&gt;</font>room<font color=#990000>-</font><font color=#990000>&gt;</font>num<font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font>door<font color=#990000>-</font><font color=#990000>&gt;</font>panel <font color=#990000>?</font> <font color=#FF0000>" [style=bold];"</font> <font color=#990000>:</font> <font color=#FF0000>";"</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"}"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+<b><font color=#000080>#endif</font></b>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> data_num<font color=#990000>,</font> data_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read how many data sets are to be processed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> data_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each puzzle separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>data_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> data_idx <font color=#990000>&lt;</font> data_num<font color=#990000>;</font> data_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Create a graph from the input data set */</font></i>
+        <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+        <b><font color=#000000>print_graph</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+        
+        <i><font color=#9A1900>/* Compute maximum network flow in graph */</font></i>
+        <font color=#009900>int</font> cost <font color=#990000>=</font> <b><font color=#000000>maxflow</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Total flow reaching the panic room is the number of doors to lock */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cost <font color=#990000>=</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"PANIC ROOM BREACH"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> cost <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>    
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit <font color=#990000>|</font> ios<font color=#990000>:</font><font color=#990000>:</font>failbit<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unexpected EOF or data type mismatch on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/8.cpp.html">https://acm2006.scusa.lsu.edu/problems/8.cpp.html (2021-09-19 14:00)</a> (Wayback snapshot 2021-09-19 14:00; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919140005/https://acm2006.scusa.lsu.edu/problems/8.cpp.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/8.cpp.html">live</a></div>

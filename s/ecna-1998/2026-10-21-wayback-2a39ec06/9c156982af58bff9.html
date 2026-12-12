@@ -1,0 +1,157 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://plg.uwaterloo.ca/%7Eacm00/regionals/input.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<TITLE>1999 ACM East Central Programming Contest</TITLE>
+</HEAD>
+<BODY BGCOLOR=#f0f0ff>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://plg.uwaterloo.ca/%7Eacm00/regionals/input.html">http://plg.uwaterloo.ca/%7Eacm00/regionals/input.html (1999-10-06 21:46)</a> (Wayback snapshot 1999-10-06 21:46; website copy, 3 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1998.html">ecna-1998</a> &middot; <a href="https://web.archive.org/web/19991006214659/http://plg.uwaterloo.ca/%7Eacm00/regionals/input.html">wayback</a> &middot; <a href="http://plg.uwaterloo.ca/%7Eacm00/regionals/input.html">live</a></div>
+
+<H1>1999 ACM East Central Programming Contest -- <BR>Problem Input</H1>
+
+<P>
+<IMG ALT="[logo]" SRC="../../_assets/12/127f8ce9eb7a4e24e8fe26771caae43024edd4f2a257088b939f048790aff06a.gif">
+<BR><A HREF="085f4e47f3310ddc.html">Back to information on the whole contest</A>.
+</P>
+
+<HR>
+<P>
+This is our declaration of what we won't do to you.  Everything else is
+fair game.  If we need to violate this for a problem, it will be explicitly
+mentioned in the problem definition.  We would only do this if what we
+were trying to accomplish in the problem did not violate the spirit in
+which the the declaration was intended.
+</P>
+<H2>Kiss Your EOF Problems Goodbye</H2>
+<P>
+
+Waterloo teams are used to reading input from standard input and detecting
+the end of file.  It isn't very hard.  However, this completely blew some
+teams out of the water at previous regionals held at Waterloo.
+
+</P><P>
+
+At this contest you will still read from standard input, but we will be
+nice about the input format.  Instead of specifying `read in a list of
+integers and sort them', the first line in the file would contain an
+integer that declared the number of integers to be read.  If there are
+multiple test cases, the number of cases will be given or they
+will be terminated by a sentinel value.  In general, we
+will try to make input look like it did at the 1998 regional contest.
+
+</P>
+<H2>Lines Will Be at Most 80 Characters</H2>
+<P>
+
+<EM>Actually, that isn't necessarily true.</EM>  But if a question
+requires input with lines that are longer than 80 characters, then the
+problem statement will mention this.  So, if you are asked to read a
+line containing several integers, there can't be more than 40 of them.
+
+</P><P>
+
+Note that the `80 characters' doesn't include the newline and ASCII NUL
+characters that a C programmer would get using <TT>fgets()</TT>.  In
+that case, a buffer of 82 characters would be necessary.  (Experienced
+contestants don't calculate these numbers precisely.  Instead, they
+automatically allow some slack and allocate buffers of size 100, or
+maybe 1024.)
+
+</P>
+<H2>No Extra Whitespace</H2>
+<P>
+
+If you put extra whitespace in your output, it is a format error.  If we
+put it in the input, programs may crash or give wrong output.  So there
+will not be any blank lines or spaces in the input that are not mentioned
+in the problem definition.  Exactly one space
+will be used between input values on a line and there will be no spaces
+at the start or end of lines.
+
+</P>
+<P>
+
+No tabs.  Not ever.
+
+</P>
+<H2>Trivial Input Parsing</H2>
+<P>
+
+Unless parsing is the problem (`parse FORTRAN statements' or something
+similar), input will be trivial to parse.  You should never need to do
+anything more complicated than read in a line, use spaces to divide it
+into tokens and figure out which parts are strings and which are numbers.
+
+</P>
+<H2>No Equality Comparisons on Reals</H2>
+<P>
+
+Any problem that requires floating point equality comparisons on derived
+reals is bad.  So we won't do it.  Equality comparisons on numbers that
+are known to be equal are fair game.  Some examples:
+<DL>
+<DT>Known Numbers -- Okay
+<DD>Each line of input contains a floating point number and an integer.
+	Sort the lines by the floating point number; break ties using the
+	integer.
+<DT>Derived Numbers -- Bad
+<DD>Given a set of points and lines specified by floating point numbers,
+	output all of the points that lie on any of the lines.
+<DT>Your Fault for Doing It Wrong 1
+<DD>The above problem, but with integer co&ouml;rdinates.  There is no need
+	to use any floating point numbers.
+<DT>Your Fault for Doing It Wrong 2
+<DD>Does a line segment intersect a polygon?  We have no problems with making
+	the line go through the vertices of the polygon in the test data.
+	If you use the easy (and bad) algorithm of checking to see if
+	the line goes through any of the lines in the polygon, your program
+	might fail.
+</DL>
+
+</P><P>
+
+Note that there is no excuse for poor computer math.  For example, don't
+be tripped up by simple things:
+<BR>(10<SUP>17</SUP>-10<SUP>17</SUP>)+10<SUP>-17</SUP>=10<SUP>-17</SUP>
+<BR>10<SUP>17</SUP>-(10<SUP>17</SUP>+10<SUP>-17</SUP>)=0
+<BR>10<SUP>170</SUP>*(10<SUP>170</SUP>*10<SUP>-170</SUP>)=10<SUP>170</SUP>
+<BR>(10<SUP>170</SUP>*10<SUP>170</SUP>)*10<SUP>-170</SUP>=+Inf
+<BR>Let's not even think about the horrors of division.
+
+</P>
+<H2>Input Number Size</H2>
+<P>
+
+Input integers will be at most 2<SUP>31</SUP>-1, the maximum signed
+integer in all of the supported programming languages.
+
+</P>
+<H2>Ambiguous Output</H2>
+<P>
+
+Problem specifications will mention if there is ambiguous output,
+although this might be limited to `output <EM>a</Em> set
+of integers that satisfies the constraints and has minimal size'.
+
+</P>
+<H2>Output of Floating Point Numbers</H2>
+<P>
+
+This always gets ugly, because some form of rounding will be required.
+Just round to the nearest number of the appropriate precision.  The
+judges will make sure that floating point error is allowed for so
+that you don't need to worry about what happens if you need to round
+17.5 to the nearest integer, for example.
+
+</P><P>
+
+As before, if you elect to switch to floating point numbers when
+integers would work, any problems that arise are your own.
+
+</P>
+</BODY>
+</HTML>

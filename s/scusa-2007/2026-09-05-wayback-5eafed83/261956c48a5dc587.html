@@ -1,0 +1,177 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/9.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * A pair of numbers to represent the total hold time for any given condition.</font></i>
+<i><font color="#9A1900"> * The "first" time is the hold if the condition is true; the "second" time is</font></i>
+<i><font color="#9A1900"> * the hold if the condition is false.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> hold_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * A "HOLD n IF xxx" statement and "HOLD m IF NOT xxx" statement within the</font></i>
+<i><font color="#9A1900"> * same data set and for the same named condition "xxx" are mutually exclusive.</font></i>
+<i><font color="#9A1900"> * Therefore, the minimum hold time for such a pair of statements is min(n,m)</font></i>
+<i><font color="#9A1900"> * and the maximum hold time for the pair is max(n,m).</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * This data structure maps each named condition to its total true and false</font></i>
+<i><font color="#9A1900"> * hold times. If there are multiple "IF xxx" statements for the same</font></i>
+<i><font color="#9A1900"> * condition, the hold times for all of these are summed together into a single</font></i>
+<i><font color="#9A1900"> * true hold total for this condition. Likewise multiple "IF NOT xxx" hold</font></i>
+<i><font color="#9A1900"> * times are summed into a single false hold total.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>string<font color="#990000">,</font> hold_t<font color="#990000">&gt;</font> cond_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A single command: (time t of this command, command text) */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> string<font color="#990000">&gt;</font> cmd_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* The list of all commands in a single data set */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>cmd_t<font color="#990000">&gt;</font> dataset_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> start <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>     <i><font color="#9A1900">/* The countdown START time */</font></i>
+        <font color="#009900">int</font> total <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>     <i><font color="#9A1900">/* Total of all unconditional hold times */</font></i>
+        cond_t ifholds<font color="#990000">;</font>    <i><font color="#9A1900">/* Database of conditional HOLDs */</font></i>
+        dataset_t dataset<font color="#990000">;</font> <i><font color="#9A1900">/* List of all commands in this data set */</font></i>
+        
+        <i><font color="#9A1900">/* Read in how many commands this data set contains */</font></i>
+        <font color="#009900">int</font> line_num<font color="#990000">,</font> line_idx<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> line_num<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Read in all the commands in this data set */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>line_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> line_idx <font color="#990000">&lt;</font> line_num<font color="#990000">;</font> line_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            cmd_t cmd<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* Read the command time t and the command text */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> cmd<font color="#990000">.</font>first<font color="#990000">;</font>
+            <b><font color="#000000">getline</font></b><font color="#990000">(</font>cin<font color="#990000">,</font> cmd<font color="#990000">.</font>second<font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* Add command to dataset */</font></i>
+            dataset<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>cmd<font color="#990000">);</font>
+
+            <i><font color="#9A1900">/* Extract the primary command (START or HOLD) from text line */</font></i>
+            istringstream <b><font color="#000000">text</font></b><font color="#990000">(</font>cmd<font color="#990000">.</font>second<font color="#990000">);</font>
+            string pricmd<font color="#990000">;</font>
+            text <font color="#990000">&gt;&gt;</font> pricmd<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* If this is a START command, remember the starting time */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pricmd <font color="#990000">==</font> <font color="#FF0000">"START"</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                start <font color="#990000">=</font> cmd<font color="#990000">.</font>first<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Parse each HOLD command in the dataset */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>dataset_t<font color="#990000">::</font>iterator i <font color="#990000">=</font> dataset<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> dataset<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+
+            <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">             * Skip START (since we alread handled it) and any HOLDs which</font></i>
+<i><font color="#9A1900">             * occur at a time t that is larger than the countdown start time</font></i>
+<i><font color="#9A1900">             * (i.e. these commands would have no effect since they occur</font></i>
+<i><font color="#9A1900">             * before the countdown clock has started).</font></i>
+<i><font color="#9A1900">             */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>i<font color="#990000">-&gt;</font>first <font color="#990000">&gt;=</font> start<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Skip over the primary command (HOLD) from the text line */</font></i>
+            istringstream <b><font color="#000000">cmd</font></b><font color="#990000">(</font>i<font color="#990000">-&gt;</font>second<font color="#990000">);</font>
+            string pricmd<font color="#990000">;</font>
+            cmd <font color="#990000">&gt;&gt;</font> pricmd<font color="#990000">;</font>
+                        
+            <i><font color="#9A1900">/* Read the hold time */</font></i>
+            <font color="#009900">int</font> holdtime<font color="#990000">;</font>
+            cmd <font color="#990000">&gt;&gt;</font> holdtime<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* Check for the optional "IF" subcommand */</font></i>
+            string subcmd<font color="#990000">;</font>
+            cmd <font color="#990000">&gt;&gt;</font> subcmd<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* If this is a conditional HOLD; add to condition database */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>subcmd <font color="#990000">==</font> <font color="#FF0000">"IF"</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+
+                <i><font color="#9A1900">/* Read name of condition or the "NOT" keyword */</font></i>
+                string name<font color="#990000">;</font>
+                cmd <font color="#990000">&gt;&gt;</font> name<font color="#990000">;</font>
+
+                <i><font color="#9A1900">/* For a "IF NOT" add hold time to "false" condition total */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>name <font color="#990000">==</font> <font color="#FF0000">"NOT"</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    cmd <font color="#990000">&gt;&gt;</font> name<font color="#990000">;</font>
+                    hold_t <font color="#990000">&amp;</font>hold <font color="#990000">=</font> ifholds<font color="#990000">[</font>name<font color="#990000">];</font>
+                    hold <font color="#990000">=</font> <b><font color="#000000">hold_t</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>first<font color="#990000">,</font> hold<font color="#990000">.</font>second <font color="#990000">+</font> holdtime<font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+
+                <i><font color="#9A1900">/* For a "IF" add hold time to "true" condition total */</font></i>
+                <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                    hold_t <font color="#990000">&amp;</font>hold <font color="#990000">=</font> ifholds<font color="#990000">[</font>name<font color="#990000">];</font>
+                    hold <font color="#990000">=</font> <b><font color="#000000">hold_t</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>first <font color="#990000">+</font> holdtime<font color="#990000">,</font> hold<font color="#990000">.</font>second<font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Otherwise an unconditional HOLD; add hold time to total */</font></i>
+            <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                total <font color="#990000">+=</font> holdtime<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Find the total minimum and maximum hold times for all conditions */</font></i>
+        <font color="#009900">int</font> mintime <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">,</font> maxtime <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>        
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>cond_t<font color="#990000">::</font>iterator i <font color="#990000">=</font> ifholds<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> ifholds<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+            hold_t hold <font color="#990000">=</font> i<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+            mintime <font color="#990000">+=</font> <b><font color="#000000">min</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>first<font color="#990000">,</font> hold<font color="#990000">.</font>second<font color="#990000">);</font>
+            maxtime <font color="#990000">+=</font> <b><font color="#000000">max</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>first<font color="#990000">,</font> hold<font color="#990000">.</font>second<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * The overall minimum and maximum countdown times are equal to the</font></i>
+<i><font color="#9A1900">         * countdown start time + the total of all unconditional holds +</font></i>
+<i><font color="#9A1900">         * the total min/max times imposed by all conditional holds</font></i>
+<i><font color="#9A1900">         */</font></i>
+        total <font color="#990000">+=</font> start<font color="#990000">;</font>
+        cout <font color="#990000">&lt;&lt;</font> total <font color="#990000">+</font> mintime <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" TO "</font> <font color="#990000">&lt;&lt;</font> total <font color="#990000">+</font> maxtime <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>        
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/9.cpp.html">https://acm2007.scusa.lsu.edu/regional/9.cpp.html (2024-10-13 05:12)</a> (Wayback snapshot 2024-10-13 05:12; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013051208/https://acm2007.scusa.lsu.edu/regional/9.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/9.cpp.html">live</a></div>

@@ -1,0 +1,298 @@
+
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://psc.cpsc.ucalgary.ca/acpc/2012/contest/clarify.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Alberta Programming Collegiate Contest - Clarifications</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://psc.cpsc.ucalgary.ca/acpc/2012/contest/clarify.php">http://psc.cpsc.ucalgary.ca/acpc/2012/contest/clarify.php (2020-09-25 14:14)</a> (Wayback snapshot 2020-09-25 14:14; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/alberta-2012.html">alberta-2012</a> &middot; <a href="https://web.archive.org/web/20200925141438/http://psc.cpsc.ucalgary.ca/acpc/2012/contest/clarify.php">wayback</a> &middot; <a href="http://psc.cpsc.ucalgary.ca/acpc/2012/contest/clarify.php">live</a></div>
+
+
+<div align="center">
+<h1>View Clarifications</h1>
+</div>
+
+<hr><div align="center"><p>
+[ <a href="3ac2b87a1a5af633.html">Contest Page</a> | <a href="6a65122a8fb77f83.html">Scoreboard</a> | <a href="https://web.archive.org/web/20200925141438/http://psc.cpsc.ucalgary.ca/acpc/2012/contest/submit.php">Submissions</a> | Clarifications | <a href="https://web.archive.org/web/20200925141438/http://psc.cpsc.ucalgary.ca/acpc/2012/contest/help.php">Help</a> | <a href="https://web.archive.org/web/20200925141438/http://psc.cpsc.ucalgary.ca/acpc/2012/contest/login.php">Log In</a> ]
+</p></div>
+   
+<hr>
+<div align="center">
+
+<p><b><big></big></b></p>
+<table border="1" width="75%" cellspacing="0" cellpadding="6">
+<tr bgcolor="#EEEEEE"><th width="25%">Problem</th><th>Clarification</th></tr>
+<tr><td>General</td>
+<td>
+I/O?<br />
+<br>
+<i>Please use standard in and standard out!<br />
+<br />
+Input --<br />
+Java: Scanner in = new Scanner(new BufferedReader(new InputStreamReader(System.in)));<br />
+C: scanf("%d %d", &integer1, &integer2);<br />
+C++: int x; cin >> x;<br />
+<br />
+Output --<br />
+Java: System.out.println("asdf");<br />
+C: printf("%d %d", integer1, integer2);<br />
+C++: int x = 5; cout << x << endl;<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Java class names?<br />
+<br>
+<i>Please use the following class names (make sure classes are public):<br />
+<br />
+Problem A - public class A { ... }<br />
+Problem B - public class B { ... }<br />
+. . .<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+What are the time/memory limits?<br />
+<br>
+<i>Time: 10s per problem, except for F which is set at 60s.<br />
+<br />
+Memory: No explicit limit (system memory limit)<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+We can get the language reference online? What sites are allowed?<br />
+<br>
+<i>http://docs.oracle.com/javase/6/docs/api/<br />
+<br />
+http://en.cppreference.com/w/<br />
+http://www.sgi.com/tech/stl/<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Compiler versions?<br />
+<br>
+<i>gcc 4.4.5<br />
+java 1.6.0_24<br />
+</i></td>
+</td></tr>
+<tr><td>A - Nice Licence Plates</td>
+<td>
+Why is there a compile error? It compiles fine locally.<br />
+<br>
+<i>call of overloaded ‘abs(int)’ is ambiguous<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+What is the position of the dump?<br />
+<br>
+<i>If the pick up points are given as distances from the dump, where can dump be?<br />
+</i></td>
+</td></tr>
+<tr><td>A - Nice Licence Plates</td>
+<td>
+I'm getting compiler errors from the judge, but don't get any compiler errors on my workstation.<br />
+<br>
+<i> call of overloaded ‘abs(long long int)’ is ambiguous<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+Is the first line of the sample input supposed to be 3? There are evidently 3 test cases, and 3 values in the sample output.<br />
+<br>
+<i>Yes, it's a typo, sorry.<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+Why does the sample output have three numbers?<br />
+<br>
+<i>Yes, it's a typo, sorry.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Why am I getting a compiler error (C++)?<br />
+<br>
+<i>Again, our gcc version is 4.4.5, it may or may not be the same as yours.<br />
+<br />
+I suggest compiling with -W -Wall<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+The sample input gives 2 test cases but 3 outputs. Is this a typo?<br />
+<br>
+<i>Yes, I fixed it online, sorry about that.<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+The condition "is full" means that you've just gotten full at a pick up point, and not that you check if you're full or not at the next pick up point right?<br />
+<br>
+<i>Yes.<br />
+</i></td>
+</td></tr>
+<tr><td>D - Ripple Effect</td>
+<td>
+Can the connection connect to outside the 2D?<br />
+<br>
+<i>No.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Bowling Ball</td>
+<td>
+What does "12 cm wide pin" mean?<br />
+<br>
+<i>Sorry about this one, you should go with the diagram.<br />
+<br />
+Let's say that the pin is an infinitely tall cylinder with base of diameter 12cm. Or some other such math hand wavy thingy.<br />
+</i></td>
+</td></tr>
+<tr><td>H - Sequential Thinking</td>
+<td>
+For the Kth digit, is it Kth digit from the left part of S? e.g. S[0] == 1, S[1] == 2?<br />
+<br>
+<i>String is indexed from 1. So "1st character" actually means... "1st character".<br />
+<br />
+I thought that samples should have clarified that.<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+What happens if we are at the last pickup point and got full by loading the garbage there.<br />
+Then we have to go back to the dump by both, rule 1 and rule 3.<br />
+Does that count as finishing the run or do we have to go back to the last pickup point once more to notice that we are actually done?<br />
+<br>
+<i>Rule 3 applies - I'll update the statement to reflect this.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Is incorrect output the same response as wrong answer?<br />
+<br>
+<i>Yes.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Bowling Ball</td>
+<td>
+If the centre of the ball passes within *exactly* (6 + 10) cm of the centre of the pin (i.e. at exactly the sum of their radii), does that count as a collision? Or do we say the ball 'just missed'?<br />
+<br>
+<i>That would count as a collision. But I don't think there are such cases in input.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Bowling Ball</td>
+<td>
+What are the bounds on the release angle X?<br />
+<br>
+<i>10<=X<=80, I had that in there at some point and managed to remove it. Go me. Will update the statement.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Bowling Ball</td>
+<td>
+Can X be negative ?<br />
+<br>
+<i>No, omitted the bounds for no good reason.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Bowling Ball</td>
+<td>
+Bounds on X and T?<br />
+<br>
+<i>10 <= X <= 80<br />
+16.0 <= T <= 18.0<br />
+<br />
+Updating the statement.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+We accidentally submitted our solution to C as A.  Will we be penalized? (seeing as we already solved A)<br />
+<br>
+<i>No. But we would generally remove the submission in this kind of situation - if we are aware of it.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+In that case, our first A submission was also an accident.  We submitted the A from the trial contest.  Do we have to be penalized for that also?<br />
+<br>
+<i>I will remove it when I verify that it was the solution to the practice problem.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+What are the compile flags for compiling C and C++?<br />
+<br>
+<i>-lm -O2<br />
+</i></td>
+</td></tr>
+<tr><td>G - Garbage Collection</td>
+<td>
+Can garbage truck load a portion of garbage  until it is full and come back for the rest?<br />
+<br>
+<i>No. It will not do partial pick ups. All or nothing.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Caesar Cipher</td>
+<td>
+Are all the elements of A unique or can A have repeated elements. <br />
+For eg: can A be pppQ ?<br />
+<br>
+<i>Elements of A are unique.<br />
+Will update the problem statement.<br />
+</i></td>
+</td></tr>
+<tr><td>F - Amazing Maze</td>
+<td>
+Is there a magic ladder located at (M,N) that appears when you have all treasure chests? Or do we have to exit the maze going South or East.<br />
+<br>
+<i>I admit it was unclear - statement updated.<br />
+<br />
+Although you may also wonder how you got to the starting point.<br />
+</i></td>
+</td></tr>
+<tr><td>E - Evaluating Logic Expressions</td>
+<td>
+Is it possible to encounter an "unknown" (i.e. not defined in the input) operator in the expression that we must evaluate?<br />
+<br>
+<i>No. All operators are defined.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+What is the memory limits for Java (during run time)?<br />
+<br>
+<i>Memory is large enough.<br />
+<br />
+Sorry if it sounded bad but it is at least 1.5GB.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Caesar Cipher</td>
+<td>
+Did the input data change in the middle of the contest?<br />
+<br>
+<i>No.<br />
+</i></td>
+</td></tr>
+</table><br>
+
+</div>
+
+
+<hr><p><small>
+Ultra Cool Programming Contest Control Centre v1.8<br>
+Copyright (c) 2005-2010 by Sonny Chan<br>
+</small></p>
+
+</body>
+
+</html>

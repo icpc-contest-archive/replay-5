@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cigas.net/archives/2007/mcpc2007/notes/util.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+  
+  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 1 July 2005), see www.w3.org">
+
+  
+  <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+
+  
+  <meta name="GENERATOR" content="Mozilla/4.72 [en] (Windows NT 5.0; I) [Netscape]">
+
+  
+  <title>Using the Judging Utilities</title></head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/notes/util.html">http://mcpc.cigas.net/archives/2007/mcpc2007/notes/util.html (2008-07-04 07:36)</a> (Wayback snapshot 2008-07-04 07:36; website copy, 93 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2007.html">mcpc-2007</a> &middot; <a href="https://web.archive.org/web/20080704073624/http://mcpc.cigas.net/archives/2007/mcpc2007/notes/util.html">wayback</a> &middot; <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/notes/util.html">live</a></div>
+
+
+<table width="100%">
+
+  <tbody>
+
+    <tr valign="top">
+
+      <td align="left"><font size="+3"><b>Using the Judging Utilities</b></font></td>
+
+      <td align="right"><font size="-1"><i>Last modified Oct 24, 2007</i></font></td>
+
+    </tr>
+
+  
+  </tbody>
+</table>
+
+<p>The installation and grading work exactly the same way as last year
+by default.  To install the utilities in Windows:</p>
+
+<ol>
+
+  <li>Open a Command Prompt (usually under Start<tt>-&gt;</tt>All
+Programs<tt>-&gt;</tt>Accessories).</li>
+
+  <li>Change to a directory in which you have write access, under which
+you want the <tt>mcpc2007</tt> directory and subdirectories copied.</li>
+
+  <li>Put the judges' CD-ROM into a CD/DVD drive. Then enter the
+command "<tt>e:\install</tt>", where "<tt>e:</tt>" should be replaced
+by the correct drive letter for your CD/DVD drive.</li>
+
+</ol>
+
+<p>This will copy the subdirectory <tt>mcpc2007</tt>, and
+subdirectories <tt>mcpc2007\team</tt>, <tt>mcpc2007\judge</tt>, <tt>mcpc2007\back</tt>,
+<tt>mcpc2007\notes</tt>, and directories with each of the individual
+problems, and make the current directory <tt>mcpc2007\team</tt>.</p>
+
+<p>All directories mentioned below are relative to the <tt>mcpc2007</tt>
+directory.</p>
+
+<p>To judge a program, make sure the current directory is still <tt>team</tt>,
+and then just type</p>
+
+<blockquote>
+  
+  <pre>j L #<br></pre>
+
+</blockquote>
+
+<p>where <tt>L</tt> is the problem letter and <tt>#</tt> is the team
+number, as in "<tt>j e 12</tt>" to grade problem e for team 12.</p>
+
+<p>This script file as written will</p>
+
+<ol>
+
+  <li>search the <tt>a:</tt> drive for a valid source file for problem
+L, (see below to change <span style="font-family: monospace;">a:</span>
+to another drive)</li>
+
+  <li>delete the relevant contents of <tt>team</tt> in preparation for
+judging,</li>
+
+  <li>copy the source file into <tt>team</tt>,</li>
+
+  <li>make a uniquely named archival copy of the source file in <tt>back</tt>,</li>
+
+  <li>copy the correct input file into <tt>team</tt>,</li>
+
+  <li>compile the program,</li>
+
+  <li>run the program,</li>
+
+  <li>compare the program's output with the correct output, and if they
+don't match,</li>
+
+  <li>visually compare the two output files if they are different.</li>
+
+</ol>
+
+Instructions will be displayed on the screen, and you can stop the
+batch file when necessary by pressing <tt>Ctrl-C</tt>.
+<p>In step 8 the files are compared using fc. If the two files are
+identical it will say so, and otherwise it will show the differences.
+The output of fc is fairly clear when it all fits on one screen. If
+there are a lot of errors it may be easier to se

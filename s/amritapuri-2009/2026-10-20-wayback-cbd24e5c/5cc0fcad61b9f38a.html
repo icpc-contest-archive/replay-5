@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.amrita.ac.in/2009/problems/J_Succession.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.amrita.ac.in/2009/problems/J_Succession.html">http://icpc.amrita.ac.in/2009/problems/J_Succession.html (2011-11-27 21:09)</a> (Wayback snapshot 2011-11-27 21:09; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/amritapuri-2009.html">amritapuri-2009</a> &middot; <a href="https://web.archive.org/web/20111127210957/http://icpc.amrita.ac.in/2009/problems/J_Succession.html">wayback</a> &middot; <a href="http://icpc.amrita.ac.in/2009/problems/J_Succession.html">live</a></div>
+
+<center>
+  <table cellpadding="20" width="100%">
+    <tbody>
+      <tr>
+        <td id="Base"><h2>
+          <center>
+            <strong>ACM-ICPC Asia-Amritapuri Site 2009<br><br>
+                    J: Succession</strong>
+          </center>
+        </h2>
+          <center>
+            <strong>Time Limit :: 12 Seconds</strong>
+          </center>
+          <br />
+Vito was involved in a lot of businesses in different areas of New York  - from simple olive oil to more dangerous products. Competition was  literally cut-throat, and Vito was at his most vulnerable while  travelling. So he decided that some of the roads that he travelled on  had to be &quot;sanitized&quot; so that he could travel between any two of his  areas using only sanitized roads. Since sanitization was an extremely  costly process, his Consigliere decided to sanitize the minimum number  of roads needed.<br />
+All was fine until Vito grew old and decided to hand the reins over to  his son Michael. However, his Capos weren't too happy about this as  they wanted a part of the business too. So it was decided that Michael  would get to pick exactly <strong>K</strong> areas for himself while the Capos would keep the rest. Michael worked  out the business value of each area (including some loss-making areas).  He now wants to pick his <strong>K</strong> areas such that the total business  value is maximized and he can travel between any two of his areas using  only sanitized roads. Of course, during his travel he does not want to  go through an area that is not his. You've been Michael's associate for  a long time and you see your chance to impress him and become a full  member by telling him what the highest possible value is. Just to prove  you're no fluke, you also want to tell him exactly how many ways there  are of achieving this. (No big numbers for the Boss, so you will only  tell him the remainder this number leaves when divided by 1000000007).<br />
+<br />
+<strong>Input:</strong><br />
+The first line contains <strong>T</strong>, the number of test cases. The first line of each test case contains three space separated numbers <strong>N</strong> (the number of areas Vito had), <strong>K</strong> (the number of areas Michael must choose) and <strong>R</strong> (the number of sanitized roads). The next line contains <strong>N</strong> integers, where the ith integer is the business value of the ith area. Each of the next <strong>R</strong> lines contains two space separated numbers - <strong>from</strong> and <strong>to</strong> (both 0-based). It implies that there is a two-way sanitized road between area <strong>from</strong> and area <strong>to</strong>.<br />
+<br />
+<strong>Input Constraints:</strong><br />
+1 &lt;= <strong>T</strong> &lt;= 100<br />
+1 &lt;= <strong>K</strong> &lt;= <strong>N</strong> &lt;= 100<br />
+-1000 &lt;= value of any business area &lt;= 1000<br />
+0 &lt;= <strong>from</strong>, <strong>to</strong> &lt; <strong>N</strong><br />
+No two roads will connect the same pair of areas. <strong>from</strong> and <strong>to</strong> will be distinct.<br />
+The <strong>R</strong> roads will be such that it is possible to travel between every pair of  areas using only sanitized roads, and removing even one of the roads  will make it impossible to travel between every pair of areas using  only sanitized roads.<br />
+<br />
+<strong>Output:</strong><br />
+Output <strong>T</strong> lines, one corresponding to each  test. On every line, output two space separated numbers. The first  number is the highest possible business value. The second number is the  number of ways in which this can be done.<br />
+<br />
+<strong>Sample Input:</strong><br />
+1<br />
+2 1 1<br />
+10 10<br />
+0 1<br />
+<br />
+<strong>Sample Output:</strong><br />
+10 2</td>
+      </tr>
+    </tbody>
+  </table>
+</center>
+<br>
+<i>
+Problemsetter: Varun Jalan<br>
+Special thanks to: Harsha Suryanarayana, Adrian Kuegel
+</i>
+</body>
+</html>

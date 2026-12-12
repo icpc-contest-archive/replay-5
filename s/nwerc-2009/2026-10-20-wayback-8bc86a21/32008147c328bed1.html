@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://2009.nwerc.eu/documentation">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>Domjudge@FAU Manual</title><meta name="author" content="Tobias Werth" /><meta http-equiv="content-type" content="text/html; charset=utf-8" /><link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/default.css" /><style type="text/css">
+			td.header { padding-top: 4mm; font-style: italic; font-weight: bold; }
+		
+			hr.person { margin-top: 4mm; margin-bottom: 4mm; }
+		
+		th { vertical-align: top; text-align: left; padding-right: 3mm; }
+		p { text-align: justify; }
+		.image caption { font-size: 80%; font-family: Verdana, Arial, sans-serif; text-align: center; color: gray; }
+		.image img { border: 3px lightsteelblue solid; padding: 0px; }
+		.menuelement { font-style: italic; }
+		.text { width: 800px; text-align: justify; padding: 10px }
+html, body			{ height: 100%; margin: 0px 0px 0px 0px; font-size: 1em; }
+body				{ background: white; font-family: Tahoma,Arial,Helvetica,Sans-Serif; }
+a:link				{ color: #001A59; }
+a:visited			{ color: #556699; }
+a:hover				{ color: red; }
+h1,h2,h3,h4,h5,h6	{ color: #012e5c; }
+h2					{ font-size: 140%; font-weight: bold; }
+h3					{ font-size: 120%; font-weight: bold; }
+h4					{ font-size: 100%; font-weight: bold; }
+h5					{ font-size: 90%; font-weight: bold; }
+h6					{ font-size: 75%; font-weight: bold; }
+th.lecture			{ text-align: left; vertical-align: top; color: #012e5c; font-weight: bold; white-space: nowrap; }
+th.thesis			{ text-align: left; vertical-align: top; color: #012e5c; font-weight: bold; padding-right: 4mm; white-space: nowrap; }
+.infBlue			{ color: #012e5c; }
+code				{ border: 1px solid black; background-color: #EEEEEE; }
+.tag				{ color: #005500; }
+.code				{ font-family: Courier New, Courier; }
+
+	</style><link href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/favicon.ico" rel="shortcut icon" /></head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://2009.nwerc.eu/documentation">http://2009.nwerc.eu/documentation (2009-11-09 07:07)</a> (Wayback snapshot 2009-11-09 07:07; website copy, 14 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nwerc-2009.html">nwerc-2009</a> &middot; <a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/documentation">wayback</a> &middot; <a href="http://2009.nwerc.eu/documentation">live</a></div>
+
+
+                <div class="text">
+		<h1 align="center">
+                        Domjudge@FAU Manual
+                </h1>
+
+
+		<h3>
+			Team Pages
+		</h3>
+The central page for the team is the submissions page (see screenshot #1). As
+with each page, the menu bar is the top element of this page.  The main table
+on this page will be explained later in detail. 
+<br />
+The right top element of each page is a clock that is updated whenever the page
+is reloaded. This clock also shows the remaining time before the contest ends. 
+<br />
+The table on the right is a mini-scoreboard just for your team. It is
+explained later below.
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #1 - central team page</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submissions.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submissions.png" width="750px" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+		<h3>
+			Mini-Scoreboard
+		</h3>
+
+The mini-scoreboard (see screenshot #2) that lists all problem names, their balloon colors, and
+the resulting score is displayed on most of the team pages. If a score cell
+is green then you have already solved that problem. If the cell is red, you
+have already tried to solve the problem, but your attempts have not yet been
+successful. For problems with a white cell,  you have never submitted a
+solution. 
+<br />
+If your submission was accepted and the cell is green, the text has the format:
+#s (#m + #p) to indicate that you have made #s submissions for this problem.
+The first accepted submission has taken #m minutes with a penaly of #p (=
+20*(#s-1)) minutes.  A red cell shows the number of (of course unsuccessful)
+submissions.
+<br />
+The mini-scoreboard is updated whenever the surrounding page is reloaded.
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #2 - mini scoreboard</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_miniscore.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_miniscore.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+		<h3>
+			Problem Overview
+		</h3>
+All problems are illustrated in the <span class="menuelement">problem</span>
+overview (see screenshot #3). Next to the balloon color and the
+problem name there are five symbols that are shortcuts to other pages. From
+left to right, you have the option to download the problem description as PDF,
+to view and download the sample input/output, to submit a new solution for this
+problem, to print source code, or to ask a question related to this problem. 
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #3 - problem overview</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_proboverview.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_proboverview.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+		<h3>
+			Table of Submissions
+		</h3>
+All submissions of all teams and their results are shown in the table of <span class="menuelement">submissions</span>. You can
+restrict the list to show only the submissions of your team, as
+shown in screenshot #4. Submissions are listed backwards in time, i.e. the
+latest submission is the first entry. With the arrows above the list, you can
+scroll in time.
+<br />
+Each entry shows the submission time, the name of the submitting team, the
+problem name, and the language. Depending on the status of the judging the next
+two columns show the result of the submission. The status <span
+class="menuelement">Queued</span> means that the submission is submitted
+correctly but waits to be judged automatically. If this automatic judging is
+finished then a tentative result is shown in this column.  As long as the
+verified column do not state <span class="menuelement">final</span>, the result
+might be subject to change without any further notice. The possible submission
+results are discussed below. The icon in the last column is for downloading the
+source of the own team's submissions. This icon is not available for other
+team's submissions. The table of submissions is updated whenever the page is reloaded.
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #4 - submission table</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submissionstable.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submissionstable.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+		<h3>
+			Submission Results
+		</h3>
+If your program has been accepted by the judges, the result is <span
+class="menuelement">correct</span>. Otherwise, here is explained what the
+status means:
+<!--
+(if your submission fails because of various reasons, the first in the
+following list will be reported) 
+-->
+
+<ul class="text" style="margin-left: 50px;width:600px">
+	<li>
+		<span class="menuelement">
+compiler-error 
+		</span>
+		<br />
+There was an error while compiling your program. Notice: warnings also are
+treated like compiler errors. For exact compiler options, review your contest
+documentation or contact the staff. 
+	</li>
+
+	<li>
+		<span class="menuelement">
+invalid function 
+		</span>
+		<br />
+Your submission is doing something very nasty, e.g. you are trying to cheat,
+calling some forbidden system call or using threads. Usually, the staff will
+contact you in this case. 
+	</li>
+
+	<li>
+		<span class="menuelement">
+timelimit 
+		</span>
+		<br />
+Your program took longer than the maximum allowed time for this problem (stated
+in the problem statement) and it has, therefore, been aborted. This might
+indicate that your program hangs in a loop or that your solution uses an
+algorithm that is not efficient enough. 
+	</li>
+
+<!--
+	<li>
+		<span class="menuelement">
+memorylimit 
+		</span>
+		<br />
+Your program uses more than the maximum allowed memory for this problem (stated
+in the problem statement or contest documentation). It has been aborted, for
+this reason. 
+	</li>
+-->
+
+	<li>
+		<span class="menuelement">
+run-error 
+		</span>
+		<br />
+There was an error during the execution of your program. This can have many
+different causes like division by zero, incorrectly addressing memory (e.g. by
+indexing arrays out of bounds), stack overflow, using more than the maximum
+allowed memory (stated in the problem statement or contest documentation) etc.
+Also check that your program exits with exit code 0! 
+	</li>
+
+	<li>
+		<span class="menuelement">
+outputlimit 
+		</span>
+		<br />
+Your program generates too much output, at least significantly more than
+necessary for the test case. 
+	</li>
+
+	<li>
+		<span class="menuelement">
+no-output 
+		</span>
+		<br />
+Your program did not generate any output. Check that you write to standard out.
+Your program does not have to read from file or write to file. 
+	</li>
+
+	<li>
+		<span class="menuelement">
+wrong-answer 
+		</span>
+		<br />
+The output of your program was incorrect. This can happen simply because your
+solution is not correct. But remember that your output must comply exactly with
+the specifications of the problem statement.  Also check for spelling mistakes. 
+	</li>
+
+	<li>
+		<span class="menuelement">
+presentation-error 
+		</span>
+		<br />
+The output of your program was correct, but it differs in whitespace or case.
+We are using "diff -aiwB original.out program.out" to check this case.
+	</li>
+
+	<li>
+		<span class="menuelement">
+invalid submission 
+		</span>
+		<br />
+A submission is classified as invalid if you submit a problem that is already
+accepted. Submissions are also invalid if the judges had a problem with the
+test cases or compilers.  Usually, the staff will contact you in this case.
+	</li>
+
+</ul>
+		<br />
+
+
+		<h3>
+			Questions / Clarifications
+		</h3>
+In case of ambiguities or lack of clarity you may ask a question in English language. The
+following screenshot shows a question list. The subject will be kept
+undisclosed until a judge has approved it. The judges may answer your question
+or classify the question as <span class="menuelement">no answer</span> or <span
+class="menuelement">already answered</span>. 
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #6 - question list</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_qlist.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_qlist.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+You can view the other questions (see screenshot #7) and ask your own questions
+(click on the question mark). Please specify a valid subject and write a clear
+question in English language (see screenshot #8). 
+
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #7 - view a question</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_question.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_question.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #8 - ask a question</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_ask.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_ask.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+
+		<h3>
+			New Submission / Printout
+		</h3>
+In order to submit a new solution or to print source code, you have to first
+select a problem. You may choose the language of your program or let Domjudge
+choose the language automatically (.c for C, .cpp for C++, and .java for Java).
+Your submission or source code will be uploaded and you will be informed about
+the submission status. Please contact staff immediately in case of any problems. 
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #5 - submit solution or print source code</caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submit.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_submit.png" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+		<h3>
+			Scoreboard
+		</h3>
+In the scoreboard you can follow the ranking of all teams. Teams may be split
+into categories - each category is listed separately. Teams are sorted by
+several criteria. The first criterion is the number of accepted submissions to
+different problems. In case of a tie, teams are separated by the total time
+used for these submissions (including potential penalty time) - of course, time
+is only taken into account, if the problem is solved at all. 
+		<br />
+		<br />
+		<table class="image" align="center">
+		<caption align="bottom">screenshot #9 - scoreboard - two categories </caption>
+		<tr><td>
+		<a href="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_scoreboard.png" target="screenshot">
+		<img src="https://web.archive.org/web/20091109070751/http://2009.nwerc.eu/team_scoreboard.png" width="750px" />
+		</a>
+		</td></tr>
+		</table>
+		<br />
+
+		<h3>
+			Code Examples
+		</h3>
+Below are a few code examples on how to read input and write output for a
+simple problem. Problem Description: given a string with a name (up to 99
+characters), consisting of one word without whitespace, output the string:
+"Hello &lt;name&gt;!". Sample input and output for this problem: 
+
+<h4>Sample Input</h4>
+<div style="width:300px">
+<div style="border: 1px solid black; padding: 1mm; margin-left: 5mm; margin-right: 5mm; margin-top: 2mm; margin-bottom: 2mm; background-color: #EEEEEE; font-family: Courier New, Courier; font-size: 95%;">3<br />
+world<br />
+Jan<br />
+SantaClaus</div>
+</div>
+
+<h4>Sample Output</h4>
+<div style="width:300px">
+<div style="border: 1px solid black; padding: 1mm; margin-left: 5mm; margin-right: 5mm; margin-top: 2mm; margin-bottom: 2mm; background-color: #EEEEEE; font-family: Courier New, Courier; font-size: 95%;">Hello world!<br />
+Hello Jan!<br />
+Hello SantaClaus!</div>
+</div>
+
+<h4>C Code</h4>
+Do not forget to <span style="font-family: Courier New, Courier; font-weight: bold; background-color: #E8E8E8;">return 0</span>. A missing or a different return statement might result
+in invalid exit codes that DomJudge interpretes as a Run-Error. <br />
+
+<div style="border: 1px solid black; padding: 1mm; margin-left: 5mm; margin-right: 5mm; margin-top: 2mm; margin-bottom: 2mm; background-color: #EEEEEE; font-family: Courier New, Courier; font-size: 95%;">
+<pre>#include &lt;stdio.h&gt;
+
+int main(int argc, char **argv) {
+    int numCases;
+    char name[99 + 1]; /* + '\0' */
+
+    scanf("%d", &amp;numCases);
+    
+    while (numCases) {
+        --numCases;
+
+        scanf("%s", name);
+        printf("Hello %s!\n", name);
+    }
+    
+    return 0;
+}
+</pre>
+</div>
+
+<h4>C++ Code</h4>
+<div style="border: 1px solid black; padding: 1mm; margin-left: 5mm; margin-right: 5mm; margin-top: 2mm; margin-bottom: 2mm; background-color: #EEEEEE; font-family: Courier New, Courier; font-size: 95%;">
+<pre>using namespace std;
+
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main(int argc, char **argv) {
+    int numCases;
+    string name;
+    
+    cin &gt;&gt; numCases;
+    
+    while (numCases) {
+        --numCases;
+        cin &gt;&gt; name;
+        cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
+    }
+    
+    return 0;
+}
+</pre>
+</div>
+
+<h4>Java Code</h4>
+<div style="border: 1px solid black; padding: 1mm; margin-left: 5mm; margin-right: 5mm; margin-top: 2mm; margin-bottom: 2mm; background-color: #EEEEEE; font-family: Courier New, Courier; font-size: 95%;">
+<pre>import java.io.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        
+        int numCases = Integer.parseInt(reader.readLine());
+        
+        while (numCases &gt; 0) {
+            --numCases;
+            String name = reader.readLine();
+            System.out.println("Hello " + name + "!");
+        }
+    }
+}
+</pre>
+</div>
+
+		<h3>
+			Acknowledgement
+		</h3>
+		The <a href="https://web.archive.org/web/20091109070751/http://domjudge.sourceforge.net/">original version</a> of Domjudge was developed in the
+		Netherlands by Jaap Eldering, Thijs Kinkhorst, and Peter van de Werken. Thanks a lot for your work!
+		</div>
+
+		</div>
+
+</body></html>

@@ -1,0 +1,87 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/pA.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem A</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/pA.html">http://swerc.up.pt/2002/Data/pA.html (2007-07-09 12:23)</a> (Wayback snapshot 2007-07-09 12:23; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122345/http://swerc.up.pt/2002/Data/pA.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/pA.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem A</H1>
+
+<H1 align="center">Weird Mapping between Words and Integers</H1>
+</font>
+
+<P align="justify">
+Consider the following bijection between words from the alphabet
+<it>{a,b}</it> and the the set of non-negative integers, <it>N</it>:
+
+<P>
+
+<PRE>
+   f: {a,b}* -&gt; N
+           e -&gt; 0 (empty word)
+           a -&gt; 1
+           b -&gt; 2
+          aa -&gt; 3
+          ba -&gt; 4
+          ab -&gt; 5
+          bb -&gt; 6
+         aaa -&gt; 7
+         baa -&gt; 8
+</PRE>
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+<P align="justify">
+Your task is to write a program that can transform words from alphabet
+<it>{a,b}</it> with maximum size less than 30 into the corresponding
+integers and 
+also transform integers into the corresponding words, according to the
+mapping defined above.
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The input consists of a sequence of lines and each line can either be
+a word from the alphabet or an integer. It is guaranteed that the
+given integer corresponds to a word of maximum size less than 30.
+All the words in the input are non-empty and the integers are greater
+than zero.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+For each line of input, a word or an integer, you should output also
+in separate lines the corresponding integer or word according to the
+mapping defined above.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+b
+5
+aaa
+18
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+2
+ab
+7
+bbaa
+</PRE>
+
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/w/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:normal;font-size:11px;font-family:Arial;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/w/">http://contest.felk.cvut.cz/07cerc/solved/w/ (2007-11-18 04:32)</a> (Wayback snapshot 2007-11-18 04:32; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118043221/http://contest.felk.cvut.cz/07cerc/solved/w/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/w/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118043221/http://contest.felk.cvut.cz:80/07cerc/solved/w/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:321"><span class="ft2">Tou gh Wat er Level</span></div>
+<div style="position:absolute;top:183;left:256"><span class="ft0">water.c | water.C | water.java | water.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">Czech Technical University has the word &quot;technical&quot; in its name. Beside others, this means</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">that lectures in physics are important here. Do you still remember some of the basic physical</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">principles.</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft0">For example, imagine a simple glass of water. Or, we will rather call it a cup to avoid ambiguity</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft0">of this word. So, imagine a simple cup (made of glass) that is partially filled with water. You</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft0">might have noticed that the stability of such a cup depends on the amount of water inside. If</span></div>
+<div style="position:absolute;top:344;left:100"><span class="ft0">you brush against a full cup, it is relatively easy to knock it down and spill its contents. If the</span></div>
+<div style="position:absolute;top:363;left:100"><span class="ft0">cup is empty, there is fortunately nothing to be spilled, but other than that, the situation does</span></div>
+<div style="position:absolute;top:381;left:100"><span class="ft0">not improve much - it is still easy to knock the cup down with only a little force. The best</span></div>
+<div style="position:absolute;top:400;left:100"><span class="ft0">stability is usually achieved with a &quot;half-full&quot; cup.</span></div>
+<div style="position:absolute;top:427;left:100"><span class="ft0">In this problem, your task is to determine the water level that makes a cup as much stable as</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft0">possible. For the purpose of this problem, we will make a simple assumption that the &quot;stability&quot;</span></div>
+<div style="position:absolute;top:465;left:100"><span class="ft0">of a cup is higher, if its center of mass (sometimes also called the center of gravity) is lower</span></div>
+<div style="position:absolute;top:484;left:100"><span class="ft0">(closer to the bottom).</span></div>
+<div style="position:absolute;top:511;left:100"><span class="ft0">The center of mass can be informally defined as follows: Imagine that glass and water consist of</span></div>
+<div style="position:absolute;top:530;left:100"><span class="ft0">a very large number of very small particles. Then the center of mass is an average of the position</span></div>
+<div style="position:absolute;top:548;left:100"><span class="ft0">of all these particles. The average is weighted by particle masses. Since the density of glass is</span></div>
+<div style="position:absolute;top:567;left:100"><span class="ft0">approximately 2 500 kg.m</span></div>
+<div style="position:absolute;top:566;left:272"><span class="ft4">-3</span></div>
+<div style="position:absolute;top:567;left:293"><span class="ft0"> and the density of water only 1 000 kg.m</span></div>
+<div style="position:absolute;top:566;left:568"><span class="ft4">-3</span></div>
+<div style="position:absolute;top:567;left:583"><span class="ft0">, we will suppose that</span></div>
+<div style="position:absolute;top:586;left:100"><span class="ft0">the mass of a glass particle is 2.5 times higher than the mass of a water particle of the same</span></div>
+<div style="position:absolute;top:605;left:100"><span class="ft0">size.</span></div>
+<div style="position:absolute;top:632;left:100"><span class="ft0">All cups considered in this problem will have an exact rotary shape. But their radius may vary</span></div>
+<div style="position:absolute;top:651;left:100"><span class="ft0">with the height - some cups are wider at the top, others are wider at the bottom. Also, the</span></div>
+<div style="position:absolute;top:670;left:100"><span class="ft0">thickness of the glass may not be constant.</span></div>
+<div style="position:absolute;top:738;left:238"><span class="ft6">H</span></div>
+<div style="position:absolute;top:738;left:301"><span class="ft6">R</span></div>
+<div style="position:absolute;top:766;left:357"><span class="ft6">T</span></div>
+<div style="position:absolute;top:864;left:347"><span class="ft6">B</span></div>
+<div style="position:absolute;top:795;left:291"><span class="ft6">x</span></div>
+<div style="position:absolute;top:923;left:100"><span class="ft0">The left figure shows a typical cup considered in this problem. It can be fully described by its</span></div>
+<div style="position:absolute;top:942;left:100"><span class="ft0">height (H), thickness of the bottom (B), and two functions R and T . Both of these functions</span></div>
+<div style="position:absolute;top:961;left:100"><span class="ft0">take a current height as their argument and they give the outer radius (R) and glass thickness (T )</span></div>
+<div style="position:absolute;top:979;left:100"><span class="ft0">in the appropriate height. Please note that the thickness is always measured strictly horizontally</span></div>
+<div style="position:absolute;top:998;left:100"><span class="ft0">and may therefore not reflect the &quot;real thickness&quot; of the glass in its usual meaning.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:normal;font-size:11px;font-family:Arial;color:#000000;}
+.ft7{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118043221/http://contest.felk.cvut.cz:80/07cerc/solved/w/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft7">Input Specification</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">The input contains several cup descriptions. Each description consists of three lines. The first</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft0">line contains two numbers: H (cup height) and B (bottom thickness), 0 &lt;B&lt;H&lt;= 100.</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft0">The second line contains an expression R(x) (radius), the third line an expression T (x) (glass</span></div>
+<div style="position:absolute;top:1219;left:100"><span class="ft0">thickness). All data are given in centimeters. The last description is followed by a line with two</span></div>
+<div style="position:absolute;top:1238;left:100"><span class="ft0">zeros.</span></div>
+<div style="position:absolute;top:1265;left:100"><span class="ft0">The expressions will contain only digits (&quot;0&quot; through &quot;9&quot;), decimal points (&quot;.&quot;), four basic</span></div>
+<div style="position:absolute;top:1284;left:100"><span class="ft0">operators (&quot;+&quot;, &quot;-&quot;, &quot;*&quot;, and &quot;/&quot;), parentheses (&quot;(&quot;and&quot;)&quot;), and the lowercase letters &quot;x&quot;</span></div>
+<div style="position:absolute;top:1303;left:100"><span class="ft0">denoting the input variable (height measured from the cup bottom).</span></div>
+<div style="position:absolute;top:1342;left:229"><span class="ft3">Vx, 0 &lt;= x &lt;= H, the radius will satisfy: 0.1 &lt;R(x) &lt;= 100</span></div>
+<div style="position:absolute;top:1369;left:213"><span class="ft3">Vx, B &lt;= x &lt;= H, the thickness will satisfy: 0.1 &lt;= T (x) &lt;R(x)</span></div>
+<div style="position:absolute;top:1409;left:100"><span class="ft0">Arithmetical operators have their usual meaning and priorities, i.e., multiplication and division</span></div>
+<div style="position:absolute;top:1428;left:100"><span class="ft0">have a higher priority than addition and subtraction.</span></div>
+<div style="position:absolute;top:1476;left:100"><span class="ft7">Output Specification</span></div>
+<div style="position:absolute;top:1514;left:100"><span class="ft0">For each cup, output the sentence &quot;Pour L litres / W cm of water.&quot;, where L is the</span></div>
+<div style="position:absolute;top:1532;left:100"><span class="ft0">amount of water that must be poured into the cup to reach the maximal stability (in litres). W</span></div>
+<div style="position:absolute;top:1551;left:100"><span class="ft0">is the water level (in centimeters) measured from the bottom of the cup. Both numbers must</span></div>
+<div style="position:absolute;top:1570;left:100"><span class="ft0">be given with exactly three decimal digits.</span></div>
+<div style="position:absolute;top:1618;left:100"><span class="ft7">Sample Input</span></div>
+<div style="position:absolute;top:1656;left:100"><span class="ft0">91</span></div>
+<div style="position:absolute;top:1675;left:100"><span class="ft0">3+x/6</span></div>
+<div style="position:absolute;top:1693;left:100"><span class="ft0">17/8-x/8</span></div>
+<div style="position:absolute;top:1712;left:100"><span class="ft0">10 1</span></div>
+<div style="position:absolute;top:1731;left:100"><span class="ft0">(x+10)</span></div>
+<div style="position:absolute;top:1750;left:100"><span class="ft0">10/(x+10)</span></div>
+<div style="position:absolute;top:1769;left:100"><span class="ft0">00</span></div>
+<div style="position:absolute;top:1833;left:100"><span class="ft7">Output for Sample Input</span></div>
+<div style="position:absolute;top:1871;left:100"><span class="ft0">Pour 0.030 litres / 3.365 cm of water.</span></div>
+<div style="position:absolute;top:1890;left:100"><span class="ft0">Pour 0.878 litres / 2.193 cm of water.</span></div>
+</body>
+</html>

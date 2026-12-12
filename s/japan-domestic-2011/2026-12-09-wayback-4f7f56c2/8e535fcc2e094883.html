@@ -1,0 +1,1494 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_en.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>All Problems</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_en.html">http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_en.html (2012-10-23 21:33)</a> (Wayback snapshot 2012-10-23 21:33; website copy, 46 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-domestic-2011.html">japan-domestic-2011</a> &middot; <a href="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_en.html">wayback</a> &middot; <a href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_en.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2011/6/24 Fukuoka</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+
+<!-- begin en only -->
+<h3><U>Chebyshev's Theorem</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+If <i>n</i> is a positive integer,
+there exists at least one prime number greater than <i>n</i> and less than or equal to 2<i>n</i>.
+This fact is known as Chebyshev's theorem or the Bertrand-Chebyshev theorem,
+which had been conjectured by Joseph Louis Fran&ccedil;ois Bertrand (1822&ndash;1900)
+and was proven by Pafnuty Lvovich Chebyshev (&#x041f;&#x0430;&#x0444;&#x043d;&#x0443;&#x0442&#x0438;&#x0439; &#x041b;&#x044c;&#x0432;&#x043e;&#x0432;&#x0438;&#x0447; &#x0427;&#x0435;&#x0431;&#x044b;&#x0448;&#x0451;&#x0432;, 1821&ndash;1894) in 1850.
+Srinivasa Aiyangar Ramanujan (1887&ndash;1920) gave an elementary proof in his paper published in 1919.
+Paul Erd&#337;s (1913&ndash;1996) discovered another elementary proof in 1932.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+For example, there exist 4 prime numbers greater than 10 and less than or equal to 20, i.e. 11, 13, 17 and 19.
+There exist 3 prime numbers greater than 14 and less than or equal to 28, i.e. 17, 19 and 23.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+Your mission is to write a program that counts the prime numbers greater than <i>n</i> and less than or equal to 2<i>n</i> for each given positive integer <i>n</i>.
+Using such a program, you can verify Chebyshev's theorem for individual positive integers.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input is a sequence of datasets.
+A dataset is a line containing a single positive integer <i>n</i>.
+You may assume <i>n</i>&nbsp;&le;&nbsp;123456.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The end of the input is indicated by a line containing a single zero.
+It is not a dataset.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+The output should be composed of as many lines as the input datasets.
+Each line should contain a single integer and should never contain extra characters.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The output integer corresponding to a dataset consisting of an integer <I>n</I> should be the number of the prime numbers <i>p</i> satisfying <i>n</i> &lt; <i>p</i> &le; 2<i>n</i>.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+1
+10
+13
+100
+1000
+10000
+100000
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+1
+4
+3
+21
+135
+1033
+8392
+</pre>
+</div>
+
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_B><h2>Problem B</h2>
+<!-- begin en only -->
+<h3><U>The Balance of the World</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+The world should be finely balanced.  Positive vs. negative,
+light vs. shadow, and left vs. right brackets.
+Your mission is to write a program that judges whether a string is balanced
+with respect to brackets so that we can observe the balance of the
+world.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+A string that will be given to the program may have two kinds of brackets,
+round (&ldquo;( )&rdquo;) and square (&ldquo;[ ]&rdquo;).
+A string is balanced if and only if the following conditions hold.
+<ul>
+  <li>For every left round bracket (&ldquo;(&rdquo;), there is a corresponding
+    right round bracket (&ldquo;)&rdquo;) in the following part of the string.</li>
+  <li>For every left square bracket (&ldquo;[&rdquo;), there is a corresponding
+    right square bracket (&ldquo;]&rdquo;) in the following part of the string.</li>
+  <li>For every right bracket, there is a left bracket corresponding to it.</li>
+  <li>Correspondences of brackets have to be one to one, that is, a
+    single bracket never corresponds to two or more brackets.</li>
+  <li>For every pair of corresponding left and right brackets,
+    the substring between them is balanced.</li>
+</ul>
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input consists of one or more lines, each of which being a dataset.
+A dataset is a string that consists of English alphabets,
+space characters, and two kinds of brackets, round (&ldquo;( )&rdquo;) and square (&ldquo;[ ]&rdquo;),
+terminated by a period.  You can assume that every line has 100
+characters or less.
+The line formed by a single period indicates the end of the input,
+which is not a dataset.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output &ldquo;yes&rdquo; if the
+string is balanced, or &ldquo;no&rdquo; otherwise, in a line.
+There may not be any extra characters in the output.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+So when I die (the [first] I will see in (heaven) is a score list).
+[ first in ] ( first out ).
+Half Moon tonight (At least it is better than no Moon at all].
+A rope may form )( a trail in a maze.
+Help( I[m being held prisoner in a fortune cookie factory)].
+([ (([( [ ] ) ( ) (( ))] )) ]).
+ .
+.
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+yes
+yes
+no
+no
+no
+yes
+yes
+</pre>
+</div>
+<div align=right>(End of Problem B) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_C><h2>Problem C</h2>
+<!-- begin en only --> 
+<h3><U>Identically Colored Panels Connection</U></h3> 
+<!-- end en only --> 
+
+
+
+<div>
+<!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+Dr. Fukuoka has invented fancy panels.
+
+Each panel has a square shape of a unit size and 
+has one of the six colors, namely, yellow, pink, red, purple, green and blue.
+
+The panel has two remarkable properties.
+
+One property is that, when two or more panels with the same color
+are placed adjacently, their touching edges melt a little
+and they are fused each other.
+The fused panels are united into a polygonally shaped panel.
+
+
+The other property is that the color of a panel can be changed 
+to one of six colors by giving an electrical shock.
+The resulting color can be controlled by its waveform.
+The electrical shock to an already united panel changes
+the color of the whole to a specified single color.
+</p>
+
+<p>
+Since he wants to investigate the strength with respect to the
+color and the size of a united panel compared to unit panels,
+he tries to unite panels into a polygonal panel with a specified color.
+</p>
+<!-- end en only -->
+
+
+
+
+<center>
+<img src="../../_assets/52/52b088eeef98bf50981ad1d237c79a71b6d380b227d650cf123ee334730406e7.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-1: panels and their initial colors<br><br>
+</center>
+<!-- end en only -->
+
+
+
+
+
+<!-- begin en only -->
+
+<p>
+Since many panels are simultaneously synthesized and generated on a base plate 
+through some complex chemical processes,
+the fabricated panels are randomly colored and
+they are arranged in a rectangular shape on the base plate  (Figure C-1).
+
+Note that the two purple (color 4) panels in Figure C-1 are
+already united at the initial state since they are 
+adjacent to each other.
+</p>
+
+<p>
+Installing  electrodes to a panel, and
+changing its color several times by giving electrical shocks
+according to an appropriate sequence for a specified target color,
+he can make a united panel merge the adjacent panels 
+to unite them step by step
+and can obtain a larger panel with the target color.
+
+Unfortunately, panels will be broken when
+they are struck by the sixth electrical shock.
+
+That is, he can change the color of a panel or a united panel only 
+five times.
+</p>
+<!-- end en only -->
+
+
+
+
+<!-- begin en only --> 
+<p>
+Let us consider a case
+where the panel at the upper left corner of the panel configuration
+(Figure C-1) is attached with the electrodes.
+First, changing the color of the panel from yellow to blue,
+the two adjacent panels are fused into a united panel (Figure C-2).
+</p>
+<!-- end en only --> 
+
+
+<p>
+<center>
+<img src="../../_assets/e4/e434db25f6c59d1f4d3257809b24ed2f26614ad2dc6b88f3b3947e5fe31c549f.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-2: 
+Change of the color of the panel at the upper left corner,
+from yellow (color 1) to blue (color 6).<br><br>
+</center>
+<!-- end en only -->
+
+</p>
+
+
+<!-- begin en only --> 
+<p>
+Second, changing the color of the upper left united panel from blue
+to red, a united red panel that consists of three unit panels is newly formed
+(Figure C-3).
+Then, changing the color of the united panel from red to purple,
+panels are united again to form a united panel of five unit panels
+(Figure C-4).
+</p>
+<!-- end en only --> 
+
+<p>
+<center>
+<img src="../../_assets/69/69b117842154379c90a14a74ce18fd0fa3c000fca388325df1936e21317801c8.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-3: 
+Change of the color of the panel at the upper left corner,
+from blue (color 6) to red (color 3).
+<br><br>
+</center>
+<!-- end en only -->
+
+</p>
+
+
+<p>
+<center>
+<img src="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/C-4.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-4: 
+Change of the color of the panel at the upper left corner,
+from red (color 3) to purple (color 4).
+<br><br>
+</center>
+<!-- end en only -->
+
+</p>
+
+
+
+<!-- begin en only --> 
+<p>
+Furthermore, through making a pink united panel in Figure C-5 by
+changing the color from purple to pink, 
+then, the green united panel in Figure C-6 is obtained
+by changing the color from pink to green.
+The green united panel consists of ten unit panels.
+</p>
+<!-- end en only --> 
+
+
+<p>
+<center>
+<img src="../../_assets/ac/ac179789ac53f03adf14e180895483db6dc748d1b9d4a7939b7f0355d2f5896f.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-5: 
+Change of the color of the panel at the upper left corner, 
+from  purple (color 4) to pink (color 2).<br><br>
+</center>
+<!-- end en only -->
+
+</p>
+
+<p>
+<center>
+<img src="../../_assets/46/46d5ebc17d081cfd9f92a877a5b6e8b80747146a141227f30137c7c9e0539947.png" align="center" width="200" height="120"><br>
+</center>
+
+<!-- begin en only -->
+<center>
+Figure C-6: 
+Change of the color of the panel at the upper left corner,
+from pink (color 2) to green (color 5).<br><br>
+</center>
+<!-- end en only -->
+
+
+</p>
+
+
+
+<!-- begin en only -->
+<p>
+In order to check the strength of united panels with 
+various sizes and colors, he needs to unite as many panels
+as possible with the target color.
+
+Your job is to write a program that finds a sequence to change 
+the colors five times 
+in order to get the largest united panel with the target color.
+
+Note that the electrodes are fixed to the panel at the upper left corner.
+</p>
+<!-- end en only -->
+
+</div>
+
+
+<h3>Input</h3>
+
+<div>
+
+<!-- begin en only -->
+<p>
+The input consists of multiple datasets, each being in the following format.
+</p>
+<!-- end en only -->
+
+
+
+
+<blockquote>
+<i>h</i> <i>w</i> <i>c</i><br>
+<i>p</i><sub>1,1</sub> <i>p</i><sub>1,2</sub> ... <i>p</i><sub>1,<i>w</i></sub><br> 
+<i>p</i><sub>2,1</sub> <i>p</i><sub>2,2</sub> ... <i>p</i><sub>2,<i>w</i></sub><br> 
+...<br>
+<i>p</i><sub><i>h</i>,1</sub> <i>p</i><sub><i>h</i>,2</sub> ... <i>p</i><sub><i>h</i>,<i>w</i></sub><br> 
+</blockquote>
+
+<!-- begin en only -->
+<i>h</i> and <i>w</i> are positive integers no more than 8 that
+represent the height and the width of the given rectangle.
+<i>c</i> is a positive integer no more than 6 that represents
+the target color of the finally united panel.
+
+<i>p</i><sub><i>i</i>,<i>j</i></sub> is a positive integer no more than 6
+that represents the initial color of the panel at the position
+(<i>i</i>, <i>j</i>).
+
+<p>The end of the input is indicated by a line that consists of 
+three zeros separated by single spaces.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output the largest possible number of unit panels
+in the united panel at the upper left corner with the target color
+after five times of color changes of the panel 
+at the upper left corner.
+No extra characters should occur in the output.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 5 5
+1 6 3 2 5
+2 5 4 6 1
+1 2 4 1 5
+4 5 6
+1 5 6 1 2
+1 4 6 3 2
+1 5 2 3 2
+1 1 2 3 2
+1 1 5
+1
+1 8 6
+1 2 3 4 5 1 2 3
+8 1 1
+1
+2
+3
+4
+5
+1
+2
+3
+8 8 6
+5 2 5 2 6 5 4 2
+4 2 2 2 5 2 2 2
+4 4 4 2 5 2 2 2
+6 4 5 2 2 2 6 6
+6 6 5 5 2 2 6 6
+6 2 5 4 2 2 6 6
+2 4 4 4 6 2 2 6
+2 2 2 5 5 2 2 2
+8 8 2
+3 3 5 4 1 6 2 3
+2 3 6 4 3 6 2 2
+4 1 6 6 6 4 4 4
+2 5 3 6 3 6 3 5
+3 1 3 4 1 5 6 3
+1 6 6 3 5 1 5 3
+2 4 2 2 2 6 5 3
+4 1 3 6 1 5 5 4
+0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+10
+18
+1
+5
+6
+64
+33
+</pre>
+</div>
+
+<div align=right>(End of Problem C) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_D><h2>Problem D</h2>
+
+<!-- begin en only -->
+<h3><U>And Then, How Many Are There?</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+To Mr. Solitarius, who is a famous solo play game creator, a new idea
+occurs like every day.
+His new game requires discs of various colors and sizes.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+To start with, all the discs are randomly scattered around the
+center of a table.
+During the play, you can remove a pair of discs of the same color if
+neither of them has any discs on top of it.
+Note that a disc is not considered to be on top of another when they
+are externally tangent to each other.
+</p>
+<!-- end en only -->
+
+
+<center>
+<img src="../../_assets/c5/c59074ea077e53d27c110494f06363ec37c8674fa6293c889e182d923d106531.png"><br><br>
+<!-- begin en only -->
+Figure D-1: Seven discs on the table<br>
+<!-- end en only -->
+</center>
+
+<!-- begin en only -->
+<p>
+For example, in Figure D-1, you can only remove the two black
+discs first and then their removal makes it possible to remove the two
+white ones.
+In contrast, gray ones never become removable.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+You are requested to write a computer program that, for given colors,
+sizes, and initial placings of discs, calculates the maximum number of discs
+that can be removed. 
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+<!-- begin en only -->
+<p>
+The input consists of multiple datasets, each being in the
+following format and representing the state of a game just after all
+the discs are scattered.
+</p>
+<!-- end en only -->
+
+
+<blockquote>
+<i>n</i><br>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <i>r</i><sub>1</sub> <i>c</i><sub>1</sub><br>
+<i>x</i><sub>2</sub> <i>y</i><sub>2</sub> <i>r</i><sub>2</sub> <i>c</i><sub>2</sub><br>
+...<br>
+<i>x</i><sub><i>n</i></sub> <i>y</i><sub><i>n</i></sub> <i>r</i><sub><i>n</i></sub> <i>c</i><sub><i>n</i></sub><br>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+The first line consists of a positive integer <i>n</i> representing
+the number of discs.
+The following <i>n</i> lines, each containing 4 integers separated by
+a single space, represent the colors, sizes, and initial placings of
+the <i>n</i> discs in the following manner:
+<ul>
+<li>
+(<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>), 
+<i>r</i><sub><i>i</i></sub>, and 
+<i>c</i><sub><i>i</i></sub> are
+the <i>xy</i>-coordinates of the center, the radius, and the color index
+number, respectively, of the <i>i</i>-th disc, and
+</li>
+<li>
+whenever the <i>i</i>-th disc is put on top of the <i>j</i>-th
+disc, <i>i</i> &lt; <i>j</i> must be satisfied.
+</li>
+</ul>
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+You may assume that every color index number is between 1 and 4,
+inclusive, and at most 6 discs in a dataset are of the same
+color.
+You may also assume that the <i>x</i>- and <i>y</i>-coordinates of the
+center of every disc are between 0 and 100, inclusive, and the radius
+between 1 and 100, inclusive.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+The end of the input is indicated by a single zero.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+
+<!-- begin en only -->
+<p>
+For each dataset, print a line containing an integer indicating the
+maximum number of discs that can be removed.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4
+0 0 50 1
+0 0 50 2
+100 0 50 1
+0 0 100 2
+7
+12 40 8 1
+10 40 10 2
+30 40 10 2
+10 10 10 1
+20 10 9 3
+30 10 8 3
+40 10 7 3
+2
+0 0 100 1
+100 32 5 1
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+2
+4
+0
+</pre>
+</div>
+<div align=right>(End of Problem D) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_E><h2>Problem E</h2>
+
+<!-- begin en only -->
+<h3><U>Planning Rolling Blackouts</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>Faced with seriously tight power supply-demand balance, the
+electric power company for which you are working implemented <q>rolling
+    blackouts</q> in this spring.  It divided the servicing area into several
+groups of towns, and divided a day into several blackout periods.  At
+each blackout period of a day, one of the groups, which alternates
+from one group to another, is cut off the electricity.  By keeping the total demand of
+electricity used by the rest of the towns within the supply
+capacity, the company avoided unforeseeable large-scale blackout.</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+
+<p>Working at the customer relations department, you had to listen to
+so many complaints from the customers, which made you think that you
+could have a better implementation.  Most of the complaints are about the
+frequent cut-offs.  But you could have divided the area into a larger number of
+groups, which resulted in less frequent cut-offs for each group.  The
+other complaints are about the complicated grouping (in fact, someone
+said that the shapes of the groups are fractals), which makes it
+impossible to understand which town belongs to which group without
+closely inspecting into the grouping list publicized by the company.
+With the rectangular servicing area and towns located in a grid form,
+you could have made a simpler grouping.
+
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+When you talked your analysis directly to the president of the company, you are
+appointed to plan rolling blackouts for this summer.  Be careful what
+you propose.  Anyway, you need to divide the servicing area into
+as many groups as possible with keeping total demand of electricity
+within the supply capacity.  It should also divide the towns into
+simple and easy to remember groups.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+Your task is to write a program, given a demand table (a table showing
+electricity demand of each town) and the supply capacity, that answers
+a grouping of towns that satisfy the following conditions.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<ol>
+  <li>The grouping should be made by horizontally or vertically splitting
+    the area in a recursive manner.  In other words, the grouping must
+    be a set of areas after applied the following splitting
+    procedure to a set containing only the entire area for zero or
+    more times:
+    <blockquote>(The splitting procedure) remove one area from the set,
+      either vertically or horizontally split it into two sub-areas,
+      and put the sub-areas into the set.
+<!--
+      replace one area in the set with two sub-areas that are
+      obtained by splitting it either vertically or horizontally.
+
+      pick one area and split it either vertically or horizontally.
+-->
+    </blockquote>
+<!--
+    In other words, the groups are formed by repeatedly 
+    split an area either vertically or horizontally into two areas.
+-->
+    </li>
+  <li>The maximum suppressed demand of the grouping, which is the greatest total demand of the
+    all but one group, is no more than the supply capacity.</li>
+  <li>The grouping has the largest number of groups among the groupings
+    that satisfy the above conditions 1 and 2.</li>
+  <li>The grouping has the greatest amount of reserve power among the
+  groupings that satisfy the above conditions 1, 2 and 3, where the
+  reserve power of a grouping is the difference between the supply
+  capacity and the maximum suppressed demand.</li>
+</ol>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>Note that the condition 1 does not allow such a grouping shown in Figure E-1.</p>
+<!-- end en only -->
+
+<center>
+  <img src="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/E-1.png" align="center" width="200" height="200"/><br/>
+<!-- begin en only -->
+Figure E-1: A grouping that violates the condition 1
+<!-- end en only -->
+<br/><br/>
+</center>
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+
+<!-- begin en only -->
+<p>The input consists of one or more datasets.  Each dataset is given in
+the following format.</p>
+<!-- end en only -->
+
+<blockquote>
+
+<i>h w s</i> <br/>
+<i>u</i><sub>11</sub> <i>u</i><sub>12</sub> ... <i>u</i><sub>1<i>w</i></sub><br/>
+<i>u</i><sub>21</sub> <i>u</i><sub>22</sub> ... <i>u</i><sub>2<i>w</i></sub><br/>
+...                                <br/>
+<i>u</i><sub><i>h</i>1</sub> <i>u</i><sub><i>h</i>2</sub> ... <i>u</i><sub><i>h</i><i>w</i></sub><br/>
+</blockquote>
+
+
+<!-- begin en only -->
+<p>
+The first line contains three positive integer numbers,
+namely <i>h</i>, <i>w</i> and <i>s</i>, denoting the height and width
+of the demand table and the power supply capacity.  The following <i>h</i>
+lines, each of which contains <i>w</i> integer numbers, denote demands of towns at respective
+locations.  Those figures are constrained as follows.
+</p>
+<!-- end en only -->
+
+<blockquote>
+1 &le; <i>h</i>, <i>w</i> &le; 32 <br/>
+1 &le; <i>u<sub><i>ij</i></sub></i> &le; 100<br/>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+Regrettably, you may assume that the supply capacity is less than the total demand of the area.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The last dataset is followed by a line containing three zeros.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+
+<!-- begin en only -->
+<p>
+For each dataset, print a line having two integers indicating the
+number of groups in the grouping that satisfies the conditions, and
+the amount of the reserve power.  Each line should not have any
+character other than those numbers and a space in between.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 3 33
+4 4 2
+2 9 6
+6 5 3
+3 4 15
+1 2 1 2
+2 1 2 1
+1 2 1 2
+32 32 1112
+1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1 1 1 1 1 1 2
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1
+2 1 1 2 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1
+1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 2 1 1
+1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1
+1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+2 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 2 2 1 1 2 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+2 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1
+2 1 1 1 1 1 1 1 2 1 1 1 2 2 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 2 1 1 1 1 2 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1
+1 1 1 2 1 1 2 1 1 1 2 1 2 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 2 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 2 2 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+4 1
+6 0
+553 0
+</pre>
+</div>
+
+<div align=right>(End of Problem E) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_F><h2>Problem F</h2>
+
+<!-- begin en only -->
+<h3><U>Watchdog Corporation</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+In Northern Kyushu, you are running a company
+which rents watchdogs in response to the customers' order.
+The distinguishing point of your service is that you also
+install fences to enhance the performance of watchdogs.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The dog is put on a leash, which is tied up to a peg.
+You are installing fences at the
+border of the dog's reach, so that strangers approaching the
+fence are taken care of by your dog.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+There may be a rectangular building near the dog; the dog cannot
+enter the building, but can go around it as long as the length of
+the leash permits, as in Figure F-1.  You do not need fences along the
+building's wall.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<div align="center">
+<img src="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/F-figE.png" width="720" height="480">
+
+<p>Figure F-1: Example fence layouts (some parts of the fences are omitted.)</p>
+</div>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+Given the length of the leash and the position and the size of the
+building, your program should calculate the length of the fence.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input consists of multiple datasets each consisting of 
+five integers in a line of the following format.
+</p>
+<!-- end en only -->
+
+<blockquote>
+<i>len</i> <i>x</i><sub>1</sub> <i>y</i><sub>1</sub>
+           <i>x</i><sub>2</sub> <i>y</i><sub>2</sub>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+<i>len</i> indicates the length of the leash.
+<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>, <i>x</i><sub>2</sub>
+and <i>y</i><sub>2</sub> indicate the size and position of the
+building in that a point with coordinate (<i>x</i>,<i>y</i>)
+such that <i>x</i><sub>1</sub> &lt; <i>x</i> &lt;<i>x</i><sub>2</sub> and
+<i>y</i><sub>1</sub> &lt; <i>y</i> &lt; <i>y</i><sub>2</sub> is 
+contained in the building.  This means that
+the building's walls are parallel to either the X-axis or Y-axis.
+The peg is located on the origin.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+You may assume that 0 &lt; <i>len</i> &le; 100, &minus;100
+&le; <i>x</i><sub>1</sub> &lt; <i>x</i><sub>2</sub> &le; 100 and
+&minus;100 &le; <i>y</i><sub>1</sub> &lt; <i>y</i><sub>2</sub> &le; 100.
+You may also assume that the peg is located apart from the
+building (that is, neither inside nor on the border of the building).
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+The end of the input is indicated by a line containing five zeros.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output the total length of the fences as a
+single fractional number in
+a line.  There may not be any other characters in the output.
+The output should not contain an error greater than 0.00001.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 3 0 6 5
+5 3 0 6 5
+6 3 0 6 5
+7 3 0 6 5
+9 3 0 6 5
+10 3 0 6 5
+12 3 0 6 5
+100 3 0 6 5
+4 -3 4 5 8
+5 -3 4 5 8
+6 -3 4 5 8
+64 -30 40 50 50
+7 -3 4 5 8
+10 -3 4 5 8
+11 -3 4 5 8
+14 -3 4 5 8
+35 -3 4 5 8
+100 -3 4 5 8
+10 5 9 12 12
+13 5 9 12 12
+15 5 9 12 12
+18 5 9 12 12
+19 5 9 12 12
+20 5 9 12 12
+21 5 9 12 12
+100 5 9 12 12
+100 -5 1 -3 5
+100 0 1 100 2
+100 -1 99 100 100
+10 -1 1 1 2
+84 1 -77 5 -42
+27 -12 -7 3 -4
+0 0 0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+18.84955592
+26.77945045
+31.69103413
+39.54501577
+55.51851918
+63.83954229
+75.38181750
+628.05343108
+25.13274123
+24.98091545
+29.43519428
+318.90944272
+35.02723766
+55.44758990
+64.23914179
+89.33649537
+219.11188064
+627.48648370
+62.83185307
+76.33420961
+88.61222855
+112.17417345
+121.59895141
+126.16196589
+132.25443447
+628.23333565
+628.18890261
+626.17695473
+613.16456638
+62.61625003
+527.84509612
+168.07337509
+</pre>
+</div>
+<div align=right>(End of Problem F) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_G><h2>Problem G</h2>
+
+<!-- begin en only -->
+<h3><U>A Broken Door</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+There is a rectangular maze consisting of a number of square rooms
+arranged in grid. The maze is surrounded by
+walls except for its entry and exit.  The entry to the maze is at the
+leftmost part of the upper side of the rectangular area, that is, the
+upper side of the uppermost leftmost room of the maze is open. The
+exit is located at the rightmost part of the lower side, likewise.
+</p>
+<!-- end en only -->
+<!-- begin en only --> 
+
+There is a wall between each pair of vertically or horizontally adjacent rooms. Such a wall has either
+a door with a card key lock, or no door at all. If you insert a card
+to a door, the door opens and you can pass the door. The opened door
+will close immediately, and the inserted card won't return. You can
+open any door with any card. You cannot go
+through a wall that has no door.
+<!-- end en only -->
+<!-- begin en only -->
+<p>
+When a maze map is given, you can easily determine how many cards are
+needed to pass through the maze from the entry to the exit. In the
+maze in Figure G-1, you can pass through it with ten cards,
+following the path represented by the green arrows (<img src="../../_assets/33/330e5dc86d2cc422a7d9caca34b82f95859d5b4b720fc6046f7beca949c8eff9.png">) in Figure G-2.
+</p>
+<!-- end en only -->
+<center>
+<img src="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/G-1.png" align="center" width="274" width="274"><br>
+<!-- begin en only -->
+Figure G-1: A map of a maze<br>
+<!-- end en only -->
+</center>
+<center>
+<img src="../../_assets/48/4894076d51399dcf680afacbc66c1aeca3ee841a09e2d94c9f870da00dc66016.png" align="center" width="274"><br>
+<!-- begin en only -->
+Figure G-2: One of the shortest paths<br>
+<!-- end en only -->
+</center>
+
+<!-- begin en only -->
+<p> 
+Now, you are informed that one of the doors is broken and can't be
+passed. But you don't know which door is broken. If you insert a card
+to a broken door, the inserted card immediately returns. However,
+you can't tell a broken door from a working door just by its
+appearance.
+</p>
+<!-- end en only -->
+<center>
+<img src="../../_assets/f7/f7700df47c2ad4dd5f71aa1d9f6493647adfce30758d9c64cca56a0aa53a434b.png" align="center" width="274"><br>
+<!-- begin en only -->
+Figure G-3: A maze that potentially can't be passed through<br>
+<!-- end en only -->
+</center>
+
+<!-- begin en only -->
+<p>
+If the door marked with a red X (<img src="https://web.archive.org/web/20121023213310/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/G-red-X.png">) in Figure G-3 is broken, you have no way to pass through
+the maze from the entry to the exit. However, you can pass the maze in
+Figure G-1 whichever door is broken. When you intend to follow the
+shortest path in Figure G-2, and find that the door marked with a red X in Figure G-4 is broken, you
+might follow the path represented as green arrows. In this case, you
+need twenty cards.
+</p>
+<!-- end en only -->
+<center>
+<img src="../../_assets/c2/c271cdaea5ac956e38838b95d608c8d14173919f39ca4603de5e16fe03b5dc48.png" align="center" width="274"><br>
+<!-- begin en only -->
+Figure G-4: A maze with a broken door<br>
+<!-- end en only -->
+</center>
+
+<!-- begin en only -->
+<p>
+However, you can pass through the maze with less cards.  You should
+follow the path in Figure G-5, until you find the broken door.
+The path is not the shortest path because it needs twelve
+cards at least. After you've found a broken door on the path, you
+should follow the shortest path to the exit that doesn't use the broken
+door. With this strategy, you can pass the maze with sixteen cards
+whichever door is broken.  Figure G-6 shows one of the worst cases of
+this strategy; it needs sixteen cards.
+</p>
+<!-- end en only -->
+<center>
+<img src="../../_assets/1f/1f1b27d9439644529f714dcccaf893535bd1865360878a4ca7cc9f90c5598cb5.png" align="center" width="274"><br>
+<!-- begin en only -->
+Figure G-5: The path before you find the broken door<br>
+<!-- end en only -->
+</center>
+
+<center>
+<img src="../../_assets/9f/9fdbac7d69e96579d8b04e949b1b5b08524d27a8971cbc61606cd030e183129c.png" align="center" width="274"><br>
+<!-- begin en only -->
+Figure G-6: One of the worst cases of the strategy<br>
+<!-- end en only -->
+</center>
+
+<!-- begin en only -->
+
+You are requested to write a program that prints the minimum number of
+cards to pass the maze whichever door is broken.
+<!-- end en only -->
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input consists of one or more datasets, each of which represents a
+maze. The number of datasets is no more than 100.  
+</p>
+<!-- end en only -->
+<!-- begin en only -->
+
+The first line of a dataset contains two integer numbers, the
+height <i>h</i> and the width <i>w</i> of the rectangular maze, in
+this order. You may assume that 2 &le; h, w &le; 30.
+<!-- end en only -->
+<!-- begin en only -->
+The following 2 &times; <i>h</i> &minus; 1 lines of a dataset describe
+whether there are doors between rooms or not.  The first line starts
+with a space and the rest of the line contains <i>w</i> &minus; 1
+integers, 1 or 0, separated by a space.  These indicate whether doors
+connect horizontally adjoining rooms in the first row.  An integer
+0 indicates a door is placed, and 1 indicates no door is there.  The
+second line starts without a space and contains <i>w</i> integers, 1 or 0,
+separated by a space.  These indicate whether doors connect
+vertically adjoining rooms in the first and the second rows.  An
+integer 0/1 indicates a door is placed or not.  The following lines
+indicate placing of doors between horizontally and vertically
+adjoining rooms, alternately, in the same manner.
+<!-- end en only -->
+<!-- begin en only -->
+<p>
+The end of the input is indicated by a line containing two zeros.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output a line having an integer indicating the
+minimum number of cards needed. 
+If there exists no path to pass through the maze when a certain door is broken, output a line containing &minus;1.
+The line should not contain any character other than this number.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 1 0
+4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 1
+2 2
+ 0
+0 0
+ 0
+3 3
+ 0 0
+0 1 0
+ 0 1
+0 0 0
+ 0 0
+2 4
+ 1 0 1
+0 0 0 0
+ 0 1 0
+6 12
+ 0 0 0 1 1 0 0 0 0 0 0
+0 1 1 0 0 0 0 0 0 1 1 0
+ 1 0 0 1 0 0 0 0 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 1 0 0 0 0 0 0 0 0
+ 0 0 0 0 1 0 0 1 1 0 0
+0 0 0 0 0 1 1 0 0 1 0 0
+ 1 0 0 0 0 0 0 1 0 0 0
+20 20
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+16
+-1
+4
+10
+-1
+32
+40
+</pre>
+</div>
+
+<div align=right>(End of Problem G) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

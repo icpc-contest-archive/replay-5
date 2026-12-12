@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+          <HTML>
+          <HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm2002.csc.lsu.edu/report.php?print=1">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+              <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+              <META NAME="author" CONTENT="Isaac Traxler">
+              <META NAME="keywords" CONTENT="programming contest class csc 3999 psychology computer">
+              <META NAME="description" CONTENT="This is class web site for the Pschology of Computer Programming - Contest Preparation class.">
+              <META NAME="resource-type" CONTENT="document">
+              <META NAME="distribution" CONTENT="Global">
+              <LINK REL="stylesheet" HREF="../../_assets/a1/a1a85cc1f913f4c41e851ff30eb40ee3a7ca4361a98466ea5391d74df488e740.css" TYPE="text/css">
+              <TITLE>South Central USA Regional Programming Contest</TITLE>
+          
+          </HEAD>
+          <body style=body
+<a name="top">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm2002.csc.lsu.edu/report.php?print=1">http://acm2002.csc.lsu.edu/report.php?print=1 (2003-01-18 20:57)</a> (Wayback snapshot 2003-01-18 20:57; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2002.html">scusa-2002</a> &middot; <a href="https://web.archive.org/web/20030118205758/http://acm2002.csc.lsu.edu/report.php?print=1">wayback</a> &middot; <a href="http://acm2002.csc.lsu.edu/report.php?print=1">live</a></div>
+</a><p>
+<table border="0" cellspacing="2" cellpadding="1" width="100%">
+<tr align="center">
+<td width="20%" align=center>
+<center><a href="https://web.archive.org/web/20030118205758/http://acm.baylor.edu/acmipc/"><img src="../../_assets/1f/1f695863a9a9c4e3244a23d2835553216085b713ed299aaf85fa1e9a676149af.gif" width=115 height=70 border=0 alt="ACM Balloon Logo"></a></center>
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="58%" align=center>
+<center><img src="../../_assets/d8/d8bba53d2e4f7c80b65cb11e5dc9f0fb5a6dbcda698cbcf374ee814eeb0f865f.gif" width=291 height=33 border=0 alt="ACM 2002 Collegiate Programming Contest"></center>
+<center><h1 class="h1.hd">South Central USA Regional Programming Contest</h1></center>
+
+<center>
+<i>Contest Report
+</i></center>
+
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="20%" align="center">
+<center><a href="https://web.archive.org/web/20030118205758/http://www.lsu.edu"><img src="../../_assets/b7/b74918389fa19f7e82bf19d1ec4ed851eb1d7870deabc791e6c0a7ff8760cb71.gif" width=42 height=60 border=0 alt="LSU Clocktower Logo"></a></center>
+</td>
+<!--
+	<td WIDTH="20%"><center><a HREF="https://web.archive.org/web/20030118205758/http://www.lsu.edu/"><img SRC="../../_assets/b7/b74918389fa19f7e82bf19d1ec4ed851eb1d7870deabc791e6c0a7ff8760cb71.gif" WIDTH="42" HEIGHT="60" BORDER="0"></a></center></td>
+-->
+</tr>
+</table>
+<p>
+<h2>2002 South Central Regional Programming Contest Report</h2>
+<p>
+I wish to thank everyone who made this possible -- especially the 
+contestants and coaches. 
+<p>
+The International Programming Contest will be run on Linux for the
+first time this year (March 2003). We volunteered last year to be 
+an alpha test site for running a contest on Linux (with the goal
+of being as close to the International as possible).
+<p>
+We had a special challenge that International will not -- our machines
+must run Windows immediately before and after the contest. This made it
+impractical to install Linux on them.
+<p>
+The lab staff was able to provide us two 500 MB FAT32 partitions. Using 
+this, we created a bootable CD based on RedHat Linux 7.2. Taking advantage
+of <a href="https://web.archive.org/web/20030118205758/http://knopper.net">Klaus Knopper's</a> work on 
+<a href="https://web.archive.org/web/20030118205758/http://knoppix.org">KNOPPIX</a>, we were able to used compressed 
+loopback to store over 1.5 GB of data on the CD. This allowed us to put a 
+relatively full RedHat 7.1 installation on the CD (See our 
+<a href="4cd32b02f18eb5f7.html">Environment</a> page for content details).
+<p>
+This left only the challenge of swap, user space, and Read/Write areas
+for the system itself. We solved this by creating a 500 MB file in the 
+FAT32 partition, formatting it for swap and then enabling swap. We then
+made another 500 MB container file on the second partition, formatted it 
+as <tt>ext3</tt> and proceeded to put <tt>/home</tt> and any other
+Read/Write space we needed on here. 
+<p>
+The CD was a great success. It did everything it should have. Contestants 
+had access to KDE, Gnome, Fluxbox, emacs, Xemacs, vim, gcc, g++, java, ...
+<p>
+As with all good things, a mistake cropped up. The CD development team was 
+lacking in Java experience. When Eclipse was installed, it recommended SUN
+JDK 1.3.1. That is what we installed. Unfortunately, the version we grabbed
+was buggy (in the interim three weeks between the download and the contest
+two more releases of 1.3.1 were made). We were unaware of the buggy nature.
+<p>
+In practice tests prior to the contest no problems showed up. During the 
+practice contest, the Friday of the contest, some people were having 
+problems with Java but PC^2 seemed to work okay.
+<p>
+Come Saturday, nothing based on Java seemed to work. Even a <tt>java -version</tt>
+would core dump regularly. Efforts to distribute Java 1.4 on the fly to
+the 100+ systems met with mixed success. 
+<p>
+The end result was that various teams had various levels of access to PC^2 
+throughout the contest. We tried everything we could, but could not solve this 
+problem dynamically. The PC^2 Development Team was present, and even they
+were not able to help us solve this issue.
+<p>
+We attempted to fall back to floppy submission for the teams that were unable 
+to run PC^2. This ran into problems because some of the teams did not know how to unmount 
+the floppies properly and some were received blank.
+<p>
+We did tar up every contestants home directory can copy it back to our server.
+When the contest was over, we took each team that solved four or more problems 
+(fourteen of them) and gave each team the lesser of their submission time 
+and the date/time stamp on the source code. We also removed penalties for 
+redundant submissions after the lesser time.
+<p>
+All in all, it was a real bad day in the Judge Room. In spite of this, one team 
+managed to solve all eight problems presented to them. Much of the staff missed
+the Banquet while making sure that the top fouteen teams got the lowest possible 
+time (home directory, floppy, PC^2 submission).
+<p>
+After the contest, the remaining team's home directories were explored and
+standings were updated before they were published.
+<p>
+We had 74 teams register and participate. We also had 5 teams made up of alternates
+(some of which solved problems). We tried to create an area for interested coaches
+to participate but the technical issues prevented this form happening.
+<p>
+Check out these pages for additional information:
+<p>
+<ul>
+	<li><a href="f28eff2475c4b9e3.html">The Results are here!</a>
+	<li><a href="409706decdbccd04.html">The Problem Set, Solutions, and Judge Data are here!</a>
+</ul>
+<p>
+<center><font class="ft"><br>
+The statements and opinions included in these pages are those
+of <I>Hosts of the South Central USA Regional Programming Contest</I> only. Any statements and opinions included in
+these pages are not those of <A HREF="https://web.archive.org/web/20030118205758/http://www.lsu.edu/" class="ft"><I>Louisiana
+State University</I></A> or the <I>LSU</I> Board of Supervisors.<BR>&copy;
+1999, 2000, 2001, 2002 <A HREF="mailto:class@acm2002.csc.lsu.edu"class="ft">Isaac Traxler</A></font></center>
+</BODY>
+</HTML>

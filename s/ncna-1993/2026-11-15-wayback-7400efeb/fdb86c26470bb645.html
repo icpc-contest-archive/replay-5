@@ -1,0 +1,126 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/96/bcircles.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+1996 ACM Finals, Problem B - Calling Circles
+</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/96/bcircles.html">http://karrels.org/Ed/ACM/96/bcircles.html (2023-10-03 11:07)</a> (Wayback snapshot 2023-10-03 11:07; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003110746/http://karrels.org/Ed/ACM/96/bcircles.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/96/bcircles.html">live</a></div>
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="a0562281eb11e040.html">Problem C</a>
+ | <a href="ff30f6b535af4ab7.html">1996 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003110746/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<h1>1996 ACM Scholastic Programming Contest Finals</h1>
+<h4>sponsored by Microsoft &#174;</h4>
+<h1>
+	Problem B
+</h1>
+<h2>
+	Calling Circles
+</h2>
+<h3>
+	Input file: circles.in
+</h3>
+</center>
+<p>
+If you've seen television commercials for long-distance phone companies lately, you've noticed that many companies have been spending a lot of money trying to convince people that they provide the best service at the lowest cost. One company has &quotcalling circles.&quot You provide a list of people that you call most frequently. If you call someone in your calling circle (who is also a customer of the same company), you get bigger discounts than if you call outside your circle. Another company points out that you only get the big discounts for people in your calling circle, and if you change who you call most frequently, it's up to you to add them to your calling circle.
+<p>
+LibertyBell Phone Co. is a new company that thinks they have the calling plan that can put other companies out of business. LibertyBell has calling circles, but they figure out your calling circle for you. This is how it works. LibertyBell keeps track of all phone calls. In addition to yourself, your calling circle consists of all people whom you call and who call you, either directly or indirectly. For example, if Ben calls Alexander, Alexander calls Dolly, and Dolly calls Ben, they are all within the same circle. If Dolly also calls Benedict and Benedict calls Dolly, then Benedict is in the same calling circle as Dolly, Ben, and Alexander. Finally, if Alexander calls Aaron but Aaron doesn't call Alexander, Ben, Dolly, or Benedict, then Aaron is not in the circle.
+<p>
+You've been hired by LibertyBell to write the program to determine calling circles given a log of phone calls between people.
+<h3>
+<hr>
+Input
+</h3>
+The input file will contain one or more data sets. Each data set begins with a line containing two integers, n and m. The first integer, n, represents the number of different people who are in the data set. The maximum value for n is 25. The remainder of the data set consists of m lines, each representing a phone call. Each call is represented by two names, separated by a single space. Names are first names only (unique within a data set), are case sensitive, and consist of only alphabetic characters; no name is longer than 25 letters. For example, if Ben called Dolly, it would be represented in the data file as
+<p>
+<pre>Ben Dolly</pre>
+<p>
+Input is terminated by values of zero (0) for n and m.
+<h3>
+<hr>
+Output
+</h3>
+For each input set, print a header line with the data set number, followed by a line for each calling circle in that data set. Each calling circle line contains the names of all the people in any order within the circle, separated by comma-space (a comma followed by a space). Output sets are separated by blank lines. 
+<h3>
+<hr>
+Sample Input
+</h3>
+<pre>5 6
+Ben Alexander
+Alexander Dolly
+Dolly Ben
+Dolly Benedict
+Benedict Dolly
+Alexander Aaron
+14 34
+John Aaron
+Aaron Benedict
+Betsy John
+Betsy Ringo
+Ringo Dolly
+Benedict Paul
+John Betsy
+John Aaron
+Benedict George
+Dolly Ringo
+Paul Martha
+George Ben
+Alexander George
+Betsy Ringo
+Alexander Stephen
+Martha Stephen
+Benedict Alexander
+Stephen Paul
+Betsy Ringo
+Quincy Martha
+Ben Patrick
+Betsy Ringo
+Patrick Stephen
+Paul Alexander
+Patrick Ben
+Stephen Quincy
+Ringo Betsy
+Betsy Benedict
+Betsy Benedict
+Betsy Benedict
+Betsy Benedict
+Betsy Benedict
+Betsy Benedict
+Quincy Martha
+0 0
+</pre>
+<h3>
+<hr>
+Output for the Sample Input
+</h3>
+<pre>Calling circles for data set 1: 
+Ben, Alexander, Dolly, Benedict
+Aaron
+
+Calling circles for data set 2: 
+John, Betsy, Ringo, Dolly
+Aaron
+Benedict
+Paul, George, Martha, Ben, Alexander, Stephen, Quincy, Patrick
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

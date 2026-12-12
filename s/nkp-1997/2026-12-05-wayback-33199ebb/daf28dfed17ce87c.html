@@ -1,0 +1,125 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgh.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem H</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041115014953/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgh.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgh.html (2004-11-15 01:49)</a> (Wayback snapshot 2004-11-15 01:49; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041115014953/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgh.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgh.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem H - De toffe tegelzetter</H2>
+
+Gegeven is een ruimte met een vloer van m bij n meter. In deze ruimte zijn
+obstakels aanwezig zoals pilaren en stenen bloembakken. Men wil deze vloer
+opnieuw betegelen.  De tegels die men wil gebruiken hebben ‚‚n bepaalde
+vorm. Deze vorm kan worden omschreven als een rechthoek, waar stukken
+uitgehaald zijn.
+
+<H2>Opgave</H2>
+
+Gevraagd is of het mogelijk is om de vloer te betegelen zonder tegels te
+versnijden. De tegels mogen worden gedraaid en gekeerd (een tegel heeft
+twee 'bovenkanten').
+
+<H2>Beschrijving van de invoer</H2>
+
+De eerste regel van de invoer bevat het getal p dat het aantal problemen
+voorstelt dat opgelost moet worden. Hierna volgt p maal een
+probleembeschrijving. Een probleembeschrijving bestaat uit een
+tegelbeschrijving en een vloerbeschrijving. Een tegelbeschrijving begint
+op een nieuwe regel met het getal a (1 &LT;= a &LT;= 5), een spatie en het
+getal b (1 &LT;= b &LT;= 5), welke de omhullende rechthoek van de tegel
+voorstellen. Hierna volgen b regels met op iedere regel a enen en nullen.
+De vorm van de tegel wordt bepaald door de enen. De tegel is samenhangend,
+d.w.z. de tegel kan niet uit afzonderlijke componenten bestaan. Tevens
+bevatten de tegels geen gaten. Een vloerbeschrijving begint op een nieuwe
+regel met het getal m (0 &LT;= m &LT;= 20), een spatie en het getal n (0
+&LT;= n &LT;= 20). Hierna volgen n regels met m enen en nullen. Een nul
+betekent dat het veld vrij is. Een ‚‚n betekent dat het betreffende veld
+bezet is door een pilaar of een ander obstakel en dus niet betegeld hoeft
+te worden.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer dient te bestaan uit v regels. Per vloer uit de invoer dient de
+tekst 'ja' gegenereerd te worden als er een oplossing mogelijk was en de
+tekst 'nee' als de vloer niet met die tegel betegeld kon worden.
+
+<H2>Voorbeeld</H2>
+
+Vloer (m=10,n=5) 
+<PRE>
+ÚÄÄÂÄÄÂÄÄÂÄÄÂÄÄÂÄÄÂÄÄÂÄÄÂÄÄÂÄÄ¿
+³  ³  ³  ³  ³  ³  ³  ³  ³  ³ÛÛ³
+ÃÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄ´
+³  ³  ³  ³  ³  ³  ³  ³  ³  ³ÛÛ³
+ÃÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄ´
+³  ³  ³  ³  ³  ³ÛÛ³  ³  ³  ³  ³
+ÃÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄ´
+³  ³  ³  ³  ³  ³  ³  ³  ³ÛÛ³ÛÛ³
+ÃÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄÅÄÄ´
+³  ³  ³  ³  ³  ³  ³  ³  ³  ³  ³
+ÀÄÄÁÄÄÁÄÄÁÄÄÁÄÄÁÄÄÁÄÄÁÄÄÁÄÄÁÄÄÙ
+</PRE>
+
+Tegel (a=4,b=2)
+<PRE>
+ÚÄÄÂÄÄÂÄÄÂÄÄ¿
+³  ³ÛÛ³  ³  ³
+ÃÄÄÅÄÄÅÄÄÅÄÄ´
+³ÛÛ³ÛÛ³ÛÛ³ÛÛ³
+ÀÄÄÁÄÄÁÄÄÁÄÄÙ
+</PRE>
+
+Deze vloer kan als volgt betegeld worden:
+<PRE>
+ÚÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÄÄÄÄÄÄÄÄÂÄÄ¿    
+³           ³  ³           ³ÛÛ³
+ÃÄÄ¿  ÚÄÄÂÄÄÙ  ÀÄÄÄÄÄ¿  ÚÄÄÅÄÄ´
+³  ³  ³  ³           ³  ³  ³ÛÛ³
+³  ÃÄÄÙ  ÀÄÄÄÄÄÂÄÄÂÄÄÁÄÄÙ  ÀÄÄ´
+³  ³           ³ÛÛ³           ³
+³  ÀÄÄÂÄÄÂÄÄÄÄÄÁÄÄÁÄÄÂÄÄÂÄÄÂÄÄ´
+³     ³  ³           ³  ³ÛÛ³ÛÛ³
+³  ÚÄÄÙ  ÀÄÄÄÄÄ¿  ÚÄÄÙ  ÀÄÄÁÄÄ´
+³  ³           ³  ³           ³
+ÀÄÄÁÄÄÄÄÄÄÄÄÄÄÄÁÄÄÁÄÄÄÄÄÄÄÄÄÄÄÙ
+</PRE>
+Het antwoord is dus ja.
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+4 2
+0100
+1111
+10 5
+0000000001
+0000000001
+0000010000
+0000000011
+0000000000
+4 2
+1111
+1110
+20 3
+00000000000000000000
+00000000000000000000
+00000000000000000000
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+ja
+nee
+</PRE>
+
+</BODY>
+</HTML>

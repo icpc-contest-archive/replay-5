@@ -1,0 +1,165 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_ja.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>Problem A</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_ja.html">http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_ja.html</a> (live crawl 2026-09-03; website copy, 52 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2012.html">japan-2012</a> &middot; <a href="https://web.archive.org/web/*/http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_ja.html">wayback</a> &middot; <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_ja.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2012/7/6 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href="b25755f45bcbe07b.html">E</a>
+<a href="f99ae3fb3b537b43.html">F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+
+<!-- begin ja only -->
+<h3><U>ミレニアム</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+
+<!-- begin ja only -->
+<p>賢王が新しい暦を定めた．「明日を1年1月1日と定める．1年には1月から10月までの10ヶ月があり，<i>大の月</i>から始まる．ふつうの年は，1月が大の月，2月は<i>小の月</i>，3月は大の月，そして最後の10月は小の月というように，大の月と小の月が交互に訪れる．大の月の日数は20日，小の月の日数は19日である．しかし，3年，6年，9年，…のように，3で割り切れる年には，小の月は訪れず，10すべての月を大の月とする．」</p>
+
+<p>幾年月が流れた．やがて1000年1月1日のミレニアム記念日の祝賀式において，誕生してからの日数が王立のくじ引きで選ばれた数と一致する国民に景品を与えることになった．国民らを手助けして，生まれた日からミレニアム記念日までの日数を計算するプログラムを奉ぜよ．</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+<!-- begin ja only -->
+<p>
+入力全体は以下のような形式で表される．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+    <i>n</i><br>
+    <i>Y<sub>1</sub> M<sub>1</sub> D<sub>1</sub></i><br>
+    <i>Y<sub>2</sub> M<sub>2</sub> D<sub>2</sub></i><br>
+    ...<br>
+    <i>Y<sub>n</sub> M<sub>n</sub> D<sub>n</sub></i>
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+ここで，最初の行にはデータセット数を表す100以下の正整数<i>n</i>が与えられる．この行に続いて<i>n</i>個のデータセットが与えられる．各データセットはそれぞれ1行であり，そのなかに三つの正整数<i>Y<sub>i</sub></i> (&lt; 1000)，<i>M<sub>i</sub></i> (&le; 10)，<i>D<sub>i</sub></i> (&le; 20)を含む．これらの数は空白で区切られ，それぞれ，人物が生まれた日の王暦の年，月，日である．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+
+
+<!-- begin ja only -->
+<p>
+各データセットに与えられる誕生日について，その誕生日からミレニアム記念日までの日数をそれぞれ1行に出力しなさい．ただし，この日数に誕生日は勘定し，ミレニアム記念日は含まないものとする．出力行はこの数値以外の文字を含んではならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+8
+1 1 1
+344 3 1
+696 5 1
+182 9 5
+998 8 7
+344 2 19
+696 4 19
+999 10 20
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+196470
+128976
+59710
+160715
+252
+128977
+59712
+1
+</pre>
+</div>
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href="b25755f45bcbe07b.html">E</a>
+<a href="f99ae3fb3b537b43.html">F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

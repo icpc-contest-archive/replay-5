@@ -1,0 +1,90 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob2/prob2.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB2: DICE</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob2/prob2.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob2/prob2.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob2/prob2.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob2/prob2.html">live</a></div>
+
+<h4>PROB2: <font color="blue">DICE</font>
+</h4>
+<ul>
+        
+<p>Determine the right or left handedness of some dice.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+
+<p>Imagine looking at a six-sided die so two sides face east-west, two face north-south, and the last two sides face up-down.  You could write down the number of dots on each side in the order: east, west, north, south, up, down.</p>
+
+
+<p>Normal dice are labeled so that the sum of opposing sides sum to seven.  This constraint is sufficient to reduce dice into two categories, "Left handed" and "Right handed."  Left handed dice can be oriented so that the east face is 1, the north face is 2, and the <i>down</i> face is 3.  Right handed dice can be oriented so that the east face is 1, the north face is 2, and the <i>up</i> face is 3.</p>
+
+
+<p>In this problem, given the face values of a sequence of dice, you are to determine the handedness of the dice.</p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob2.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain a sequence of one or more face descriptions of a die.  These will be written as six digits (not separated by white space) on a single line.  The numbers will represent (in order) the face values of the east, west, north, south, up, and down faces of the given die.</p>  
+
+
+<p>An example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   1</font>
+<font color="red">       1234567890</font>
+<font color="red">line 1:</font>162534<font color="red">[EOL]</font>
+<font color="red">     2:</font>162543<font color="red">[EOL]</font>
+<font color="red">     3:</font>526134<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob2.out</tt></font>
+
+</h4>
+<ul>
+
+<p>Other than the standard leader and trailer, the output file simply has the word "left" or "right" for each dice in the input file.</p>
+
+
+<p>The correct output corresponding to the example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 2 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>right<font color="red">[EOL]</font>
+<font color="red">     3:</font>left<font color="red">[EOL]</font>
+<font color="red">     4:</font>left<font color="red">[EOL]</font>
+<font color="red">     5:</font>End of program 2 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

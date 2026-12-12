@@ -1,0 +1,31 @@
+#header,
+#nav ul,
+#subnav ul,
+#contentWrapper,
+#content, 
+#footer {
+	margin: 0 auto;
+	width: 68em;
+}
+
+
+#nav ul {
+	height: 1%;
+}
+
+#subnav ul {
+	height: 1%;
+}
+
+#sticky {
+	background: url(https://web.archive.org/web/20140916030158im_/http://amppz.cs.put.poznan.pl/images/sticky_note.gif) no-repeat left top;
+}
+
+#sheets {
+	background: url(../f4/f4ba317d0af1505adefa46ec6c2b6338a11835aec0ab7e925528b6985da7f6ac.gif) no-repeat left top;
+	position: absolute;
+}
+
+#headerWrapper {
+	overflow: hidden;
+}

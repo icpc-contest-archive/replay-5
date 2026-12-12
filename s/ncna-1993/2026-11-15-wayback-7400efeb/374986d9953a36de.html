@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/97/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1997 ACM Finals, Problem C - Morse Mismatches</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/97/prob_c.html">http://karrels.org/Ed/ACM/97/prob_c.html (2023-10-02 10:47)</a> (Wayback snapshot 2023-10-02 10:47; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002104736/http://karrels.org/Ed/ACM/97/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/97/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="caf2f3539f499043.html">Problem D</a>
+ | <a href="89d00c4c2488ab9a.html">1997 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002104736/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h3>The Twenty-first Annual ACM International Collegiate</h3>
+<h1>Programming Contest Finals</h1>
+<h4>sponsored by</h4>
+<img src="https://web.archive.org/web/20231002104736/http://karrels.org/Ed/ACM/97/microsoft.gif">
+<p>
+<font face="Arial,Helvetica" size=+3>Problem C<br>
+<font size=+2>Morse Mismatches
+</font></font></h2>
+</center>
+
+
+Samuel F. B. Morse is best known for the coding scheme that carries
+his name. Morse code is still used in international radio
+communication. The coding of text using Morse code is
+straightforward. Each character (case is insignificant) is translated
+to a predefined sequence of <em>dits</em> and <em>dahs</em> (the
+elements of Morse code). Dits are represented as periods
+(".") and dahs are represented as hyphens or minus signs
+("-"). Each element is transmitted by sending a signal for
+some period of time. A dit is rather short, and a dah is, in perfectly
+formed code, three times as long as a dit. A short silent space
+appears between elements, with a longer space between characters. A
+still longer space separates words. This dependence on the spacing and
+timing of elements means that Morse code operators sometimes do not
+send perfect code. This results in difficulties for the receiving
+operator, but frequently the message can be decoded depending on
+context.
+<p>
+
+In this problem we consider reception of words in Morse code without
+spacing between letters. Without the spacing, it is possible for
+multiple words to be coded the same. For example, if the message
+"dit dit dit" were received, it could be interpreted as
+"EEE", "EI", "IE" or "S" based
+on the coding scheme shown in the sample input. To decide between
+these multiple interpretations, we assume a particular context by
+expecting each received word to appear in a dictionary.
+<p>
+
+For this problem your program will read a table giving the encoding of
+letters and digits into Morse code, a list of expected words
+(<em>context</em>), and a sequence of words encoded in Morse code
+(<em>morse</em>). These <em>morse</em> words may be flawed.  For each
+<em>morse</em>
+ word, your program is to determine the matching word from
+<em>context</em>, if any.  If multiple words from <em>context</em>
+match <em>morse</em>, or if no word matches perfectly, your program
+will display the best matching word and a mismatch indicator.
+<p>
+
+If a single word from <em>context</em> matches <em>morse</em>
+perfectly, it will be displayed on a single line, by itself. If
+multiple <em>context</em> words match <em>morse</em> perfectly, then
+select the matching word with the fewest characters.  If this still
+results in an ambiguous match, any of these matches may be displayed.
+If multiple <em>context</em> words exist for a given <em>morse</em>,
+the matching word will be displayed followed by an exclamation point
+("!").
+<p>
+
+We assume only a simple case of errors in transmission in which
+elements may be either truncated from the end of a <em>morse</em> word
+or added to the end of a <em>morse</em> word. When no perfect matches
+for <em>morse</em> are found, display the word from <em>context</em>
+that matches the longest prefix of <em>morse</em>, or has the fewest
+extra elements beyond those in <em>morse</em>. If multiple words in
+<em>context</em> match using these rules, any of these matches may be
+displayed. Words that do not match perfectly are displayed with a
+question mark ("?") suffixed.
+<p>
+
+The input data will only contain cases that fall within the preceding
+rules.
+
+<h3>Input</h3>
+The Morse code table will appear first and consists of lines each
+containing an uppercase letter or a digit <em>C</em>, zero or more
+blanks, and a sequence of no more than six periods and hyphens giving
+the Morse code for <em>C</em>. Blanks may precede or follow the items
+on the line. A line containing a single asterisk ("*"),
+possibly preceded or followed by blanks, terminates the Morse code
+table. You may assume that there will be Morse code given for every
+character that appears in the <em>context</em> section.
+<p>
+
+The <em>context</em> section appears next, with one word per line,
+possibly preceded and followed by blanks. Each word in
+<em>context</em> will contain no more than ten characters. No
+characters other than upper case letters and digits will appear.
+Thered will be at most 100 <em>context</em> words. A line containing
+only a single asterisk ("*"), possibly preceded or followed
+by blanks, terminates the <em>context</em> section.
+<p>
+
+The remainder of the input contains <em>morse</em> words separated by
+blanks or end-of-line characters. A line containing only a single
+asterisk ("*"), possibly preceded or followed by blanks,
+terminates the input. No <em>morse</em> word will have more than
+eighty (80) elements.
+<p>
+
+<h3>Output</h3>
+For each input <em>morse</em> word, display the appropriate matching
+word from <em>context</em> followed by an exclamation mark
+("!") or question mark ("?") if appropriate. Each
+word is to appear on a separate line starting in column one.
+
+<h3>Sample Input</h3>
+<pre>
+A       .-
+B       -...
+C       -.-.
+D       -..
+E       .
+F       ..-.
+G       --.
+H       ....
+I       ..
+J       .---
+K       -.-
+L       .-..
+M       --
+N       -.
+O       ---
+P       .--.
+Q       --.-
+R       .-.
+S       ...
+T       -
+U       ..-
+V       ...-
+W       .--
+X       -..-
+Y       -.--
+Z       --..
+0       ------
+1       .-----
+2       ..---
+3       ...--
+4       ....-
+5       .....
+6       -....
+7       --...
+8       ---..
+9       ----.
+*
+AN
+EARTHQUAKE
+EAT
+GOD
+HATH
+IM
+READY
+TO
+WHAT
+WROTH
+*
+.--.....--   .....--....
+--.----..   .--.-.----..
+.--.....--   .--.
+..-.-.-....--.-..-.--.-.
+..--   .-...--..-.--
+----        ..--
+*
+</pre>
+
+<h3>Output for the Sample Output</h3>
+<pre>
+WHAT
+HATH
+GOD
+WROTH?
+WHAT
+AN
+EARTHQUAKE
+IM!
+READY
+TO
+IM!
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 6, 1997
+</body>
+</html>

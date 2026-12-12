@@ -1,0 +1,221 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>NM i programmering 2000</title>
+  
+  <link rev=made href="mailto:dag@ifi.uio.no">
+</head>
+
+
+
+<body bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/">http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/ (2001-10-06 20:39)</a> (Wayback snapshot 2001-10-06 20:39; website copy, 4 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/norway-2000.html">norway-2000</a> &middot; <a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/">wayback</a> &middot; <a href="http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/">live</a></div>
+
+
+<center>
+  <img SRC="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/bakgrunn.jpg" height=225 width=668>
+  <br>
+  <a href="https://web.archive.org/web/20011006203937/http://www.nextra.com">
+       <img border=0 SRC="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/nextra.gif"></a>
+</center>
+
+<h1>Norgesmesterskapet 2000</h1>
+NM 2000 ble arrangert <b>21. oktober</b> på følgende steder:
+<ul>
+  <li> Universitetet i Bergen; kontaktperson
+       <a href="https://web.archive.org/web/20011006203937/http://www.ii.uib.no/~fredrikm/">Fredrik Manne</a>
+
+  <li> Universitetet i Oslo; kontaktperson
+       <a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~dag/">Dag Langmyhr</a>
+
+  <li> Høyskolen i Stavanger; kontaktperson
+       <a href="https://web.archive.org/web/20011006203937/http://www1.his.no/~rong.tn.vit.his/">Chunming Rong</a>
+
+  <li> NTNU i Trondheim; kontaktperson
+       <a href="https://web.archive.org/web/20011006203937/http://www.idi.ntnu.no/~petrovic/">Pavel Petrovic</a>
+</ul>
+Arrangementet er beskrevet i <a href="b6702a0d61d7627b.html">invitasjonen</a>.
+
+<h2>Oppgavene</h2>
+<a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/oppgaver.pdf">Oppgavesettet</a> besto av syv oppgaver:
+<dl>
+  <dt> A: Traffic planning 
+  <dd> var en øvelse i enkel traversering av grafer. Man bygger en
+       rettet graf av gatenettet (samt en liste over alle gatene i
+       den gitte rekkefølgen); så besøker man rekursivt alle pekerne og
+       merker gatene man kommer til. De gatene som ikke er merket,
+       blir skrevet ut til sist.
+
+  <dt> B: A model railroad
+  <dd> Denne oppgaven krever en «brute force»-løsning;
+       det er ikke noe annet å gjøre enn å starte i utganspunktet og
+       så prøve å legge jernbanespor i ulike retninger inntil man kommer
+       i mål.
+
+  <dt> C: Comment removal
+  <dd> Denne oppgaven er ikke vanskelig, men man må være nøyaktig
+       for å få med seg alle særtilfellene. Mange hadde problemer
+       med kommentartegn i tekstkonstanter eller anførselstegn
+       i kommentarer.
+
+  <dt> D: R.Ø.L.P.
+  <dd> Denne oppgaven innebærer leting etter det gitte
+       mønsteret («<tt>RØLP</tt>»). I stedet for å prøve alle rotasjoner,
+       er det raskere å bare sjekke om du har fire etterfølgende
+       tegn med en gitt forskjell i kodingsverdien.
+
+  <dt> E: A fair jury
+  <dd> Når man først har lest seg gjennom den matematiske formuleringen,
+       ser man at dette er en oppgave hvor det er snakk om å plukke de
+       <i>m</i> elementer 1-<i>n</i> som gir best verdi i
+       evalueringsfunksjonen. Det er viktig å avskjære søkingen så
+       raskt som mulig for at programmet ikke skal ta for lang tid;
+       løsningsforslaget brukte 32 sekunder på testdataene.
+
+  <dt> F: Radio direction finder
+  <dd> Dette problemet krevde litt kunnskap i elementær geometri: man
+       må kunne beregne hvor to linjer møtes. Problemet blir litt
+       vanskeligere ved at alle beregninger må gjøres to ganger siden
+       alle posisjoner kan være på begge sider av radiofyrene.
+
+  <dt> G: Returning books
+  <dd> Dette problemet er ganske lett når man har definert
+       datastrukturen; jeg brukte en toveis liste med alle bøkene i
+       sorteringsrekkefølgen. Å låne og levere tilbake bøker dreier
+       seg da bare om å sette et statusflagg i det enkelte
+       bokobjektet. 
+</dl>
+Interesserte kan studere løsningsforslaget samt testdata som ble
+benyttet ved evalueringen.
+
+<p>
+<center>
+  <table border="4">
+    <tr> <th> </th>
+         <th align="center">Løsning</th>
+         <th colspan="2" align="center">Testdata</th>
+    </tr>
+    <tr> <th align="center">A</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/gater.c">gater.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.A">infil.A</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.A">utfil.A</a></tt></td>
+    <tr>
+    <tr> <th align="center">B</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/tog.c">tog.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.B">infil.B</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.B">utfil.B</a></tt></td>
+    <tr>
+    <tr> <th align="center">C</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/pascal.c">pascal.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.C">infil.C</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.C">utfil.C</a></tt></td>
+    <tr>
+    <tr> <th align="center">D</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/rolp.c">rolp.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.D">infil.D</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.D">utfil.D</a></tt></td>
+    <tr>
+    <tr> <th align="center">E</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/jury.c">jury.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.E">infil.E</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.E">utfil.E</a></tt></td>
+    <tr>
+    <tr> <th align="center">F</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/Beacon.java">Beacon.java</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.F">infil.F</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.F">utfil.F</a></tt></td>
+    <tr>
+    <tr> <th align="center">G</th>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/bib.c">bib.c</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/infil.G">infil.G</a></tt></td>
+         <td align="center"><tt><a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~db/nm-i-programmering/nm2000/utfil.G">utfil.G</a></tt></td>
+    <tr>
+  </table>
+</center>
+
+
+<h2>Resultatet</h2>
+De 10 beste lagene ble disse:
+<center>
+<table border="4">
+  <tr> <th align="right">Nr</th> 
+    <th>Lag</th> <th>Institusjon</th>
+    <th align="center">A</th> 
+    <th align="center">B</th> 
+    <th align="center">C</th> 
+    <th align="center">D</th> 
+    <th align="center">E</th> 
+    <th align="center">F</th> 
+    <th align="center">G</th> 
+    <th align="center">Løst</th> 
+    <th align="center">Tid</th>  
+  </tr>
+  <tr> <th align="center">1</th> <td>Programmeringsgruppa</td>
+    <td>HiSør-Trøndelag</td>
+    <td align="center">0.41</td> <td align="center"></td> <td align="center">2.36</td> <td align="center">5.27</td> <td align="center"></td> <td align="center"></td> <td align="center">5.04</td>
+    <td align="center">4</td> <td align="center">13.48</td>
+  </tr>
+  <tr> <th align="center">2</th> <td>(HB)</td> <td>UiOslo</td>
+    <td align="center">0.48</td> <td align="center"></td> <td align="center">1.40</td> <td align="center">2.07</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">3</td> <td align="center">4.35</td>
+  </tr>
+  <tr> <th align="center">3</th> <td>NoSuchTeamNameException</td> <td>NTNU</td>
+    <td align="center">2.45</td> <td align="center"></td> <td align="center">5.25</td> <td align="center"></td> <td align="center"></td> <td align="center"></td> <td align="center">4.17</td>
+    <td align="center">3</td> <td align="center">12.27</td>
+  </tr>
+  <tr> <th align="center">4</th> <td>Agurk</td> <td>UiBergen</td>
+    <td align="center">3.16</td> <td align="center">4.14</td> <td align="center">5.35</td> <td align="center"></td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">3</td> <td align="center">13.05</td>
+  </tr>
+  <tr> <th align="center">5</th> <td>for(;ever;c++)</td> <td>UiBergen</td>
+    <td align="center">0.48</td> <td align="center"></td> <td align="center"></td> <td align="center">1.42</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">2.30</td>
+  </tr>
+  <tr> <th align="center">6</th> <td>(AAH)</td> <td>UiOslo</td>
+    <td align="center">1.35</td> <td align="center"></td> <td align="center"></td> <td align="center">1.08</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">2.43</td>
+  </tr>
+  <tr> <th align="center">7</th> <td>Y</td> <td>UiBergen</td>
+    <td align="center">0.40</td> <td align="center"></td> <td align="center"></td> <td align="center">2.38</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">3.18</td>
+  </tr>
+  <tr> <th align="center">8</th> <td>ANT</td> <td>UiBergen</td>
+    <td align="center">1.58</td> <td align="center"></td> <td align="center"></td> <td align="center">3.57</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">5.55</td>
+  </tr>
+  <tr> <th align="center">9</th> <td>(EK)</td> <td>UiOslo</td>
+    <td align="center"></td> <td align="center"></td> <td align="center">4.59</td> <td align="center">1.11</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">6.10</td>
+  </tr>
+  <tr> <th align="center">10</th> <td>(IR+MTS)</td> <td>UiOslo</td>
+    <td align="center">1.57</td> <td align="center"></td> <td align="center"></td> <td align="center">4.31</td> <td align="center"></td> <td align="center"></td> <td align="center"></td>
+    <td align="center">2</td> <td align="center">6.28</td>
+  </tr>
+</table>
+</center>
+De fire beste lagene reiser til semifinalen i Darmstadt i Tyskland
+18.-19. november.
+
+<p>
+<b>NB!</b> På grunn av lokale tekniske problemer har flere lag og spesielt
+«NoSuchTeamNameException» fått en dårligere plassering enn de
+fortjener utifra innsatsen under konkurransen.
+
+<p>
+(Det finnes også en fullstendig <a href="8ec2989bc59e81ee.html">resultatliste</a>
+for alle de 51 lagene.)
+
+<hr>
+<address>
+  Sist oppdatert 12.06.2001 av
+  <a href="https://web.archive.org/web/20011006203937/http://www.ifi.uio.no/~dag/">Dag Langmyhr</a>.
+</address>
+</body>
+</html>

@@ -1,0 +1,1327 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_ja.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>All Problems</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_ja.html">http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_ja.html (2011-08-07 01:47)</a> (Wayback snapshot 2011-08-07 01:47; website copy, 46 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-domestic-2011.html">japan-domestic-2011</a> &middot; <a href="https://web.archive.org/web/20110807014700/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_ja.html">wayback</a> &middot; <a href="http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/all_ja.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2011/6/24 Fukuoka</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+
+<!-- begin ja only -->
+<h3><U>チェビシェフの定理</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+<I>n</I> が正の整数ならば，<i>n</i> より大きく 2<i>n</i> 以下の素数が1個以上存在する．このことはチェビシェフの定理またはベルトラン・チェビシェフの定理として知られている．ベルトラン(Joseph Louis Fran&ccedil;ois Bertrand, 1822&ndash;1900)が予想していたことを，1850年にチェビシェフ(&#x041f;&#x0430;&#x0444;&#x043d;&#x0443;&#x0442&#x0438;&#x0439; &#x041b;&#x044c;&#x0432;&#x043e;&#x0432;&#x0438;&#x0447; &#x0427;&#x0435;&#x0431;&#x044b;&#x0448;&#x0451;&#x0432;, 1821&ndash;1894)が証明した．ラマヌジャン(Srinivasa Aiyangar Ramanujan, 1887&ndash;1920)は，1919年に公表された論文で，初等的な証明を与えた．エルデシュ(Paul Erd&#337;s, 1913&ndash;1996)は，1932年に，別の初等的な証明を発見した．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+たとえば，10より大きく20以下の素数は 11, 13, 17, 19 で，4個ある．
+13より大きく26以下の素数は 17, 19, 23 で，3個ある．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+あなたの使命は，与えられた正整数 <i>n</i> に対して，<i>n</i> より大きく 2<i>n</i> 以下の素数を数えるプログラムを書くことである．
+そのようなプログラムを使うと，個別の正整数に対してチェビシェフの定理が成り立つことを確認できる．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力はデータセットの並びである．
+データセットは，
+ちょうど一つの正整数 <i>n</i> からなる行である．
+<i>n</i>&nbsp;&le;&nbsp;123456 と仮定してよい．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+入力の終わりは，1文字のゼロからなる行で示される．
+これはデータセットではない．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+出力は入力データセットと同数の行で構成されなければならない．
+各行は一つの整数を含まなければならない．
+余計な文字を含んではならない．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+整数 <I>n</I> からなるデータセットに対応する出力の整数は，<i>n</i> &lt; <i>p</i> &le; 2<i>n</i> をみたす素数 <i>p</i> の個数でなくてはならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+1
+10
+13
+100
+1000
+10000
+100000
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+1
+4
+3
+21
+135
+1033
+8392
+</pre>
+</div>
+
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_B><h2>Problem B</h2>
+<!-- begin ja only -->
+<h3><U>世界の天秤</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+世界は絶妙なバランスの上に成り立っている．正と負，光と影，そして左括弧と
+右括弧．君には，世界の天秤を監視するために，与えられた文字列の中で括弧が
+バランスしているかどうかを判定するプログラムを作ってほしい．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+与えられる文字列は，丸括弧(&ldquo;( )&rdquo;)と角括弧(&ldquo;[ ]&rdquo;)の二種類の括弧を含むことがある．
+文字列の中で括弧がバランスしているとは，以下が成り立つことである．
+<ul>
+  <li>すべての左丸括弧(&ldquo;(&rdquo;)には，対応する右丸括弧(&ldquo;)&rdquo;)がそれより後にある．</li>
+  <li>すべての左角括弧(&ldquo;[&rdquo;)には，対応する右角括弧(&ldquo;]&rdquo;)がそれより後にある．</li>
+  <li>すべての右括弧には，対応する左括弧がある．</li>
+  <li>括弧の対応は一対一でなくてはならず，単一の括弧が複数の括弧と対応す
+    ることはない．</li>
+  <li>すべての対応する左括弧と右括弧の組について，その間にある文字列の中で
+    括弧がバランスしている．</li>
+</ul>
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は一行または複数の行で構成され，各行は一つのデータセットである．
+データセットは英文アルファベット，空白，丸括弧(&ldquo;( )&rdquo;)と
+角括弧(&ldquo;[ ]&rdquo;)の二種類の括弧の列で，最後にピリオドがある文字列である．
+一行の文字数は100文字以下と仮定してよい．
+入力の終わりはピリオドだけからなる行で示されており，
+この行はデータセットではない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットについて，括弧がバランスしていれば&ldquo;yes&rdquo;を，
+そうでなければ&ldquo;no&rdquo;をそれぞれ1行に出力しなさい．
+出力には余分な文字を含んではならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+So when I die (the [first] I will see in (heaven) is a score list).
+[ first in ] ( first out ).
+Half Moon tonight (At least it is better than no Moon at all].
+A rope may form )( a trail in a maze.
+Help( I[m being held prisoner in a fortune cookie factory)].
+([ (([( [ ] ) ( ) (( ))] )) ]).
+ .
+.
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+yes
+yes
+no
+no
+no
+yes
+yes
+</pre>
+</div>
+<div align=right>(End of Problem B) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_C><h2>Problem C</h2>
+
+<!-- begin ja only -->
+<h3><U>同色パネル結合</U></h3> 
+<!-- end ja only -->
+
+
+<div>
+<!-- please enclose each h3 level section with div -->
+
+<!-- begin ja only -->
+<p>
+福岡博士は面白いパネルを発明した．
+パネルの形は1単位の大きさの正方形で，その表面は黄・桃・赤・紫・緑・青のどれか一色である．
+そのパネルには次のような注目すべき二つの性質がある．
+
+一つ目は，同じ色のパネルが隣接して配置されると，
+それらの縁がすこし融けてくっつく性質である．
+くっついたパネルは，1枚の多角形のパネルになる．
+
+二つ目は
+パネルに電気ショックを与えるとパネルの色を
+6色のうちの任意の1色に変更できる性質である．
+色を指定するには電気ショックのパルスの波形を調節すればよい.
+既に結合したパネルは電気ショックによりその全体の色が指定された一つの色
+に変化する．
+</p>
+
+<p>
+彼は，指定した色でパネルを多角形に結合させ，
+その結合後のパネルの大きさや色の違いによる強度の違いを，
+単体のパネルの性質と比較して調べることにした．
+</p>
+
+
+
+<!-- end ja only -->
+
+
+
+<center>
+<img src="../../_assets/52/52b088eeef98bf50981ad1d237c79a71b6d380b227d650cf123ee334730406e7.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-1: パネルと初期配色<br><br>
+</center>
+<!-- end ja only -->
+
+
+
+
+
+
+<!-- begin ja only -->
+
+<p>
+多くのパネルを基板の上で複雑な化学プロセスを経て同時に合成し生成するため，
+製造したパネルはランダムに着色され，
+基板上に長方形の形に並べられている (図C-1)．
+
+なお，図C-1中の2個の紫（色4）のパネルは隣接しているので初期状態で既に
+一つのパネルに結合されていることに注意されたい．
+</p>
+
+<p>
+ある1枚のパネルに電極を装着して，そのパネルの色を最終的な色に
+応じて順次変更することにより，
+隣接するパネルを段々に合体させて，
+指定した色のより大きな結合パネルを得ることができる．
+
+残念ながらパネルに電気ショックを6回与えるとパネルは壊れてしまう．
+
+すなわち，色を変えることができる回数は5回である．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+図C-1の左上角のパネルに電極を取りつけた場合を考える．
+最初にパネルの色を黄色から青色に変えると，右隣のパネルと結合する
+(図C-2)．
+</p>
+<!-- end ja only -->
+
+
+<p>
+<center>
+<img src="../../_assets/e4/e434db25f6c59d1f4d3257809b24ed2f26614ad2dc6b88f3b3947e5fe31c549f.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-2: 左上角のパネルの色の変更．黄色 (色1) から青色 (色6) へ．<br><br>
+</center>
+<!-- end ja only -->
+</p>
+
+
+<!-- begin ja only -->
+<p>
+次に，左上の結合パネルを青色から赤色に変えると赤色の3単位の結合パネルになる
+(図C-3)． 
+さらに，同パネルを赤色から紫色に変えると，紫色の5単位の結合パネルに
+なる(図C-4)．
+</p>
+<!-- end ja only -->
+
+<p>
+<center>
+<img src="../../_assets/69/69b117842154379c90a14a74ce18fd0fa3c000fca388325df1936e21317801c8.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-3: 左上角のパネルの色の変更．
+青色 (色6) から 赤色 (色3) へ.
+<br><br>
+</center>
+<!-- end ja only -->
+</p>
+
+
+<p>
+<center>
+<img src="https://web.archive.org/web/20110807014700/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/C-4.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-4: 左上角のパネルの色の変更．
+赤色 (色3) から 紫色 (色4) へ.
+<br><br>
+</center>
+<!-- end ja only -->
+</p>
+
+
+
+<!-- begin ja only --> 
+<p>
+さらに続けて，紫色を桃色に変更して図C-5の桃色の結合パネルを経て，
+桃色を緑色にすると図C-6の緑色の結合パネルが得られる．
+緑色の結合パネルは10単位の正方形パネルからなる．
+</p>
+<!-- end ja only --> 
+
+
+<p>
+<center>
+<img src="../../_assets/ac/ac179789ac53f03adf14e180895483db6dc748d1b9d4a7939b7f0355d2f5896f.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-5: 
+左上角のパネルの色の変更．
+紫色 (色4) から桃色 (色2) へ．<br><br>
+</center>
+<!-- end ja only -->
+</p>
+
+<p>
+<center>
+<img src="../../_assets/46/46d5ebc17d081cfd9f92a877a5b6e8b80747146a141227f30137c7c9e0539947.png" align="center" width="200" height="120"><br>
+</center>
+
+
+<!-- begin ja only -->
+<center>
+図 C-6: 
+左上角のパネルの色の変更．
+桃色 (色2) から 緑色 (色5)へ．<br><br>
+</center>
+<!-- end ja only -->
+
+</p>
+
+
+
+<!-- begin ja only -->
+<p>
+色々な大きさのパネルの強度を調べるために，指定した色でなるべく大きなパネルを結合したい．
+
+あなたの仕事は，指定された色の一番大きな結合パネルを得るための，5回の色の変更方法を見出すプログラムを書くことである．ただし，電極は左上角のパネルに固定されていることとする．
+</p>
+<!-- end ja only -->
+
+</div>
+
+
+<h3>Input</h3>
+
+<div>
+
+
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなり，それぞれが以下の形式である．
+</p>
+<!-- end ja only -->
+
+
+
+<blockquote>
+<i>h</i> <i>w</i> <i>c</i><br>
+<i>p</i><sub>1,1</sub> <i>p</i><sub>1,2</sub> ... <i>p</i><sub>1,<i>w</i></sub><br> 
+<i>p</i><sub>2,1</sub> <i>p</i><sub>2,2</sub> ... <i>p</i><sub>2,<i>w</i></sub><br> 
+...<br>
+<i>p</i><sub><i>h</i>,1</sub> <i>p</i><sub><i>h</i>,2</sub> ... <i>p</i><sub><i>h</i>,<i>w</i></sub><br> 
+</blockquote>
+
+
+
+<!-- begin ja only -->
+<p><i>h</i>, <i>w</i>は8以下の正の整数であり，長方形の高さと幅を表す．
+<i>c</i>は6以下の正の整数であり，最終的に結合されるパネルの目標となる色を表す．<i>p</i><sub><i>i</i>,<i>j</i></sub>は6以下の正の整数であり，
+(<i>i</i>, <i>j</i>)の場所の単位パネルの初期状態の色を表す．入力の終わりは，空白文字1個で区切られた3個のゼロのみからなる行で表される．</p>
+<!-- end ja only -->
+</div>
+
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットについて，左上角のパネルの5回の色変更により，目標色となる左上角のパネルの最大の大きさが何単位にあたるかを1行に出力せよ．それ以外の余計な文字を含んではいけない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 5 5
+1 6 3 2 5
+2 5 4 6 1
+1 2 4 1 5
+4 5 6
+1 5 6 1 2
+1 4 6 3 2
+1 5 2 3 2
+1 1 2 3 2
+1 1 5
+1
+1 8 6
+1 2 3 4 5 1 2 3
+8 1 1
+1
+2
+3
+4
+5
+1
+2
+3
+8 8 6
+5 2 5 2 6 5 4 2
+4 2 2 2 5 2 2 2
+4 4 4 2 5 2 2 2
+6 4 5 2 2 2 6 6
+6 6 5 5 2 2 6 6
+6 2 5 4 2 2 6 6
+2 4 4 4 6 2 2 6
+2 2 2 5 5 2 2 2
+8 8 2
+3 3 5 4 1 6 2 3
+2 3 6 4 3 6 2 2
+4 1 6 6 6 4 4 4
+2 5 3 6 3 6 3 5
+3 1 3 4 1 5 6 3
+1 6 6 3 5 1 5 3
+2 4 2 2 2 6 5 3
+4 1 3 6 1 5 5 4
+0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+10
+18
+1
+5
+6
+64
+33
+</pre>
+</div>
+
+<div align=right>(End of Problem C) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_D><h2>Problem D</h2>
+
+<!-- begin ja only -->
+<h3><U>そして，いくつになった？</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+
+<!-- begin ja only -->
+<p>
+有名な一人遊びゲームの作家であるソリタリウス氏は，今日もまた新しいアイデアを思いついた．
+ソリタリウス氏の新しいゲームでは，さまざまな色と大きさの平らな円盤を使う．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+まず最初に，全部の円盤をテーブル中央付近にばらまく．
+別の円盤が上に重なっていない円盤の中に同じ色のものが2枚あれば，それらを同時に取り除くことができる．
+なお，円盤同士が1点で接しているだけなら，それらを重なっているとはみなさない．
+</p>
+<!-- end ja only -->
+
+<center>
+<img src="../../_assets/c5/c59074ea077e53d27c110494f06363ec37c8674fa6293c889e182d923d106531.png"><br><br>
+<!-- begin ja only -->
+図 D-1: テーブル上の7枚の円盤<br>
+<!-- end ja only -->
+</center>
+
+<!-- begin ja only -->
+<p>
+たとえば，図 D-1 の場合，まず最初に取り除けるのは2枚の黒い円盤だけである．
+これらを取り除くことで，今度は2枚の白い円盤を取り除けるようになる．
+しかし，グレーの円盤は決して取り除くことができない．
+</p>
+<!-- end ja only -->
+
+
+
+<!-- begin ja only -->
+<p>
+この問題では，与えられた円盤の色，大きさ，初期の位置関係から，最大何枚の円盤を取り除くことができるか計算するプログラムを作成して欲しい．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなり，それぞれが以下のような形式でテーブル上に円盤をばらまいた直後の状態を表す．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>n</i><br>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <i>r</i><sub>1</sub> <i>c</i><sub>1</sub><br>
+<i>x</i><sub>2</sub> <i>y</i><sub>2</sub> <i>r</i><sub>2</sub> <i>c</i><sub>2</sub><br>
+...<br>
+<i>x</i><sub><i>n</i></sub> <i>y</i><sub><i>n</i></sub> <i>r</i><sub><i>n</i></sub> <i>c</i><sub><i>n</i></sub><br>
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+最初の行の<i>n</i>は円盤の枚数を表す正整数である．
+続く<i>n</i>行は，それぞれが空白文字1個で区切られた4個の整数からなり，<i>n</i>枚の円盤の色，大きさ，初期の位置関係を次のように表す．
+<ul>
+<li>
+(<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>), 
+<i>r</i><sub><i>i</i></sub>, 
+<i>c</i><sub><i>i</i></sub> 
+は<i>i</i>番目の円盤の中心の<i>xy</i>座標，半径，色番号をそれぞれ表し，
+</li>
+<li>
+<i>i</i>番目の円盤が<i>j</i>番目の円盤の上に重なるときには，必ず<i>i</i>
+&lt; <i>j</i>が成り立つ．
+</li>
+</ul>
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+色番号は1以上4以下であり，一つのデータセット中に同じ色の円盤は高々6枚しか出現しないと仮定して良い．
+また，円盤の中心の<i>xy</i>座標は常に0以上100以下，半径は常に1以上100以下と仮定して良い．
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+入力の終わりは1個のゼロで示される．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Output</h3>
+<div>
+
+<!-- begin ja only -->
+<p>
+各データセットについて，取り除ける円盤の最大枚数をそれぞれ1行に出力しなさい．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4
+0 0 50 1
+0 0 50 2
+100 0 50 1
+0 0 100 2
+7
+12 40 8 1
+10 40 10 2
+30 40 10 2
+10 10 10 1
+20 10 9 3
+30 10 8 3
+40 10 7 3
+2
+0 0 100 1
+100 32 5 1
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+2
+4
+0
+</pre>
+</div>
+<div align=right>(End of Problem D) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_E><h2>Problem E</h2>
+
+<!-- begin ja only -->
+<h3><U>輪番停電計画</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+
+あなたが勤める電力会社は，この春，電力需給逼迫により「輪番停電」を実施した．これはサービス地域をいくつかのグループに分け，また1日をいくつかの時間帯に分け，各時間帯で順に1つのグループを停電させるものであった．つまり停電していないグループの電力需要の合計が供給力を超えないようにすることで，予測不能の大規模停電を回避したのであった．
+
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+当時カスタマーセンター担当だったあなたは，この輪番停電に対する山のような苦情を聞くにつけ，もう少し良い方法があったのではないかと思うようになった．苦情の多くは頻繁な停電についてだった．これに対しては，グループの数を増やすことによって各グループの停電の頻度を減らせたはずだ．他に多かった苦情には，グループ分けが分かりにくく(実際フラクタルに分けたとまで揶揄されていた)，どの町がどのグループに所属しているかは会社が公表した表を精査しない限りは分からないというのもあった．サービス地域が長方形で，その中に町が格子状に並んでいることを考えれば，もっと分かりやすいグループ分けができたはずだ．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+このことを社長に直訴したところ，この夏再びの輪番停電の際のグループ分けはあなたが行うことになってしまった．口は災いの元，とんでもない仕事をしょいこんでしまった．とにかく，供給力に収まる範囲内でなるべく多数のグループに分けなければいけない．さらにグループ分けも分かりやすくなるようにしなければならない．
+
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+あなたの使命は，需要表(町ごとの電力需要が書かれた表)と供給力をもとに，次の条件を満たすようなグループ分けを行うプログラムを作ることである．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<ol>
+  <li>グループ分けは地域を水平または垂直に分割することを再帰的に行ってできるものとする．つまり，グループ分けとはサービス地域全体のみを要素とする集合に次の分割手順を0回以上適用した結果できる地域の集合だとする:
+    <blockquote>(分割手順) 集合から1つの地域を取り除き，それを水平または垂直方向に2つの小地域に分割し，それらを集合に追加する．
+    </blockquote></li>
+  <li>グループ分けの最大抑制需要 ― つまり任意の1グループを停電させたときの残りのグループの需要の合計の最大値 ― は供給力を超えてはならない．</li>
+  <li>グループ分けに含まれるグループ数は，上記1, 2の条件を満たすグループ分けの中で最大でなければならない．</li>
+  <li>グループ分けは上記1, 2, 3の条件を満たすグループ分けの中で最大の予備力を持たなければならない．グループ分けの予備力とは，供給力と最大抑制需要の差である．</li>
+</ol>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>なお，条件1は図E-1のようなグループ分けを許さないことに注意せよ．</p>
+<!-- end ja only -->
+
+<center>
+  <img src="https://web.archive.org/web/20110807014700/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/E-1.png" align="center" width="200" height="200"/><br/>
+<!-- begin ja only -->
+図E-1: 条件1を満たさないグループ分け
+<!-- end ja only -->
+<br/><br/>
+</center>
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+
+<!-- begin ja only -->
+<p>入力は1つ以上のデータセットからなる．1つのデータセットは次の形式をしている．</p>
+
+<!-- end ja only -->
+
+<blockquote>
+
+<i>h w s</i> <br/>
+<i>u</i><sub>11</sub> <i>u</i><sub>12</sub> ... <i>u</i><sub>1<i>w</i></sub><br/>
+<i>u</i><sub>21</sub> <i>u</i><sub>22</sub> ... <i>u</i><sub>2<i>w</i></sub><br/>
+...                                <br/>
+<i>u</i><sub><i>h</i>1</sub> <i>u</i><sub><i>h</i>2</sub> ... <i>u</i><sub><i>h</i><i>w</i></sub><br/>
+</blockquote>
+
+
+
+<!-- begin ja only -->
+<p>
+先頭行は3つの正の整数<i>h</i>, <i>w</i>および<i>s</i>からなり，それぞれ需要表の高さ，幅，および供給力を表す．続く<i>h</i>行にはそれぞれ<i>w</i>個の整数があり，その位置にある町の需要を表している．これらの数は以下の範囲の値をとる．
+</p>
+
+<!-- end ja only -->
+<blockquote>
+1 &le; <i>h</i>, <i>w</i> &le; 32 <br/>
+1 &le; <i>u<sub><i>ij</i></sub></i> &le; 100<br/>
+</blockquote>
+
+<!-- begin ja only -->
+<p>
+遺憾ではあるが，供給力は地域全体の消費電力の合計よりも小さいと仮定してよい．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+最後のデータセットの次の行はゼロが3つある行である．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+
+<!-- begin ja only -->
+<p>
+各データセットについて，条件を満たすようなグループ分けに含まれるグループ数と予備力を1行に出力せよ．各行はこれらの数と区切りの空白1文字以外を含んではならない．
+</p>
+<!-- end ja only -->
+
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 3 33
+4 4 2
+2 9 6
+6 5 3
+3 4 15
+1 2 1 2
+2 1 2 1
+1 2 1 2
+32 32 1112
+1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1 1 1 1 1 1 2
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1
+2 1 1 2 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1
+1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 2 1 1 1 2 1 1
+1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1
+1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+2 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 2 2 1 1 2 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+2 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1
+2 1 1 1 1 1 1 1 2 1 1 1 2 2 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 2 1 1 1 1 2 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1
+1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1
+1 1 1 2 1 1 2 1 1 1 2 1 2 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 2 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 2 1 1 1 1 2 2 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+4 1
+6 0
+553 0
+</pre>
+</div>
+
+<div align=right>(End of Problem E) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_F><h2>Problem F</h2>
+
+<!-- begin ja only -->
+<h3><U>番犬派遣会社</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+あなたは北九州で客先の要望に応じて番犬を派遣する会社を経営している．
+あなたの会社の特徴は，現場に番犬の効果を高めるフェンスを設置するところである．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+犬は長いロープの先端に繋がれていて，ロープの他端は杭で固定されている．犬が到達できる境界のところにフェンスを設置して，フェンスに近づくよそ者がいたら犬が対応するようにする．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+周辺には1つだけ，長方形の建物があってもよい．犬は建物には入れないが，ロープの長さが許す範囲で建物を回り込んで動くことはできる
+(図F-1)．建物の壁面に沿った部分にはフェンスは不要である．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<div align="center">
+<img src="../../_assets/f0/f073579bb886ba406b349af28d5e7583056952221709b6dc7857d8df782091f0.png" width="720" height="480">
+<p>図F-1: フェンスの配置例 (フェンスの一部は省略)</p>
+</div>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+ロープの長さと建物の位置と大きさを受け取り，
+フェンスの長さを計算するプログラムを作れ．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなり，1つのデータセットは次の形式の1行で表される5つの整数からなる．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>len</i> <i>x</i><sub>1</sub> <i>y</i><sub>1</sub>
+           <i>x</i><sub>2</sub> <i>y</i><sub>2</sub>
+</blockquote>
+
+<!-- begin ja only -->
+<p>
+<i>len</i> はロープの長さを表し，
+<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>,
+<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>は建物の位置と大きさを表す．
+座標(<i>x</i>,<i>y</i>)の点は，
+<i>x</i><sub>1</sub> &lt; <i>x</i> &lt;<i>x</i><sub>2</sub>かつ<i>y</i><sub>1</sub> &lt; <i>y</i> &lt; <i>y</i><sub>2</sub>のとき建物の内側にある．つまり建物の外壁はX軸またはY軸に平行である． 
+杭は原点に置かれている．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+0 &lt; <i>len</i> &le; 100, &minus;100 &le; <i>x</i><sub>1</sub>
+&lt; <i>x</i><sub>2</sub> &le; 100, &minus;100 &le; <i>y</i><sub>1</sub>
+&lt; <i>y</i><sub>2</sub> &le; 100 であるものとしてよい．
+さらに，杭は建物から離れていることを仮定してよい
+(つまり，杭は建物の内側になく，かつ壁に接してもいない)．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+入力の終わりは5つのゼロからなる行によって示される．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各入力ごとに，フェンスの長さの合計を小数点つき数として出力せよ．出力には数値以外の文字があってはならない．出力には0.00001を超える誤差があってはならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 3 0 6 5
+5 3 0 6 5
+6 3 0 6 5
+7 3 0 6 5
+9 3 0 6 5
+10 3 0 6 5
+12 3 0 6 5
+100 3 0 6 5
+4 -3 4 5 8
+5 -3 4 5 8
+6 -3 4 5 8
+64 -30 40 50 50
+7 -3 4 5 8
+10 -3 4 5 8
+11 -3 4 5 8
+14 -3 4 5 8
+35 -3 4 5 8
+100 -3 4 5 8
+10 5 9 12 12
+13 5 9 12 12
+15 5 9 12 12
+18 5 9 12 12
+19 5 9 12 12
+20 5 9 12 12
+21 5 9 12 12
+100 5 9 12 12
+100 -5 1 -3 5
+100 0 1 100 2
+100 -1 99 100 100
+10 -1 1 1 2
+84 1 -77 5 -42
+27 -12 -7 3 -4
+0 0 0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+18.84955592
+26.77945045
+31.69103413
+39.54501577
+55.51851918
+63.83954229
+75.38181750
+628.05343108
+25.13274123
+24.98091545
+29.43519428
+318.90944272
+35.02723766
+55.44758990
+64.23914179
+89.33649537
+219.11188064
+627.48648370
+62.83185307
+76.33420961
+88.61222855
+112.17417345
+121.59895141
+126.16196589
+132.25443447
+628.23333565
+628.18890261
+626.17695473
+613.16456638
+62.61625003
+527.84509612
+168.07337509
+</pre>
+</div>
+<div align=right>(End of Problem F) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+<a name=section_G><h2>Problem G</h2>
+
+<!-- begin ja only -->
+<h3><U>壊れたドア</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+正方形の部屋を縦横に並べた長方形領域の迷路がある．この迷路は出入口を除いて壁で囲まれている．迷路の入口は長方形の上辺の最も左側で，つまり最上段の最左の部屋の上辺は開いている．出口は同様に下辺の最も右側にある．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+迷路の中で，ある部屋と縦または横に隣り合う部屋との間には壁があり，カードキーで開けられるドアが1つあるか全くドアがないかのどちらかである．ドアがある場合は，カードを1枚入れるとドアが開いて通り抜けることができるが，ドアはすぐに閉まり，カードは返却されない．カードは1種類でどこのドアでも使うことができる．ドアがない壁を通り抜けることはできない．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+迷路の地図が与えられた時に，カードが何枚あれば入口から出口に抜けられるかを求めるのは簡単な問題だろう．図G-1の場合は，図G-2の緑の矢印(<img src="../../_assets/33/330e5dc86d2cc422a7d9caca34b82f95859d5b4b720fc6046f7beca949c8eff9.png">)の経路を辿れば，10枚のカードで抜けられることが分かる．
+</p>
+<!-- end ja only -->
+<center>
+<img src="https://web.archive.org/web/20110807014700/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/G-1.png" align="center" width="274" width="274"><br>
+<!-- begin ja only -->
+図 G-1: 迷路の地図<br>
+<!-- end ja only -->
+</center>
+<center>
+<img src="../../_assets/48/4894076d51399dcf680afacbc66c1aeca3ee841a09e2d94c9f870da00dc66016.png" align="center" width="274"><br>
+<!-- begin ja only -->
+図 G-2: 最短経路<br>
+<!-- end ja only -->
+</center>
+
+<!-- begin ja only -->
+<p>
+迷路中のドアが一箇所だけ故障していて通れなくなっていることが分かった．
+どこのドアが故障しているかの情報はない．壊れたドアにカードを入れるとカードは直ちに返却される．ドアの故障は見ただけでは分からない．
+</p>
+<!-- end ja only -->
+<center>
+<img src="../../_assets/f7/f7700df47c2ad4dd5f71aa1d9f6493647adfce30758d9c64cca56a0aa53a434b.png" align="center" width="274"><br>
+<!-- begin ja only -->
+図 G-3: 通り抜けられなくなる可能性のある迷路<br>
+<!-- end ja only -->
+</center>
+
+<!-- begin ja only -->
+<p>
+図G-3の場合，故障しているドアが赤いバツ印(<img src="https://web.archive.org/web/20110807014700/http://icpc2011.ait.kyushu-u.ac.jp/icpc2011/contest/G-red-X.png">) の位置のドアの場合は入口から出口に行けなくなるが，図G-1の迷路では故障しているドアがどれであっても，入口から出口に行くことはできる．図G-1 の迷路で，図G-2の最短経路を行こうとして図G-4の赤いバツ印のドアが故障していることを発見した場合，緑の矢印の経路で出口にたどり着くことになるだろう．この場合，カードは20枚必要になる．
+</p>
+<!-- end ja only -->
+<center>
+<img src="../../_assets/c2/c271cdaea5ac956e38838b95d608c8d14173919f39ca4603de5e16fe03b5dc48.png" align="center" width="274"><br>
+<!-- begin ja only -->
+図 G-4: ドアが故障した迷路<br>
+<!-- end ja only -->
+</center>
+
+<!-- begin ja only -->
+<p>
+しかし，この迷路はもっと少ない枚数のカードで抜けることができる．まず，ドアの故障を見つけるまでは図G-5の経路にしたがって進む．これは故障がなくても12枚のカードが必要なので最短経路ではない．経路の途中で故障しているドアを見つけたら，そこからそのドアを使わないときの出口への最短経路で進む．この戦略ならば故障しているドアがどこであっても16枚のカードで抜けることができる．この戦略で最悪となる16枚のカードが必要なケースを図G-6に示す．
+</p>
+<!-- end ja only -->
+<center>
+<img src="../../_assets/1f/1f1b27d9439644529f714dcccaf893535bd1865360878a4ca7cc9f90c5598cb5.png" align="center" width="274"><br>
+<!-- begin ja only -->
+図 G-5: 故障発見前の経路<br>
+<!-- end ja only -->
+</center>
+
+<center>
+<img src="../../_assets/9f/9fdbac7d69e96579d8b04e949b1b5b08524d27a8971cbc61606cd030e183129c.png" align="center" width="274"><br>
+<!-- begin ja only -->
+図 G-6: 16枚のカードが必要な例<br>
+<!-- end ja only -->
+</center>
+
+<!-- begin ja only -->
+<p>
+迷路の地図を与えられた時に，故障したドアがどこであっても迷路を抜けることのできるカードの枚数の最小値を答えるプログラムを作成しなさい．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力はそれぞれが迷路を表すひとつ以上のデータセットからなる．データセット数は100以下である．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+データセットの最初の行には迷路の高さ <i>h</i>と幅 <i>w</i> を与えるふたつの整数値がこの順に入っている．2 &le; h, w &le; 30 であるものとしてよい．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+それに続く 2 &times; <i>h</i> &minus; 1 行は，隣接する部屋の間のドアの有無を示している．最初の行の先頭は空白で，その後には <i>w</i> &minus; 1 個の 1 または 0 が空白ひとつで区切られて並んでいる．これらは一番上の行の横に隣り合う部屋の間のドアの有無を示すものである．1 はドアがないことを，0 はあることを意味する．  次の行の先頭には空白はなく，<i>w</i> 個の 1 または 0 が空白ひとつを区切りに続く．これらは最初と次の行の縦に隣り合う部屋の間のドアの有無を表す．整数 0/1 はドアの有/無を示す．引き続く行は交互に横と縦に隣り合う部屋の間のドアの有無を同様に表す．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+入力の終わりはふたつのゼロを含む行で表される．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットについて，必要なカードの枚数の最小値を表す整数ひとつを持
+つ行を出力せよ．また，故障しているドアによって入口から出口へ行く経路がなくな
+る可能性のある場合は &minus;1 を出力せよ．出力行にはこの数値以外の文字を
+含んではならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 1 0
+4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 1
+2 2
+ 0
+0 0
+ 0
+3 3
+ 0 0
+0 1 0
+ 0 1
+0 0 0
+ 0 0
+2 4
+ 1 0 1
+0 0 0 0
+ 0 1 0
+6 12
+ 0 0 0 1 1 0 0 0 0 0 0
+0 1 1 0 0 0 0 0 0 1 1 0
+ 1 0 0 1 0 0 0 0 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 1 0 0 0 0 0 0 0 0
+ 0 0 0 0 1 0 0 1 1 0 0
+0 0 0 0 0 1 1 0 0 1 0 0
+ 1 0 0 0 0 0 0 1 0 0 0
+20 20
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+16
+-1
+4
+10
+-1
+32
+40
+</pre>
+</div>
+
+<div align=right>(End of Problem G) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+<a href=#section_G>G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

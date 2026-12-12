@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/93/prob_g.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1993 ACM Finals, Problem G - Resource Allocation</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/93/prob_g.html">http://karrels.org/Ed/ACM/93/prob_g.html (2023-10-02 10:30)</a> (Wayback snapshot 2023-10-02 10:30; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002103019/http://karrels.org/Ed/ACM/93/prob_g.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/93/prob_g.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="1f9c2076438d86bf.html">Problem H</a>
+ | <a href="3ba5bb77026e5bc8.html">1993 ACM finals problem set</a>
+ | <a href="https://web.archive.org/web/20231002103019/http://karrels.org/Ed/ACM/">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002103019/http://karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1993 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem G
+<br>
+Resource Allocation
+</h2>
+</center>
+
+A software development firm is willing to hire new programmers and to
+spend more money for hardware and software systems in order to
+increase productivity in its programming divisions. For lack of a
+better idea, management has defined increased productivity for a
+division as "incremental lines of code" that the division
+produces. The company needs a resource allocation model to determine
+how the money and new programmers should be divided among the
+divisions in order to maximize the total productivity increase.
+<p>
+
+Each programming division is limited in how effectively it can utilize
+any new resources. For example, one particular division will be able
+to use 0, 3, 5, or 6 new programmers effectively. (The personnel
+organization within that division prevents it from being able to use
+1, 2, 4, 7 or more new programmers.) This gives 4 options for
+allocating new programmers to that division. There are only 3
+different options for allocation of additional money to that division.
+Therefore, there are 12 possible allocation scenarios in this
+example. For each scenario, the company has estimated the incremental
+lines of code that would be produced by that division.
+<p>
+
+You must write a program that recommends a precise allocation of
+resources among the divisions. For each division, your program must
+determine how many new programmers and how much money should be
+allocated.  Allocation of new programmers and money must be made to
+maximize the total productivity increase--the sum of incremental
+lines of code over all divisions. The total number of programmers
+allocated cannot exceed the total number of programmers that the
+company is willing to hire. The total amount of money cannot exceed
+the total amount budgeted for the entire company. In the case where
+there are multiple optimal solutions, your program may recommend any
+one of them.
+<p>
+
+<h3>Input</h3>
+Input for your program consists of several allocation problems. All
+input data are non-negative integers. The first 3 lines of input for
+each problem consists of:
+<p>
+
+<blockquote><dl compact>
+<dt><em>d</em><dd>number of programming divisions (0 &lt;
+d &lt;= 20 except when d is the end-of-file sentinel)
+<dt><em>p</em><dd>total number of new programmers
+<dt><em>b</em><dd>total amount of money budgeted for new computing
+resources
+</dl></blockquote>
+<p>
+
+Following those 3 lines are input records for each programming
+division. The first record is for division #1, the second for division
+#2, etc. Each division record is organized as follows:
+
+<blockquote><dl compact>
+<dt><em>n</em><dd>number of new programmer options (0 &lt;= n &lt;= 10)
+<dt><em>x</em><sub>1</sub> <em>x</em><sub>2</sub>...<em>x</em><sub>n</sub>
+   <dd>list of new programmer options (numbers are
+   separated by blanks)
+<dt><em>k</em>
+   <dd>number of new budget options (0 &lt; k &lt; 10)
+<dt><em>b</em><sub>1</sub> <em>b</em><sub>2</sub>...<em>b</em><sub>k</sub>
+   <dd>cost of each new budget option (separated by blanks)
+<dt><em>n</em> x <em>k</em> table of integers
+   <dd>the (<em>i</em>, <em>j</em>) table entry is the incremental
+lines of code produced for allocation of <em>x<sub>i</sub></em>
+new programmers and <em>b<sub>j</sub></em> additional budget
+</dl>
+</blockquote>
+
+It is possible to allocate 0 new programmers to any division and $0
+for new hardware and software--resulting in no increase in
+productivity for that division. This "null" allocation will be
+explicitly shown.
+<p>
+
+Each allocation problem begins on a new line. The end of input is
+signified by an allocation "problem" with 0 divisions. No input lines
+follow that line.
+<p>
+
+<h3>Output</h3>
+Output for each problem begins with a line identifying the problem
+that is solved (problem #1, problem #2, etc.).  This is followed by a
+blank line then 3 lines that tell the total amount of money to be
+spent, the total number of new programmer to be hired, and the total
+anticipated new productivity for an optimal resource allocation.
+<p>
+
+Output for each division comes next. The first line identifies the
+division by number. The remaining 3 lines indicate the division's
+budget, the number of new programmers for the division, and the
+expected incremental lines of code to be produced. One blank line
+appears between output for successive divisions. Two blank lines
+appear between output for successive problems. The exact formatting of
+the output is not critical, but all output must be easy to read and
+well-identified.
+<p>
+
+A sample input file which contains one complete allocation problem is
+shown below. In this problem, there are 3 programming divisions. The
+company is willing to hire up to 10 new programmers and spend up to
+$90,000 on new computing resources. For division #1, the expenditure
+of $50,000 on new computing resources and allocation of 6 new
+programmers would result in the production of 40,000 incremental lines
+of code.
+<p>
+
+
+<h3>
+Sample Input
+</h3>
+<pre>
+3
+10
+90000
+4
+0 2 5 6
+4
+0 20000 50000 70000
+    0   10000    20000    50000
+60000   20000    10000    40000
+20000   10000    30000    40000
+30000   10000    40000    30000
+5
+0 1 3 4 8
+3
+0 40000 80000
+    0   50000   30000
+50000   40000   60000
+20000   30000   50000
+80000   90000   50000
+30000   40000   70000
+3
+0  4  6
+5
+0  50000  30000  40000  50000
+    0  30000  50000  60000  30000
+10000  20000  30000  40000  50000
+20000  30000  40000  50000  60000
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Optimal resource allocation problem #1
+
+Total budget: $80000
+Total new programmers: 6
+Total productivity increase: 210000
+
+Division #1 resource allocation:
+Budget:  $0
+Programmers: 2
+Incremental lines of code: 60000
+
+Division #2 resource allocation:
+Budget:  $40000
+Programmers: 4
+Incremental lines of code: 90000
+
+Division #3 resource allocation:
+Budget:  $40000
+Programmers: 0
+Incremental lines of code: 60000
+
+</pre>
+<p>
+
+<hr>
+This page maintained by <a>Ed Karrels</a><br>
+<img src="https://web.archive.org/web/20231002103019/http://karrels.org/Ed/ACM/email.png"><br>
+Last updated February 12, 2010
+
+</body>
+</html>

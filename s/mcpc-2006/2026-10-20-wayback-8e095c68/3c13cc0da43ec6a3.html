@@ -1,0 +1,83 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob9.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #9: &quot;Make Files&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob9.html">http://mcpc.cs.rockhurst.edu/potw/prob9.html (2006-09-12 04:44)</a> (Wayback snapshot 2006-09-12 04:44; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044458/http://mcpc.cs.rockhurst.edu/potw/prob9.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob9.html">live</a></div>
+
+<H1>Programming Problem #9<BR>
+&quot;Make Files&quot;</H1>
+
+Most large software projects consist of many different modules that are
+compiled separately and then linked together.  However, there are often
+dependency relationships among modules, <I>e.g.</I>, module A may use module B, so
+if B is changed, both A and B must be recompiled.  Keeping track of
+these dependencies is exactly what the &quot;make&quot; utility does.  In this problem
+you will solve a simple version of this problem. <P>
+
+The input consists of one or more projects.  Each project consists of one or
+more rules followed by one command line.  A rule is a line of the form
+&quot;A<CODE>&lt;-</CODE>B...Z.&quot;, which means that module A depends on modules B,...,Z.
+There may be zero or more module names on the right-hand side of &quot;<CODE>&lt;-</CODE>&quot;.
+Module names are single lowercase letters.  There will be exactly one rule for
+every module in the project, and they may appear in any order.
+There will be no circular dependencies. <P>
+
+The command line consists of make commands &quot;!&quot; and module names.  The
+commands are processed sequentially from left to right.  When a make command
+appears, output a line containing the modules that must be recompiled, in the
+order that they must be recompiled, according to the following rule: if A
+depends on B, then B must be compiled before A.  Note that in general
+the compilation order is not unique. <P>
+
+When a module name appears in the command line it means that the
+module has been changed and must be recompiled.
+Before the first make command, all modules must be recompiled.
+Immediately after a make command, no modules need to be recompiled. <P>
+
+The output must be formatted exactly as
+shown below.  Project numbers are consecutive and begin with 1. <P>
+
+Input must be read from the file &quot;<CODE>prob9.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob9.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+e&lt;-.
+f&lt;-.
+b&lt;-ef.
+g&lt;-.
+c&lt;-gf.
+d&lt;-.
+a&lt;-bcd.
+i&lt;-.
+h&lt;-id.
+j&lt;-ah.
+!f!i!
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+PROJECT #1
+efgbcdiahj
+fbcaj
+ihj
+</PRE>
+<HR>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

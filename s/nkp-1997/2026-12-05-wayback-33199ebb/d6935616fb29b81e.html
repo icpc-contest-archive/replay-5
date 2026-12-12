@@ -1,0 +1,112 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgd.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem D</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041113103335/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgd.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgd.html (2004-11-13 10:33)</a> (Wayback snapshot 2004-11-13 10:33; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041113103335/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgd.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgd.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem D - Getalzoeker</H2>
+
+Een rechthoekig schema is gevuld met cijfers. Uit een dergelijk schema
+kunnen getallen gelezen worden. Een getal ontstaat uit een opeenvolgende
+rij cijfers. Een dergelijke rij mag <BR>
+- horizontaal, van links naar rechts en van rechts naar links, <BR>
+- verticaal, van boven naar beneden en van beneden naar boven, <BR>
+- diagonaal, van rechtsonder naar linksboven en terug, <BR>
+- diagonaal, van linksonder naar rechtsboven en terug, <BR>
+worden gelezen. Een getal mag overal beginnen en eindigen met als
+uitzondering dat een getal niet met een nul mag beginnen. <P>
+
+Men dient alle getallen die deelbaar zijn door een gegeven getal te
+schrappen. Een cijfer mag meer dan ‚‚n maal geschrapt worden. <P>
+
+<H2>Opgave</H2>
+
+Schrijf een programma dat uit elk van deze schema's de getallen schrapt
+die deelbaar zijn door een gegeven deler m en alle resterende cijfers als
+getal afdrukt.
+
+<H2>Beschrijving van de invoer</H2>
+
+Het invoerfile begint met het getal s dat het aantal schema's aangeeft.
+Hierna volgt s maal een probleemomschrijving. Een probleembeschrijving
+bestaat uit een regel met de deler m (1 &LT;= m &LT; 1ú1010) en een
+schemabeschrijving. Een schemabeschrijving begint met een regel met de
+breedte b (1 &LT;= b &LT; 10), een spatie en de hoogte h (1 &LT;= h &LT;
+10). Hierna volgen h regels met b cijfers zonder tussenruimte.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit s regels. Nadat uit een schema uit het invoerfile
+alle getallen zijn geschrapt die deelbaar zijn door het getal m, dienen de
+cijfers die niet geschrapt zijn achter elkaar te worden afgedrukt. Hierbij
+dient het schema van linksboven per regel naar rechtsonder te worden
+uitgelezen. Iedere regel dient te worden afgesloten met een punt.
+
+<H2>Voorbeeld</H2>
+<PRE>
+ÚÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+³ 1 ³ 2 ³ 3 ³ 4 ³ 5 ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³ 4 ³ 2 ³ 6 ³ 8 ³ 3 ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³ 0 ³ 9 ³ 3 ³ 4 ³ 6 ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³ 4 ³ 5 ³ 3 ³ 7 ³ 9 ³
+ÀÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+</PRE>
+
+In bovenstaand schema komen zo onder meer de getallen 29, 58, 493 en 4321
+voor. Als gevraagd was om alle getallen deelbaar door 29 te schrappen,
+moeten juist deze getallen geschrapt worden en blijft het volgende schema
+over. <P>
+
+<PRE>
+ÚÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+³   ³   ³   ³   ³   ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³   ³   ³ 6 ³   ³ 3 ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³ 0 ³   ³ 3 ³ 4 ³ 6 ³
+ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+³ 4 ³ 5 ³   ³ 7 ³ 9 ³
+ÀÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+</PRE>
+
+Achter elkaar gezet leveren deze cijfers het getal 6303464579 op.
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+29
+5 4
+12345
+42683
+09346
+45379
+2
+8 4
+61850266
+10395739
+18492849
+06328252
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+6303464579.
+.
+</PRE>
+
+
+</BODY>
+</HTML>

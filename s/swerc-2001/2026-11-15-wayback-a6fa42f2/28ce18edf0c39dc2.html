@@ -1,0 +1,165 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/A.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem A</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/A.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/A.html (2002-06-28 00:15)</a> (Wayback snapshot 2002-06-28 00:15; website copy, 38 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628001523/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/A.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/A.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;A: Mice and Maze</h1>
+</font>
+
+<P align="justify">
+A set of laboratory mice is being trained to escape a maze. 
+The maze is made up of cells, and each cell is
+connected to some other cells. 
+However, there are obstacles in the passage between
+cells and therefore there is a time penalty to overcome the passage
+Also, some passages allow mice to go one-way,
+but not the other way round.
+
+<P align="justify">
+Suppose that all mice are now trained and,  when placed  in  an  arbitrary
+cell in the maze, take a path that leads them to  the  exit cell in minimum
+time.
+
+<P align="justify">
+We are going to conduct the following experiment: 
+a mouse is placed in each cell  of
+the maze and a count-down timer is started.
+When the timer stops we count the number of mice out of the maze.
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that, given a description of the maze and the time limit,
+predicts the number of mice that will exit the maze. Assume
+that there are no bottlenecks is the maze, i.e. that all cells have
+room for an arbitrary number of mice.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The maze cells are numbered <IMG
+ WIDTH="84" HEIGHT="32" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ae/aea666039fa08ca1676f8305ba0ce11ab5dbce6857c4213e46795ccd505fba05.gif"
+ ALT="$1,2,\ldots,N$">, where <IMG
+ WIDTH="20" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f9/f9989f7ada4aedd044e8d0cf9e01ea62e212457170aa64ba99afd79121de7dff.gif"
+ ALT="$N$"> is the total number
+of cells. You can assume that <IMG
+ WIDTH="70" HEIGHT="32" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ab/ab2d1044bb30d6c21e670bb2e9b1a0e6d190227bd42fc209c7d8dbd9e0584c75.gif"
+ ALT="$N\leq 100$">.
+
+<P align="justify">
+The first three input lines contain 
+<IMG
+ WIDTH="20" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f9/f9989f7ada4aedd044e8d0cf9e01ea62e212457170aa64ba99afd79121de7dff.gif"
+ ALT="$N$">, the number of cells in the
+maze, <IMG
+ WIDTH="18" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/d3/d3d024d09dcf5e48ff0681edc3d60ca6a8359f6b1d3c5d36a24b8a57ade5a4d6.gif"
+ ALT="$E$">, the number of the exit cell,
+and the starting value <IMG
+ WIDTH="17" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://web.archive.org/web/20020628001523/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img5.gif"
+ ALT="$T$"> for the count-down timer 
+(in some arbitrary time unit).
+
+<P align="justify">
+The fourth line contains the number <IMG
+ WIDTH="23" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/cf/cfcd1b28eaa81687f4191acbf0d1b0fd1dd402dc99b6436031c66211bd19b2b4.gif"
+ ALT="$M$"> of 
+connections in the maze, and is followed by <IMG
+ WIDTH="23" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/cf/cfcd1b28eaa81687f4191acbf0d1b0fd1dd402dc99b6436031c66211bd19b2b4.gif"
+ ALT="$M$"> lines,
+each specifying a connection
+with three integer numbers: two cell numbers <IMG
+ WIDTH="14" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/a8/a83f206318f32542c89b39c710c67934d11915d6ad84aaee356c5b9b500e4d0d.gif"
+ ALT="$a$"> and <IMG
+ WIDTH="12" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/8d/8dd7f8a3b2c0de3825a6d12039255b85edf6ab92d7b405965cdbf589654e159e.gif"
+ ALT="$b$">
+(in the range <IMG
+ WIDTH="68" HEIGHT="32" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/65/65d70e9a14721effe29e1c51c510fe70fd83a614db90fe27b422ecb63dc29dfe.gif"
+ ALT="$1,\ldots,N$">) and the number of time units
+it takes to travel from <IMG
+ WIDTH="14" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/a8/a83f206318f32542c89b39c710c67934d11915d6ad84aaee356c5b9b500e4d0d.gif"
+ ALT="$a$"> to <IMG
+ WIDTH="12" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/8d/8dd7f8a3b2c0de3825a6d12039255b85edf6ab92d7b405965cdbf589654e159e.gif"
+ ALT="$b$">.
+
+<P align="justify">
+Notice that each connection is one-way, i.e., 
+the mice can't travel from <IMG
+ WIDTH="12" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/8d/8dd7f8a3b2c0de3825a6d12039255b85edf6ab92d7b405965cdbf589654e159e.gif"
+ ALT="$b$"> to <IMG
+ WIDTH="14" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/a8/a83f206318f32542c89b39c710c67934d11915d6ad84aaee356c5b9b500e4d0d.gif"
+ ALT="$a$">
+unless there is another line specifying that passage.
+Notice also that the time required
+to travel in each direction might be different.
+
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output consists of a single line with 
+the number of mice that reached the exit cell <IMG
+ WIDTH="18" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/d3/d3d024d09dcf5e48ff0681edc3d60ca6a8359f6b1d3c5d36a24b8a57ade5a4d6.gif"
+ ALT="$E$"> in at
+most <IMG
+ WIDTH="17" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://web.archive.org/web/20020628001523/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img5.gif"
+ ALT="$T$"> time units.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+4 
+2 
+1
+8
+1 2 1
+1 3 1
+2 1 1
+2 4 1
+3 1 1
+3 4 1
+4 2 1
+4 3 1
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+3
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>
+

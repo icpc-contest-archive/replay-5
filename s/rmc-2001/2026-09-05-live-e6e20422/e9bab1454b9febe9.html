@@ -1,0 +1,117 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob5/prob5.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+COMPUTER ALGEBRA
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob5/prob5.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob5/prob5.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob5/prob5.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob5/prob5.html">live</a></div>
+
+<h4>PROB5: <font color=blue>COMPUTER ALGEBRA</font></h4>
+
+<ul>
+<p>As junior member of the Computer Algebra System group, you get
+to work on arithmetic of integer polynomials.
+</ul>
+
+<h4>INPUT: <font color=blue><tt>prob5.dat</tt></font></h4>
+
+<ul>
+<p>The input file contains a sequence of polynomial addition and
+multiplication problems.  Each problem has
+the form:
+
+<ul>
+<br><tt>operator</tt>
+<br><tt>operand1</tt>
+<br><tt>operand2</tt>
+</ul>
+
+<p><tt>Operator</tt> can be either + (add) or * (multiply).  Each
+<tt>operand</tt> is a sequence of lines of the form
+
+<ul>
+<br><tt>N</tt>
+<br><tt>C(1) P(1)</tt>
+<br><tt>C(2) P(2)</tt>
+<br><tt>C(3) P(3)</tt>
+<br>.
+<br>.
+<br>.
+<br><tt>C(N) P(N)</tt>
+</ul>
+<p>This represents the <tt>N</tt>-term polynomial
+<ul>
+<br><tt>C(1)*x<sup>P(1)</sup>+C(2)*x<sup>P(2)</sup>+C(3)*x<sup>P(3)</sup>+...+C(N)*x<sup>P(N)</sup>
+</tt></ul>
+
+<p>Each polynomial will have at least one term, each term will have an
+integer coefficient, with <i>no restriction</i> on magnitude.  The
+powers will be non-negative, but also without restriction on magnitude.
+While the powers may repeat or be in any order in the input file, the
+powers must appear in strictly decreasing order in the output file.
+For example, the polynomial sum (x+3) + (-2x^2-5), followed by the
+product (2x+3)*0 would be represented in the input file by:
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>+<font color=red>[EOL]</font>
+<font color=red>     2:</font>2<font color=red>[EOL]</font>
+<font color=red>     3:</font>1 1<font color=red>[EOL]</font>
+<font color=red>     4:</font>3 0<font color=red>[EOL]</font>
+<font color=red>     5:</font>2<font color=red>[EOL]</font>
+<font color=red>     6:</font>-2 2<font color=red>[EOL]</font>
+<font color=red>     7:</font>-5 0<font color=red>[EOL]</font>
+<font color=red>     8:</font><font color=red>[EOL]</font>
+<font color=red>     9:</font>*<font color=red>[EOL]</font>
+<font color=red>    10:</font>2<font color=red>[EOL]</font>
+<font color=red>    11:</font>2 1<font color=red>[EOL]</font>
+<font color=red>    12:</font>3 0<font color=red>[EOL]</font>
+<font color=red>    13:</font>1<font color=red>[EOL]</font>
+<font color=red>    14:</font>0 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+<h4>OUTPUT: <font color=blue><tt>prob5.out</tt></font></h4>
+
+<ul>
+The output should be the corresponding sums and products, in the same
+format as the input.  For the example input given above, the correct
+output would be:
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 5 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>3<font color=red>[EOL]</font>
+<font color=red>     3:</font>-2 2<font color=red>[EOL]</font>
+<font color=red>     4:</font>1 1<font color=red>[EOL]</font>
+<font color=red>     5:</font>-2 0<font color=red>[EOL]</font>
+<font color=red>     6:</font><font color=red>[EOL]</font>
+<font color=red>     7:</font>1<font color=red>[EOL]</font>
+<font color=red>     8:</font>0 0<font color=red>[EOL]</font>
+<font color=red>     9:</font>End of program 5 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+<h4>NORMALIZATION NOTE</h4>
+
+<ul>
+<p>The only time a zero will appear as a coefficient in the output is
+when the polynomial is exactly zero.  In this case, the polynomial
+will be represented as:
+
+<ul><tt><pre>
+    1
+    0 0
+</pre></tt></ul>
+
+</ul>
+</body>
+</html>

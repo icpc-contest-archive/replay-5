@@ -1,0 +1,66 @@
+h1 {  font-family: Verdana; font-size: 16px; font-weight: bold; color: #000000; line-height: 16px}
+h2 {  font-family: Verdana; font-size: 16px; font-weight: bold; color: #000000; line-height: 12px}
+h3 {  font-family: Verdana; font-size: 10px; line-height: 10px; font-weight: bold; color: #000000}
+p {  font-family: Verdana; font-size: 10px; line-height: 12px; font-weight: normal; color: #000000}
+a:link {
+	color: #0033ff;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+a:visited {
+	color: #999999;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+a:active {
+	color: #990000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+a:hover {
+	color: #990000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+body {  background-color: #FFFFFF}
+a.menytext:link {
+	color: #0033FF;
+	background-color: #FFFFFF;
+}
+a.menytext:hover {  color: #000000}
+a.menytext:active {
+	color: #999999;
+	background-color: #FFFFFF;
+}
+a.menytext:visited {
+	color: #000000;
+	background-color: #FFFFFF;
+}
+.level2 {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 600; color: #FFFFFF; text-decoration: none; clip:    rect(   ); background-color: #666666; height: 24px}
+.level1 {  background-color: #333333; font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 600; color: #FFFFFF; text-decoration: none; clip:   rect(   ); height: 24px}
+a.link1:hover { color: #000000; text-decoration: none }
+a.link1:visited {
+	color: #000000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+a.link1:active {
+	color: #000000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+a.link1:link {
+	color: #000000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+.level3 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: 600;
+	color: #000000;
+	text-decoration: none;
+	background-color: #FFFFFF;
+}
+.level4 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 600; color: #333333; text-decoration: none; clip: rect( ); background-color: #666633; height: 24px }
+.level5 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 600; color: #666666; text-decoration: none; clip: rect( ); background-color: #999933; height: 24px }

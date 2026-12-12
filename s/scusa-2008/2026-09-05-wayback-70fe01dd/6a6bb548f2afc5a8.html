@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday/2.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><title>Verdis Quo</title>
+
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20240714043220/https://acm2008.scusa.lsu.edu/localdoc/friday/2_files/main-style.css">
+
+</head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/2.html">https://acm2008.scusa.lsu.edu/localdoc/friday/2.html (2024-07-14 04:32)</a> (Wayback snapshot 2024-07-14 04:32; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240714043220/https://acm2008.scusa.lsu.edu/localdoc/friday/2.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/2.html">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20240714043220/http://acmtst.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20240714043220/https://acm2008.scusa.lsu.edu/localdoc/friday/2_files/scusa.gif" alt="SCUSA Region" border="0" height="76" width="95"></a>
+<a href="https://web.archive.org/web/20240714043220/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20240714043220/https://acm2008.scusa.lsu.edu/localdoc/friday/2_files/acm-contest-logo.gif" alt="ACM Balloon Logo" border="0" height="70" width="115"></a>
+<a href="https://web.archive.org/web/20240714043220/http://acm2008.cct.lsu.edu/"><img src="https://web.archive.org/web/20240714043220/https://acm2008.scusa.lsu.edu/localdoc/friday/2_files/aaa.gif" alt="ICPC Masthead" border="0" height="28" width="351"></a>
+<br>
+2008 South Central USA Regional Programming Contest</div>
+
+
+
+<div class="contentPaper"><!-- <h2>Title of page</h2> --><h2 align="center">Verdis Quo</h2><p>
+<b>Introduction:</b>
+</p><p>
+The Romans used letters from their Latin alphabet to represent each of the seven numerals
+in their number system. The list below shows which letters they used and
+what numeric value each of those letters represents:
+</p><p>
+</p><table border="0">
+<tbody><tr><td align="right">I</td><td></td><td>=</td><td>1</td></tr>
+<tr><td align="right">V</td><td></td><td>=</td><td>5</td></tr>
+<tr><td align="right">X</td><td></td><td>=</td><td>10</td></tr>
+<tr><td align="right">L</td><td></td><td>=</td><td>50</td></tr>
+<tr><td align="right">C</td><td></td><td>=</td><td>100</td></tr>
+<tr><td align="right">D</td><td></td><td>=</td><td>500</td></tr>
+<tr><td align="right">M</td><td></td><td>=</td><td>1000</td></tr>
+</tbody></table>
+<p>
+Using these seven numerals, any desired number can be formed by following the
+two basic <i>additive</i> and <i>subtractive</i> rules. To form a number using
+the additive rule the Roman numerals are simply written from left to right in
+descending order, and the value of each roman numeral is added together. For
+example, the number MMCLVII has the value 1000 + 1000 + 100 + 50 + 5 + 1 + 1 =
+2157. Using the addition rule alone could lead to very long strings of
+letters, so the subtraction rule was invented as a result. Using this rule, a
+smaller Roman numeral to the left of a larger one is subtracted from the total.
+In other words, the number MCMXIV is interpreted as 1000 − 100 + 1000 +
+10 − 1 + 5 = 1914.
+</p><p>
+Over time the Roman number writing system became more standardized and several
+additional rules were developed. The additional rules used today are:
+</p><p>
+</p><ol>
+<li>The I, X, or C Roman numerals may only be repeated up to three times in
+succession. In other words, the number 4 must be represented as IV and
+<i>not</i> as IIII.
+</li>
+<li>The V, L, or D numerals may never be repeated in succession, and the M
+numeral may be repeated as many times as necessary.
+</li>
+<li>Only one smaller numeral can be placed to the left of another. For example,
+the number 18 is represented as XVIII but <i>not</i> as XIIX.
+</li>
+<li>Only the I, X, or C can be used as subtractive numerals.
+</li>
+<li>A subtractive I can only be used to the left of a V or X. Likewise a X can
+only appear to the left of a L or C, and a C can only be used to the left of
+a D or M. For example, 49 must be written as XLIX and <i>not</i> as IL.
+</li>
+</ol>
+<p>
+Your goal is to write a program which converts Roman numbers to base 10 
+integers.
+</p><p>
+<b>Input:</b>
+</p><p>
+The input to this problem will consist of the following:
+</p><ul>
+<li>
+A line with a single integer "<i>N</i>" (1 ≤ <i>N</i> ≤
+1000), where <i>N</i> indicates how many Roman numbers are to be 
+converted.
+</li>
+<li>
+A series of <i>N</i> lines of input with each line containing one Roman number.
+Each Roman number will be in the range of 1 to 10,000 (inclusive) and will obey
+all of the rules laid out in the problem's introduction.
+</li>
+</ul>
+<p>
+<b>Output:</b>
+</p><p>
+For each of the <i>N</i> Roman numbers, print the equivalent base 10 
+integer, one per line.
+</p><p>
+
+</p><p>
+<b>Sample Input:</b>
+</p><pre>3        <!--was 2, though seemed to be an old value-->
+IX
+MMDCII
+DXII
+</pre>
+<p>
+<b>Sample Output:</b>
+</p><pre>9
+2602
+512
+</pre>
+<p>
+<!-- Content goes here. --></p></div><div class="footer">The statements
+and opinions included in these pages are those of the Hosts of the
+South Central USA Regional Programming Contest only. Any statements and
+opinions included in these pages are not those of Louisiana State
+University or the LSU Board of Supervisors.
+<br>© 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 South Central USA Regional Programming Contest</div>
+</div>
+
+</body></html>

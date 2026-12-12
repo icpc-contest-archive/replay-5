@@ -1,0 +1,345 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/2.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;functional&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;algorithm&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, the intermediate state of the disk after</font></i>
+<i><font color="#9A1900"> * each step of the defrag pass is printed to stderr.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* A single extent represented as a (block, count) tuple. */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> ext_t<font color="#990000">;</font>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>ext_t<font color="#990000">&gt;</font> extlist_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Representation of a single file in the data set */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font>
+  string name<font color="#990000">;</font>           <i><font color="#9A1900">/* File name from data set */</font></i>
+  <font color="#009900">bool</font> immobile<font color="#990000">;</font>         <i><font color="#9A1900">/* True if file is immobile */</font></i>
+  <font color="#009900">int</font> size<font color="#990000">;</font>              <i><font color="#9A1900">/* Size in blocks of file (not including metadata) */</font></i>
+  <font color="#009900">int</font> defrag<font color="#990000">;</font>            <i><font color="#9A1900">/* How many defrag passes has this file been through */</font></i>
+  <font color="#009900">int</font> print<font color="#990000">;</font>             <i><font color="#9A1900">/* Number times printed (see output() function) */</font></i>
+  vector<font color="#990000">&lt;</font>ext_t<font color="#990000">&gt;</font> extlist<font color="#990000">;</font> <i><font color="#9A1900">/* List of extents for this file */</font></i>
+<font color="#FF0000">}</font> file_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * The extent map tracks all the currently allocated blocks on disk. Individual</font></i>
+<i><font color="#9A1900"> * extents are the keys and they map to the actual file_t structures that own</font></i>
+<i><font color="#9A1900"> * the extent. Since STL maps are sorted, we can use one in ascending order and</font></i>
+<i><font color="#9A1900"> * one in descending to determine the order in which files are processed during</font></i>
+<i><font color="#9A1900"> * the two defrag steps.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>ext_t<font color="#990000">,</font> file_t <font color="#990000">*,</font> <font color="#009900">bool</font> <font color="#990000">(*)(</font>ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;,</font>ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;)&gt;</font> extmap_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Comparison functions for the two extent maps */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">ascending</font></b><font color="#990000">(</font>ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>first <font color="#990000">&lt;</font> b<font color="#990000">.</font>first<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+<font color="#009900">bool</font> <b><font color="#000000">descending</font></b><font color="#990000">(</font>ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> ext_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>second <font color="#990000">&gt;</font> b<font color="#990000">.</font>second<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Print info about all the files on disk. Files are printed in the order that</font></i>
+<i><font color="#9A1900"> * their first extent appears in "first". As each file is printed, its "print"</font></i>
+<i><font color="#9A1900"> * flag is incremented so that if we find another extend in "first" that belongs</font></i>
+<i><font color="#9A1900"> * to this file, then we skip printing that file during this print pass. The</font></i>
+<i><font color="#9A1900"> * extent list for each file is also sorted in ascending order.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">output</font></b><font color="#990000">(</font>ostream <font color="#990000">&amp;</font>out<font color="#990000">,</font> extmap_t <font color="#990000">&amp;</font>first<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">static</font></b> <font color="#009900">int</font> print_count <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    extmap_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+    extlist_t<font color="#990000">::</font>iterator j<font color="#990000">;</font>
+
+    print_count<font color="#990000">++;</font>
+          
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> first<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> first<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        file_t <font color="#990000">&amp;</font>file <font color="#990000">=</font> <font color="#990000">*</font>i<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Print each file only once per output() call */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>file<font color="#990000">.</font>print <font color="#990000">==</font> print_count<font color="#990000">)</font>
+            <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>        
+        file<font color="#990000">.</font>print <font color="#990000">=</font> print_count<font color="#990000">;</font>
+        
+        out <font color="#990000">&lt;&lt;</font> file<font color="#990000">.</font>name <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>file<font color="#990000">.</font>immobile <font color="#990000">?</font> <font color="#FF0000">" I "</font> <font color="#990000">:</font> <font color="#FF0000">" M "</font><font color="#990000">);</font>
+        out <font color="#990000">&lt;&lt;</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font>
+                
+        <i><font color="#9A1900">/* Print the extent list in numerically ascending order */</font></i>
+        <b><font color="#000000">sort</font></b><font color="#990000">(</font>file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>        
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>j <font color="#990000">=</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> j <font color="#990000">!=</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>j<font color="#990000">)</font> <font color="#FF0000">{</font>
+            out <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> j<font color="#990000">-&gt;</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"-"</font> <font color="#990000">&lt;&lt;</font> j<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        
+        out <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>    
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * These are helper functions for use by the generic find_free(). Depending on</font></i>
+<i><font color="#9A1900"> * which order we iterate over the *used* extents, these helpers compute and</font></i>
+<i><font color="#9A1900"> * return the size of the *free* extent that is found between the currently</font></i>
+<i><font color="#9A1900"> * allocated "prev" and "next" extents.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#000000">ext_t </font></b><font color="#990000">(*</font>free_helper_t<font color="#990000">)(</font>ext_t<font color="#990000">,</font> ext_t<font color="#990000">);</font>
+ext_t <b><font color="#000000">first_free</font></b><font color="#990000">(</font>ext_t prev<font color="#990000">,</font> ext_t next<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>prev<font color="#990000">.</font>second <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> next<font color="#990000">.</font>first <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">);</font>
+<font color="#FF0000">}</font>
+ext_t <b><font color="#000000">last_free</font></b><font color="#990000">(</font>ext_t prev<font color="#990000">,</font> ext_t next<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>next<font color="#990000">.</font>second <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> prev<font color="#990000">.</font>first <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * These helper functions are for use by defrag() to align "size" blocks either</font></i>
+<i><font color="#9A1900"> * to the front of or the back of the available "free" extent. Here "size" does</font></i>
+<i><font color="#9A1900"> * not include the metadata so these functions account for it.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#000000">ext_t </font></b><font color="#990000">(*</font>alloc_helper_t<font color="#990000">)(</font>ext_t<font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">);</font>
+ext_t <b><font color="#000000">to_front</font></b><font color="#990000">(</font>ext_t free<font color="#990000">,</font> <font color="#009900">int</font> size<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>free<font color="#990000">.</font>first<font color="#990000">,</font> free<font color="#990000">.</font>first <font color="#990000">+</font> size<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+ext_t <b><font color="#000000">to_back</font></b><font color="#990000">(</font>ext_t free<font color="#990000">,</font> <font color="#009900">int</font> size<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>free<font color="#990000">.</font>second <font color="#990000">-</font> size<font color="#990000">,</font> free<font color="#990000">.</font>second<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Using the sort ordering of the extent map "extmap", find the first or last</font></i>
+<i><font color="#9A1900"> * available extent on the disk that is big enough to hold a file "size"</font></i>
+<i><font color="#9A1900"> * blocks long. The "size" parameter does not include metadata so this</font></i>
+<i><font color="#9A1900"> * function takes it into account. Return "true" if an available extent was</font></i>
+<i><font color="#9A1900"> * found, in which case "free" will contain the available extent.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * The "initial" and "final" arguments are needed to find the gaps at the very</font></i>
+<i><font color="#9A1900"> * beginning and end of the disk (if N is the number of used extends, there</font></i>
+<i><font color="#9A1900"> * could be N - 1, N, or N + 1 free extents *betweem* the used extents).</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * The "helper" function returns an extent representing the free space between</font></i>
+<i><font color="#9A1900"> * the two already allocated extents "prev" and "next".</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">find_free</font></b><font color="#990000">(</font>extmap_t <font color="#990000">&amp;</font>extmap<font color="#990000">,</font> free_helper_t helper<font color="#990000">,</font>
+    ext_t initial<font color="#990000">,</font> ext_t final<font color="#990000">,</font> ext_t <font color="#990000">&amp;</font>free<font color="#990000">,</font> <font color="#009900">int</font> size<font color="#990000">)</font>
+<font color="#FF0000">{</font>   
+    extmap_t<font color="#990000">::</font>iterator i <font color="#990000">=</font> extmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font>
+    ext_t prev<font color="#990000">;</font>
+    
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>prev <font color="#990000">=</font> initial<font color="#990000">;</font> i <font color="#990000">!=</font> extmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        free <font color="#990000">=</font> <b><font color="#000000">helper</font></b><font color="#990000">(</font>prev<font color="#990000">,</font> i<font color="#990000">-&gt;</font>first<font color="#990000">);</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>free<font color="#990000">.</font>second <font color="#990000">-</font> free<font color="#990000">.</font>first <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&gt;=</font> size <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+            <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>        
+        prev <font color="#990000">=</font> i<font color="#990000">-&gt;</font>first<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+   
+    free <font color="#990000">=</font> <b><font color="#000000">helper</font></b><font color="#990000">(</font>prev<font color="#990000">,</font> final<font color="#990000">);</font>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>free<font color="#990000">.</font>second <font color="#990000">-</font> free<font color="#990000">.</font>first <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&gt;=</font> size <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+       
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>  
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Defragment the disk by picking files in order from "first" and putting them,</font></i>
+<i><font color="#9A1900"> * in order, into any free space found between the extents in "last". By calling</font></i>
+<i><font color="#9A1900"> * this function twice but with "first" and "last" reversed, we can do both</font></i>
+<i><font color="#9A1900"> * steps of a defragmentation pass. The "defrag" flag is incremented for</font></i>
+<i><font color="#9A1900"> * each file as we process it since "first" can have multiple extents for the</font></i>
+<i><font color="#9A1900"> * same file, but each file must be processed only once per step/pass.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">defrag</font></b><font color="#990000">(</font>extmap_t <font color="#990000">&amp;</font>first<font color="#990000">,</font> extmap_t <font color="#990000">&amp;</font>last<font color="#990000">,</font> free_helper_t free_helper<font color="#990000">,</font>
+    alloc_helper_t alloc_helper<font color="#990000">,</font> ext_t initial<font color="#990000">,</font> ext_t final<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">static</font></b> <font color="#009900">int</font> defrag_count <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    extmap_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+    
+    defrag_count<font color="#990000">++;</font>
+    
+    <i><font color="#9A1900">/* Defragment files in ascending order by their first blocks */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> first<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> first<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        file_t <font color="#990000">&amp;</font>file <font color="#990000">=</font> <font color="#990000">*</font>i<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Defrag each file only once per defrag() call */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>file<font color="#990000">.</font>defrag <font color="#990000">==</font> defrag_count<font color="#990000">)</font>
+            <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>        
+        file<font color="#990000">.</font>defrag <font color="#990000">=</font> defrag_count<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Do not attempt moving an immobile file */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>file<font color="#990000">.</font>immobile<font color="#990000">)</font>
+            <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Search through the extents in reverse order and try to find an empty</font></i>
+<i><font color="#9A1900">         * spot between allocated extents that's big enough to hold our file.</font></i>
+<i><font color="#9A1900">         * If a free spot was found, move the file info the free spot by</font></i>
+<i><font color="#9A1900">         * updating the file's own extent list and updating the "last" extent</font></i>
+<i><font color="#9A1900">         * map to reflect the new allocation. Note that at this point we</font></i>
+<i><font color="#9A1900">         * cannot update "first" yet because that would invalidate the iterator</font></i>
+<i><font color="#9A1900">         * on it.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        ext_t free<font color="#990000">;</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">find_free</font></b><font color="#990000">(</font>last<font color="#990000">,</font> free_helper<font color="#990000">,</font> initial<font color="#990000">,</font> final<font color="#990000">,</font> free<font color="#990000">,</font> file<font color="#990000">.</font>size<font color="#990000">))</font> <font color="#FF0000">{</font>
+            ext_t used <font color="#990000">=</font> <b><font color="#000000">alloc_helper</font></b><font color="#990000">(</font>free<font color="#990000">,</font> file<font color="#990000">.</font>size<font color="#990000">);</font>
+            vector<font color="#990000">&lt;</font>ext_t<font color="#990000">&gt;::</font>iterator j<font color="#990000">;</font>
+                
+            <i><font color="#9A1900">/* Release old file extents from the global "last" map */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>j <font color="#990000">=</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> j <font color="#990000">!=</font> file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>j<font color="#990000">)</font> <font color="#FF0000">{</font>
+                last<font color="#990000">.</font><b><font color="#000000">erase</font></b><font color="#990000">(*</font>j<font color="#990000">);</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Allocate new single file extent into the global "last" map */</font></i>
+            last<font color="#990000">[</font>used<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">&amp;</font>file<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Update the file's own extent list */</font></i>
+            file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">clear</font></b><font color="#990000">();</font>
+            file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>used<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Now we can rebuild "first" map by using the updated "last" map */</font></i>
+    first<font color="#990000">.</font><b><font color="#000000">clear</font></b><font color="#990000">();</font>
+    first<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>last<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> last<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>        
+        <font color="#009900">int</font> file_idx<font color="#990000">,</font> file_num<font color="#990000">;</font>    <i><font color="#9A1900">/* Looping over filenames */</font></i>
+        <font color="#009900">int</font> ext_idx<font color="#990000">,</font> ext_num<font color="#990000">;</font>      <i><font color="#9A1900">/* Looping over file extents */</font></i>
+        <font color="#009900">int</font> pass_idx<font color="#990000">,</font> pass_num<font color="#990000">;</font>    <i><font color="#9A1900">/* Looping over defrag passes */</font></i>
+        <font color="#009900">int</font> size<font color="#990000">;</font>                  <i><font color="#9A1900">/* Total size of disk in blocks */</font></i>
+        <font color="#009900">int</font> passes<font color="#990000">;</font>                <i><font color="#9A1900">/* How many defrag passes to run */</font></i>
+        vector<font color="#990000">&lt;</font>file_t<font color="#990000">&gt;</font> files<font color="#990000">;</font>      <i><font color="#9A1900">/* Detailed info about each file */</font></i>
+        extmap_t <b><font color="#000000">first</font></b><font color="#990000">(</font>ascending<font color="#990000">);</font> <i><font color="#9A1900">/* Extent map sorted by first block */</font></i>
+        extmap_t <b><font color="#000000">last</font></b><font color="#990000">(</font>descending<font color="#990000">);</font> <i><font color="#9A1900">/* Extent map sorted by last block */</font></i>
+        
+        <i><font color="#9A1900">/* Read total disk size */</font></i>        
+        cin <font color="#990000">&gt;&gt;</font> size<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">2</font> <font color="#990000">&lt;=</font> size <font color="#990000">&amp;&amp;</font> size <font color="#990000">&lt;=</font> <font color="#993399">100000</font><font color="#990000">);</font>
+             
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Read count of files and pre-populate "files" vector so that addresses</font></i>
+<i><font color="#9A1900">         * to vector elements are guaranteed to not change because we'll do no</font></i>
+<i><font color="#9A1900">         * further modifications to the vector.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> file_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> file_num <font color="#990000">&amp;&amp;</font> file_num <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+        files<font color="#990000">.</font><b><font color="#000000">resize</font></b><font color="#990000">(</font>file_num<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Read file info, fill in file_t structures, populate extent maps */</font></i>   
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>file_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> file_idx <font color="#990000">&lt;</font> file_num<font color="#990000">;</font> file_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            file_t <font color="#990000">&amp;</font>file <font color="#990000">=</font> files<font color="#990000">[</font>file_idx<font color="#990000">];</font>
+            <font color="#009900">int</font> ext_idx<font color="#990000">,</font> ext_num<font color="#990000">;</font>
+            <font color="#009900">char</font> flag<font color="#990000">;</font>
+            
+            file<font color="#990000">.</font>defrag <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            file<font color="#990000">.</font>print <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>            
+            file<font color="#990000">.</font>size <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            
+            cin <font color="#990000">&gt;&gt;</font> file<font color="#990000">.</font>name<font color="#990000">;</font>
+            
+            cin <font color="#990000">&gt;&gt;</font> flag<font color="#990000">;</font>            
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>flag <font color="#990000">==</font> <font color="#FF0000">'M'</font> <font color="#990000">||</font> flag <font color="#990000">==</font> <font color="#FF0000">'I'</font><font color="#990000">);</font>
+            file<font color="#990000">.</font>immobile <font color="#990000">=</font> <font color="#990000">(</font>flag <font color="#990000">==</font> <font color="#FF0000">'I'</font><font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* Read number of extents and parse extent list */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> ext_num<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> ext_num <font color="#990000">&amp;&amp;</font> ext_num <font color="#990000">&lt;=</font> <font color="#993399">20</font><font color="#990000">);</font>            
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>ext_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> ext_idx <font color="#990000">&lt;</font> ext_num<font color="#990000">;</font> ext_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> dummy<font color="#990000">;</font>     <i><font color="#9A1900">/* To skip over the '-' character */</font></i>
+                ext_t ext<font color="#990000">;</font>
+                
+                cin <font color="#990000">&gt;&gt;</font> ext<font color="#990000">.</font>first <font color="#990000">&gt;&gt;</font> dummy <font color="#990000">&gt;&gt;</font> ext<font color="#990000">.</font>second<font color="#990000">;</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> ext<font color="#990000">.</font>first <font color="#990000">&amp;&amp;</font> ext<font color="#990000">.</font>first <font color="#990000">&lt;=</font> size<font color="#990000">);</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> ext<font color="#990000">.</font>second <font color="#990000">&amp;&amp;</font> ext<font color="#990000">.</font>second <font color="#990000">&lt;=</font> size<font color="#990000">);</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>ext<font color="#990000">.</font>first <font color="#990000">&lt;=</font> ext<font color="#990000">.</font>second<font color="#990000">);</font>
+                
+                file<font color="#990000">.</font>extlist<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>ext<font color="#990000">);</font>
+                file<font color="#990000">.</font>size <font color="#990000">+=</font> ext<font color="#990000">.</font>second <font color="#990000">-</font> ext<font color="#990000">.</font>first<font color="#990000">;</font>
+
+                first<font color="#990000">[</font>ext<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">&amp;</font>file<font color="#990000">;</font>
+                last<font color="#990000">[</font>ext<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">&amp;</font>file<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Print the data set label */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Initial layout:"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> first<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+       
+        <i><font color="#9A1900">/* Perform the requested number of defrag passes */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> pass_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> pass_num <font color="#990000">&amp;&amp;</font> pass_num <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>pass_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> pass_idx <font color="#990000">&lt;</font> pass_num<font color="#990000">;</font> pass_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+            <b><font color="#000000">defrag</font></b><font color="#990000">(</font>first<font color="#990000">,</font> last<font color="#990000">,</font> last_free<font color="#990000">,</font> to_back<font color="#990000">,</font>
+                <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>size <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">));</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">Pass "</font> <font color="#990000">&lt;&lt;</font> pass_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" (to the back):"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> first<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+
+            <b><font color="#000000">defrag</font></b><font color="#990000">(</font>last<font color="#990000">,</font> first<font color="#990000">,</font> first_free<font color="#990000">,</font> to_front<font color="#990000">,</font>
+                <b><font color="#000000">ext_t</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <b><font color="#000000">ext_t</font></b><font color="#990000">(</font>size <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">));</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">Pass "</font> <font color="#990000">&lt;&lt;</font> pass_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" (to the front):"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> first<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Print the final disk layout */</font></i>
+        <b><font color="#000000">output</font></b><font color="#990000">(</font>cout<font color="#990000">,</font> first<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/2.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/2.cpp.html (2024-06-20 12:57)</a> (Wayback snapshot 2024-06-20 12:57; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620125728/https://acm2008.scusa.lsu.edu/results/problems/2.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/2.cpp.html">live</a></div>

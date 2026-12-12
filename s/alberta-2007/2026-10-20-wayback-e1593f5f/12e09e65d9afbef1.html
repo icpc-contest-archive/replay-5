@@ -1,0 +1,146 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://webdocs.cs.ualberta.ca/~acpc/2007/Instructions.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<body bgcolor="#ffffff" text="#000000" link="0000bb" vlink="#000044" alink="#ff0000">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://webdocs.cs.ualberta.ca/~acpc/2007/Instructions.html">http://webdocs.cs.ualberta.ca/~acpc/2007/Instructions.html (2021-01-25 10:56)</a> (Wayback snapshot 2021-01-25 10:56; website copy, 3 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/alberta-2007.html">alberta-2007</a> &middot; <a href="https://web.archive.org/web/20210125105645/http://webdocs.cs.ualberta.ca/~acpc/2007/Instructions.html">wayback</a> &middot; <a href="http://webdocs.cs.ualberta.ca/~acpc/2007/Instructions.html">live</a></div>
+
+<table>
+<tr>
+<td>
+<img alt="University of Alberta" border=0 width=87 height=87 hspace=7 src="https://web.archive.org/web/20210125105645/http://webdocs.cs.ualberta.ca/~acpc/common_images/ua.gif">
+<br>
+</td>
+<td>
+<font size=+2>
+<b>2007 Alberta Collegiate Programming Contest
+<p>
+October 13, 2007, 11:00-16:00</b>
+</font>
+<br>
+</td>
+</tr>
+</table>
+<hr>
+
+<h2>FIRST OF ALL</h2>
+
+Only teams registered at the ACPC registration (contact Martin M&uuml;ller, 
+<a HREF="mailto:mmueller@cs.ualberta.ca"> <i>mmueller@cs.ualberta.ca</i> </a>)
+by their coaches can submit solutions.
+
+<!-- Each registered
+team obtains a unique id and password for logging to the <a
+href="https://web.archive.org/web/20210125105645/http://pages.cpsc.ucalgary.ca/acmicpc/acpclive">contest Control
+Centre</a> which will allow them to submit solutions during the contest. -->
+<p>
+The coach of each team is responsible for their civil conduct during the contest.
+
+<h3>Team composition</h3>
+
+All teams should be formed according to <a
+href="https://web.archive.org/web/20210125105645/http://icpc.baylor.edu/ICPCWiki/Wiki.jsp?page=Regional%20Rules">the rules of ACM ICPC for
+regional contests.</a>  Here are some highlights:
+
+<ul>
+<li> Each team consists of three contestants.
+<li> Each contestant must be a student enrolled in a degree program 
+     at the sponsoring institution with at least a half-time load.
+<li> This rule is not to be construed as disqualifying co-op 
+     students, exchange students, or students serving internships.
+<li> A student may compete in at most four of five consecutive
+     contests beginning with the first contest held after beginning 
+     post-secondary studies.  Whenever in doubt please consult the
+     (varying) page at <a href="https://web.archive.org/web/20210125105645/http://icpc.baylor.edu/ICPCWiki/Wiki.jsp?page=Regional%20Rules">
+     the headquarters</a>.
+</ul>
+
+<h3>Rules</h3>
+<ul>
+<li> The coaches of participating teams will make sure that every team
+     has access to only one work station during the contest and that
+     they do not use forbidden internet or electronic resources during the 
+     contest.  With this respect we follow the old ACM ICPC rules: 
+     there is no limit on the amount of printed material that one can bring
+     to the contest.
+<li> There are 8 or more problems named: A, B, C, D, E, ...
+<li> Teams are ranked according to the most problems solved. 
+     Teams that solve the same number of problems are ranked by least total 
+     time. The total time is the sum of the time consumed for each problem 
+     solved. The time consumed for a solved problem is the time elapsed 
+     from the beginning of the contest to the submittal of the accepted 
+     run plus 20 penalty minutes for every rejected run for that problem 
+     regardless of submittal time.  There is no time consumed for a problem 
+     that is not solved. 
+<li> You may ask the judge for a clarification 
+     <!-- using the 
+     <a href="https://web.archive.org/web/20210125105645/http://pages.cpsc.ucalgary.ca/acmicpc/acpclive">
+     contest Control Centre</a> -->
+     during the contest.
+     However,
+     the most likely answer you will get is: <em>read the problem</em>,
+     so, do not waste your time on this.
+<li> Decisions of the judge are final.
+</ul>
+
+
+<h3> Submission </h3>
+
+
+<ul>
+<li> The solution of a problem must be in a single source file with suffix
+     <tt>.c</tt>, <tt>.cc</tt> and <tt>.java</tt> for C, C++ and Java
+     source respectively.  The Java program when compiled must produce one
+     class file named by the problem letter (capital). For C and C++ the
+     only load-time library allowed is <tt>-lm</tt>.
+<li> You submit your solutions through a web interface (link coming soon).
+<li> All input is from standard input, all output is to standard output.  
+     You must not use any additional files unless a problem
+     statement specifies what other files to use.
+<li> Your solution must run in a very short time: a few of seconds
+     must be enough.
+<li> You may get one of the following responses from the judge:
+    <ul>
+    <li> <tt>Accepted</tt>
+    <li> <tt>Rejected</tt> <br>
+    When your submission is rejected, you will get one of the following reasons
+    for rejection:
+    <ul> 
+    <li> <tt>Run-Time Error</tt>: any of segmentation fault, bus error or uncaught exception but we will not tell you which.
+    <li> <tt>Time Limit</tt>: your program runs too long on our test data.
+    <li> <tt>Wrong Answer</tt>: your program produces incorrect output for our test data.
+    <li> <tt>Presentation Error</tt>: layout of your program output is not as
+expected (it does not necessarily mean that your answers are correct).
+    <li> <tt>Compile Error</tt>: your program does not compile on our machine.
+    <li> <tt>Submission Error</tt>: there was something wrong at your end of the submission procedure, eg. you submitted a C++ program as a C program.
+    </ul>
+    </ul>
+</ul>
+
+<h3>Judging environment</h3>
+
+<ul>
+<li> All judging is done on <tt>Linux version 2.6.16.48</tt>
+<li> For C/C++  <tt>gcc (GCC) 3.4.6</tt> is used. 
+     Your submissions will be compiled using the following makefile:
+<pre>
+CC=gcc 
+LDFLAGS= -lm
+CCC=g++ -O2
+.c:
+        $(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
+
+.cc:
+        $(CCC) $< -o $@ $(LDFLAGS)
+</pre>
+<li> Java <tt>version "1.5.0_11"</tt> is used.
+</ul> 
+<h3>Restrictions</h3>
+<ul>
+<li> You are allowed to use a web-browser only to connect to 
+     the links mentioned above.
+<li> You must not interfere with other participants of the contest.
+<li> Any attempt at disrupting the conduct of the contest will result
+     in immediate disqualification of the team.
+</ul>

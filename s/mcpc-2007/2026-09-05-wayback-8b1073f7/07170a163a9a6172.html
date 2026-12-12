@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cigas.net/archives/2007/mcpc2007/bits/bits.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <meta name="generator" content="HTML Tidy for Windows (vers 12 April 2005), see www.w3.org">
+   <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+
+   <title>Persistent Bits</title>
+   <meta name="Author" content="Eric Shade">
+   <meta name="author" content="Andy Harrington">
+</head>
+
+<body style="background-color: white;">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/bits/bits.html">http://mcpc.cigas.net/archives/2007/mcpc2007/bits/bits.html (2008-07-04 07:41)</a> (Wayback snapshot 2008-07-04 07:41; website copy, 93 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2007.html">mcpc-2007</a> &middot; <a href="https://web.archive.org/web/20080704074126/http://mcpc.cigas.net/archives/2007/mcpc2007/bits/bits.html">wayback</a> &middot; <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/bits/bits.html">live</a></div>
+
+   <h1 style="text-align: center;" align="center">Problem D: Persistent Bits</h1>
+
+   <center>
+      <table>
+         <tbody>
+            <tr>
+               <td>Source file:</td>
+
+               <td><tt>bits.</tt>{<tt>c</tt>, <tt>cpp</tt>, <tt>java</tt>}</td>
+            </tr>
+
+            <tr>
+               <td>Input file:</td>
+
+               <td><tt>bits.in</tt></td>
+            </tr>
+         </tbody>
+      </table>
+   </center>
+
+   <p>WhatNext Software creates sequence generators that they hope will produce
+   fairly random sequences of 16-bit unsigned integers in the range
+   0&#8211;65535. In general a sequence is specified by integers A, B, C,
+   and S, where 1 &#8804; A &lt; 32768, 0 &#8804; B &lt; 65536, 2
+   &#8804; C &lt; 65536, and 0 &#8804; S &lt; C. S is the first element
+   (the <dfn>seed</dfn>) of the sequence, and each later element is generated
+   from the previous element. If X is an element of the sequence, then the next
+   element is</p>
+
+   <blockquote>(A*X + B) % C </blockquote>
+
+   <p>where '%' is the remainder or modulus operation. Although every element
+   of the sequence will be a 16-bit unsigned integer less than 65536, the
+   intermediate result A*X + B may be larger, so calculations should be done
+   with a 32-bit <i>int</i> rather than a 16-bit <i>short</i> to ensure
+   accurate results.</p>
+
+   <p>Some values of the parameters produce better sequences than others. The
+   most embarrassing sequences to WhatNext Software are ones that never change
+   one or more bits. A bit that never changes throughout the sequence is
+   <dfn>persistent</dfn>. Ideally, a sequence will have no p

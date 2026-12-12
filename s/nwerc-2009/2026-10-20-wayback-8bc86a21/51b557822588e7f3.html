@@ -1,0 +1,310 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://2009.nwerc.eu/system.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="author" content="ICPC team" />
+	<meta name="description" content="nwerc 2009" />
+
+	<title>NWERC 2009 - system</title>
+
+	<style type="text/css" title="currentStyle" media="screen">
+		@import "current.css";
+	</style>
+	<!-- explicit set style for opera fullscreen -->
+	<style type="text/css" title="currentStyle" media="projection">
+		@import "current.css";
+	</style>
+
+
+</head>
+
+<body id="nwerc">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://2009.nwerc.eu/system.php">http://2009.nwerc.eu/system.php (2009-11-08 06:17)</a> (Wayback snapshot 2009-11-08 06:17; website copy, 14 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nwerc-2009.html">nwerc-2009</a> &middot; <a href="https://web.archive.org/web/20091108061755/http://2009.nwerc.eu/system.php">wayback</a> &middot; <a href="http://2009.nwerc.eu/system.php">live</a></div>
+
+
+<div id="logo">
+<img src="../../_assets/06/0643ae6ac7065544ebf0b88da7fac3200c69aa58c1e217dd1dd60358454ddc98.png" alt="icpc" width="150px" />
+</div>
+<div id="container">
+	<div id="pageHeader">
+		<h1><span>North Western European Regional Contest</span></h1>
+		<h2><span>November 6-8, 2009</span></h2>
+	</div>
+
+	<div id="summary">
+		<p><span>Hosted by Friedrich-Alexander-University Erlangen-Nuremberg</span></p>
+	</div>
+
+	<div id="content">
+
+<div>
+	<h2 style="text-align:center"><span>System Information</span></h2>
+
+	<h3><span>Computer Environment</span></h3>
+
+	<p><span>
+		At the contest, all the teams will have a similar working environment based on Debian Linux. We will <span style="font-weight:bold">not</span> provide a Windows environment.
+	</span></p>
+
+	<p><span>
+		Hardware:
+		The keyboards will have <a
+		href="https://web.archive.org/web/20091108061755/http://en.wikipedia.org/wiki/Keyboard_layout#Germany_and_Austria_.28but_not_Switzerland.29">German
+		layout</a>, but teams may bring their own USB-keyboard. If you will do so,
+		please inform the technical director about your keyboard layout and model. You
+		have to turn in keyboards in the registration on Friday. Please mark your
+		keyboard with your team name and institution.
+	</span></p>
+
+	<p><span>
+		Software: Debian based Linux Distribution with usual goodies.
+		The default window manager is XFCE. Here is a list of available Software:
+	</span></p>
+		<ul>
+		<li>
+		Browsers: Firefox, Opera
+		</li>
+		<li>
+		IDEs: Anjuta, Eclipse, KDevelop
+		</li>
+		<li>
+		Editors: Ed, Emacs, GEdit, Joe, KWrite, Kate, Nano, Vim, gVim, xEmacs
+		</li>
+		<li>
+		Compilers: gcc/g++, Java (same versions as on the evaluation system)
+		</li>
+		<li>
+		Debuggers: gdb, valgrind, ddd
+		</li>
+		</ul>
+	<p><span>
+		If you need any other software, do not hesitate and contact the <a href="mailto:tech@nwerc.eu">technical
+		director</a> early enough.
+	</span></p>
+
+	<p><span>
+		The computers will have restricted internet access, so you can connect to our
+		servers in order to submit problems or view documentation.
+	</span></p>
+
+	<p><span>
+		For each language, we provide an alias, as show in the following table:
+	</span></p>
+
+	<table>
+		<tr>
+		<th>
+		Language
+		</th>
+		<th>
+		Compiler
+		</th>
+		<th>
+		Command
+		</th>
+		<th>
+		Alias
+		</th>
+		</tr>
+
+		<tr>
+		<td>
+		C
+		</td>
+		<td>
+		gcc (version 4.3.2)
+		</td>
+		<td class="lang">
+		gcc -Wall -O2 -g -static -lm $SOURCE
+		</td>
+		<td>
+		mygcc
+		</td>
+		</tr>
+
+		<tr>
+		<td>
+		C++
+		</td>
+		<td>
+		g++ (version 4.3.2)
+		</td>
+		<td class="lang">
+		g++ -Wall -O2 -g -static $SOURCE
+		</td>
+		<td>
+		myg++
+		</td>
+		</tr>
+
+		<tr>
+		<td>
+		Java
+		</td>
+		<td>
+		OpenJDK (version 1.6.0_0-b11)
+		</td>
+		<td class="lang">
+		javac $SOURCE
+		</td>
+		<td>
+		myjavac
+		</td>
+		</tr>
+	</table>
+
+	<p><span>
+		In addition to the compilation aliases, we provide an execution alias for Java
+		(myjava), that executes:
+		<span class="lang">java -Xss64m -Xrs -Xmx64m -server $CLASSNAME</span>
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Automatic Judging: DomJudge</span></h3>
+	<p><span>
+		For judging, we are using an adopted version of <a
+		href="https://web.archive.org/web/20091108061755/http://domjudge.sourceforge.net/">DomJudge</a>. The manual is available
+		<a href="32008147c328bed1.html">here</a>.
+	</span></p>
+
+	<p><span>
+		Once you have made a submission, the result of the automatic judge should
+		appear within short time. This result is initially marked as in pending
+		state to indicate that it has to be confirmed by a judge person. Once
+		confirmed, the submission result is marked final.
+	</span></p>
+
+	<p><span>
+		In about 99% of the cases the automatic judge makes a correct evaluation.  But
+		problems may arise unexpectedly, such as a system resource failure, a mistake
+		in a test case, etc. You should not worry too much because the system is highly
+		flexible in allowing the judges to re-evaluate submissions without a team being
+		penalized for it, and thus undoing whatever went wrong first.
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Printing</span></h3>
+	<p><span>
+		To print a copy of one of your programs, load it first into DomJudge and then
+		press the button Print. Please do not leave your place to collect the printout
+		from the printer; someone will bring it to you. You are only allowed to print
+		your programs not the problem descriptions.
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Asking Questions</span></h3>
+	<p><span>
+		In case you need to ask a question to the jury during the contest, please
+		select in DomJudge the problem to which the question is related and then press
+		Ask. Once you have submitted the question, every team will have access to it as
+		well as the answer given by the judges. Some questions may not be answered
+		directly, because they have been already answered or because the judges feel it
+		cannot be answered without giving away relevant information.
+	</span></p>
+
+	<p><span>
+		Please be considerate to other teams and avoid questions that simply can not be
+		answered (e.g. what is the output of judge's solution for the following input
+		...). 
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Documentation</span></h3>
+	<p><span>
+		During the contest, teams will have access to the documentation of DomJudge,
+		the STL, and JDK. Additionally, linux man pages are installed.
+	</span></p>
+</div>
+
+	</div>	<div class="spacer">	</div>	<div id="footer">		<p><span>			last update: 2009-10-27 16:44:13 (CET)		</span></p>	</div></div><div id="menu">
+	<div id="menu_navigation">
+		<h3><span style="color:white">navigation</span></h3>
+		<ul>
+<li><a href="e73d3c7ed8e811e3.html">home</a></li>
+<li><a href="0128343d3b6f66ec.html">teams</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://2009.nwerc.eu/results/static.scoreboard.html">results</a></li><li><a href="525ecd55228b0081.html">news</a></li>
+<li><a href="88ffe3e04fe315da.html">photos</a></li>
+<li><a href="21c6b58ec61f7a92.html">rules</a></li>
+<li><a href="3080c7a2d89122af.html">schedule</a></li>
+<li><a href="62fa81331554193a.html">registration</a></li>
+<li id="currentnav"><a href="51b557822588e7f3.html">system</a></li>
+<li><a href="010dfd7117a44436.html">location</a></li>
+<li><a href="d65cfbda3d2de931.html">organization</a></li>
+		</ul>
+	</div>
+
+	<div id="menu_address">
+		<h3><span>contact</span></h3>
+		<p><span>
+			ICPC Team <br />
+			<a href="mailto:orga@nwerc.eu">orga@nwerc.eu</a> <br />
+			+49 9131 85-28865 <br />
+		</span></p>
+	</div>
+
+	<div id="randompic">
+		<h3><span>past ICPC impressions</span></h3>
+<img id="someimage" src="https://web.archive.org/web/20091108061755/http://2009.nwerc.eu/images/pic269.jpg" alt="" width="178" />	</div>
+
+
+	<div id="menu_links">
+		<h3><span>Links</span></h3>
+		<ul>
+<li><a href="https://web.archive.org/web/20091108061755/http://icpc.baylor.edu/">ACM ICPC</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://www2.informatik.uni-erlangen.de/ICPC/">ICPC@FAU</a></li>
+
+		<li>
+		<div class="spacer">
+		</div>
+		</li>
+
+<li><a href="https://web.archive.org/web/20091108061755/http://swerc.eu/">SWERC</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://contest.felk.cvut.cz/07cerc/index.html">CERC</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://neerc.ifmo.ru/information/index.html">NEERC</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://acm.ro/">SEERC</a></li>
+
+		<li>
+		<div class="spacer">
+		</div>
+		</li>
+
+<li><a href="https://web.archive.org/web/20091108061755/http://2008.nwerc.eu/">NWERC'08</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://2007.nwerc.eu/">NWERC'07</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://www.csc.kth.se/contest/nwerc/2006/">NWERC'06</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://www.csc.kth.se/contest/nwerc/2005/">NWERC'05</a></li>
+<li><a href="https://web.archive.org/web/20091108061755/http://www.cs.lth.se/contest/nwerc/">NWERC'04</a></li>
+		</ul>
+	</div>
+
+	<div>
+		<h3><span>hosted by</span></h3>
+		<a href="https://web.archive.org/web/20091108061755/http://www.uni-erlangen.org">
+		<img src="../../_assets/ab/ab65fb6620fa8545239024d3af61db0d16edb0b6663a8875c4fa53d45c800588.gif" alt="FAU" />
+		</a>
+	</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+
+a
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: none
+}
+a:visited
+{
+    COLOR: #5D7893
+}
+a:active
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+a:hover
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+BODY
+{
+    COLOR: #000000;
+    BACKGROUND: #ffffff;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px
+}
+.searchhack
+{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px
+}
+.copyright
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px
+}
+.copyright:visited
+{
+    COLOR: #5D7893
+}
+.copyright:active
+{
+    TEXT-DECORATION: underline
+}
+.copyright:hover
+{
+    TEXT-DECORATION: underline;
+    color: #395877
+}
+.error
+{
+    COLOR: #ff0000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-WEIGHT: bold
+}
+.footer
+{
+    background: #000000;
+    color: #ffffff;
+    font-size: 11px;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif
+}
+.forumposter
+{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-WEIGHT: bold
+}
+.forumhead
+{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-WEIGHT: bold
+}
+.forumdate
+{
+    COLOR: #8f8f8f;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-STYLE: italic
+}
+.forumquote
+{
+    COLOR: #4f4f4f;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-STYLE: italic
+}
+.forumtext
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.forumlink
+{
+    COLOR: #003399;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.forumlink:visited
+{
+    COLOR: #6699cc;
+    TEXT-DECORATION: none
+}
+.forumlink:active
+{
+    COLOR: #6699cc;
+    TEXT-DECORATION: none
+}
+.forumlink:hover
+{
+    COLOR: #ff0000;
+    TEXT-DECORATION: none
+}
+.fotoalbumactive
+{
+    color: #3d3d3d;
+    font-weight: bold;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 15px
+}
+.head1
+{
+    font-size: 25px;
+    color: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.menulink
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 15px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.menulink:visited
+{
+    COLOR: #5D7893;
+    FONT-WEIGHT: bold
+}
+.menulink:active
+{
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.menulink:hover
+{
+    COLOR: #395877;
+    TEXT-DECORATION: none ;
+    FONT-WEIGHT: bold   
+}
+.messagelink
+{
+    COLOR: #003399;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none
+}
+.messagelink:visited
+{
+    COLOR: #003399
+}
+.messagelink:active
+{
+    TEXT-DECORATION: none
+}
+.messagelink:hover
+{
+    COLOR: #ff0000;
+    TEXT-DECORATION: none
+}
+.newsdate
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px;
+    TEXT-DECORATION: none
+}
+.newstitle
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 16px;
+    TEXT-DECORATION: none;
+    font-weight: bold
+}
+.pagetitle
+{
+    FONT-SIZE: 18px;
+    FONT-WEIGHT: bold;
+}
+.personlink
+{
+    COLOR: #8f8f8f;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none
+}
+.personlink:visited
+{
+    COLOR: #8f8f8f
+}
+.personlink:active
+{
+    TEXT-DECORATION: none
+}
+.personlink:hover
+{
+    COLOR: #FF0000;
+    TEXT-DECORATION: none
+}
+.searchheader
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none;
+
+    BORDER-LEFT: solid 1px #5D7893;
+    BORDER-TOP: solid 1px #5D7893;
+    BORDER-RIGHT: solid 1px #5D7893;
+
+    background-color: #E1E8EE;
+}
+.searchpagenumber{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 16px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.searchpagelink
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 16px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.searchpagelink:visited
+{
+    COLOR: #5D7893
+}
+.searchpagelink:active  
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+.searchpagelink:hover
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+.searchsmalllink
+{
+    COLOR: #5D7893;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px;
+    TEXT-DECORATION: none;
+    FONT-WEIGHT: bold
+}
+.searchsmalllink:visited
+{
+    COLOR: #5D7893
+}
+.searchsmalllink:active
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+.searchsmalllink:hover
+{
+    COLOR: #5D7893;
+    TEXT-DECORATION: underline
+}
+.searchbody
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none;
+
+    BORDER: solid 1px #5D7893;
+
+    background-color: #F2F9FF;
+}
+.searchfooter
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px;
+    TEXT-DECORATION: none;
+  
+    BORDER-LEFT: solid 1px #5D7893;
+    BORDER-RIGHT: solid 1px #5D7893;
+    BORDER-BOTTOM: solid 1px #5D7893;
+ 
+    background-color: #F2F9FF;
+
+}
+.searchfootertext
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px;
+    TEXT-DECORATION: none;
+}
+.searchinput
+{
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 12px;
+    TEXT-DECORATION: none
+}
+.tablerowlight
+{
+    BACKGROUND: #DCE7ED;
+}
+.tablerowdark
+{
+    BACKGROUND: #C9D5E0;
+}
+.ownlink
+{
+    COLOR: #FF0000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    TEXT-DECORATION: none
+}
+.ownlink:visited
+{
+    COLOR: #FF0000
+}
+.ownlink:active
+{
+    TEXT-DECORATION: none
+}
+.ownlink:hover
+{
+    COLOR: #FF0000;
+    TEXT-DECORATION: none
+}
+.sidebar
+{
+    background: url("https://web.archive.org/web/20050902063627im_/http://www.cs.vu.nl/storm/blaat/images/table_background03.jpg")
+}
+.statsred{
+    background: #D81616;
+    color: #ffffff;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px
+}
+.statsblue{
+    background: #5D7893;
+    color: #ffffff;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 10px
+}
+.tableheader
+{
+    BACKGROUND: url("https://web.archive.org/web/20050902063627im_/http://www.cs.vu.nl/storm/blaat/images/tableheader.jpg");
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    COLOR: #ffffff;
+    FONT-SIZE: 14px
+}
+TABLE
+{
+    COLOR: #000000;
+    BORDER-BOTTOM-STYLE: none;
+    BORDER-LEFT-STYLE: none;
+    BORDER-RIGHT-STYLE: none;
+    BORDER-TOP-STYLE: none
+}
+TD
+{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px
+}
+TH
+{
+    COLOR: #000000;
+    FONT-FAMILY: helvetica,arial,verdana,geneva,sans-serif;
+    FONT-SIZE: 14px;
+    FONT-WEIGHT: bold;
+    TEXT-ALIGN: left
+}

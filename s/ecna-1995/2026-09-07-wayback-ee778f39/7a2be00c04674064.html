@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.cps.msu.edu/web/afswww.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<H3>Sharing your Pilot/AFS WWW pages</H3>
+
+The Computer Lab now allows creating/serving WWW pages on the Pilot
+systems.  Because of that, many people now have two sets of WWW pages.
+One way to deal with this is to have one set of pages have a link to
+your other set of pages... this works fine, but a much nicer way to
+deal with this is to setup your WWW pages in your AFS space so the
+Pilot systems can use them.  Then you can make the ACM machine use
+your AFS WWW pages instead of having a set of WWW pages on the ACM
+machine.<P>
+
+To make the ACM machine use your Pilot/AFS WWW pages you need to
+remove your 'web' directory.  You can do that by typing
+'rm -r ~/web'.  Once you remove your 'web' directory you need to
+make a link to your Pilot/AFS WWW pages.  For example, if your
+username is 'penney', you would type
+'ln -s /afs/msu.edu/user/p/e/penney/web ~/web'.<P>
+
+You should now get the same set of WWW pages on Pilot and the ACM
+machine.  Note there can be problems doing this since the ACM machine
+allows a lot more functionality in setting up WWW pages.  For
+example, Pilot does not allow including/inlining or CGI scripts.<P>
+
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.cps.msu.edu/web/afswww.html">http://acm.cps.msu.edu/web/afswww.html (1998-04-18 08:18)</a> (Wayback snapshot 1998-04-18 08:18; website copy, 92 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1995.html">ecna-1995</a> &middot; <a href="https://web.archive.org/web/19980418081857/http://acm.cps.msu.edu/web/afswww.html">wayback</a> &middot; <a href="http://acm.cps.msu.edu/web/afswww.html">live</a></div>

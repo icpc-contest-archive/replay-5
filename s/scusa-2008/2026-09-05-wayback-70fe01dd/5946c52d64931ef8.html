@@ -1,0 +1,177 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/9.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;ctype.h&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;algorithm&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iomanip&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DSTEP, the contents of the edit buffer are displayed</font></i>
+<i><font color="#9A1900"> * to stderr after every single command/character in the input. Usefull for</font></i>
+<i><font color="#9A1900"> * tracing the behavior of individual commands.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Print the edit buffer and cursor position to specified stream */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">output</font></b><font color="#990000">(</font>ostream <font color="#990000">&amp;</font>out<font color="#990000">,</font> string buffer<font color="#990000">,</font> <font color="#009900">int</font> cursor<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    out <font color="#990000">&lt;&lt;</font> buffer<font color="#990000">.</font><b><font color="#000000">substr</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cursor<font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">'^'</font> <font color="#990000">&lt;&lt;</font> buffer<font color="#990000">.</font><b><font color="#000000">substr</font></b><font color="#990000">(</font>cursor<font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Skip over the trailing newline so getline() doesn't see it */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> ws<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        string buffer<font color="#990000">,</font> input<font color="#990000">;</font>
+        <font color="#009900">int</font> cursor <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Read line of input and process one character at a time */</font></i>        
+        <b><font color="#000000">getline</font></b><font color="#990000">(</font>cin<font color="#990000">,</font> input<font color="#990000">);</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> input<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">char</font> key <font color="#990000">=</font> input<font color="#990000">[</font>i<font color="#990000">];</font>
+            <font color="#009900">int</font> pos<font color="#990000">;</font>
+            
+            <b><font color="#0000FF">switch</font></b><font color="#990000">(</font>key<font color="#990000">)</font> <font color="#FF0000">{</font>
+
+                <i><font color="#9A1900">/* Backspace (delete one char to the left); one gap left */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'x'</font><font color="#990000">:</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                        buffer<font color="#990000">.</font><b><font color="#000000">erase</font></b><font color="#990000">(</font>cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">);</font>
+                        cursor<font color="#990000">--;</font>
+                    <font color="#FF0000">}</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Erase non-space to the left; gap right of the stop char */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'K'</font><font color="#990000">:</font>
+                    pos <font color="#990000">=</font> buffer<font color="#990000">.</font><b><font color="#000000">rfind</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">,</font> cursor<font color="#990000">);</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">==</font> string<font color="#990000">::</font>npos<font color="#990000">)</font>
+                        pos <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">!=</font> cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                        buffer<font color="#990000">.</font><b><font color="#000000">erase</font></b><font color="#990000">(</font>pos <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> cursor <font color="#990000">-</font> pos <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">);</font>
+                        cursor <font color="#990000">-=</font> cursor <font color="#990000">-</font> pos <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">;</font>
+                    <font color="#FF0000">}</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Duplicate one char from left to right; one gap right */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'c'</font><font color="#990000">:</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                        buffer<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>cursor<font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">,</font> buffer<font color="#990000">[</font>cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">]);</font>
+                        cursor<font color="#990000">++;</font>
+                    <font color="#FF0000">}</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                                    
+                <i><font color="#9A1900">/* Duplicate non-space to the left; gap right of duplication */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'D'</font><font color="#990000">:</font>
+                    pos <font color="#990000">=</font> buffer<font color="#990000">.</font><b><font color="#000000">rfind</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">,</font> cursor<font color="#990000">);</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">==</font> string<font color="#990000">::</font>npos<font color="#990000">)</font>
+                        pos <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">!=</font> cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                        buffer<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>cursor<font color="#990000">,</font> buffer<font color="#990000">.</font><b><font color="#000000">substr</font></b><font color="#990000">(</font>pos <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font>
+                            cursor <font color="#990000">-</font> pos <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">));</font>
+                        cursor <font color="#990000">+=</font> cursor <font color="#990000">-</font> pos <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">;</font>
+                    <font color="#FF0000">}</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                                    
+                <i><font color="#9A1900">/* Reverse non-space to the left; no cursor change */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'R'</font><font color="#990000">:</font>
+                    pos <font color="#990000">=</font> buffer<font color="#990000">.</font><b><font color="#000000">rfind</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">,</font> cursor<font color="#990000">);</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">==</font> string<font color="#990000">::</font>npos<font color="#990000">)</font>
+                        pos <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">!=</font> cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font>                
+                        <b><font color="#000000">reverse</font></b><font color="#990000">(&amp;</font>buffer<font color="#990000">[</font>pos <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">],</font> <font color="#990000">&amp;</font>buffer<font color="#990000">[</font>cursor<font color="#990000">]);</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Delete all chars to the left; cursor to start */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'p'</font><font color="#990000">:</font>
+                    buffer<font color="#990000">.</font><b><font color="#000000">erase</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cursor<font color="#990000">);</font>
+                    cursor <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Delete all chars to the right; no cursor change */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'W'</font><font color="#990000">:</font>
+                    buffer<font color="#990000">.</font><b><font color="#000000">erase</font></b><font color="#990000">(</font>cursor<font color="#990000">);</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Move cursor one gap to the left */</font></i>                
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'h'</font><font color="#990000">:</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">)</font>
+                        cursor<font color="#990000">--;</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Move cursor one gap to the right */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'L'</font><font color="#990000">:</font>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cursor <font color="#990000">&lt;</font> buffer<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">())</font>
+                        cursor<font color="#990000">++;</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>                    
+                
+                <i><font color="#9A1900">/* Move cursor to the first gap on the line */</font></i>                  
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'f'</font><font color="#990000">:</font>
+                    cursor <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                            
+                <i><font color="#9A1900">/* Move cursor to the last gap one the line */</font></i>
+                <b><font color="#0000FF">case</font></b> <font color="#FF0000">'G'</font><font color="#990000">:</font>
+                    cursor <font color="#990000">=</font> buffer<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                    
+                <i><font color="#9A1900">/* Insert char at cursor position; one gap right */</font></i>
+                <b><font color="#0000FF">default</font></b><font color="#990000">:</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><b><font color="#000000">isalnum</font></b><font color="#990000">(</font>key<font color="#990000">)</font> <font color="#990000">||</font> key <font color="#990000">==</font> <font color="#FF0000">' '</font><font color="#990000">);</font>
+                    buffer<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>cursor<font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">,</font> key<font color="#990000">);</font>
+                    cursor<font color="#990000">++;</font> 
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+            cerr <font color="#990000">&lt;&lt;</font> input<font color="#990000">.</font><b><font color="#000000">substr</font></b><font color="#990000">(</font>i<font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> buffer<font color="#990000">,</font> cursor<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>            
+        <font color="#FF0000">}</font>        
+        <b><font color="#000000">output</font></b><font color="#990000">(</font>cout<font color="#990000">,</font> buffer<font color="#990000">,</font> cursor<font color="#990000">);</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+        cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> 
+<b><font color="#000080">#endif</font></b>           
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>eofbit <font color="#990000">|</font> ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/9.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/9.cpp.html (2024-06-20 11:50)</a> (Wayback snapshot 2024-06-20 11:50; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620115009/https://acm2008.scusa.lsu.edu/results/problems/9.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/9.cpp.html">live</a></div>

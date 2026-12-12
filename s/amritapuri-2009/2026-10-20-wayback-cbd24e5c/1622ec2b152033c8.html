@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.amrita.ac.in/2009/problems/A_Geometry_Problem.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.amrita.ac.in/2009/problems/A_Geometry_Problem.html">http://icpc.amrita.ac.in/2009/problems/A_Geometry_Problem.html (2010-04-29 01:03)</a> (Wayback snapshot 2010-04-29 01:03; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/amritapuri-2009.html">amritapuri-2009</a> &middot; <a href="https://web.archive.org/web/20100429010302/http://icpc.amrita.ac.in/2009/problems/A_Geometry_Problem.html">wayback</a> &middot; <a href="http://icpc.amrita.ac.in/2009/problems/A_Geometry_Problem.html">live</a></div>
+
+<h2>
+  <center>
+    ACM-ICPC Asia-Amritapuri Site 2009<br><br>
+    A: Geometry Problem
+  </center>
+</h2>
+<center>
+  <strong>Time Limit :: 4 Seconds </strong>
+</center>
+<br />
+Tired of all the geometry problems in programming contests, you decided  to run away from programming contests and get into game development -  without realizing that there were more geometry problems waiting for  you! You thought up of a nice two player 2-D arcade game which works as  follows - the first player throws a triangular metal piece in a  particular direction. The second player then throws another triangular  metal piece with the aim of hitting the first player's piece. You're  very confident that the game will be a worldwide hit - except that you  don't know how to decide whether the two pieces will collide.<br />
+<br />
+You've decided to get rid of your mental block and solve this problem  at any cost. At the instant that the second player throws his piece,  you store the position and velocity of both the pieces, and you refer  to this time as 0. Your game does not allow the pieces to already be in  collision at this time. You now want to compute the time at which the  two pieces will collide.<br />
+<br />
+<strong>Input Format:</strong><br />
+The first line contains <strong>T</strong>, the number  of test cases. Each test case contains two lines. The first line  describes the first player's piece and the second line describes the  second player's piece. Each description contains 8 space separated  integers - <strong>x1</strong>, <strong>y1</strong>, <strong>x2</strong>, <strong>y2</strong>, <strong>x3</strong>, <strong>y3</strong>, <strong>vx</strong>, <strong>vy</strong>. (<strong>xi</strong>, <strong>yi</strong>) denotes the position of one of the ith vertex of the piece. <strong>vx</strong> and <strong>vy</strong> denote respectively the x and y components of the velocity of the piece.<br />
+<br />
+<strong>Constraints:</strong><br />
+1 &lt;= <strong>T</strong> &lt;= 100<br />
+-10000000 &lt;= <strong>x1</strong>, <strong>y1</strong>, <strong>x2</strong>, <strong>y2</strong>, <strong>x3</strong>, <strong>y3</strong>, <strong>vx</strong>, <strong>vy</strong> &lt;= +10000000<br />
+<br />
+<strong>Output Format:</strong><br />
+For each test case, output a single line containing the earliest time at which  the two pieces collide. The answer must have a relative/absolute accuracy of  1e-9. If the pieces will never collide, output a single line saying &quot;NO COLLISION&quot; (quotes for clarity).<br />
+<br />
+<strong>Sample Input:</strong><br />
+2<br />
+0 0 1 0 0 -1 1 0<br />
+2 0 3 0 2 -1 0 0<br />
+0 0 1 0 0 -1 5 0<br />
+2 0 3 0 2 -1 5 0<br />
+<br />
+<strong>Sample Output:</strong><br />
+1.000000000<br />
+NO COLLISION<br />
+<br><br>
+<i>
+Problemsetter: Ajay Somani<br>
+Special thanks to: Prasanna Sankaranarayanan, Harsha Suryanarayana, Adrian Kuegel
+
+</i>
+
+</body>
+</html>

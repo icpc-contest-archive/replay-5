@@ -1,0 +1,411 @@
+
+
+
+
+<!--
+  REQUIRES: SSI variable year
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.socalcontest.org/current/environment.shtml">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>ACM Southern California Regional Programming Contest</title>
+<link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20080513053102/http://www.socalcontest.org/classes/toc.css">
+<!--script>
+function expired()
+{
+alert('Electronic Payment Service does not start until 01-Oct at 12:01 AM ET.\n\nPlease try again later.');
+}
+</script-->
+
+</head>
+<body background="https://web.archive.org/web/20080513053102/http://www.socalcontest.org/current/images/tocbk.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.socalcontest.org/current/environment.shtml">http://www.socalcontest.org/current/environment.shtml (2008-05-13 05:31)</a> (Wayback snapshot 2008-05-13 05:31; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/socal-2007.html">socal-2007</a> &middot; <a href="https://web.archive.org/web/20080513053102/http://www.socalcontest.org/current/environment.shtml">wayback</a> &middot; <a href="http://www.socalcontest.org/current/environment.shtml">live</a></div>
+
+<font color="#000080" face="Arial, Helvetica, Verdana">
+
+<center>
+<h2><b>Southern California Region</b></h2>
+<p><img src="https://web.archive.org/web/20080513053102/http://www.socalcontest.org/current/images/mast2007.gif" alt="ACM ICPC Banner" width="580" height="77"></p>
+</center>
+<table border="0" width="100%">
+<tr>
+  <td align=left><hr></td>
+  <td align=center nowrap width="10%"><font size="-1"><strong>
+    Updated
+    
+    </strong></font></td>
+  <td align=right><hr></td>
+</tr>
+</table>
+
+
+<center>
+<h2>Computing and Judging Environment</h2>
+</center>
+
+<p>
+<strong>Note:  you are encouraged to bring hardcopies of this page or
+any other pages from our web site to the Regional Contest.</strong>
+</p>
+
+<p>
+Each team will be assigned a work area that includes a computer
+workstation, a small table desktop, and three chairs.
+</p>
+
+<p>
+The contest will be held on networked Pentium-III and Pentium-IV
+computers running a patched <strong>Red Hat Linux Fedora 7</strong>
+with the Gnome X-Windows environment.
+</p>
+
+<p>
+Each team will have a machine of its own to use during the contest.
+During the contest, contestants are to use the network only to submit 
+contest problems or questions and get responses from the contest officials.
+Connecting to any other computer on the LAN or Internet, either before or 
+during the contest, with telnet, FTP, Web browser, email, or any other 
+network application is grounds for expulsion from the contest.
+</p>
+
+<h3>Programming Languages</h3>
+<center>
+<table>
+    <tr>
+	<th>Language<hr></th>
+	<th>version<hr></th>
+    </tr>
+    <tr>
+	<td><strong>C</strong></td>
+	<td>gcc 4</td>
+    </tr>
+    <tr>
+	<td><strong>C++</strong></td>
+	<td>gcc 4</td>
+    </tr>
+    <tr>
+	<td><strong>Java</strong></td>
+	<td>1.6
+	</td>
+    </tr>
+</table>
+</center>
+
+<p>
+What tools and documentation will be available online?
+<ul>
+    <li> Eclipse
+    <li> gdb and jdb debuggers
+    <li> UNIX manual pages
+    <li> Java html-based API docs (Javadoc)
+    <li> C++ STL documentation from SGI
+</ul>
+</p>
+
+<h3>C++ Notes</h3>
+
+<p>
+Programs will be compiled using libstdc++ (-l stdc++).
+</p>
+
+<h3>Editors</h3>
+<p>
+For additional information on the editors, please see the 
+<a href="5769ff3e860d77bf.html">Guide to UNIX and Editors</a>.
+</p>
+
+<center>
+<table>
+  <tr>
+    <th width=25%>Editor<hr></th>
+    <th width=30%>Version<hr></th>
+    <th>Notes<hr></th>
+  </tr>
+  <tr>
+    <td><strong>ed</strong></td>
+    <td>0.2</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><strong>emacs</strong></td>
+    <td>21.3</td>
+    <td>character-based</td>
+  </tr>
+  <tr>
+    <td><strong>xemacs</strong></td>
+    <td>21.4.15</td>
+    <td>mouse/character-based</td>
+  </tr>
+  <tr>
+    <td><strong>gedit</strong></td>
+    <td>2.6.0</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><strong>vim</strong></td>
+    <td>6.2.457</td>
+    <td>Vi IMproved</td>
+  </tr>
+</table>
+</center>
+<p>
+Note:  <em>jed</em> and <em>pico</em> are not supported.
+</p>
+
+<h3>Contest-Specific Commands</h3>
+
+<p>
+Unless otherwise stated in the problem description, each of your programs
+is to read all its input from standard input and write all its output to
+standard output.  For each problem, your submission will consist of a
+single source file.
+</p>
+
+<p>
+The software environment provides the following commands to
+the contestants:
+</p>
+
+<ul>
+    <li>To compile source code into an executable with the same 
+    options as used by the judges:
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>compile</b> 
+    <i>source_file</i></font></tt>
+    </p>
+
+    <li>To send source code to be judged:&nbsp;&nbsp;
+    (<i>source_file</i> must end in <b>.c</b>, <b>.C</b>, or <b>.java</b>)
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>submit</b> 
+    <i>problem_number</i> <i>source_file</i></font></tt>
+    </p>
+    <p>
+    <em>submit</em> will prompt you to enter a password.  This
+    password is the <strong>first four</strong> characters of your login
+    password.
+    </p>
+    <p>
+    Source file sizes are limited to 300000 bytes.
+    If the size of your source file exceeds the limit,
+    <em>submit</em> will return the messages
+    </p>
+    <p>
+    <pre>
+    Your submission is <i>N</i> bytes, which exceeds the 300000 byte limit.
+    Submission denied.
+    </pre>
+    </p>
+
+    <li>To obtain supplementary and sample data files:
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>getdata</b></font></tt> 
+    </p>
+
+    <li>To ask the judges a question (with the question in file
+    <i>file_name</i>):
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>question</b> 
+    <i>file_name</i></font></tt>
+    </p>
+
+    <li>To obtain the response to your submission from the judges:<br>
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>status</b></font></tt>
+    </p>
+    <p>
+    This command replaces the use of e-mail to read the judges' response.
+    </p>
+
+    <li>To display judges' answers to questions from all contestants:
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>answers</b></font></tt>
+    </p>
+
+    <li>To display the most recent scoreboard:
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>score</b></font></tt>
+    </p>
+
+    <li>To print the time remaining in the contest:<br>
+    <p>
+    <tt><font color=red size="+1">&nbsp;&nbsp;<b>timeleft</b></font></tt>
+    </p>
+
+</ul>
+
+<h3>Judging</h3>
+
+<p>
+After you have submitted a source file for judging, your submission
+will be run with one or several sets of input data and the results
+reviewed.  <i>It is the judges' intent never to reveal directly or
+indirectly the specific input data the judges use to test contestant
+programs.</i>  The judges will respond to your submission with one of the
+following messages.  If a submission contains more than one type of error,
+the response will still contain only one message.  The judges will report
+only the first error seen, which may not necessarily be the error that
+occurs first or most frequently in the output.
+</p>
+
+<ul>
+    <li>Correct.  Congratulations!
+    <p>
+    You have solved the problem.
+    </p>
+
+    <li>Syntax Error
+    <p>
+    The judges were unable to compile your program.  Check whether
+	<ul>
+	<li>you submitted the correct source file;
+	<li>the source file has the proper extension for its language;
+	<li>you tested the compilation before submitting the file.
+	</ul>
+    </p>
+    <p>
+    No expression or line number information will be returned to contestants.
+    </p>
+
+    <li>Run Time Error
+    <p>
+    Your program crashed during execution or an assertion failed.  In the
+    former case, the judges' response will also include a description of the
+    signal received by the program, e.g., "Segmentation Fault."  If an assertion
+    failed, the message will state, "Assertion Failed."  In neither case will
+    expression, file, or line number information be returned to contestants.
+    </p>
+
+    <li>Time Limit Exceeded
+    <p>
+    Your program ran for more than 60 CPU seconds.
+    </p>
+
+    <li>Wrong Answer
+    <p>
+    Your program did not produce the expected results.
+    </p>
+
+    <li>Presentation Error
+    <p>
+    The output of your program is incorrectly formatted.  Check that the
+    significant digits, delimiters, whitespace, spelling, etc., in your
+    program's output conform to that given in the problem description.
+    </p>
+</ul>
+
+<p>
+The judges will attempt to return responses within a few minutes of
+submission.  If it takes longer, we either are having to deal with a large
+number of submissions or are having other problems.  (Typically, the
+very first submission for a problem will take slightly longer than usual to
+judge; also, the last half hour of the contest is usually extremely busy.
+Programs that require more CPU time or that have infinite loops will also
+take longer to judge for obvious reasons.)
+</p>
+
+<hr>
+
+<h3>Dvorak Keyboard Users</h3>
+
+<p>
+The PCs can accommodate users who prefer the Dvorak keyboard layout.
+Contestants may bring keyboard overlays (skins) and/or paper reference
+materials but may not bring keyboards.  Dvorak key mappings are available
+in both the pseudo-console and X environments.
+</p>
+
+<p>
+The following command switches the pseudo-console to Dvorak mode.
+</p>
+<p>
+<tt><font color=red size="+1">&nbsp;&nbsp;<b>loadkeys ANSI-dvorak</b></font></tt>
+</p>
+
+<p>
+The following command switches the pseudo-console back to the default ("qwerty") keyboard.
+</p>
+<p>
+<tt><font color=red size="+1">&nbsp;&nbsp;<b>loadkeys us</b></font></tt>
+</p>
+
+<p>
+To switch the layout in the X environment, issue the following sequence of
+commands.  The first command saves the current (default) layout in a file
+that can later be read by xmodmap.  The second command switches the layout
+to Dvorak mode (but with Num Lock disabled).  The third command restores
+the default layout (with Num Lock still disabled).  All windows will be
+affected.
+</p>
+<p>
+<tt><font color=red size="+1">&nbsp;&nbsp;<b>xmodmap -pke > ~/xmodmap.default</b></font></tt>
+</p>
+<p>
+<tt><font color=red size="+1">&nbsp;&nbsp;<b>xmodmap /usr/share/xmodmap/xmodmap.dvorak</b></font></tt>
+</p>
+<p>
+<tt><font color=red size="+1">&nbsp;&nbsp;<b>xmodmap ~/xmodmap.default</b></font></tt>
+</p>
+
+<p>
+The xmodmap commands affect only the current X session and will not persist
+after logging out of the X session.  The loadkeys commands, however, will
+take effect for future logins until the system is rebooted.  Since we reboot
+all the contest workstations (and wipe the user home directories) between
+the warmup session and the start of the contest as part of our standard
+initialization procedure, any workstations that were used in Dvorak mode
+for the warmup session will have been reset to the default keyboard for
+the contest.
+</p>
+
+<hr>
+
+<p>
+If you have any questions about the Contest Environment, send them to <font face='Courier'>&#60;&#115;&#121;&#115;&#116;&#101;&#109;&#115;&#64;&#115;&#111;&#99;&#97;&#108;&#99;&#111;&#110;&#116;&#101;&#115;&#116;&#46;&#97;&#99;&#109;&#46;&#111;&#114;&#103;&#62;</font>
+.
+</p>
+
+<p>
+For more information regarding UNIX or the editors that will
+be available, see our <a href="5769ff3e860d77bf.html">Guide to UNIX and Editors</a>.
+</p>
+<table border="0" width="100%">
+<tr>
+  <td align=left width="1%">
+</td>
+  <td align=left><hr></td>
+  <td align=center nowrap width="10%"><font size="-1">Posted on Tue, 29-Apr-2008 20:40:47 MST
+
+</font></td>
+  <td align=right><hr></td>
+  <td align=right width="1%"><font size="-2"><!--
+Do not attempt to post this file as is to a web server.  This file, svnversion.shtml,
+is a placeholder for the following sequency of commands:
+
+  $ cp svnversion.shtml > /tmp
+  $ svnversion >> /tmp/svnversion.shtml
+  # edit svnversion to retain only the appropriate HEAD value (global revision).
+  $ ftp $webhost
+  ftp> cd current
+  ftp> put /tmp/svnversion.shtml svnversion.shtml
+-->
+57
+</font></td>
+</tr>
+</table>
+<table border="0" width="100%">
+<tr>
+  <td align=left><font size="-1">Copyright &#169; 1995-2008 ACM Southern California Regional Programming Contest
+</font></td>
+  <td align=right><font size="-1"><font face='Courier'>&#60;&#119;&#101;&#98;&#109;&#97;&#115;&#116;&#101;&#114;&#64;&#115;&#111;&#99;&#97;&#108;&#99;&#111;&#110;&#116;&#101;&#115;&#116;&#46;&#97;&#99;&#109;&#46;&#111;&#114;&#103;&#62;</font>
+</font></td>
+</tr>
+</table>
+</body>
+</html>
+

@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/7.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Filepaths</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># Use a large number that doesn't matter for matchLevels.</font></i>
+<font color="#009900">BIG_NUMBER</font> <font color="#990000">=</font> <font color="#993399">999</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">matchLevel </font></b><font color="#990000">(</font>filename<font color="#990000">,</font> search<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This function determines just how close a filename is to a given</font></i>
+   <i><font color="#9A1900"># search request.</font></i>
+
+   <i><font color="#9A1900"># A large return value means "not close enough to</font></i>
+   <i><font color="#9A1900"># care."</font></i>
+   to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+
+   <i><font color="#9A1900"># We only care about equal, one character off, or two</font></i>
+   <i><font color="#9A1900"># characters off.  The easiest case is if the filename matches what</font></i>
+   <i><font color="#9A1900"># we're searching for; return early if that's the case.</font></i>
+   <b><font color="#0000FF">if</font></b> search <font color="#990000">==</font> filename<font color="#990000">:</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#993399">0</font>
+
+   <i><font color="#9A1900"># If the search string is longer than the name of the</font></i>
+   <i><font color="#9A1900"># file, there's no point in looking.  In fact, it has</font></i>
+   <i><font color="#9A1900"># to be at least one character shorter than the length</font></i>
+   <i><font color="#9A1900"># of the filename (otherwise there's no room for a</font></i>
+   <i><font color="#9A1900"># single extra character).</font></i>
+   <b><font color="#0000FF">elif</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>search<font color="#990000">)</font> <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>filename<font color="#990000">):</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Loop through the characters and count the extras.  We do this</font></i>
+      <i><font color="#9A1900"># with a sentinel-value loop instead of a straight loop, because</font></i>
+      <i><font color="#9A1900"># there are a lot of exit conditions and breaks offend my delicate</font></i>
+      <i><font color="#9A1900"># sensibilities.</font></i>
+      extra<font color="#009900">_</font>count <font color="#990000">=</font> <font color="#993399">0</font>
+      search<font color="#009900">_</font>pos <font color="#990000">=</font> <font color="#993399">0</font>
+      file<font color="#009900">_</font>pos <font color="#990000">=</font> <font color="#993399">0</font>
+      done <font color="#990000">=</font> <font color="#009900">False</font>
+      <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> filename<font color="#990000">[</font>file<font color="#009900">_</font>pos<font color="#990000">]</font> <font color="#990000">==</font> search<font color="#990000">[</font>search<font color="#009900">_</font>pos<font color="#990000">]:</font>
+            
+            <i><font color="#9A1900"># A hit!  Increment where we are in the filename and where we</font></i>
+            <i><font color="#9A1900"># are in the search string.</font></i>
+            file<font color="#009900">_</font>pos <font color="#990000">+=</font> <font color="#993399">1</font>
+            search<font color="#009900">_</font>pos <font color="#990000">+=</font> <font color="#993399">1</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># A miss.  Increment where we are in the file, but not where</font></i>
+            <i><font color="#9A1900"># we are in the search string; also, count this as an 'extra'</font></i>
+            <i><font color="#9A1900"># character.</font></i>
+            file<font color="#009900">_</font>pos <font color="#990000">+=</font> <font color="#993399">1</font>
+            extra<font color="#009900">_</font>count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+         <i><font color="#9A1900"># Handle the various bailout cases: too high of an extra count, or</font></i>
+         <i><font color="#9A1900"># at the end of either of the strings.</font></i>
+         <b><font color="#0000FF">if</font></b> search<font color="#009900">_</font>pos <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>search<font color="#990000">):</font>
+
+            <i><font color="#9A1900"># We've gone through the entire search string.  This is</font></i>
+            <i><font color="#9A1900"># potentially good!  Any characters at the end of the filename</font></i>
+            <i><font color="#9A1900"># after having gone through the entire search string are extra.</font></i>
+            extra<font color="#009900">_</font>count <font color="#990000">+=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>filename<font color="#990000">)</font> <font color="#990000">-</font> file<font color="#009900">_</font>pos
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+            <i><font color="#9A1900"># Provisionally set the return value to the extra character</font></i>
+            <i><font color="#9A1900"># count; this may immediately be transformed into a BIG_NUMBER if</font></i>
+            <i><font color="#9A1900"># it's higher than 2.</font></i>
+            to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> extra<font color="#009900">_</font>count
+
+         <i><font color="#9A1900"># We're done if there are too many extra characters.</font></i>
+         <b><font color="#0000FF">if</font></b> extra<font color="#009900">_</font>count <font color="#990000">&gt;</font> <font color="#993399">2</font><font color="#990000">:</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+
+         <i><font color="#9A1900"># Okay, so, if we're at the end of the filename but not at the end of</font></i>
+         <i><font color="#9A1900"># the search string, we obviously can't match the rest of the</font></i>
+         <i><font color="#9A1900"># characters in the search string.  Bail if this is the case.</font></i>
+         <b><font color="#0000FF">elif</font></b> file<font color="#009900">_</font>pos <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>filename<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> search<font color="#009900">_</font>pos <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>search<font color="#990000">):</font>
+
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+
+   <b><font color="#0000FF">return</font></b> to<font color="#009900">_</font><b><font color="#0000FF">return</font></b>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">runSearches </font></b><font color="#990000">(</font>search<font color="#009900">_</font>list<font color="#990000">,</font> file<font color="#009900">_</font>dict<font color="#990000">,</font> user<font color="#009900">_</font>dict<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Here we actually run the searches against the list of files and the</font></i>
+   <i><font color="#9A1900"># paths that users request.</font></i>
+   <b><font color="#0000FF">for</font></b> search<font color="#009900">_</font>tuple <b><font color="#0000FF">in</font></b> search<font color="#009900">_</font>list<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Break the search request tuple out into its parts.</font></i>
+      username<font color="#990000">,</font> search <font color="#990000">=</font> search<font color="#009900">_</font>tuple
+      <b><font color="#0000FF">if</font></b> username <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> user<font color="#009900">_</font>dict<font color="#990000">:</font>
+         sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid username %s in search request!"</font> <font color="#990000">%</font> username<font color="#990000">)</font>
+
+      <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%s REQUESTED %s"</font> <font color="#990000">%</font> <font color="#990000">(</font>username<font color="#990000">,</font> search<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Get this user's paths.</font></i>
+      user<font color="#009900">_</font>paths <font color="#990000">=</font> user<font color="#009900">_</font>dict<font color="#990000">[</font>username<font color="#990000">]</font>
+
+      <i><font color="#9A1900"># Loop through each path in the user's search list.  Keep track of the</font></i>
+      <i><font color="#9A1900"># best matches so far.  We do it as a 'done' loop, so that we can bail</font></i>
+      <i><font color="#9A1900"># early if we find an exact match, as there's no need to go further in</font></i>
+      <i><font color="#9A1900"># that case.</font></i>
+      best<font color="#009900">_</font>match<font color="#009900">_</font>num <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+      best<font color="#009900">_</font>match<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+      path<font color="#009900">_</font>loc <font color="#990000">=</font> <font color="#993399">0</font>
+      done <font color="#990000">=</font> <font color="#009900">False</font>
+      <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+         curr<font color="#009900">_</font>path <font color="#990000">=</font> user<font color="#009900">_</font>paths<font color="#990000">[</font>path<font color="#009900">_</font>loc<font color="#990000">]</font>
+
+         <i><font color="#9A1900"># We may have paths that aren't valid.  Skip those.</font></i>
+         <b><font color="#0000FF">if</font></b> curr<font color="#009900">_</font>path <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>dict<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Loop through each file in the path, tracking the best matches.</font></i>
+            match<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+            match<font color="#009900">_</font>num <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+            <b><font color="#0000FF">for</font></b> filename <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>dict<font color="#990000">[</font>curr<font color="#009900">_</font>path<font color="#990000">]:</font>
+
+               <i><font color="#9A1900"># See just how good a match this file is.</font></i>
+               filename<font color="#009900">_</font>match <font color="#990000">=</font> <b><font color="#000000">matchLevel</font></b><font color="#990000">(</font>filename<font color="#990000">,</font> search<font color="#990000">)</font>
+
+               <i><font color="#9A1900"># We only care about small values.</font></i>
+               <b><font color="#0000FF">if</font></b> filename<font color="#009900">_</font>match <font color="#990000">&lt;</font> <font color="#009900">BIG_NUMBER</font><font color="#990000">:</font>
+
+                  <i><font color="#9A1900"># If this is a better match than any previous one, record</font></i>
+                  <i><font color="#9A1900"># it; otherwise, if it's equal, append it to the list.</font></i>
+                  <b><font color="#0000FF">if</font></b> filename<font color="#009900">_</font>match <font color="#990000">&lt;</font> match<font color="#009900">_</font>num<font color="#990000">:</font>
+                     match<font color="#009900">_</font>num <font color="#990000">=</font> filename<font color="#009900">_</font>match
+                     match<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[(</font>filename<font color="#990000">,</font> curr<font color="#009900">_</font>path<font color="#990000">)]</font>
+                  <b><font color="#0000FF">elif</font></b> filename<font color="#009900">_</font>match <font color="#990000">==</font> match<font color="#009900">_</font>num<font color="#990000">:</font>
+                     match<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>filename<font color="#990000">,</font> curr<font color="#009900">_</font>path<font color="#990000">))</font>
+
+            <i><font color="#9A1900"># Now, we see if the best matches in this directory beat the best</font></i>
+            <i><font color="#9A1900"># matches found so far.  In addition, if the match_num is 0, we</font></i>
+            <i><font color="#9A1900"># bail.  We don't have to worry about the case where it's equal,</font></i>
+            <i><font color="#9A1900"># as this is further down the path list of the previous equal</font></i>
+            <i><font color="#9A1900"># instance and therefore of lower priority.</font></i>
+            <b><font color="#0000FF">if</font></b> match<font color="#009900">_</font>num <font color="#990000">&lt;</font> best<font color="#009900">_</font>match<font color="#009900">_</font>num<font color="#990000">:</font>
+               best<font color="#009900">_</font>match<font color="#009900">_</font>num <font color="#990000">=</font> match<font color="#009900">_</font>num
+               best<font color="#009900">_</font>match<font color="#009900">_</font>list <font color="#990000">=</font> match<font color="#009900">_</font>list
+
+            <b><font color="#0000FF">if</font></b> match<font color="#009900">_</font>num <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+               done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <i><font color="#9A1900"># Increment the position in the list of paths. Bail if we're at the</font></i>
+         <i><font color="#9A1900"># end.</font></i>
+         path<font color="#009900">_</font>loc <font color="#990000">+=</font> <font color="#993399">1</font>
+         <b><font color="#0000FF">if</font></b> path<font color="#009900">_</font>loc <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>user<font color="#009900">_</font>paths<font color="#990000">):</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+      <i><font color="#9A1900"># All right.  If we found a decent result, sort and print.</font></i>
+      <b><font color="#0000FF">if</font></b> best<font color="#009900">_</font>match<font color="#009900">_</font>num <font color="#990000">&lt;</font> <font color="#009900">BIG_NUMBER</font><font color="#990000">:</font>
+         best<font color="#009900">_</font>match<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+         <b><font color="#0000FF">for</font></b> filename<font color="#990000">,</font> path <b><font color="#0000FF">in</font></b> best<font color="#009900">_</font>match<font color="#009900">_</font>list<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"FOUND %s IN %s"</font> <font color="#990000">%</font> <font color="#990000">(</font>filename<font color="#990000">,</font> path<font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+      
+      <b><font color="#0000FF">print</font></b> <font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Read in the files and paths.  Track them in a dictionary keyed off</font></i>
+      <i><font color="#9A1900"># of the path.</font></i>
+      file<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+      file<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>file<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         <i><font color="#9A1900"># Get the constituent bits of this line.</font></i>
+         path<font color="#990000">,</font> filename <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()</font>
+
+         <i><font color="#9A1900"># If we've never seen this path before, add it; otherwise just toss</font></i>
+         <i><font color="#9A1900"># this filename onto the list of all files here.</font></i>
+         <b><font color="#0000FF">if</font></b> path <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>dict<font color="#990000">:</font>
+            file<font color="#009900">_</font>dict<font color="#990000">[</font>path<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[</font>filename<font color="#990000">]</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            file<font color="#009900">_</font>dict<font color="#990000">[</font>path<font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">(</font>filename<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Read in the users and their preferred paths.  Like the files, we store</font></i>
+      <i><font color="#9A1900"># these in a dictionary, this time keyed off of the username.</font></i>
+      user<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+      user<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>user<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         <i><font color="#9A1900"># Read the unique username.</font></i>
+         username <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+
+         <b><font color="#0000FF">if</font></b> username <b><font color="#0000FF">in</font></b> user<font color="#009900">_</font>dict<font color="#990000">:</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Multiple users with the same name (%s)!"</font> <font color="#990000">%</font> username<font color="#990000">)</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            user<font color="#009900">_</font>dict<font color="#990000">[</font>username<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[]</font>
+
+         <i><font color="#9A1900"># Get the number of search paths they have set, and get said paths</font></i>
+         <i><font color="#9A1900"># as well.</font></i>
+         path<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+         <b><font color="#0000FF">for</font></b> y <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>path<font color="#009900">_</font>count<font color="#990000">):</font>
+            path <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+            user<font color="#009900">_</font>dict<font color="#990000">[</font>username<font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">(</font>path<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Finally, actually do the various searches requested.  Read in the</font></i>
+      <i><font color="#9A1900"># list and pass it off to a function.</font></i>
+      search<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      search<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>search<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         <i><font color="#9A1900"># Get the bits ...</font></i>
+         username<font color="#990000">,</font> search <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()</font>
+
+         <i><font color="#9A1900"># And put them on the list of searches as a tuple.</font></i>
+         search<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>username<font color="#990000">,</font> search<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Lastly, actually run the requested searches.</font></i>
+      <b><font color="#000000">runSearches</font></b><font color="#990000">(</font>search<font color="#009900">_</font>list<font color="#990000">,</font> file<font color="#009900">_</font>dict<font color="#990000">,</font> user<font color="#009900">_</font>dict<font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/7.python.html">https://acm2007.scusa.lsu.edu/regional/7.python.html (2024-10-13 03:12)</a> (Wayback snapshot 2024-10-13 03:12; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013031221/https://acm2007.scusa.lsu.edu/regional/7.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/7.python.html">live</a></div>

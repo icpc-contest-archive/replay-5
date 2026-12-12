@@ -1,0 +1,140 @@
+﻿body, div, a {
+	font-family:"trebuchet MS", arial, serif;
+}
+body 
+{
+	text-align:center;
+	margin-top:0px;
+	margin-bottom:0px;
+	margin-left:auto;
+	margin-right:auto;
+}
+.content
+{
+	font-size:small;		
+	margin:auto auto auto auto;
+	width:1000px;
+}
+.contentin
+{
+	font-size:small;	
+	border:solid 1px blue;
+}
+.newsheader
+{
+	background-color:#135581;
+	width:229px;
+	height:555px;
+	float:left;
+}
+.newsheadertext
+{
+	color:White;
+	font-size: 0.9em;
+}
+.news
+{
+	font-size:small;
+	border-top:solid 1px lightblue;
+	margin-bottom:0px;
+	text-align:justify;
+	height:550px;
+	width:229px;
+	background-color:#e4eef4;
+	overflow:auto;
+}
+.copyright
+{
+	font-size:x-small;
+	color:White;
+	background-color:#004a6c;
+	text-decoration:none;
+}
+#ctn
+{
+	overflow:auto;
+	width:750px;
+	height:510px;
+	text-align:justify;
+	padding-right:5px;
+}
+.clear
+{
+	clear:both;
+}
+#content
+{
+	width:760px;
+	float:left;
+	height:555px;
+}
+#headerlogo
+{
+	background:url('https://competition.binus.ac.id/icpc2008/Image/banner.gif') no-repeat center;
+	height:105px;
+	background-color:#e4eef4;
+	float:left;
+	width:760px;
+}
+#headeracm
+{
+	background:url('https://competition.binus.ac.id/icpc2008/Image/sbanner.gif') no-repeat center;
+	height:105px;
+	background-color:#e4eef4;
+	width:229px;
+	float:left;
+}
+
+.c1 {
+	float:left;
+	width:760px;
+	text-align:left;
+	border-left:solid 1px blue;
+	border-top:solid 1px blue;
+	border-bottom:solid 1px blue;
+}
+.c2{
+	width:231px;
+	float:left;
+	text-align:right;
+	border-top:solid 1px blue;
+	border-bottom:solid 1px blue;
+	border-right:solid 1px blue;
+}
+#nav ul {
+	list-style:none;
+	padding: 0;
+	margin:0;
+}
+#nav ul li {
+	float: left;
+	margin: 0 1px;
+	background-color:#437591;
+}
+#nav li a
+{
+	height: 20px;
+	line-height: 20px;
+	float: left;
+	display: block;
+	padding-left: 5px;
+	padding-right: 5px;
+	border: 0.1em solid #83c5f1;
+	color:#f7f7f7;
+	text-decoration:none;
+	text-align: center;
+}
+#nav li a:hover 
+{
+	text-decoration:underline;
+}
+#nav 
+{
+	width: 760px;
+	height: 22px;
+	background-color:#135581;
+}
+#nav li a
+{
+	float: none
+}

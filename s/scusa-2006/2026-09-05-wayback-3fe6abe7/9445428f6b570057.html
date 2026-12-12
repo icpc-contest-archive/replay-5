@@ -1,0 +1,383 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+          <HTML>
+          <HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+              <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+              <META NAME="author" CONTENT="Isaac Traxler">
+              <META NAME="keywords" CONTENT="programming contest acm regional">
+              <META NAME="description" CONTENT="This is the web site for the ACM South Central Region Programming Contest.">
+              <META NAME="resource-type" CONTENT="document">
+              <META NAME="distribution" CONTENT="Global">
+              <LINK REL="stylesheet" HREF="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/style.css" TYPE="text/css">
+              <TITLE>2006 South Central USA Regional Programming Contest</TITLE>
+          
+          </HEAD>
+          <body style=body
+<a name="top">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5">https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5 (2021-09-19 14:55)</a> (Wayback snapshot 2021-09-19 14:55; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5">live</a></div>
+</a><p>
+<table border="0" cellspacing="2" cellpadding="1" width="100%">
+<tr align="center">
+<td width="20%" align=center>
+<center><a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/"><img src="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/img/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo"></a></center>
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="58%" align=center>
+<center><h1 class="h1.hd">2006 South Central USA Regional Programming Contest</h1></center>
+
+<center>
+<i>Core Wars
+</i></center>
+
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="20%" align="center">
+<center><a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/"><img src="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/img/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo"></a></center><br></td>
+<!--
+	<td WIDTH="20%"><center><a HREF="https://web.archive.org/web/20210919145540/http://www.lsu.edu/"><img SRC="<a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/"><img src="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/img/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo"></a>" WIDTH="42" HEIGHT="60" BORDER="0"></a></center></td>
+-->
+</tr>
+<tr><td colspan="5">&nbsp;</td></tr>
+<tr>
+<td width="20%" class="lc" valign=top>
+
+&nbsp;<font size=+2>Summary</font>
+<br>&nbsp;&nbsp;&nbsp;<a href="fe49b2b8f38ea083.html"  class="lc" >Problem Set</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="7326ed61ff238561.html"  class="lc" >Results</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="893d303181ae2d50.html"  class="lc" >Doc</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="cd4b2b2f574930c4.html"  class="lc" >Config</a>
+<br>&nbsp;
+<br>&nbsp;<a href="b95056f86f79e10a.html"  class="lc" ><font size=+2>Regional</font></a>
+<br>&nbsp;&nbsp;&nbsp;<a href="04a30f8ab917494f.html"  class="lc" >Welcome</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="08be68a04576765c.html"  class="lc" >Rules</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="1ff8fcef8b640521.html"  class="lc" >Hints</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="7b3171138bdf18b5.html"  class="lc" >Compile Howto</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="0b4831c3ba89ef1a.html"  class="lc" >FAQ</a>
+<br>&nbsp;
+<br>&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/sites/"  class="lc" ><font size=+2>Sites</font></a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/sites/acu/"  class="lc" >ACU</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/sites/baylor/"  class="lc" >Baylor</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/sites/ecu/"  class="lc" >ECU</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="c044ee9bd477037b.html"  class="lc" >LSU</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/sites/uta/"  class="lc" >UTA</a>
+<br>&nbsp;
+<br>&nbsp;<a href="https://web.archive.org/web/20210919145540/http://hera.ecs.csus.edu/pc2/"  class="lc" ><font size=+2>PC^2</font></a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/http://hera.ecs.csus.edu/pc2/pc2desc.html"  class="lc" >About PC^2</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/http://hera.ecs.csus.edu/pc2/pc2docs.html"  class="lc" >Documentation</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="514fc338a9ae88f0.html"  class="lc" >Local Mirror</a>
+<br>&nbsp;
+<br>&nbsp;<a href="https://web.archive.org/web/20210919145540/http://www.acm.org"  class="lc" ><font size=+2>ACM</font></a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/"  class="lc" >Intl Prog Contest</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/Regionals/SCUSA06/Default.asp"  class="lc" >South Central US Regional</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/http://icpc.baylor.edu/icpc/Registration.html"  class="lc" >Registration</a>
+<br>&nbsp;&nbsp;&nbsp;
+<br>
+
+</td>
+<td width="1%" valign=top>&nbsp;</td>
+<td width="58%" class="body" valign="top">
+<p>
+<b>Introduction:</b>
+<p>
+<i>Core Wars</i> is a game in which two opposing warrior programs attempt to destroy
+each other in the memory of a virtual machine. They do this by overwriting each
+other's instructions, and the first program to execute an illegal instruction is
+declared the loser.  Each program is written in an assembly-like language
+called <b>Redcode</b>, and the virtual machine which executes the two programs is known
+as the <b>Memory Array Redcode Simulator</b> (MARS).  Your goal is to write a MARS that
+will read in two Redcode programs, simulate them, and print out which program
+was the winner.
+<p>
+MARS simulates a somewhat unusual environment compared to other virtual machines
+and processor architectures. The following list describes these differences in
+detail:
+
+<ol>
+<li>
+MARS simulates a machine with 8000 memory locations and each location stores
+exactly one Redcode instruction. In fact, a memory location can only store
+instructions and cannot directly store any data.  However, each instruction
+includes two numeric operands, and these in turn can be manipulated by other
+instructions for data storage. This also makes self-modifying code possible.
+</li>
+
+<li>
+The memory locations are arranged as a continuous array with the first location
+having address 0 and the last having 7999. All address calculations are
+performed using modulo 8000 arithmetic. Put in another way, memory addresses
+wrap around so that addresses 8000, 8001, and 8002 refer to same memory
+locations respectively as addresses 0, 1, and 2. This also works for negative
+numbers. For example, -7481, -15481, 519, and 8519 all refer to the same memory
+location.
+</li>
+
+<li>
+All arithmetic and comparison operations are performed modulo 8000. Additions
+must normalize their final result to be in the
+range of 0 to 7999 (inclusive) before writing that result into memory. This also
+implies that -124 is considered to be <i>greater</i> than 511 since after
+normalization, -124 becomes 7876, and 7876 is greater than 511.
+</li>
+
+<li>
+The simulator maintains two separate instruction pointers (IPs) that store the
+address of the next instruction to be executed by the warrior programs. After
+loading both programs into memory, these IPs are initialized to the first
+instruction of each program. As the programs run, the IP is incremented by one
+(modulo 8000) after each instruction is executed. If a jump/skip instruction is
+executed, then the IP is instead loaded with the destination address of the
+jump/skip and execution continues from this new address.
+</li>
+
+<li>
+The simulator "time slices" between warriors by executing one instruction at a
+time, and alternating between programs after each instruction. For example, if
+the two programs were loaded at addresses 2492 and 6140, the first six
+instructions would be executed in this order (assuming no jump/skip instruction
+were executed): 2492, 6140, 2493, 6141, 2494, 6142.
+</ol>
+
+<p>
+Every instruction in MARS consists of an opcode, written as a three letter
+mnemonic, and two operands called the A and B fields. Each operand is a number
+in the range 0-7999 (inclusive) and each can use one of three addressing modes:
+immediate, direct, and indirect. These modes are explained in more detail below:
+<p>
+
+<ul>
+<li>
+Immediate operands are written with a "#" sign in front, as in <tt>#1234</tt>.  
+An immediate operand specifies a literal value for the instruction to operate
+on. For example, the first operand (i.e. the A field) of an <tt>ADD</tt>
+instruction (which performs integer addition) can be an immediate. In that case,
+the literal value specified by the first operand provides one of the numbers
+being added.
+</li>
+
+<li>
+Direct operands identify the memory locations which an instruction is to access.
+They are written with a "$" sign in front, as in <tt>$1234</tt>. One example
+would be <tt>ADD #5 $3</tt>. A direct operand is actually an offset relative to
+the current IP address.  For example, if the <tt>ADD #5 $3</tt> instruction were
+stored in memory location 4357, it would actually be adding together a literal
+number five with a second value stored in the B field of location 4360 
+(4357 + 3). However, if that same instruction were stored at location 132 
+it would be adding five to a value in the B field of location 135 (132 + 3).
+</li>
+
+<li>
+Indirect operands are analogous to how pointers in some programming languages
+work. Indirect operands are written with a "@" sign in front of the number, as
+in <tt>ADD #5 @3</tt>. Like before, the indirect operand is an offset relative
+to the current IP address, and therefore identifies a particular memory
+location. However, the value stored in the B field of this memory location is
+then used as an offset relative to <i>that</i> location to identify a
+<i>second</i> location. It is the B field of this second location which 
+will actually be
+operated on by the instruction itself. For example, if location 4357 contained
+<tt>ADD @1 @3</tt>, location 4358 contained 11 in its B field, and location
+4360 contained 7996 in its B field, then this instruction would actually be
+adding the values stored in locations 4369 (4358 + 11) and 4356 (4360 + 7996
+modulo 8000).
+</li>
+</ul>
+
+The list below explains what each instruction does based on its opcode.  
+Although not all instructions use both of their operands, these must still be
+specified since other instructions might use these operands for data storage.
+<b>Some instructions update the B field of another instruction; this only affects
+the numerical value of the field, but does <i>not</i> change its addressing mode.
+</b>
+<p>
+
+<style type = "text/css">
+td { vertical-align: top }
+</style>
+
+<table cellpadding="5">
+<tr>
+<td><tt>DAT</tt></td>
+<td>
+This instruction has two purposes. First, it can be used as a generic
+placeholder for arbitrary data. Second, attempting to execute this instruction
+terminates the simulation and the program which tried to execute it loses the
+match. This is the only way that a program can terminate, therefore each warrior
+attempts to overwrite the other one's program with <tt>DAT</tt> instructions. Both A and B
+operands must be immediate.
+</td>
+</tr>
+
+<tr>
+<td><tt>MOV</tt></td>
+<td>
+If the A operand is immediate, the value of this operand is copied into the B
+field of the instruction specified by <tt>MOV</tt>'s B operand. If neither
+operand is immediate, the entire instruction (including all field values and
+addressing modes) at location A is copied to location B. The B operand cannot be
+immediate.
+</td>
+</tr>
+
+<tr>
+<td><tt>ADD</tt></td>
+<td>
+If the A operand is immediate, its value is added to the value of the B field
+of the instruction specified by <tt>ADD</tt>'s B operand, and the final result
+is stored into the B field of that same instruction. If neither operand is
+immediate, then they both specify the locations of two instructions in memory.
+In this case, the A and B fields of one instruction are respectively added to
+the A and B fields of the second instruction, and both results are respectively
+written to the A and B fields of the instruction specified by the
+<tt>ADD</tt>'s B operand. The B operand cannot be immediate.
+</td>
+</tr>
+
+<tr>
+<td><tt>JMP</tt></td>
+<td>
+Jump to the address specified by the A operand. In other words, the instruction
+pointer is loaded with a new address (instead of being incremented), and the
+next instruction executed after the <tt>JMP</tt> will be from the memory
+location specified by A.  The A operand cannot be immediate. The B operand must
+be immediate, but is not used by this instruction.
+</td>
+</tr>
+
+<tr>
+<td><tt>JMZ</tt></td>
+<td>
+If the B field of the instruction specified by <tt>JMZ</tt>'s B operand 
+is zero, then jump to the address specified by the A operand. Neither 
+the A nor B operand can be immediate.
+</td>
+</tr>
+
+<tr>
+<td><tt>SLT</tt></td>
+<td>
+If A is an immediate operand, its value is compared with the value in the B
+field of the instruction specified by <tt>SLT</tt>'s B operand. If A is not
+immediate, the B fields of the two instructions specified by the operands are
+compared instead. If the first value (i.e the one specified by A) is less than
+the second value, then the next instruction is skipped. The B operand cannot be
+immediate.
+</td>
+</tr>
+
+<tr>
+<td><tt>CMP</tt></td>
+<td>
+The entire contents of memory locations specified by A and B are checked for
+equality. If the two locations are equal, then the next instruction is skipped.
+Memory locations are considered equal to another if they both have the same
+opcodes <b>and</b> they have the same values and addressing modes in their respective
+operand fields. The A or B operands cannot be immediate.
+</td>
+</tr>
+<tr>
+
+</table>
+<p>
+<b>Input:</b>
+<p>
+The input begins with a line containing a single integer <i>n</i> indicating
+the number of independant simulations to run. For each simulation the input will
+contain a pair of programs, designated as warrior number one and warrior number
+two. Each warrior program is specified using the following format:
+<p>
+One line with integer <i>m</i> (1 &lt;= <i>m</i> &lt;= 8000) indicating
+the number of instructions to load for this warrior. A second line containing an
+integer <i>a</i> (0 &lt;= <i>a</i> &lt;= 7999) gives the address at which
+to start loading the warrior's code. These two lines are then followed by
+<i>m</i> additional lines containing the warrior's instructions, with one
+instruction per line. If the warrior is loaded at the end of memory, the address
+will wrap around and the instructions continue loading from the beginning of
+memory.
+<p>
+The address ranges occupied by the two programs will not overlap. <b>All other
+memory locations which were not loaded with warrior code must be initialized to
+<tt>DAT #0 #0</tt>.</b> Execution always begins with warrior number one (i.e. the
+warrior read in first from the input file).
+<p>
+<b>Output:</b>
+<p>
+Each simulation continues running until either warrior executes a <tt>DAT</tt>
+instruction or until a total of 32000 instructions (counting both warriors) are
+executed. If one warrior program executes a <tt>DAT</tt>, the other is declared
+the winner; display "<tt>Program #<i>x</i> is the winner.</tt>", where <i>x</i> is
+either <tt>1</tt> or <tt>2</tt> and represents the number of the winning warrior.
+If neither program executes a <tt>DAT</tt> after the maximum instruction count
+is reached, then the programs are tied; display "<tt>Programs are tied.</tt>"
+<p>
+<b>Sample Input:</b>
+<p>
+<pre>
+2
+3
+185
+ADD #4 $2
+JMP $-1 #0
+DAT #0 #-3
+5
+100
+JMP $2 #0
+DAT #0 #-1
+ADD #5 $-1
+MOV $-2 @-2
+JMP $-2 #0
+1
+5524
+MOV $0 $1
+5
+539
+JMP $2 #0
+DAT #0 #-1
+ADD #5 $-1
+MOV $-2 @-2
+JMP $-2 #0
+</pre>
+<p>
+<b>Sample Output:</b>
+<p>
+<pre>
+Program #2 is the winner.
+Programs are tied.
+</pre>
+</td>
+</td>
+<td width="1%" valign=top>&nbsp;</td>
+<td width="20%" class="lc" valign=top>
+
+&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2006.scusa.lsu.edu/problems/prb.php?prob=5&amp;print=1"  class="lc" ><font size=+2>[Printable]</font></a>
+<br>&nbsp;
+<br>&nbsp;<font size=+2>SCUSA Regionals</font>
+<br>&nbsp;&nbsp;&nbsp;<a href="b95056f86f79e10a.html"  class="lc" >2006</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2005.scusa.lsu.edu"  class="lc" >2005</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2004.scusa.lsu.edu"  class="lc" >2004</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2003.scusa.lsu.edu"  class="lc" >2003</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2002.scusa.lsu.edu"  class="lc" >2002</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2001.scusa.lsu.edu"  class="lc" >2001</a>
+<br>&nbsp;&nbsp;&nbsp;<a href="https://web.archive.org/web/20210919145540/https://acm2000.scusa.lsu.edu"  class="lc" >2000</a>
+<br>
+
+</td>
+</tr>
+</table>
+
+<BR><BR><BR>
+<center><font class="ft"><br>
+The statements and opinions included in these pages are those
+of <I>Hosts of the South Central USA Regional Programming Contest</I> only. Any statements and opinions included in
+these pages are not those of <A HREF="https://web.archive.org/web/20210919145540/http://www.lsu.edu/" class="ft"><I>Louisiana
+State University</I></A> or the <I>LSU</I> Board of Supervisors.<BR>&copy;
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006 <A HREF="mailto:acm2006@acm2006.scusa.lsu.edu"class="ft">Isaac Traxler</A></font></center>
+</BODY>
+</HTML>

@@ -1,0 +1,199 @@
+html {
+	font-family: Verdana, Arial, Helvetica;
+	background: lightgrey;
+	font-size: 13pt;
+}
+
+h3{
+	font-size: 14pt;
+} 
+#body{
+	width: 800px;
+}
+
+#header {
+	height: 215px;
+	background: url('https://web.archive.org/web/20250623144827im_/http://2012.bapc.eu/style/img/logo.png') #9471AC no-repeat;
+	padding-left: 210px;
+	position: relative;
+}
+
+#header-banner {
+	
+	height : 120px;
+	width : 800px;
+	background: url('../14/14f0382ce1660db886b1a81b7264d8309a4870906281f99ef36c0002d7be9f70.png') #9471AC no-repeat;
+	
+
+}
+
+#header-text {
+	float: right;
+	font-weight: bold;
+	height: 35px;
+	bottom: 0;
+	font-size: 20pt;
+	overflow: hidden;
+	margin: 20px 20px 0 0;
+	
+}
+
+#hoofdsponsor{
+	width: 600px;
+	height: 90px;
+	float: right;
+	margin: 10px 20px 0 0;
+	border: 1px black solid;
+	opacity:0.9;
+	background: white;
+}
+
+.twitter-follow-button{
+	float: right;
+	margin: 15px 20px 0 0;
+
+}
+
+
+
+#container {
+	width: 80%;
+	max-width: 896px;
+	margin: 0 auto;
+	border: 1px black solid;
+	background: white;
+	
+}
+
+#menu {
+	width: 100%;
+	height: 30px;
+	line-height: 30px;
+	background: url('https://web.archive.org/web/20250623144827im_/http://2012.bapc.eu/style/img/menubalk.jpg') repeat;
+	/*background: #260B39;*/
+	margin: 0 0 0 -1px;
+	border: 1px black solid;
+}
+
+#menu ul {
+	list-style: none;
+	padding: 0; margin: 0;
+}
+
+#menu li {
+	float: left;
+	width: 127px;
+	border-right: 1px black solid;
+}
+
+#menu li a {
+	color: white;
+	text-decoration: none;
+	display: block;
+	width: 118px;
+	padding-left: 10px;
+}
+
+#menu li a:hover {
+	background: #422158;
+}
+
+#menu ul.submenu {
+	display: none;
+	position: absolute;
+	background: #9471AC;
+	/* opacity: 0.8; */
+	width: 127px;
+}
+
+#menu ul.submenu li a:hover {
+    background: #422158;
+}
+
+#menu li:hover > ul {
+	display: block;
+}
+
+#content {
+	width: 95%;
+	margin: 0 0 0 25 px;
+    min-height: 500px;
+}
+
+#logo{
+	text-align: center;
+	margin: 20px 0 0 0;
+	color: 260B39;
+	
+}
+
+#titles {
+    color: 260B39;
+}
+
+#titles a{
+    text-decoration: none;
+    color: 260B39;
+}
+
+#plaintext {
+    font-size: 13px;
+}
+
+p {
+    font-size: 13px;
+}
+
+#plaintext table{
+	font-size: 13px;
+}
+
+#plaintext a{
+    text-decoration: none;
+    color: 9471AC;
+}
+
+#menulist ul {
+    list-style: none;
+    padding: 0; margin: 10px;
+}
+
+#menulist li a{
+    text-decoration: none;
+    color: 8B5BAC;
+}
+
+#content {
+	text-decoration: none;
+	margin: 10px;
+	color: black;
+
+}
+
+#plaintext ul {
+   list-style: none;
+}
+
+#plaintext li{
+    text-decoration: none;
+    color: black;
+}
+
+#footer {
+	height: 150px;
+	background:#9471AC;
+	/*padding-left: 210px; */
+	text-align:center;
+	position: relative;
+}
+
+#foots{
+	text-align: center;
+	font-size: 8pt;
+}
+
+.wisselbanner {
+	margin: 14px 0 0 0;
+	border: 1px black solid;
+}
+

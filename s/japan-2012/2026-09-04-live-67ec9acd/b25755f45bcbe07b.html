@@ -1,0 +1,243 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/E_ja.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>Problem E</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/E_ja.html">http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/E_ja.html</a> (live crawl 2026-09-03; website copy, 52 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2012.html">japan-2012</a> &middot; <a href="https://web.archive.org/web/*/http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/E_ja.html">wayback</a> &middot; <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/E_ja.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2012/7/6 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href="2fa179f6e5ca7bf5.html">A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href=#section_E>E</a>
+<a href="f99ae3fb3b537b43.html">F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+<a name=section_E><h2>Problem E</h2>
+<!-- begin ja only -->
+<h3><U>鎖中経路</U></h3>
+<!-- end ja only -->
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+平面上の複数の円環から構成される鎖がある．
+最初（最後）の円は，次（一つ前）の円だけと交差し，
+中間の各円は隣の二つの円だけと交差する．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+あなたの仕事は，以下の条件を満たす最短経路を見つけることである．
+<ul>
+<li>経路は，最初と最後の円の中心をつなぐ．</li>
+<li>経路は鎖中にある．すなわち，経路上のすべての点は，少なくとも一つの円の内側もしくは円周上にある．</li>
+</ul>
+図 E-1 は，そのような鎖の例と対応する最短経路を示したものである．
+</p>
+<!-- end ja only -->
+
+<center>
+<img src="../../_assets/72/729e9cb33e9398525508e930a9318c0052e867a88c207dbebeebb0e076ccc40c.png"><br><br>
+<!-- begin ja only -->
+図 E-1: 鎖の例と対応する最短経路<br>
+<!-- end ja only -->
+</center>
+</div>
+
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>入力は複数のデータセットからなる．
+各データセットは一つの鎖の形状を表し，その形式は以下のとおりである．</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>n</i><br>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <i>r</i><sub>1</sub> <br>
+<i>x</i><sub>2</sub> <i>y</i><sub>2</sub> <i>r</i><sub>2</sub> <br>
+...<br>
+<i>x</i><sub><i>n</i></sub> <i>y</i><sub><i>n</i></sub> <i>r</i><sub><i>n</i></sub> <br>
+</blockquote>
+
+<!-- begin ja only -->
+<p>
+データセットの最初の行は，円の個数を表す整数 <i>n</i> (3 &le; <i>n</i> &le; 100) のみからなる．
+続く <i>n</i> 行のそれぞれは，空白文字 1 個で区切られた 3 個の整数からなる．
+(<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>) と <i>r</i><sub><i>i</i></sub> は，
+<i>i</i> 番目の円 <i>C</i><sub><i>i</i></sub> の中心の位置と半径を表す．
+0 &le; <i>x</i><sub><i>i</i></sub> &le; 1000, 
+0 &le; <i>y</i><sub><i>i</i></sub> &le; 1000, 
+1 &le; <i>r</i><sub><i>i</i></sub> &le; 25 であると仮定してよい．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+<i>C</i><sub><i>i</i></sub> と <i>C</i><sub><i>i</i>+1</sub>  (1 &le; <i>i</i> &le; <i>n</i>&minus;1) は，離れた 2 点で交差すると仮定してよい．
+<i>j</i> &ge; <i>i</i>+2 のとき，<i>C</i><sub><i>i</i></sub> と <i>C</i><sub><i>j</i></sub> は離れており，一方が他方を含むこともない．
+加えて，それぞれの円は他の円の中心を内部に含むことがないと仮定してもよい．
+</p>
+<p>
+入力の終わりは，ゼロを一つだけ含む行で表される．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+
+なお，図 E-1 は，後に示す Sample Input 中の最初のデータセットに対応している．
+図 E-2 は，Sample Input 中の引き続くデータセットに対する最短経路を示している．
+</p>
+<!-- end ja only -->
+
+<center>
+<img src="../../_assets/a5/a56c1e6f19932aadfcc552f6a5f5aad70d50a7de8f1eb849fec9083cb46a14f7.png"><br><br>
+<!-- begin ja only -->
+図 E-2: 鎖の例と対応する最短経路<br>
+<!-- end ja only -->
+</center>
+</div>
+
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットに対して，最初と最後の円の中心をつなぐ最短鎖中経路の長さを 1 行で出力せよ．
+答えには 0.001 を超える誤差があってはいけない．
+それ以外の余計な文字を出力してはならない．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+10
+802 0 10
+814 0 4
+820 1 4
+826 1 4
+832 3 5
+838 5 5
+845 7 3
+849 10 3
+853 14 4
+857 18 3
+3
+0 0 5
+8 0 5
+8 8 5
+3
+0 0 5
+7 3 6
+16 0 5
+9
+0 3 5
+8 0 8
+19 2 8
+23 14 6
+23 21 6
+23 28 6
+19 40 8
+8 42 8
+0 39 5
+11
+0 0 5
+8 0 5
+18 8 10
+8 16 5
+0 16 5
+0 24 5
+3 32 5
+10 32 5
+17 28 8
+27 25 3
+30 18 5
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+58.953437
+11.414214
+16.0
+61.874812
+63.195179
+</pre>
+</div>
+
+<div align=right>(End of Problem E) <a href="2fa179f6e5ca7bf5.html">A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href=#section_E>E</a>
+<a href="f99ae3fb3b537b43.html">F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

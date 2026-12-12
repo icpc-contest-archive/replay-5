@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/n/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/n/">http://contest.felk.cvut.cz/07cerc/solved/n/ (2007-11-18 04:10)</a> (Wayback snapshot 2007-11-18 04:10; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041057/http://contest.felk.cvut.cz/07cerc/solved/n/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/n/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041057/http://contest.felk.cvut.cz:80/07cerc/solved/n/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:337"><span class="ft2">Wei rd Nu mb ers</span></div>
+<div style="position:absolute;top:183;left:224"><span class="ft0">numbers.c | numbers.C | numbers.java | numbers.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">Binary numbers form the principal basis of computer science. Most of you have heard of other</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">systems, such as ternary, octal, or hexadecimal. You probably know how to use these systems</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">and how to convert numbers between them. But did you know that the system base (radix)</span></div>
+<div style="position:absolute;top:279;left:100"><span class="ft0">could also be negative. One assistant professor at the Czech Technical University has recently</span></div>
+<div style="position:absolute;top:298;left:100"><span class="ft0">met negabinary numbers and other systems with a negative base. Will you help him to convert</span></div>
+<div style="position:absolute;top:317;left:100"><span class="ft0">numbers to and from these systems.</span></div>
+<div style="position:absolute;top:344;left:100"><span class="ft0">AnumberN written in the system with a positive base R will always appear as a string of</span></div>
+<div style="position:absolute;top:363;left:100"><span class="ft0">digits between 0 and R - 1, inclusive. A digit at the position P (positions are counted from</span></div>
+<div style="position:absolute;top:381;left:100"><span class="ft0">right to left and starting with zero) represents a value of R</span></div>
+<div style="position:absolute;top:380;left:490"><span class="ft4">P</span></div>
+<div style="position:absolute;top:381;left:500"><span class="ft0"> . This means the value of the digit</span></div>
+<div style="position:absolute;top:400;left:100"><span class="ft0">is multiplied by R</span></div>
+<div style="position:absolute;top:399;left:219"><span class="ft4">P</span></div>
+<div style="position:absolute;top:400;left:233"><span class="ft0"> and values of all positions are summed together. For example, if we use the</span></div>
+<div style="position:absolute;top:419;left:100"><span class="ft0">octal system (radix R = 8), a number written as 17024 has the following value:</span></div>
+<div style="position:absolute;top:465;left:192"><span class="ft0">1.8</span></div>
+<div style="position:absolute;top:463;left:212"><span class="ft5">4</span></div>
+<div style="position:absolute;top:465;left:222"><span class="ft0"> +7.8</span></div>
+<div style="position:absolute;top:463;left:256"><span class="ft5">3</span></div>
+<div style="position:absolute;top:465;left:266"><span class="ft0"> +0.8</span></div>
+<div style="position:absolute;top:463;left:300"><span class="ft5">2</span></div>
+<div style="position:absolute;top:465;left:311"><span class="ft0"> +2.8</span></div>
+<div style="position:absolute;top:463;left:345"><span class="ft5">1</span></div>
+<div style="position:absolute;top:465;left:355"><span class="ft0"> +4.8</span></div>
+<div style="position:absolute;top:463;left:389"><span class="ft5">0</span></div>
+<div style="position:absolute;top:465;left:400"><span class="ft0"> =1.4096 + 7.512 + 2.8+4.1 = 7700</span></div>
+<div style="position:absolute;top:501;left:100"><span class="ft0">With a negative radix -R, the principle remains the same: each digit will have a value of (-R)</span></div>
+<div style="position:absolute;top:500;left:716"><span class="ft4">P</span></div>
+<div style="position:absolute;top:501;left:726"><span class="ft0"> .</span></div>
+<div style="position:absolute;top:520;left:100"><span class="ft0">For example, a negaoctal (radix R = -8) number 17024 counts as:</span></div>
+<div style="position:absolute;top:566;left:137"><span class="ft0">1.(-8)</span></div>
+<div style="position:absolute;top:564;left:180"><span class="ft5">4</span></div>
+<div style="position:absolute;top:566;left:190"><span class="ft0"> +7.(-8)</span></div>
+<div style="position:absolute;top:564;left:248"><span class="ft5">3</span></div>
+<div style="position:absolute;top:566;left:258"><span class="ft0"> +0.(-8)</span></div>
+<div style="position:absolute;top:564;left:316"><span class="ft5">2</span></div>
+<div style="position:absolute;top:566;left:326"><span class="ft0"> +2.(-8)</span></div>
+<div style="position:absolute;top:564;left:384"><span class="ft5">1</span></div>
+<div style="position:absolute;top:566;left:394"><span class="ft0"> +4.(-8)</span></div>
+<div style="position:absolute;top:564;left:452"><span class="ft5">0</span></div>
+<div style="position:absolute;top:566;left:463"><span class="ft0"> =1.4096 - 7.512 - 2.8+4.1 = 500</span></div>
+<div style="position:absolute;top:602;left:100"><span class="ft0">One big advantage of systems with a negative base is that we do not need a minus sign to express</span></div>
+<div style="position:absolute;top:621;left:100"><span class="ft0">negative numbers. A couple of examples for the negabinary system (R = -2):</span></div>
+<div style="position:absolute;top:656;left:186"><span class="ft0">decimal</span></div>
+<div style="position:absolute;top:656;left:253"><span class="ft0"> negabinary</span></div>
+<div style="position:absolute;top:656;left:345"><span class="ft0"> decimal</span></div>
+<div style="position:absolute;top:656;left:412"><span class="ft0"> negabinary</span></div>
+<div style="position:absolute;top:656;left:504"><span class="ft0"> decimal</span></div>
+<div style="position:absolute;top:656;left:572"><span class="ft0"> negabinary</span></div>
+<div style="position:absolute;top:676;left:216"><span class="ft0">-10</span></div>
+<div style="position:absolute;top:676;left:295"><span class="ft0"> 1010</span></div>
+<div style="position:absolute;top:676;left:383"><span class="ft0"> -3</span></div>
+<div style="position:absolute;top:676;left:455"><span class="ft0"> 1101</span></div>
+<div style="position:absolute;top:676;left:547"><span class="ft0"> 4</span></div>
+<div style="position:absolute;top:676;left:622"><span class="ft0"> 100</span></div>
+<div style="position:absolute;top:694;left:224"><span class="ft0">-9</span></div>
+<div style="position:absolute;top:694;left:295"><span class="ft0"> 1011</span></div>
+<div style="position:absolute;top:694;left:383"><span class="ft0"> -2</span></div>
+<div style="position:absolute;top:694;left:470"><span class="ft0"> 10</span></div>
+<div style="position:absolute;top:694;left:547"><span class="ft0"> 5</span></div>
+<div style="position:absolute;top:694;left:622"><span class="ft0"> 101</span></div>
+<div style="position:absolute;top:713;left:224"><span class="ft0">-8</span></div>
+<div style="position:absolute;top:713;left:295"><span class="ft0"> 1000</span></div>
+<div style="position:absolute;top:713;left:383"><span class="ft0"> -1</span></div>
+<div style="position:absolute;top:713;left:470"><span class="ft0"> 11</span></div>
+<div style="position:absolute;top:713;left:547"><span class="ft0"> 6</span></div>
+<div style="position:absolute;top:713;left:606"><span class="ft0"> 11010</span></div>
+<div style="position:absolute;top:732;left:224"><span class="ft0">-7</span></div>
+<div style="position:absolute;top:732;left:295"><span class="ft0"> 1001</span></div>
+<div style="position:absolute;top:732;left:388"><span class="ft0"> 0</span></div>
+<div style="position:absolute;top:732;left:477"><span class="ft0"> 0</span></div>
+<div style="position:absolute;top:732;left:547"><span class="ft0"> 7</span></div>
+<div style="position:absolute;top:732;left:606"><span class="ft0"> 11011</span></div>
+<div style="position:absolute;top:751;left:224"><span class="ft0">-6</span></div>
+<div style="position:absolute;top:751;left:295"><span class="ft0"> 1110</span></div>
+<div style="position:absolute;top:751;left:388"><span class="ft0"> 1</span></div>
+<div style="position:absolute;top:751;left:477"><span class="ft0"> 1</span></div>
+<div style="position:absolute;top:751;left:547"><span class="ft0"> 8</span></div>
+<div style="position:absolute;top:751;left:606"><span class="ft0"> 11000</span></div>
+<div style="position:absolute;top:770;left:224"><span class="ft0">-5</span></div>
+<div style="position:absolute;top:770;left:295"><span class="ft0"> 1111</span></div>
+<div style="position:absolute;top:770;left:388"><span class="ft0"> 2</span></div>
+<div style="position:absolute;top:770;left:462"><span class="ft0"> 110</span></div>
+<div style="position:absolute;top:770;left:547"><span class="ft0"> 9</span></div>
+<div style="position:absolute;top:770;left:606"><span class="ft0"> 11001</span></div>
+<div style="position:absolute;top:788;left:224"><span class="ft0">-4</span></div>
+<div style="position:absolute;top:788;left:295"><span class="ft0"> 1100</span></div>
+<div style="position:absolute;top:788;left:388"><span class="ft0"> 3</span></div>
+<div style="position:absolute;top:788;left:462"><span class="ft0"> 111</span></div>
+<div style="position:absolute;top:788;left:540"><span class="ft0"> 10</span></div>
+<div style="position:absolute;top:788;left:606"><span class="ft0"> 11110</span></div>
+<div style="position:absolute;top:831;left:100"><span class="ft0">You may notice that the negabinary representation of any integer number is unique, if no &quot;leading</span></div>
+<div style="position:absolute;top:850;left:100"><span class="ft0">zeros&quot; are allowed. The only number that can start with the digit &quot;0&quot;, is the zero itself.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041057/http://contest.felk.cvut.cz:80/07cerc/solved/n/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft6">Input Specification</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">The input will contain several conversions, each of them specified on one line. A conversion</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft0">from the decimal system to some negative-base system will start with a lowercase word &quot;to&quot;</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft0">followed by a minus sign (with no space before it), the requested base (radix) R, one space, and</span></div>
+<div style="position:absolute;top:1219;left:100"><span class="ft0">a decimal number N.</span></div>
+<div style="position:absolute;top:1246;left:100"><span class="ft0">A conversion to the decimal system will start with a lowercase word &quot;from&quot;, followed by a minus</span></div>
+<div style="position:absolute;top:1265;left:100"><span class="ft0">sign, radix R, one space, and a number written in the system with a base of -R.</span></div>
+<div style="position:absolute;top:1292;left:100"><span class="ft0">The input will be terminated by a line containing a lowercase word &quot;end&quot;. All numbers will</span></div>
+<div style="position:absolute;top:1311;left:100"><span class="ft0">satisfy the following conditions: 2 &lt;= R &lt;= 10, -1 000 000 &lt;= N &lt;= 1 000 000 (decimal).</span></div>
+<div style="position:absolute;top:1359;left:100"><span class="ft6">Output Specification</span></div>
+<div style="position:absolute;top:1397;left:100"><span class="ft0">For each conversion, print one number on a separate line. If the input used a decimal format,</span></div>
+<div style="position:absolute;top:1416;left:100"><span class="ft0">output the same number written in the system with a base -R. If the input contained such</span></div>
+<div style="position:absolute;top:1434;left:100"><span class="ft0">a number, output its decimal value.</span></div>
+<div style="position:absolute;top:1462;left:100"><span class="ft0">Both input and output numbers must not contain any leading zeros. The minus sign &quot;-&quot;may</span></div>
+<div style="position:absolute;top:1480;left:100"><span class="ft0">only be present with negative numbers written in the decimal system. Any non-negative number</span></div>
+<div style="position:absolute;top:1499;left:100"><span class="ft0">or a number written in a negative-base system must not start with it.</span></div>
+<div style="position:absolute;top:1547;left:100"><span class="ft6">Sample Input</span></div>
+<div style="position:absolute;top:1585;left:100"><span class="ft0">to-2 10</span></div>
+<div style="position:absolute;top:1604;left:100"><span class="ft0">from-2 1010</span></div>
+<div style="position:absolute;top:1623;left:100"><span class="ft0">to-10 10</span></div>
+<div style="position:absolute;top:1641;left:100"><span class="ft0">to-10 -10</span></div>
+<div style="position:absolute;top:1660;left:100"><span class="ft0">from-10 10</span></div>
+<div style="position:absolute;top:1679;left:100"><span class="ft0">end</span></div>
+<div style="position:absolute;top:1744;left:100"><span class="ft6">Output for Sample Input</span></div>
+<div style="position:absolute;top:1781;left:100"><span class="ft0">11110</span></div>
+<div style="position:absolute;top:1800;left:100"><span class="ft0">-10</span></div>
+<div style="position:absolute;top:1819;left:100"><span class="ft0">190</span></div>
+<div style="position:absolute;top:1838;left:100"><span class="ft0">10</span></div>
+<div style="position:absolute;top:1857;left:100"><span class="ft0">-10</span></div>
+</body>
+</html>

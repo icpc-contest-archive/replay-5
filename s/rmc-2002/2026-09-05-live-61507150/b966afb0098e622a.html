@@ -1,0 +1,202 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob1/prob1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB1: WATER</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob1/prob1.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob1/prob1.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob1/prob1.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob1/prob1.html">live</a></div>
+
+<h4>PROB1: <font color="blue">WATER</font>
+</h4>
+<ul>
+        
+<p>Determine water allocations.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+
+<p>Capitalists prefer to know who owns things, and water is no exception.  Nature recycles a random amount of water each year and places it in various sources (lakes, rivers, and underground aquifers).  Contracts for various portions of that water are written.</p>
+
+
+<p>Unfortunately, there may not be enough water available in a drought year to fulfill each contract.  The resolution to this is via priorities.  The highest priority contracts are fulfilled before the next tier of priorities.  If there is insufficient water to fulfill the requirements of all the contracts of a given priority, what remains of the water source is divided proportionally among all the contracts of that priority.</p>
+
+
+<p>For example, suppose a water source has 1,000,000 (one million) cubic feet of water available in a given year.  That water source has the following requirements:
+
+<table columns="3">
+
+<tr>
+<td><b>Name</b></td> <td><b>Priority</b></td><td><b>Requirement</b></td>
+</tr>
+
+<tr>
+<td>      A</td>     <td>          1</td>    <td>       500,000</td>
+</tr>
+
+<tr>
+<td>      B</td>     <td>          1</td>    <td>       250,000</td>
+</tr>
+
+<tr>
+<td>      C</td>     <td>          2</td>    <td>       700,000</td>
+</tr>
+
+<tr>
+<td>      D</td>     <td>          2</td>    <td>       300,000</td>
+</tr>
+
+<tr>
+<td>      E</td>     <td>          3</td>    <td>       100,000</td>
+</tr>
+
+</table>
+
+The allocation for that year would be that contract A and B get full allotments.  Contracts C and D divide the remainder proportionally:  C's contract represents 70% of the contracts with priority 2, and D's contract represents the other 30%.  Thus C would obtain 70% of the remaining 250,000 cubic feet of water, or 175,000 cubic feet of water, and D would be allocated the remainder (30% of 250,000 cubic feet, or 75,000 cubic feet).  The lower priority contract E would be allocated no water.</p>
+
+
+
+<p>In this problem you are to calculate water allocations for various sources.</p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob1.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain a sequence of one or more allocation problems.  Each allocation problem will have a first line describing the source, followed by one or more lines describing the contracts on that source.</p>
+
+
+<p>The first line of an allocation problem has the form
+<ul>
+
+<br>
+<tt>"SOURCE_NAME",SOURCE_VOLUME</tt>
+
+<br>
+
+<br>
+
+</ul>
+The <tt>SOURCE_NAME</tt> will be a string of no more than 80 printable ASCII characters.  It will be enclosed by double quotes but not contain any double quotes.  The <tt>SOURCE_VOLUME</tt> will be an integer no more than 1 trillion: 1000000000000.  White space may appear on the line, and, unless inside the quoted name, should be ignored.  If <tt>SOURCE_NAME</tt> is "END", then this indicates no more allocation problems are present in the input file and your program should not process any further data.</p>
+
+
+<p>Following a line indicating another source, there will be zero or more allocations of that source.  These are lines of the form
+<ul>
+
+<br>
+<tt>"CONTRACT_NAME",CONTRACT_PRIORITY,CONTRACT_VOLUME</tt>
+
+<br>
+
+<br>
+
+</ul>
+The <tt>CONTRACT_NAME</tt> will be a string of no more than 80 printable ASCII characters.  It will be enclosed by double quotes but not contain any double quotes.  The <tt>CONTRACT_PRIORITY</tt> will be a positive integer with magnitude no larger than 1000.  The <tt>CONTRACT_VOLUME</tt> will be a non-negative integer no more than 1 trillion.  White space may appear on the line, and, unless inside the double quotes, should be ignored.  If <tt>CONTRACT_NAME</tt> is "END", then this indicates no more contracts are present for this source.</p>
+
+
+<p>Note that <tt>CONTRACT_PRIORITY</tt> will be a non-decreasing sequence for each allocation problem.</p>
+
+
+<p>An example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>"Le River",1000000<font color="red">[EOL]</font>
+<font color="red">     2:</font>  "People",1,500000<font color="red">[EOL]</font>
+<font color="red">     3:</font>  "Farms",1,250000<font color="red">[EOL]</font>
+<font color="red">     4:</font>  "Mine",2,700000<font color="red">[EOL]</font>
+<font color="red">     5:</font>  "Golf Course",2,300000<font color="red">[EOL]</font>
+<font color="red">     6:</font>  "Car Wash",3,100000<font color="red">[EOL]</font>
+<font color="red">     7:</font>  "END",0,0<font color="red">[EOL]</font>
+<font color="red">     8:</font>"Le Lake",1000000<font color="red">[EOL]</font>
+<font color="red">     9:</font>  "A",1,500000<font color="red">[EOL]</font>
+<font color="red">    10:</font>  "B",1,250000<font color="red">[EOL]</font>
+<font color="red">    11:</font>  "D",2,300000<font color="red">[EOL]</font>
+<font color="red">    12:</font>  "E",3,100000<font color="red">[EOL]</font>
+<font color="red">    13:</font>  "END",-1,0<font color="red">[EOL]</font>
+<font color="red">    14:</font>"END",0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob1.out</tt></font>
+
+</h4>
+<ul>
+
+<p>The output file has a format similar to the input file.  The differences are that
+<ul>
+  
+<li>No additional whitespace is allowed.</li>
+  
+<li>In the place of <tt>CONTRACT_VOLUME</tt>, you should instead report <tt>CONTRACT_AWARD</tt>, which is the actual volume awarded to the contract (truncated to its integer part).</li>
+  
+<li>The end of a list of contracts is indicated by the line </li>
+  
+<ul>
+    
+<tt>"END",0,0</tt>
+  
+</ul>
+  
+<li>The end of the list of allocation problems is indicated by the line
+  <ul>
+  
+<tt>"END",0</tt>
+  
+</ul>
+  
+</li>
+
+</ul>
+
+</p>
+
+<p>The correct output corresponding to the example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 1 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>"Le River",1000000<font color="red">[EOL]</font>
+<font color="red">     3:</font>"People",1,500000<font color="red">[EOL]</font>
+<font color="red">     4:</font>"Farms",1,250000<font color="red">[EOL]</font>
+<font color="red">     5:</font>"Mine",2,175000<font color="red">[EOL]</font>
+<font color="red">     6:</font>"Golf Course",2,75000<font color="red">[EOL]</font>
+<font color="red">     7:</font>"Car Wash",3,0<font color="red">[EOL]</font>
+<font color="red">     8:</font>"END",0,0<font color="red">[EOL]</font>
+<font color="red">     9:</font>"Le Lake",1000000<font color="red">[EOL]</font>
+<font color="red">    10:</font>"A",1,500000<font color="red">[EOL]</font>
+<font color="red">    11:</font>"B",1,250000<font color="red">[EOL]</font>
+<font color="red">    12:</font>"D",2,250000<font color="red">[EOL]</font>
+<font color="red">    13:</font>"E",3,0<font color="red">[EOL]</font>
+<font color="red">    14:</font>"END",0,0<font color="red">[EOL]</font>
+<font color="red">    15:</font>"END",0<font color="red">[EOL]</font>
+<font color="red">    16:</font>End of program 1 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

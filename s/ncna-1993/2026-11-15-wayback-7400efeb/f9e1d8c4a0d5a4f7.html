@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/98/prob_a.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1998 ACM Finals, Problem A - Crystal Clear</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/98/prob_a.html">http://karrels.org/Ed/ACM/98/prob_a.html (2023-10-02 11:09)</a> (Wayback snapshot 2023-10-02 11:09; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002110945/http://karrels.org/Ed/ACM/98/prob_a.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/98/prob_a.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="448ba0025bdb62d5.html">Problem B</a>
+ | <a href="495769bc2b6b8e22.html">1998 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002110945/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=-1>The 1998 22nd Annual
+<font size=+4><strong>acm</strong></font>
+International Collegiate</font><br>
+<font size=+2>Programming Contest World Finals</font><br>
+<font size=+1>sponsored by <strong>IBM</strong></font><br>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem A <br>
+Crystal Clear
+</h2>
+</center>
+<br>
+
+A new high technology company has developed a material that it hopes
+to market as an insulator. The material consists of crystals and the
+square lattice on which the crystals are gr own. The points on the
+lattice are at 1 centimeter intervals. The crystals are formed from
+seeds that are plante d at the lattice points. Each crystal grows into
+a circle of diameter 1 centimeter.
+<p>
+
+Using this material in applications will require cutting the lattice
+into pieces. One of the problems in cutting the lattice is that some
+crystals will be sliced in the process. Slicing a crystal other than
+through the center completely destroys that crystal's insulation
+properties. (A cut touching a crystal tangentially does not destroy
+that crystal's insulation property.)
+<p>
+
+<center>
+<table>
+<tr>
+<td align=center>Retain insulation
+<td align=center>Lose insulation
+<tr>
+<td><image alt="Image of crystal cut that retains the insulation" src="https://web.archive.org/web/20231002110945/http://karrels.org/Ed/ACM/98/crystal1.gif" width=238 height=91>
+<td><image alt="Image of crystal cut that loses the insulation" src="https://web.archive.org/web/20231002110945/http://karrels.org/Ed/ACM/98/crystal2.gif" width=136 height=91>
+</table>
+</center>
+<p>
+
+The insulation capacity of a piece is directly proportional to the
+total area of the insulating crystals (or parts of crystals) that are
+on the piece. The following figure shows a polygonal piece with its
+insulating crystals shaded. 
+<p>
+
+<center>
+<image alt="Image of crystal lattice" src="https://web.archive.org/web/20231002110945/http://karrels.org/Ed/ACM/98/crystal3.gif" width=449 height=377>
+</center>
+<p>
+
+Your job is to determine the insulating capacity of such polygonal
+piece s by computing the total area of the insulating crystals in it.
+<p>
+
+<h3>Input</h3> The input consists of a sequence of polygon
+descriptions. Each description consists of a positive integer
+<em>n</em> (3 &lt;= <em>n</em> &lt;= 25) representing the number of
+vertices, followed by <em>n</em> pairs of integers. Each pair is the
+<em>x</em> and <em>y</em> coordinates of one vertex of the
+polygon. (The coordinate system is aligned with th e lattice such that
+the integer coordinates are precisely the lattice points.)
+<p>
+
+Vertices of each polygon are given in clockwise order. No polygon will
+be degenerate. No coordinate will be larger than 250 in absolute
+value.  The input is terminated by zero for the value of <em>n</em>.
+<p>
+
+<h3>Output</h3> For each polygon, first print its number
+(<code>"Shape 1"</code>, <code>"Shape 2"</code>, etc.) and then the area of the
+insulating crystals in cm<sup>2</sup>, exact to three digits to
+the right of the decimal point.
+<p>
+
+The following sample corresponds to the previous illustration.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+5
+0 2
+3 5
+6 3
+6 0
+1 0
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Shape 1
+Insulating area = 15.315 cm^2
+</pre>
+
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 8, 1999
+</body>
+</html>

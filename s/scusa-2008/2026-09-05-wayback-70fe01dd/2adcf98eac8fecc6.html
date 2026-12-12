@@ -1,0 +1,199 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/8.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Time Travel</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<font color="#009900">EARLIEST_YEAR</font> <font color="#990000">=</font> <font color="#993399">1</font>
+<font color="#009900">LATEST_YEAR</font> <font color="#990000">=</font> <font color="#993399">9999</font>
+
+<i><font color="#9A1900"># Are you surprised to find a class doubling as a struct here?  I hope not.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">():</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># bellmanFord ... uh ... yeah.  While predecessor edges aren't used,</font></i>
+<i><font color="#9A1900"># we track them so that we can print a nice debug path.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">bellmanFord</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>list<font color="#990000">,</font> edge<font color="#009900">_</font>list<font color="#990000">,</font> start<font color="#990000">,</font> finish<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># A set of vertex objects, initialized to an infinite distance away.</font></i>
+   real<font color="#009900">_</font>vertices <font color="#990000">=</font> <font color="#990000">{}</font>
+   <b><font color="#0000FF">for</font></b> vertex <b><font color="#0000FF">in</font></b> vertex<font color="#009900">_</font>list<font color="#990000">:</font>
+      real<font color="#009900">_</font>vertex <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+      real<font color="#009900">_</font>vertex<font color="#990000">.</font>year <font color="#990000">=</font> vertex
+      <b><font color="#0000FF">if</font></b> vertex <font color="#990000">==</font> start<font color="#990000">:</font>
+         real<font color="#009900">_</font>vertex<font color="#990000">.</font>distance <font color="#990000">=</font> <font color="#993399">0</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         real<font color="#009900">_</font>vertex<font color="#990000">.</font>distance <font color="#990000">=</font> <font color="#009900">LATEST_YEAR</font> <font color="#990000">+</font> <font color="#993399">1</font>
+      real<font color="#009900">_</font>vertex<font color="#990000">.</font>predecessor <font color="#990000">=</font> <font color="#009900">None</font>
+
+      real<font color="#009900">_</font>vertices<font color="#990000">[</font>vertex<font color="#990000">]</font> <font color="#990000">=</font> real<font color="#009900">_</font>vertex
+
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>list<font color="#990000">)</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> edge <b><font color="#0000FF">in</font></b> edge<font color="#009900">_</font>list<font color="#990000">:</font>
+         one<font color="#009900">_</font>end <font color="#990000">=</font> real<font color="#009900">_</font>vertices<font color="#990000">[</font>edge<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]]</font>
+         other<font color="#009900">_</font>end <font color="#990000">=</font> real<font color="#009900">_</font>vertices<font color="#990000">[</font>edge<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]]</font>
+         <b><font color="#0000FF">if</font></b> other<font color="#009900">_</font>end<font color="#990000">.</font>distance <font color="#990000">&gt;</font> one<font color="#009900">_</font>end<font color="#990000">.</font>distance <font color="#990000">+</font> edge<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]:</font>
+            other<font color="#009900">_</font>end<font color="#990000">.</font>distance <font color="#990000">=</font> one<font color="#009900">_</font>end<font color="#990000">.</font>distance <font color="#990000">+</font> edge<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font>
+            other<font color="#009900">_</font>end<font color="#990000">.</font>predecessor <font color="#990000">=</font> one<font color="#009900">_</font>end
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+      curr<font color="#009900">_</font>vertex <font color="#990000">=</font> real<font color="#009900">_</font>vertices<font color="#990000">[</font>finish<font color="#990000">]</font>
+      <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>vertex<font color="#990000">.</font>predecessor<font color="#990000">:</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"%d (%d) &lt;-- "</font> <font color="#990000">%</font> <font color="#990000">(</font>curr<font color="#009900">_</font>vertex<font color="#990000">.</font>year<font color="#990000">,</font> curr<font color="#009900">_</font>vertex<font color="#990000">.</font>distance<font color="#990000">)</font>
+         curr<font color="#009900">_</font>vertex <font color="#990000">=</font> curr<font color="#009900">_</font>vertex<font color="#990000">.</font>predecessor
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>start<font color="#990000">)</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+         
+   <b><font color="#0000FF">return</font></b> real<font color="#009900">_</font>vertices<font color="#990000">[</font>finish<font color="#990000">].</font>distance
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># travelThroughTime simulates time travel, considerably less interestingly</font></i>
+<i><font color="#9A1900"># than I suspect the real thing would be.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">travelThroughTime</font></b><font color="#990000">(</font>universe<font color="#990000">,</font> goal<font color="#009900">_</font>year<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Time travel takes place in two phases: start year to goal year, then</font></i>
+   <i><font color="#9A1900"># goal year back to start year.  We're going to use copies of the universe</font></i>
+   <i><font color="#9A1900"># vertex/edge data so as not to clutter it up with unnecessary edges, plus</font></i>
+   <i><font color="#9A1900"># the relaxation process will obviously muck with the structures anyways.</font></i>
+   
+   vertex<font color="#009900">_</font>list <font color="#990000">=</font> universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list<font color="#990000">[:]</font>
+   edge<font color="#009900">_</font>list <font color="#990000">=</font> universe<font color="#990000">.</font>edge<font color="#009900">_</font>list<font color="#990000">[:]</font>
+
+   <i><font color="#9A1900"># If the goal year isn't already an entry in the vertex list, make it so.</font></i>
+   <b><font color="#0000FF">if</font></b> goal<font color="#009900">_</font>year <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> vertex<font color="#009900">_</font>list<font color="#990000">:</font>
+      vertex<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>goal<font color="#009900">_</font>year<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Sort the vertex list ...</font></i>
+   vertex<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+   <i><font color="#9A1900"># And now we add the slow, boring, 1-year-per-year travels of Real Time(tm)</font></i>
+   <i><font color="#9A1900"># to the edge list, basically adding an edge between each subsequent year</font></i>
+   <i><font color="#9A1900"># of the difference between those years.  We only care about 'key' years,</font></i>
+   <i><font color="#9A1900"># such as ones with wormholes or start/ends, so this works nicely.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>list<font color="#990000">)</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">):</font>
+      edge<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>vertex<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">],</font> vertex<font color="#009900">_</font>list<font color="#990000">[</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">],</font>
+       vertex<font color="#009900">_</font>list<font color="#990000">[</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">-</font> vertex<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">]))</font>
+
+   <i><font color="#9A1900"># Now we actually run Bellman-Ford across this puppy.  B-F will make its</font></i>
+   <i><font color="#9A1900"># own fresh copies of the lists to not mess with stuff, and return the</font></i>
+   <i><font color="#9A1900"># distance.  How very nice of it!</font></i>
+   there <font color="#990000">=</font> <b><font color="#000000">bellmanFord</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>list<font color="#990000">,</font> edge<font color="#009900">_</font>list<font color="#990000">,</font> universe<font color="#990000">.</font>start<font color="#009900">_</font>year<font color="#990000">,</font> goal<font color="#009900">_</font>year<font color="#990000">)</font>
+   back <font color="#990000">=</font> <b><font color="#000000">bellmanFord</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>list<font color="#990000">,</font> edge<font color="#009900">_</font>list<font color="#990000">,</font> goal<font color="#009900">_</font>year<font color="#990000">,</font> universe<font color="#990000">.</font>start<font color="#009900">_</font>year<font color="#990000">)</font>
+
+   <b><font color="#0000FF">return</font></b><font color="#990000">(</font>there <font color="#990000">+</font> back<font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+
+      universe <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Get the number of wormholes in this universe.</font></i>
+      universe<font color="#990000">.</font>wormhole<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      universe<font color="#990000">.</font>edge<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+      universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <i><font color="#9A1900"># Read in each wormhole, adding them as edges.  We also track the</font></i>
+      <i><font color="#9A1900"># furthest in the future a wormhole can be entered, and the furthest</font></i>
+      <i><font color="#9A1900"># in the past one can be exited, as no missions beyond those years</font></i>
+      <i><font color="#9A1900"># can be handled, and all missions in between those can.</font></i>
+
+      latest<font color="#009900">_</font>entrance <font color="#990000">=</font> <font color="#009900">EARLIEST_YEAR</font> <font color="#990000">-</font> <font color="#993399">1</font>
+      earliest<font color="#009900">_</font>exit <font color="#990000">=</font> <font color="#009900">LATEST_YEAR</font> <font color="#990000">+</font> <font color="#993399">1</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>universe<font color="#990000">.</font>wormhole<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         entrance<font color="#990000">,</font> exit <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+          sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Wormhole from %d to %d found."</font> <font color="#990000">%</font> <font color="#990000">(</font>entrance<font color="#990000">,</font> exit<font color="#990000">))</font>
+
+         <i><font color="#9A1900"># Add the entrance and exit to the vertex list.</font></i>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> entrance<font color="#990000">,</font> exit<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> j <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list<font color="#990000">:</font>
+               universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>j<font color="#990000">)</font>
+
+         <b><font color="#0000FF">if</font></b> entrance <font color="#990000">&lt;</font> exit<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Forward wormhole.  Halve the time passed.</font></i>
+            edge<font color="#009900">_</font>weight <font color="#990000">=</font> <font color="#990000">(</font>exit <font color="#990000">-</font> entrance<font color="#990000">)</font> <font color="#990000">/</font> <font color="#993399">2</font>
+            universe<font color="#990000">.</font>edge<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>entrance<font color="#990000">,</font> exit<font color="#990000">,</font> edge<font color="#009900">_</font>weight<font color="#990000">))</font>
+
+            <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"   (It costs %d to traverse.)"</font> <font color="#990000">%</font> <font color="#990000">(</font>edge<font color="#009900">_</font>weight<font color="#990000">))</font>
+
+         <b><font color="#0000FF">elif</font></b> exit <font color="#990000">&lt;</font> entrance<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Backwards wormole.  Negative quarter time.</font></i>
+            edge<font color="#009900">_</font>weight <font color="#990000">=</font> <font color="#990000">-((</font>entrance <font color="#990000">-</font> exit<font color="#990000">)</font> <font color="#990000">/</font> <font color="#993399">4</font><font color="#990000">)</font>
+            universe<font color="#990000">.</font>edge<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>entrance<font color="#990000">,</font> exit<font color="#990000">,</font> edge<font color="#009900">_</font>weight<font color="#990000">))</font>
+
+            <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"   (It costs %d to traverse.)"</font> <font color="#990000">%</font> <font color="#990000">(</font>edge<font color="#009900">_</font>weight<font color="#990000">))</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># We don't care about NOP wormholes.</font></i>
+            <b><font color="#0000FF">pass</font></b>
+
+         <i><font color="#9A1900"># Update our latest entrances and earliest exits if appropriate.</font></i>
+         <b><font color="#0000FF">if</font></b> latest<font color="#009900">_</font>entrance <font color="#990000">&lt;</font> entrance<font color="#990000">:</font>
+            latest<font color="#009900">_</font>entrance <font color="#990000">=</font> entrance
+
+         <b><font color="#0000FF">if</font></b> earliest<font color="#009900">_</font>exit <font color="#990000">&gt;</font> exit<font color="#990000">:</font>
+            earliest<font color="#009900">_</font>exit <font color="#990000">=</font> exit
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Time travel can handle years %d through %d."</font> <font color="#990000">%</font> <font color="#990000">(</font>earliest<font color="#009900">_</font>exit<font color="#990000">,</font> latest<font color="#009900">_</font>entrance<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Get the start year.</font></i>
+      universe<font color="#990000">.</font>start<font color="#009900">_</font>year <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">if</font></b> universe<font color="#990000">.</font>start<font color="#009900">_</font>year <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list<font color="#990000">:</font>
+         universe<font color="#990000">.</font>vertex<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>universe<font color="#990000">.</font>start<font color="#009900">_</font>year<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Now, let's handle the missions.</font></i>
+      mission<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">for</font></b> mission<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>mission<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         goal<font color="#009900">_</font>year <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+         <i><font color="#9A1900"># A mission is undoable only if either the start year is out of</font></i>
+         <i><font color="#9A1900"># the network of wormholes or the destination year is out of</font></i>
+         <i><font color="#9A1900"># the network of wormholes.  Don't even bother trying to compute</font></i>
+         <i><font color="#9A1900"># if those are the case ... except for when the goal year is the</font></i>
+         <i><font color="#9A1900"># same as the start year.  This is a trivial corner case.</font></i>
+         <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>universe<font color="#990000">.</font>start<font color="#009900">_</font>year <font color="#990000">&lt;</font> earliest<font color="#009900">_</font>exit <b><font color="#0000FF">or</font></b>
+          universe<font color="#990000">.</font>start<font color="#009900">_</font>year <font color="#990000">&gt;</font> latest<font color="#009900">_</font>entrance <b><font color="#0000FF">or</font></b> goal<font color="#009900">_</font>year <font color="#990000">&lt;</font> earliest<font color="#009900">_</font>exit <b><font color="#0000FF">or</font></b>
+          goal<font color="#009900">_</font>year <font color="#990000">&gt;</font> latest<font color="#009900">_</font>entrance<font color="#990000">):</font>
+            <b><font color="#0000FF">if</font></b> universe<font color="#990000">.</font>start<font color="#009900">_</font>year <font color="#990000">!=</font> goal<font color="#009900">_</font>year<font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"IMPOSSIBLE"</font><font color="#990000">)</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"0"</font><font color="#990000">)</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Time travel, baby!</font></i>
+            time<font color="#009900">_</font>taken <font color="#990000">=</font> <b><font color="#000000">travelThroughTime</font></b><font color="#990000">(</font>universe<font color="#990000">,</font> goal<font color="#009900">_</font>year<font color="#990000">)</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><b><font color="#000000">repr</font></b><font color="#990000">(</font>time<font color="#009900">_</font>taken<font color="#990000">))</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/8.python.html">https://acm2008.scusa.lsu.edu/results/problems/8.python.html (2024-06-20 13:31)</a> (Wayback snapshot 2024-06-20 13:31; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620133142/https://acm2008.scusa.lsu.edu/results/problems/8.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/8.python.html">live</a></div>

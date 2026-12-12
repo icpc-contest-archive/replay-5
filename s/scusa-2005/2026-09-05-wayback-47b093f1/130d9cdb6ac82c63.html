@@ -1,0 +1,163 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/1.c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * The key to this problem is to calculate everything</font></i>
+<i><font color=#9A1900> * in fractional form until display time</font></i>
+<i><font color=#9A1900> */</font></i>
+
+
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdlib.h&gt;</font>
+
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+   <font color=#009900>unsigned</font> <font color=#009900>long</font> <font color=#009900>long</font> numerator<font color=#990000>;</font>
+   <font color=#009900>unsigned</font> <font color=#009900>long</font> <font color=#009900>long</font> denominator<font color=#990000>;</font>
+<font color=#FF0000>}</font> slot_or_peg_t<font color=#990000>;</font>
+
+slot_or_peg_t pegs<font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>9</font><font color=#990000>]</font><font color=#990000>;</font>  <i><font color=#9A1900>/* game board: 5 rows, 9 columns */</font></i>
+slot_or_peg_t slots<font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>9</font><font color=#990000>]</font><font color=#990000>;</font> <i><font color=#9A1900>/* arrival probabilities         */</font></i>
+<font color=#009900>int</font>           num_paths<font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>9</font><font color=#990000>]</font><font color=#990000>;</font>
+
+<font color=#009900>void</font> <b><font color=#000000>getBoard</font></b> <font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>1</font> <font color=#990000>-</font> <font color=#990000>(</font>row <font color=#990000>%</font> <font color=#993399>2</font><font color=#990000>)</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> <font color=#993399>9</font><font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>=</font><font color=#993399>2</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>"%d/%d"</font><font color=#990000>,</font> 
+              <font color=#990000>&amp;</font>pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>numerator<font color=#990000>,</font>
+              <font color=#990000>&amp;</font>pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>denominator<font color=#990000>)</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+slot_or_peg_t
+<b><font color=#000000>multiply</font></b> <font color=#990000>(</font> slot_or_peg_t a<font color=#990000>,</font> slot_or_peg_t b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   slot_or_peg_t c<font color=#990000>;</font>
+   c<font color=#990000>.</font>numerator <font color=#990000>=</font> a<font color=#990000>.</font>numerator <font color=#990000>*</font> b<font color=#990000>.</font>numerator<font color=#990000>;</font>
+   c<font color=#990000>.</font>denominator <font color=#990000>=</font> a<font color=#990000>.</font>denominator <font color=#990000>*</font> b<font color=#990000>.</font>denominator<font color=#990000>;</font>
+   <b><font color=#0000FF>return</font></b> c<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+slot_or_peg_t
+<b><font color=#000000>add</font></b> <font color=#990000>(</font> slot_or_peg_t a<font color=#990000>,</font> slot_or_peg_t b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   slot_or_peg_t c<font color=#990000>;</font>
+   c<font color=#990000>.</font>numerator   <font color=#990000>=</font> a<font color=#990000>.</font>numerator <font color=#990000>*</font> b<font color=#990000>.</font>denominator 
+                 <font color=#990000>+</font> b<font color=#990000>.</font>numerator <font color=#990000>*</font> a<font color=#990000>.</font>denominator<font color=#990000>;</font>
+   c<font color=#990000>.</font>denominator <font color=#990000>=</font> a<font color=#990000>.</font>denominator <font color=#990000>*</font> b<font color=#990000>.</font>denominator<font color=#990000>;</font>
+   <b><font color=#0000FF>return</font></b> c<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+slot_or_peg_t
+<b><font color=#000000>reverse</font></b> <font color=#990000>(</font> slot_or_peg_t a <font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   slot_or_peg_t c<font color=#990000>;</font>
+   c<font color=#990000>.</font>numerator   <font color=#990000>=</font> a<font color=#990000>.</font>denominator <font color=#990000>-</font> a<font color=#990000>.</font>numerator<font color=#990000>;</font>
+   c<font color=#990000>.</font>denominator <font color=#990000>=</font> a<font color=#990000>.</font>denominator<font color=#990000>;</font>
+   <b><font color=#0000FF>return</font></b> c<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+
+<font color=#009900>int</font> <b><font color=#000000>main</font></b> <font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>int</font> dataset_count<font color=#990000>,</font> i<font color=#990000>,</font> j<font color=#990000>,</font> k<font color=#990000>;</font>
+   <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+   <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>"%d"</font><font color=#990000>,</font> <font color=#990000>&amp;</font>dataset_count<font color=#990000>)</font><font color=#990000>;</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> dataset_count<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#000000>getBoard</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"data set #%d\n"</font><font color=#990000>,</font> i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#000000>fflush</font></b><font color=#990000>(</font>stdout<font color=#990000>)</font><font color=#990000>;</font>
+
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>j<font color=#990000>&lt;</font><font color=#993399>3</font><font color=#990000>;</font>j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> 
+      <font color=#FF0000>{</font>
+         <font color=#009900>char</font> start_char<font color=#990000>,</font> end_char<font color=#990000>;</font>
+         <font color=#009900>int</font>  start_col <font color=#990000>,</font> end_col <font color=#990000>;</font>
+
+         <i><font color=#9A1900>/* get the start/end info */</font></i> 
+         <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %c %c"</font><font color=#990000>,</font> <font color=#990000>&amp;</font>start_char<font color=#990000>,</font> <font color=#990000>&amp;</font>end_char<font color=#990000>)</font><font color=#990000>;</font>
+
+         <i><font color=#9A1900>/* convert it to column indicies */</font></i>
+         start_col <font color=#990000>=</font> <font color=#990000>(</font>start_char <font color=#990000>-</font> <font color=#FF0000>'A'</font><font color=#990000>)</font> <font color=#990000>*</font> <font color=#993399>2</font><font color=#990000>;</font>
+         end_col   <font color=#990000>=</font> <font color=#990000>(</font>  end_char <font color=#990000>-</font> <font color=#FF0000>'A'</font><font color=#990000>)</font> <font color=#990000>*</font> <font color=#993399>2</font><font color=#990000>;</font>
+
+         <i><font color=#9A1900>/* now create a new board with arrival probabilities */</font></i>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>col <font color=#990000>=</font> row <font color=#990000>%</font> <font color=#993399>2</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> <font color=#993399>9</font><font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>=</font><font color=#993399>2</font><font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>numerator   <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+               slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>.</font>denominator <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+               num_paths<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font>         <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+
+         <i><font color=#9A1900>/* seed it with the starting location */</font></i>
+         slots<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>[</font>start_col<font color=#990000>]</font><font color=#990000>.</font>numerator <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+         num_paths<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>[</font>start_col<font color=#990000>]</font>       <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+
+         <i><font color=#9A1900>/* process all the other locations */</font></i>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>col <font color=#990000>=</font> row <font color=#990000>%</font> <font color=#993399>2</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> <font color=#993399>9</font><font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>=</font><font color=#993399>2</font><font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font> <i><font color=#9A1900>/* possible move from left */</font></i>
+               <font color=#FF0000>{</font>
+                  slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> 
+                     <b><font color=#000000>add</font></b> <font color=#990000>(</font> 
+                         <b><font color=#000000>multiply</font></b>                <font color=#990000>(</font> 
+                            slots<font color=#990000>[</font>row<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>,</font> 
+                            pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font>     <font color=#990000>)</font><font color=#990000>,</font>
+                         slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> 
+                         <font color=#990000>)</font><font color=#990000>;</font>
+                  <b><font color=#0000FF>if</font></b> <font color=#990000>(</font> pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>numerator <font color=#990000>&gt;</font> <font color=#993399>0</font> <font color=#990000>)</font>
+                  <font color=#FF0000>{</font>
+                     num_paths<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>+</font><font color=#990000>=</font> num_paths<font color=#990000>[</font>row<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>;</font>
+                  <font color=#FF0000>}</font>
+               <font color=#FF0000>}</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col <font color=#990000>&lt;</font> <font color=#993399>8</font><font color=#990000>)</font> <i><font color=#9A1900>/* possible move from right */</font></i>
+               <font color=#FF0000>{</font>
+                  slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> 
+                     <b><font color=#000000>add</font></b> <font color=#990000>(</font> 
+                         <b><font color=#000000>multiply</font></b>                     <font color=#990000>(</font> 
+                            slots<font color=#990000>[</font>row<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>,</font> 
+                            <b><font color=#000000>reverse</font></b><font color=#990000>(</font>pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>,</font>
+                         slots<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> 
+                         <font color=#990000>)</font><font color=#990000>;</font>
+                  <b><font color=#0000FF>if</font></b> <font color=#990000>(</font> pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>numerator <font color=#990000>&lt;</font> pegs<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>denominator <font color=#990000>)</font>
+                  <font color=#FF0000>{</font>
+                     num_paths<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>+</font><font color=#990000>=</font> num_paths<font color=#990000>[</font>row<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>;</font>
+                  <font color=#FF0000>}</font>
+               <font color=#FF0000>}</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+         <i><font color=#9A1900>/* done calculating probabilities */</font></i>
+
+         <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"%c-&gt;%c %lu paths, %d%% chance\n"</font><font color=#990000>,</font> 
+                 start_char<font color=#990000>,</font> end_char<font color=#990000>,</font> num_paths<font color=#990000>[</font><font color=#993399>4</font><font color=#990000>]</font><font color=#990000>[</font>end_col<font color=#990000>]</font><font color=#990000>,</font>
+                 <font color=#990000>(</font> <font color=#990000>(</font><font color=#993399>100</font> <font color=#990000>*</font> slots<font color=#990000>[</font><font color=#993399>4</font><font color=#990000>]</font><font color=#990000>[</font>end_col<font color=#990000>]</font><font color=#990000>.</font>numerator<font color=#990000>)</font> <font color=#990000>/</font> slots<font color=#990000>[</font><font color=#993399>4</font><font color=#990000>]</font><font color=#990000>[</font>end_col<font color=#990000>]</font><font color=#990000>.</font>denominator<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+         <b><font color=#000000>fflush</font></b><font color=#990000>(</font>stdout<font color=#990000>)</font><font color=#990000>;</font>
+
+      <font color=#FF0000>}</font>
+      <i><font color=#9A1900>/* done with this data set */</font></i>
+
+   <font color=#FF0000>}</font>
+
+   <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/1.c.html">https://acm2005.scusa.lsu.edu/problems/1.c.html (2024-03-01 18:09)</a> (Wayback snapshot 2024-03-01 18:09; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301180942/https://acm2005.scusa.lsu.edu/problems/1.c.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/1.c.html">live</a></div>

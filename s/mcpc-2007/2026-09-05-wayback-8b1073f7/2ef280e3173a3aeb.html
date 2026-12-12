@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cigas.net/archives/2004/mcpc2004/pxs/pxs.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=utf-8">
+  <title>Primary X-Subfactor Series</title>
+
+  <meta name="Author" content="Eric Shade">
+
+  <meta name="author" content="Eric Shade">
+</head>
+  <body style="background-color: white;" lang="EN-US">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cigas.net/archives/2004/mcpc2004/pxs/pxs.html">http://mcpc.cigas.net/archives/2004/mcpc2004/pxs/pxs.html (2008-10-07 00:30)</a> (Wayback snapshot 2008-10-07 00:30; website copy, 93 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2007.html">mcpc-2007</a> &middot; <a href="https://web.archive.org/web/20081007003032/http://mcpc.cigas.net/archives/2004/mcpc2004/pxs/pxs.html">wayback</a> &middot; <a href="http://mcpc.cigas.net/archives/2004/mcpc2004/pxs/pxs.html">live</a></div>
+
+
+<h1 align="center" style="text-align: center;">Problem A:  Primary X-Subfactor
+Series</h1>
+
+<center>
+<table>
+     <tbody>
+       <tr>
+         <td>Source file:</td>
+         <td><tt>pxs.</tt>{<tt>c</tt>, <tt>cpp</tt>, <tt>java</tt>}</td>
+       </tr>
+       <tr>
+         <td>Input file:</td>
+         <td><tt>pxs.in</tt></td>
+       </tr>
+       <tr>
+         <td>Output file:</td>
+         <td><tt>pxs.out</tt></td>
+       </tr>
+
+  </tbody>
+</table>
+ </center>
+
+<p>   Let <i>n</i> be any positive integer. A <i>factor</i> of   <i>n</i>
+is any number that divides evenly into   <i>n</i>, without leaving a remainder.
+ For example, 13 is a factor   of 52, since 52/13 = 4.  A <i>subsequence</i>
+of <i>n</i>   is a number without a leading zero that can be obtained from
+  <i>n</i> by discarding one or more of its digits.  For example, 2,   13,
+801, 882, and 1324 are subsequences of 8013824, but 214 is not   (you can't
+rearrange digits), 8334 is not (you can't have more   occurrences of a digit
+than appear in the original number), 8013824   is not (you must discard at
+least one digit), and 01 is not (you   can't have a leading zero).  A <i>subfactor</i>
+of <i>n</i> is an   integer greater than 1 that is both a factor and a subsequence
+of   <i>n</i>.  8013824 has subfactors 8, 13, and 14.  Some numbers do
+not have a subfactor; for example, 6341 is not divisible by 6, 3, 4,   63,
+64, 61, 34, 31, 41, 634, 631, 641, or 341. </p>
+
+<p>An <i>x-subfactor series</i> of <i

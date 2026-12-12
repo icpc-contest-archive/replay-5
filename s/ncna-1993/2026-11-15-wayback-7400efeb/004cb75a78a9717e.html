@@ -1,0 +1,94 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/96/epattern.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+1996 ACM Finals, Problem E - Pattern Matching Prelims
+</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/96/epattern.html">http://karrels.org/Ed/ACM/96/epattern.html (2023-10-03 10:11)</a> (Wayback snapshot 2023-10-03 10:11; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003101155/http://karrels.org/Ed/ACM/96/epattern.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/96/epattern.html">live</a></div>
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="54134b7a108effa4.html">Problem F</a>
+ | <a href="ff30f6b535af4ab7.html">1996 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003101155/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<h1>1996 ACM Scholastic Programming Contest Finals</h1>
+<h4>sponsored by Microsoft &#174;</h4>
+<h1>
+	Problem E
+</h1>
+<h2>
+	Pattern Matching Prelims
+</h2>
+<h3>
+	Input file: pattern.in
+</h3>
+</center>
+<p>
+Some algorithms for optical character recognition compare a scanned image with templates of "perfect" characters. Part of the difficulty with such comparisons is deciding where to start the comparison. This is because the characters in the scanned image are subject to noise and distortion, resulting in changes in size, position, and orientation. A procedure that is sometimes used to deal with changes in position matches the "center of gravity" of the scanned character and the templates against which it is compared. In this problem you are to determine the &quotcenters of gravity&quot of scanned images of characters.
+<p>
+For our purposes, a scanned image will be a rectangular array of real numbers, each of which represents the gray-scale value of a point in a scanned image. Each gray-scale value will be between 0 (representing a totally white region) and 1 (representing a totally black region). The array will have no more than 25 rows and 25 columns.
+<p>
+The center of gravity is a particular element of an array. Suppose a center of gravity is in the ith row and jth column. Then the difference between the sum of the elements of the two array portions above and below the ith row is minimal. Likewise, the difference of the sums of the elements in the two array portions to the left and to the right of the jth column is minimal.
+<p>
+Consider the array shown below, which might have resulted from scanning a lower case "to." The center of gravity for this array is uniquely in row 3, column 3. The difference of the sum of the elements in each array portion formed by ignoring the third row is 0.1 (the sums are 5.55 and 5.65). The difference of the sum of each array portion formed by ignoring the third column is 0.0 (the sums are both 5.60).
+<p>
+<center>
+<img src="https://web.archive.org/web/20231003101155/http://karrels.org/Ed/ACM/96/pattern.gif">
+</center>
+<h3>
+<hr>
+Input
+</h3>
+The input will consist of a sequence of scanned character images. Input for each image will begin with two integers specifying the number of rows and columns in the scanned data. This will be immediately followed by the scanned gray-scale data given in row-major order. A pair of zeroes will follow the data for the last input image.
+<h3>
+<hr>
+Output
+</h3>
+For each input character image, display its number (they are sequentially numbered starting with 1) and the row and column corresponding to the center of gravity. If there is more than one center of gravity, the one with the largest row and column should be displayed. The sample that follows illustrates a reasonable output format.
+<h3>
+<hr>
+Sample Input
+</h3>
+<pre>5 5
+0.1 0.2 0.1 0.2 0.1
+0.1 0.2 0.3 0.1 0.1
+0.2 0.3 0.1 0.1 0.3
+0.4 0.1 0.1 0.1 0.2
+0.2 0.2 0.3 0.3 0.1
+
+5 10
+0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+0.3 0.3 0.3 0.3 0.3 0.3 0.3 0.3 0.3 0.3
+0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.4
+0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.6
+
+0 0
+</pre>
+<h3>
+<hr>
+Output for the Sample Input
+</h3>
+<pre>Case 1: center at (3, 3)
+Case 2: center at (4, 6)
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>
+

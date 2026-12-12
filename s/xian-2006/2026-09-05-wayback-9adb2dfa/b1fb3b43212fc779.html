@@ -1,0 +1,115 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1084">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>锘爷与信号</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/submitpage.php?id=1084">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1084">http://acm.xidian.edu.cn/problem.php?id=1084 (2019-07-22 12:59)</a> (Wayback snapshot 2019-07-22 12:59; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/problem.php?id=1084">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1084">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1084. -- 锘爷与信号</title><center><h2>1084: 锘爷与信号</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>195&nbsp;&nbsp;<span class=green>解决: </span>39<br>[<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/submitpage.php?id=1084">提交</a>][<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/problemstatus.php?id=1084">状态</a>][<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1084">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>&ldquo;lnever，老师真的尽力了。&rdquo;听到这句话的锘爷无法抑制内心的压抑，就跑出来报复社会了。把你们这群学霸抓进了小黑屋，让你们帮他算算锘爷补考能不能过。
+<br />
+学霸们都知道，信号这种课，章节前后有的相关很大，所以锘爷必须按照一定顺序来复(yu)习，比如卷积必须在傅里叶变换的前面学习。现在锘爷已经请学霸帮他把信号划分成10个重点章节。每个章节有自己的分值Si。保证S1+..S10==100。你要相信锘爷的预习能力，他3天就能看完一个章节呢~~~并且看过的章节一定会考！考了他一定可以拿到满分！现在告诉你这些章节的前后顺序，并且知道懒惰的锘爷会放在信号上的复习时间K天 0&lt;K&lt;=30，为了简单起见K始终是3的倍数。你要来计算在合理复习的情况下，他能不能及格（分数值总和大于等于60），如果可以，请输出一行为得分的最大值，如果不可以~~~他把你抓来不是为了让你告诉他他过不了的，如果锘爷真的过不了，你就留下一句话：&quot;I chose to die&quot;</p></div><h2>输入</h2><div class=content><p>多组数据，处理到文件结束。
+<br />
+第1行一个M，表示有M个顺序关系（保证不会有环）
+<br />
+接下来M行每行有两个数u，v，表示v必须在复习了u之后才可以复习。
+<br />
+第M+2行十个数，表示S1到S10，章节的分值。
+<br />
+最后M+3行一个K，表示小诺复习的天数，k保证为3的倍数。</p></div><h2>输出</h2><div class=content><p>对于每组数据输出1行，包含一个整数，表示最大得分，或者&quot;I chose to die&quot;。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+1 3
+2 4
+10 10 10 10 10 10 10 10 10 10
+6</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>I chose to die</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/problemset.php?search=暑期集训-2015A">暑期集训-2015A</a></p></div><center>[<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/submitpage.php?id=1084">提交</a>][<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/problemstatus.php?id=1084">状态</a>][<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1084">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722125916/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722125916/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

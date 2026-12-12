@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/95/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1995 ACM Finals, Problem C - Variable Radix Huffman Encoding</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/95/prob_c.html">http://karrels.org/Ed/ACM/95/prob_c.html (2023-10-02 11:06)</a> (Wayback snapshot 2023-10-02 11:06; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002110631/http://karrels.org/Ed/ACM/95/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/95/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="f82a44722dbf9601.html">Problem D</a>
+ | <a href="eb3cb915b92f2a67.html">1995 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002110631/http://www.karrels.org/Ed/">my home page</a>]
+<br>
+<hr>
+
+<center>
+<em>
+<h2>1995 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by Microsoft &#174;</h4>
+</em>
+<p>
+
+<h2>
+Problem C
+<br>
+Variable Radix Huffman Encoding
+</h2>
+</center>
+
+Huffman encoding is a method of developing an optimal encoding of the
+symbols in a <em>source alphabet</em> using symbols from a <em>target
+alphabet</em> when the frequencies of each of the symbols in the
+source alphabet are known.  Optimal means the average length of an
+encoded message will be minimized. In this problem you are to
+determine an encoding of the first <em>N</em> uppercase letters (the
+source alphabet, <em>S<sub>1</sub></em> through
+<em>S<sub>N</sub></em>, with frequencies <em>f<sub>1</sub></em>
+through <em>f<sub>N</sub></em>) into the first R decimal digits (the
+target alphabet, <em>T<sub>1</sub></em> through
+<em>T<sub>R</sub></em>).
+<p>
+
+Consider determining the encoding when <em>R</em>=2. Encoding proceeds
+in several passes. In each pass the two source symbols with the lowest
+frequencies, say <em>S<sub>1</sub></em> and <em>S,<sub>2,</sub></em>,
+are grouped to form a new "combination letter" whose frequency is the
+sum of <em>f<sub>1</sub></em> and <em>f<sub>2</sub></em>. If there is
+a tie for the lowest or second lowest frequency, the letter occurring
+earlier in the alphabet is selected. After some number of passes only
+two letters remain to be combined. The letters combined in each pass
+are assigned one of the symbols from the target alphabet. The letter
+with the lower frequency is assigned the code 0, and the other letter
+is assigned the code 1. (If each letter in a combined group has the
+same frequency, then 0 is assigned to the one earliest in the
+alphabet. For the purpose of comparisons, the value of a "combination
+letter" is the value of the earliest letter in the combination.) The
+final code sequence for a source symbol is formed by concatenating the
+target alphabet symbols assigned as each combination letter using the
+source symbol is formed. The target symbols are concatenated in the
+reverse order that they are assigned so that the first symbol in the
+final code sequence is the last target symbol assigned to a
+combination letter. The two illustrations below demonstrate the
+process for <em>R</em>=2.
+<p>
+
+<pre>
+
+      Symbol  Frequency                  |  Symbol  Frequency
+        A         5                      |  A         7
+        B         7                      |  B         7
+        C         8                      |  C         7
+        D        15                      |  D         7
+Pass 1: A and B grouped	       	       	 | Pass 1: A and B grouped
+Pass 2: {A,B} and C grouped		 | Pass 2: C and D grouped
+Pass 3: {A,B,C} and D grouped		 | Pass 3: {A,B} and {C,D} grouped
+Resulting codes: A=110, B=111, C=10, D=0 | Resulting codes: A=00, B=01, C=10, D=11
+Avg. length = (3*5+3*7+2*8+1*15)/35=1.91 | Avg. length = (2*7+2*7+2*7+2*7)/28=2.00
+</pre>
+
+When <em>R</em> is larger than 2, <em>R</em> symbols are grouped in
+each pass. Since each pass effectively replaces <em>R</em> letters or
+combination letters by 1 combination letter, and the last pass must
+combine <em>R</em> letters or combination letters, the source alphabet
+must contain <em>k</em>*(<em>R</em>-1)+<em>R</em> letters, for some
+integer <em>k</em>. Since <em>N</em> may not be this large, an
+appropriate number of fictitious letters with zero frequencies must be
+included. These fictitious letters are not to be included in the
+output. In making comparisons, the fictitious letters are later than
+any of the letters in the alphabet.
+<p>
+
+Now the basic process of determining the Huffman encoding is the same
+as for the <em>R</em>=2 case. In each pass, the <em>R</em> letters
+with the lowest frequencies are grouped, forming a new combination
+letter with a frequency equal to the sum of the letters included in
+the group. The letters that were grouped are assigned the target
+alphabet symbols 0 through <em>R</em>-1. 0 is assigned to the letter
+in the combination with the lowest frequency, 1 to the next lowest
+frequency, and so forth. If several of the letters in the group have
+the same frequency, the one earliest in the alphabet is assigned the
+smaller target symbol, and so forth. The illustration below
+demonstrates the process for <em>R</em>=3.
+<p>
+
+<pre>
+      Symbol   Frequency
+        A	   5
+        B          7
+        C          8
+        D         15
+Pass 1: ? (fictitious symbol), A and B are grouped
+Pass 2: {?,A,B}, C and D are grouped
+Resulting codes: A=11, B=12, C=0, D=2
+Avg. length = (2*5+2*7+1*8+1*15)/35=1.34
+</pre>
+
+<h3>Input</h3>
+The input will contain one or more data sets, one per line. Each data
+set consists of an integer value for <em>R</em> (between 2 and 10), an
+integer value for <em>N</em> (between 2 and 26), and the integer
+frequencies <em>f<sub>1</sub></em> through <em>f<sub>N</sub></em>,
+each of which is between 1 and 999. The end of data for the entire
+input is the number 0 for <em>R</em>; it is not considered to be a
+separate data set.
+<p>
+
+<h3>Output</h3>
+For each data set, display its number (numbering is sequential
+starting with 1) and the average target symbol length (rounded to two
+decimal places) on one line. Then display the <em>N</em> letters of the source
+alphabet and the corresponding Huffman codes, one letter and code per
+line. The examples below illustrate the required output format.
+<p>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+2 5 5 10 20 25 40
+2 5 4 2 2 1 1
+3 7 20 5 8 5 12 6 9
+4 6 10 23 18 25 9 12
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Set 1; average length 2.10
+    A: 1100
+    B: 1101
+    C: 111
+    D: 10
+    E: 0
+
+Set 2; average length 2.20
+    A: 11
+    B: 00
+    C: 01
+    D: 100
+    E: 101
+
+Set 3; average length 1.69
+    A: 1
+    B: 00
+    C: 20
+    D: 01
+    E: 22
+    F: 02
+    G: 21
+
+Set 4; average length 1.32
+    A: 32
+    B: 1
+    C: 0
+    D: 2
+    E: 31
+    F: 33
+
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

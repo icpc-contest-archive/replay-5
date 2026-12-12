@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/2.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>SCUSA</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/main-style.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/2.php">https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/2.php (2025-02-08 13:13)</a> (Wayback snapshot 2025-02-08 13:13; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/2.php">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/2.php">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20250208131359/http://acm.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/scusa.gif" width=95 height=76 border=0 alt="South Central Regional"></a>
+<a href="https://web.archive.org/web/20250208131359/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20250208131359/http://acm.cct.lsu.edu/"><img src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/aaa.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+</div>
+
+
+
+<div class="">	<center>
+	<h2>1997-98 North Central Regionals</h2>
+
+
+<strong><font face="Arial,Helvetica">Is It A Tree? -- Problem 2</font></strong>
+</center>
+<p>
+
+A tree is a well-known data structure that is either empty (null, void, nothing) or
+is a set of one or more nodes connected by directed edges between nodes satisfying the
+following properties.
+</p>
+<ol>
+<li> There is exactly one node, called the root, to which no directed edges point.
+<li> Every node except the root has exactly one edge pointing to it.
+<li> There is a unique sequence of directed edges from the root to each node.
+</ol>
+<p>
+For example, consider the illustrations below, in which nodes are represented by circles and
+edges are represented by lines with arrowheads.  The first two of these are
+trees, but the last is not.
+</p>
+
+<table>
+<td><img width=168 height=198 src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/tree1.gif"><td width=50>
+<td><img width=204 height=210 src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/tree2.gif"><td width=50>
+<td><img width=164 height=194 src="https://web.archive.org/web/20250208131359/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/tree3.gif">
+</table>
+
+<p>
+In this problem you will be given several descriptions of collections of nodes
+connected by directed edges.  For each of these you are to determine if the collection
+satisfies the definition of a tree or not.
+</p>
+
+
+<h3>Input</h3>
+<p>
+The input will consist of a sequence of descriptions (test cases) followed by a
+pair of negative integers.  Each test case will consist of a sequence of edge descriptions
+followed by a pair of zeroes  Each edge description will consist of a pair of integers;
+the first integer identifies the node from which the edge begins, and the
+second integer identifies the node to which the edge is directed.  Node numbers
+will always be greater than zero.
+</p>
+
+
+<h3>Output</h3>
+
+<p>For each test case display the line "<code>Case <em>k</em> is a tree.</code>"
+or the line "<code>Case <em>k</em> is not a tree.</code>", where <em>k</em>
+corresponds to the test case number (they are sequentially numbered starting with 1).
+</p>
+
+<table>
+<tr valign=top>
+<td>
+<h3>Sample Input</h3>
+<pre>
+6 8  5 3  5 2  6 4
+5 6  0 0
+
+8 1  7 3  6 2  8 9  7 5
+7 4  7 8  7 6  0 0
+
+3 8  6 8  6 4
+5 3  5 6  5 2  0 0
+-1 -1
+</pre>
+
+<td width=50>
+<td>
+<h3>Expected Output</h3>
+<pre>
+Case 1 is a tree.
+Case 2 is a tree.
+Case 3 is not a tree.
+</pre>
+</table>
+
+
+	</center>
+	<p>
+
+
+</div>
+<div class="footer">The statements and opinions included in these pages are those of the  only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 </div>
+</div>
+
+</body>
+</html>
+
+

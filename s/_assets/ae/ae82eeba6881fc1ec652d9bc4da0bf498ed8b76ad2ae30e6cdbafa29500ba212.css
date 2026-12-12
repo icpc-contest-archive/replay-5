@@ -1,0 +1,22 @@
+body{
+	font-family: Tahoma;
+	font-size: 11px;
+	color: #3d7b93;
+	background-image: url(https://web.archive.org/web/20071027100335im_/http://www.itweek.org.vn/itweek/2007/images/bg.jpg);
+	background-repeat: repeat-x;
+};
+p{
+	font-size: 11px;
+};
+td{
+	vertical-align: top;
+	font-size: 11px;
+	background: #ffffff;
+};
+a{
+	text-decoration: none;
+	color: #6f9db2;
+};
+table{
+	background: #ffffff;
+};

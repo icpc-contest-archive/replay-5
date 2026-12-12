@@ -1,0 +1,103 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgf.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem F</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041114084223/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgf.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgf.html (2004-11-14 08:42)</a> (Wayback snapshot 2004-11-14 08:42; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041114084223/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgf.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgf.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem F - N-Ster</H2>
+
+Een regelmatige n-hoek, met n &GT;= 3, heeft (n(n-2))/2 diagonalen: lijnen
+die twee hoekpunten verbinden die niet door een zijde verbonden zijn. Voor
+n &GT;= 5 zijn er n van deze diagonalen die twee hoekpunten verbinden
+waartussen zich precies ‚‚n ander hoekpunt bevindt. Deze laatste
+diagonalen vormen de zijden van een regelmatige n-ster (zie figuur). <P>
+
+De snijpunten van de zijden van een n-ster noemen we zijn hoekpunten. Een
+n-ster heeft 2n van zulke hoekpunten. De helft daarvan valt samen met de
+hoekpunten van de oorspronkelijke n-hoek. Deze hoekpunten worden
+buitenhoekpunten genoemd. De andere hoekpunten van de n-ster liggen in het
+inwendige van de oorspronkelijke n-hoek. Deze hoekpunten worden
+binnenhoekpunten genoemd. <P>
+
+<IMG SRC="https://web.archive.org/web/20041114084223/http://www.wing.rug.nl/~chipcie/Images/Problems/n-ster.gif" ALT="5/6/7 Ster"><BR CLEAR>
+Figuur: 5-ster, 6-ster en 7-ster
+
+<H2>Opgave</H2>
+
+Gevraagd wordt om 2n verschillende getallen zo op de hoekpunten van een
+n-ster te plaatsen, dat langs iedere zijde de som van de geplaatste
+getallen dezelfde is. Dat wil zeggen: er zijn n zijden, aan iedere zijde
+liggen 4 hoekpunten, optellen van de 4 getallen bij deze hoekpunten leidt
+n maal, voor iedere zijde opnieuw, tot hetzelfde resultaat.
+
+<H2>Beschrijving van de invoer</H2>
+
+De eerste regel van de invoer bevat het getal s, dat het aantal sterren
+aangeeft die ingevuld dienen te worden. Dan volgt s maal een
+probleembeschrijving. Een probleembeschrijving begint op een nieuwe regel
+met een getal n (5 &LT;= n &LT;= 12), dat het formaat van de n-ster
+aangeeft. Hierna volgen 2n regels met op iedere regel een ander getal p (0
+&LT;= p &LT; 100). Deze 2n getallen dienen op de hoekpunten geplaatst te
+worden.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit s regels. Per probleemomschrijving dient een regel
+gegenereerd te worden met een antwoord op het probleem. Als er een
+oplossing bestaat dan dient deze als volgt gegeven te worden. Eerst dient
+een getal op een buitenhoekpunt gegeven te worden. Hierna dienen de
+volgende getallen gegeven te worden door met de klok mee steeds het
+eerstvolgende (afwisselend binnen- en buiten) hoekpunt af te lopen. De
+getallen dienen te zijn gescheiden door ‚‚n spatie. Als de getallen niet
+zo geplaatst kunnen worden dat langs iedere zijde dezelfde som ontstaat,
+dan dient de tekst 'Onmogelijk' gegeven te worden.
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+5
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+7
+12
+5
+30
+8
+24
+3
+2
+9
+19
+17
+23
+15
+10
+33
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+Onmogelijk
+2 8 3 33 17 9 15 10 24 12 23 5 19 30
+</PRE>
+
+</BODY>
+</HTML>

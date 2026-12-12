@@ -1,0 +1,42 @@
+A.mylink {font-weight: bold;
+	text-decoration: none;
+	font-family: Arial Cyr, Verdana, Helvetica;
+	color: black;
+	}
+A.mylink:hover {color:yellow;}
+
+.buttoncell {
+	background-color: #2424ff;
+	text-align: center;
+}
+.smallink {
+	font-weight: bold;
+	font-size: 14px;
+	text-decoration: none;
+	font-family: Arial Cyr, Verdana, Helvetica;
+	color: white;
+}
+.englink {
+	font-weight: bold;
+	text-decoration: none;
+	font-family: Arial Cyr, Verdana, Helvetica;
+}
+
+.graycell {
+	background-color: #2424ff;
+	text-align: center;
+}
+.navlink {
+	font-weight: bold;
+	font-size: 14px;
+	text-decoration: none;
+	font-family: Arial Cyr, Verdana, Helvetica;
+	color: white;
+}
+.actlink {
+	font-weight: bold;
+	font-size: 14px;
+	text-decoration: none;
+	font-family: Arial Cyr, Verdana, Helvetica;
+	color: yellow;
+}

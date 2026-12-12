@@ -1,0 +1,241 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>SCUSA Regional Programming Contest Local Doc Server</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/">https://acm2008.scusa.lsu.edu/localdoc/ (2023-04-01 07:58)</a> (Wayback snapshot 2023-04-01 07:58; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/">live</a></div>
+
+<a name="top"></a>
+<center><h3>SCUSA Regional Programming Contest Local Doc Server</h3></center>
+<p>
+This documentation will be available to teams during contst.</p>
+<ul>
+    <li><a href="4046718e5f8bf618.html">PC^2 documentation</a>
+    <li><b>C/C++</b>
+    <ul>
+        <li><a href="4952683b41784fed.html">C/C++ Reference</a>
+        <li><a href="2c639699714c4e1b.html">Eric Huss's C Library Reference Guide</a>
+        <li><a href="1c0866ac79e29288.html">STL (Standard Template Library for C++)</a>
+    </ul>
+    <li><b>Java Doc</b>
+    <ul>
+	<li><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/java/5-docs">Java 1.5</a>
+	<li><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/java/6-docs">Java 6</a>
+    </ul>
+    <li><b>Complete Java JDK</b> (installed JDKs have demo, db removed)
+    <ul>
+	<li><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/java/5-jdk">Java 1.5 JDK</a>
+	<li><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/java/6-jdk">Java 6 JDK</a>
+    </ul>
+    <li><b>Scripting Languages</b> (only to be used in Scripting Contest)
+    <ul>
+        <li><a href="e86bf20f3da2808e.html">Perl</a></li>
+        <li><a href="219ede75f69f9edf.html">PHP</a></li>
+        <li><a href="5292f7b0dd259fe3.html">Python</a></li>
+        <li><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/ruby/">Ruby</a></li>
+    </ul>
+    </li>
+    <li><b>Problem Sets</b>
+    <ul>
+	<li><a href="2d8dda316bac409e.html">Friday Practice</a>
+	<li><a href="b25110ccb54fb1b8.html">Friday Scripting Contest</a>
+        <li><a href="da89a1274cfe719c.html">Saturday Practice</a>
+        <li><a href="a3d30f19fa38b5ee.html">Regional Contest</a>
+    </ul>
+    <li><b><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/scoreboard-friday-scripting/">Scoreboard -- Friday Scripting Contest</a></b>
+    <li><b><a href="bdf553d494f79118.html">Scoreboard -- Saturday Practice Contest</a></b>
+    <li><b><a href="2da58b86421f5172.html">Scoreboard</a></b>
+<!--
+    <li><b><a href="https://web.archive.org/web/20230401075810/https://acm2008.scusa.lsu.edu/localdoc/scoreboard-final/">Final Scoreboard</a></b>
+-->
+    <li><a href="#errata">Errata</a>
+    <ul>
+	<li><a href="#errata-global">Contest Wide</a>
+	<li><a href="#errata-acu">ACU</a>
+	<li><a href="#errata-ecu">ECU</a>
+	<li><a href="#errata-lsu">LSU</a>
+	<li><a href="#errata-baylor">Baylor</a>
+    </ul>
+</ul>
+<p>
+Please use this documentation as you see fit. A best effort has been made to provide
+this info accurately. 
+<p>
+<hr>
+<a name="errata"></a>
+<h2>Errata</h2>
+<p>
+<hr width="75%" align=left>
+<a name="errata-global"></a>
+<h3>Contest Wide Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<p>
+Here are some general clarifications for the contest, not specific to any
+particular problem:
+<ul>
+   <li>Input is from <tt>stdin</tt> and output goes to <tt>stdout</tt>; there
+       are no files involved. Filenames should never be used.</li>
+   <li>When you click the <i>Test</i> button in PC^2 and the <b>file</b> section
+       dialog box appears, <b>do not select your source code; select your
+       sample data.</b>  You have already selected source.</li>
+   <li>You may only submit <b>a single source file</b>.  No input data, no
+       multiple-file programs.</li>
+   <li>The judgments we will use are:
+      <ul>
+	 <li><b>Yes</b></li>
+	 <li><b>No - Compilation Error</b></li>
+	 <li><b>No - Run Time Error</b></li>
+	 <li><b>No - Time Limit Exceeded</b>; the time limit is 60 seconds.</li>
+	 <li><b>No - Wrong Answer</b></li>
+      </ul>
+   <li>Extra whitespace (<i>within reason</i>) will <b>not</b> count against
+       your problem (although we would appreciate if you didn't have any).</li>
+   <li>Lack of necessary whitespace <b>WILL</b> count against your problem, and
+       will be judged as <b>No - Wrong Answer</b>.  Read the problem carefully.
+   <li>Incorrect spelling <b>WILL</b> count against your problem, and will be
+       judged as <b>No - Wrong Answer</b>.  Read the problem carefully.</li>
+   <li>Despite the appearance on the website, there are no extra blank lines
+       between either input lines or output lines.</li>
+   <li>Any output to <tt>stderr</tt> by your program <b>WILL</b> count against
+       your problem, and will be judged as <b>No - Run Time Error</b>.
+       <b>Do not leave debug output on when you submit your problem.</b></li>
+   <li>Any non-zero exit code <b>WILL</b> be judged as <b>No - Run Time
+       Error</b>.</li>
+</ul>
+Here are various language-specific concerns:
+<ul>
+  <li>Java
+  <ul>
+   <li>Any unhandled exceptions thrown in Java will cause your problem to be
+       judged as <b>No - Run Time Error</b>.  Do not throw exceptions out of
+       the program.</li>
+   <li>Java main classes must be named the same as the source file, per the
+       Java standard.</li>
+  </ul>
+  <li>C/C++
+  <ul>
+   <li>Ensure that you are including the appropriate headers for any uses
+       of Standard C Library functions, such as <tt>atoi()</tt> and <tt>floor()</tt>.  The
+       judging machines are using a strict compiler that will give compilation
+       errors if these headers are not included.  The easiest way to determine
+       the right header to use is to type <tt>man 3 funcname</tt> at a
+       terminal, where <tt>funcname</tt> is the name of the function.  Near
+       the top, in the <tt>SYNOPSIS</tt> section, the proper header will be
+       listed.</li>
+   <li>Similarly, make sure you use the proper Standard Template Libraries
+       for C++.  For example, <tt>fill()</tt> is in the <tt>&lt;algorithm&gt;</tt>
+       header.  Check the Standard Template Library documentation, available
+       on localdoc, for details.</li>
+   <li>The proper definition for <tt>main()</tt> in both C and C++ is:
+<pre>
+         int main(int argc, char* argv[])
+</pre>
+       A close but <b>incorrect and invalid</b> definition is:
+<pre>
+         int main(int argc, char argv[])
+</pre>
+       Make sure you use the correct one.</li>
+  </ul>
+</ul>
+Here are the per-problem errata:
+<ul>
+   <li><i>Rank and File</i>
+      <ul>
+         <li>If both check and checkmate are detected, print "<tt>CHECKMATE</tt>".</li>
+      </ul>
+   </li>
+   <li><i>The Extent of the Problem</i>
+      <ul>
+         <li>In the <b>Input</b> section, <i>X</i> and <i>Y</i> are the first
+             and <i>last</i> blocks of the second extent.</li>
+         <li>The numbering of blocks starts at 1 and ends with <i>S</i>.</li>
+         <li>Both the <tt>RADfs.doc</tt> example at the top and the fourth line
+             of the sample input should have <tt>57-58</tt> as the first extent
+             instead of <tt>37-38</tt>.  Specifically, the sample input should
+             read, in whole:
+<pre>
+2
+152
+1
+radfsdoc M 3 57-58 102-114 23-47
+1
+100
+4
+swapfile I 3 5-10 80-95 25-50
+smallfile M 2 1-4 11-14
+bigfile M 2 15-24 51-60
+tinyfile M 1 61-64
+2
+</pre></li>
+      </ul>
+   </li>
+   <li><i>Wandering Aimlessly</i>
+      <ul>
+         <li>In NPC scripts, no value is lower than 1 or higher than 40.</li>
+      </ul>
+   </li>
+</ul>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-acu"></a>
+<h3>ACU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+   <li></li>
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-ecu"></a>
+<h3>ECU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+	<li></li>
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-lsu"></a>
+<h3>LSU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+	<li>Any printouts without a banner will be recycled.  In Eclipse, you must choose to print this header in the printer dialog box. Only the "Standard" header should be used.</li>
+<!--
+We are having trouble with identifying who prints out what.  <b>PLEASE PUT YOUR TEAM NUMBER AT THE TOP OF ALL PRINTOUTS!</b>  If you have been waiting for a print out, please ask a proctor. 
+-->
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-baylor"></a>
+<h3>Baylor Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+	<li></li>
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/3.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;algorithm&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* An stream is an ordered list of floating point samples */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font><font color="#009900">double</font><font color="#990000">&gt;</font> stream_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A filter network consists of named filter equations */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> string<font color="#990000">&gt;</font> filterset_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A collection of named input and output streams */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> stream_t<font color="#990000">&gt;</font> streamset_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Function prototypes for the recursive descent parser. The first argument is</font></i>
+<i><font color="#9A1900"> * a string buffer holding part of the equation still remaining to be parsed.</font></i>
+<i><font color="#9A1900"> * The other arguments are the samples and filter definitions as read in from</font></i>
+<i><font color="#9A1900"> * the input (or previously computed). Each of these functions returns a new</font></i>
+<i><font color="#9A1900"> * sample stream corresponding to the non-terminal symbol handled by the</font></i>
+<i><font color="#9A1900"> * function.</font></i>
+<i><font color="#9A1900"> */</font></i>
+stream_t <b><font color="#000000">parse_sum</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;,</font> streamset_t <font color="#990000">&amp;,</font> filterset_t <font color="#990000">&amp;,</font> <font color="#009900">int</font><font color="#990000">);</font>
+stream_t <b><font color="#000000">parse_term</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;,</font> streamset_t <font color="#990000">&amp;,</font> filterset_t <font color="#990000">&amp;,</font> <font color="#009900">int</font><font color="#990000">);</font>
+stream_t <b><font color="#000000">parse_expr</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;,</font> streamset_t <font color="#990000">&amp;,</font> filterset_t <font color="#990000">&amp;,</font> <font color="#009900">int</font><font color="#990000">);</font>
+
+<i><font color="#9A1900">/* Insertion operator prints out the individual samples in a stream */</font></i>
+ostream <font color="#990000">&amp;</font><b><font color="#0000FF">operator</font></b><font color="#990000">&lt;&lt;(</font>ostream <font color="#990000">&amp;</font>sout<font color="#990000">,</font> stream_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>data<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> data<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        sout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font><font color="#009900">int</font><font color="#990000">)</font> data<font color="#990000">[</font>i<font color="#990000">];</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> sout<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Adding two streams together adds the individual samples */</font></i>
+stream_t <font color="#990000">&amp;</font><b><font color="#0000FF">operator</font></b><font color="#990000">+=(</font>stream_t <font color="#990000">&amp;</font>a<font color="#990000">,</font> stream_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#000000">transform</font></b><font color="#990000">(</font>a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">(),</font> b<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> plus<font color="#990000">&lt;</font><font color="#009900">double</font><font color="#990000">&gt;());</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Subtracting two streams subtracts the individual samples */</font></i>
+stream_t <font color="#990000">&amp;</font><b><font color="#0000FF">operator</font></b><font color="#990000">-=(</font>stream_t <font color="#990000">&amp;</font>a<font color="#990000">,</font> stream_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#000000">transform</font></b><font color="#990000">(</font>a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">(),</font> b<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> minus<font color="#990000">&lt;</font><font color="#009900">double</font><font color="#990000">&gt;());</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Multiplying two streams together multiplies the individual samples */</font></i>
+stream_t <font color="#990000">&amp;</font><b><font color="#0000FF">operator</font></b><font color="#990000">*=(</font>stream_t <font color="#990000">&amp;</font>a<font color="#990000">,</font> stream_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#000000">transform</font></b><font color="#990000">(</font>a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">(),</font> b<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> a<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> multiplies<font color="#990000">&lt;</font><font color="#009900">double</font><font color="#990000">&gt;());</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Return a new stream that is time-shifted by the specified offset. A positive</font></i>
+<i><font color="#9A1900"> * offset (i.e. forward in time) shifts the stream to the left with trailing</font></i>
+<i><font color="#9A1900"> * zeroes at the end. A negative offset (i.e. backward in time) shifts</font></i>
+<i><font color="#9A1900"> * the stream to the right with leading zeroes at the beginning. If the</font></i>
+<i><font color="#9A1900"> * absolute value of offset is larger than the number of available samples,</font></i>
+<i><font color="#9A1900"> * then the output vector will contain all zeroes.</font></i>
+<i><font color="#9A1900"> */</font></i>
+stream_t <b><font color="#000000">shift</font></b><font color="#990000">(</font>stream_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>in<font color="#990000">,</font> <font color="#009900">int</font> offset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Initialize output vector with all zeroes */</font></i>
+    stream_t <b><font color="#000000">out</font></b><font color="#990000">(</font>in<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">(),</font> <font color="#993399">0</font><font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Iterators which define the range copied from "in" stream to "out" */</font></i>
+    stream_t<font color="#990000">::</font>iterator outbegin <font color="#990000">=</font> out<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font>
+    stream_t<font color="#990000">::</font>const_iterator inbegin <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font>
+    stream_t<font color="#990000">::</font>const_iterator inend <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font>
+    
+    <i><font color="#9A1900">/* A positive (forward in time) offset gives trailing zeroes in "out" */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>offset <font color="#990000">&gt;=</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        inbegin <font color="#990000">+=</font> offset<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* A negative (bacward in time) offset gives leading zeroes in "out" */</font></i>
+    <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+        outbegin <font color="#990000">+=</font> <font color="#990000">-</font>offset<font color="#990000">;</font>
+        inend <font color="#990000">-=</font> <font color="#990000">-</font>offset<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* If the offset it too large or too small, output will have all zeroes */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>inbegin <font color="#990000">&lt;</font> inend<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#000000">copy</font></b><font color="#990000">(</font>inbegin<font color="#990000">,</font> inend<font color="#990000">,</font>outbegin<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> out<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * If the samples for stream "name" have not already been computed and stored</font></i>
+<i><font color="#9A1900"> * in "streams", then compute them by parsing the appropriate equation in</font></i>
+<i><font color="#9A1900"> * "filters". This function uses a recursive descent parser to recognize the</font></i>
+<i><font color="#9A1900"> * filter equation grammer. The original grammar has to be slightly rewritten</font></i>
+<i><font color="#9A1900"> * to remove the ambigiuity associated with operator precedence. Below is</font></i>
+<i><font color="#9A1900"> * the modified grammar in Extended Backus-Naur Form (the __ symbol is left</font></i>
+<i><font color="#9A1900"> * out for clarity):</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * EQUATION ::= STREAM "=" SUM</font></i>
+<i><font color="#9A1900"> * SUM      ::= TERM { SUMOPER TERM }*</font></i>
+<i><font color="#9A1900"> * TERM     ::= EXPR { MULOPER EXPR }*</font></i>
+<i><font color="#9A1900"> * EXPR     ::= VALUE | SAMPLE | "(" SUM ")"</font></i>
+<i><font color="#9A1900"> * SUMOPER  ::= "+" | "-"</font></i>
+<i><font color="#9A1900"> * MULOPER  ::= "*"</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">compute</font></b><font color="#990000">(</font><font color="#009900">char</font> name<font color="#990000">,</font> streamset_t <font color="#990000">&amp;</font>streams<font color="#990000">,</font> filterset_t <font color="#990000">&amp;</font>filters<font color="#990000">,</font>
+    <font color="#009900">int</font> sample_num<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* SANITY CHECK: Detect undefined stream names */</font></i>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>streams<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>name<font color="#990000">)</font> <font color="#990000">!=</font> streams<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">()</font> <font color="#990000">||</font> filters<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>name<font color="#990000">)</font> <font color="#990000">!=</font>
+        filters<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font>
+
+    <i><font color="#9A1900">/* SANITY CHECK: Detect feedback loops */</font></i>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>streams<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>name<font color="#990000">)</font> <font color="#990000">==</font> streams<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">()</font> <font color="#990000">||</font> streams<font color="#990000">[</font>name<font color="#990000">].</font><b><font color="#000000">size</font></b><font color="#990000">());</font>
+
+    <i><font color="#9A1900">/* Do nothing if this stream has been already computed */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>streams<font color="#990000">[</font>name<font color="#990000">].</font><b><font color="#000000">size</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Parse this filter equation and compute its sample stream */</font></i>
+    istringstream <b><font color="#000000">text</font></b><font color="#990000">(</font>filters<font color="#990000">[</font>name<font color="#990000">]);</font>
+    stream_t value <font color="#990000">=</font> <b><font color="#000000">parse_sum</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>text<font color="#990000">.</font><b><font color="#000000">eof</font></b><font color="#990000">());</font>
+    
+    <i><font color="#9A1900">/* Round and clip the output samples to integers in the [0,255] range */</font></i>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>value<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">==</font> sample_num<font color="#990000">);</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> sample_num<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> integer <font color="#990000">=</font> <font color="#990000">(</font><font color="#009900">int</font><font color="#990000">)</font> value<font color="#990000">[</font>i<font color="#990000">];</font>
+        
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>integer <font color="#990000">&lt;</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            value<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>integer <font color="#990000">&gt;</font> <font color="#993399">255</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            value<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">255</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            value<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> integer<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Assign the computed stream to the stream set */</font></i>
+    streams<font color="#990000">[</font>name<font color="#990000">]</font> <font color="#990000">=</font> value<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Parse SUM ::= TERM { SUMOPER TERM }* */</font></i>
+stream_t <b><font color="#000000">parse_sum</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;</font>text<font color="#990000">,</font> streamset_t <font color="#990000">&amp;</font>streams<font color="#990000">,</font>
+    filterset_t <font color="#990000">&amp;</font>filters<font color="#990000">,</font> <font color="#009900">int</font> sample_num<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* The left hand side expression must always be present */</font></i>
+    stream_t result <font color="#990000">=</font> <b><font color="#000000">parse_term</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Look ahead one token into the input stream */</font></i>
+    <font color="#009900">char</font> oper<font color="#990000">;</font>
+    text <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Keep parsing as long as any "+" or "-" operators exist */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">eof</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">());</font>
+ 
+        <i><font color="#9A1900">/* Add or subtract the right hand side expression */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">'+'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            result <font color="#990000">+=</font> <b><font color="#000000">parse_term</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+        <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">'-'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            result <font color="#990000">-=</font> <b><font color="#000000">parse_term</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Otherwise this is the end of the SUM non-terminal */</font></i>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            text<font color="#990000">.</font><b><font color="#000000">putback</font></b><font color="#990000">(</font>oper<font color="#990000">);</font>            
+            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Look ahead one token into the input stream */</font></i>
+        text <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>        
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> result<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Parse TERM ::= EXPR { MULOPER EXPR }* */</font></i>
+stream_t <b><font color="#000000">parse_term</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;</font>text<font color="#990000">,</font> streamset_t <font color="#990000">&amp;</font>streams<font color="#990000">,</font>
+    filterset_t <font color="#990000">&amp;</font>filters<font color="#990000">,</font> <font color="#009900">int</font> sample_num<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* The left hand side expression must always be present */</font></i>
+    stream_t result <font color="#990000">=</font> <b><font color="#000000">parse_expr</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Look ahead one token into the input stream */</font></i>
+    <font color="#009900">char</font> oper<font color="#990000">;</font>
+    text <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Keep parsing as long as any "*" operators exist */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">eof</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">());</font>
+
+        <i><font color="#9A1900">/* Multiply the result by the right hand side expression */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">'*'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            result <font color="#990000">*=</font> <b><font color="#000000">parse_expr</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Otherwise this is the end of the TERM non-terminal */</font></i>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            text<font color="#990000">.</font><b><font color="#000000">putback</font></b><font color="#990000">(</font>oper<font color="#990000">);</font>
+            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Look ahead one token into the input stream */</font></i>
+        text <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+   
+    <b><font color="#0000FF">return</font></b> result<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Parse EXPR ::= VALUE | SAMPLE | "(" SUM ")" */</font></i>
+stream_t <b><font color="#000000">parse_expr</font></b><font color="#990000">(</font>istringstream <font color="#990000">&amp;</font>text<font color="#990000">,</font> streamset_t <font color="#990000">&amp;</font>streams<font color="#990000">,</font>
+    filterset_t <font color="#990000">&amp;</font>filters<font color="#990000">,</font> <font color="#009900">int</font> sample_num<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    stream_t result<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Extract the next token from the input stream */</font></i>
+    string token<font color="#990000">;</font>
+    text <font color="#990000">&gt;&gt;</font> token<font color="#990000">;</font>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">());</font>
+   
+    <i><font color="#9A1900">/* An opening parenthesis signals the start of a nested sub expression */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>token <font color="#990000">==</font> <font color="#FF0000">"("</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        result <font color="#990000">=</font> <b><font color="#000000">parse_sum</font></b><font color="#990000">(</font>text<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+
+        <i><font color="#9A1900">/* Match the closing parenthesis */</font></i>
+        <font color="#009900">char</font> oper<font color="#990000">;</font>        
+        text <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>        
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>text<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">());</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">')'</font><font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* An uppercase letter signals a sample definition of the form "X[N]" */</font></i>
+    <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">isupper</font></b><font color="#990000">(</font>token<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]))</font> <font color="#FF0000">{</font>
+        istringstream <b><font color="#000000">str</font></b><font color="#990000">(</font>token<font color="#990000">);</font>
+        <font color="#009900">char</font> name<font color="#990000">,</font> dummy1<font color="#990000">,</font> dummy2<font color="#990000">;</font>
+        <font color="#009900">int</font> offset<font color="#990000">;</font>
+        
+        str <font color="#990000">&gt;&gt;</font> name <font color="#990000">&gt;&gt;</font> dummy1 <font color="#990000">&gt;&gt;</font> offset <font color="#990000">&gt;&gt;</font> dummy2<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>dummy1 <font color="#990000">==</font> <font color="#FF0000">'['</font> <font color="#990000">&amp;&amp;</font> dummy2 <font color="#990000">==</font> <font color="#FF0000">']'</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>offset <font color="#990000">&gt;=</font> <font color="#990000">-</font><font color="#993399">100</font> <font color="#990000">&amp;&amp;</font> offset <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>str<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> <font color="#990000">!(</font>str <font color="#990000">&gt;&gt;</font> dummy1<font color="#990000">));</font>
+
+        <i><font color="#9A1900">/* Ensure the requested input stream has been calculated already */</font></i>
+        <b><font color="#000000">compute</font></b><font color="#990000">(</font>name<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+
+        <i><font color="#9A1900">/* Return a time-shifted version of the requested input stream */</font></i>
+        result <font color="#990000">=</font> <b><font color="#000000">shift</font></b><font color="#990000">(</font>streams<font color="#990000">[</font>name<font color="#990000">],</font> offset<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Otherwise this token must be a floating point constant */</font></i>
+    <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+        istringstream <b><font color="#000000">str</font></b><font color="#990000">(</font>token<font color="#990000">);</font>
+        <font color="#009900">double</font> value<font color="#990000">;</font>
+        <font color="#009900">char</font> dummy<font color="#990000">;</font>
+        
+        str <font color="#990000">&gt;&gt;</font> value<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(!</font>str<font color="#990000">.</font><b><font color="#000000">fail</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> <font color="#990000">!(</font>str <font color="#990000">&gt;&gt;</font> dummy<font color="#990000">));</font>
+
+        <i><font color="#9A1900">/* Return a sample stream initialized to the floating point constant */</font></i>
+        result <font color="#990000">=</font> <b><font color="#000000">stream_t</font></b><font color="#990000">(</font>sample_num<font color="#990000">,</font> value<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> result<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> sample_num<font color="#990000">,</font> input_num<font color="#990000">,</font> input_idx<font color="#990000">;</font>
+        streamset_t streams<font color="#990000">;</font>
+        filterset_t filters<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in the number of streams and samples */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> input_num <font color="#990000">&gt;&gt;</font> sample_num<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in each of the stream definitions */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>input_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> input_idx <font color="#990000">&lt;</font> input_num<font color="#990000">;</font> input_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">char</font> name<font color="#990000">,</font> oper<font color="#990000">;</font>
+            <font color="#009900">int</font> sample_idx<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Read in the stream name and % or = operator */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> name <font color="#990000">&gt;&gt;</font> oper<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>name <font color="#990000">&gt;=</font> <font color="#FF0000">'A'</font> <font color="#990000">&amp;&amp;</font> name <font color="#990000">&lt;=</font> <font color="#FF0000">'Z'</font><font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">'%'</font> <font color="#990000">||</font> oper <font color="#990000">==</font> <font color="#FF0000">'='</font><font color="#990000">);</font>
+
+            <i><font color="#9A1900">/* SANITY CHECK: Check for duplicate stream definitions */</font></i>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>filters<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>name<font color="#990000">)</font> <font color="#990000">==</font> filters<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>streams<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>name<font color="#990000">)</font> <font color="#990000">==</font> streams<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+            
+            <i><font color="#9A1900">/* A % operator is an input stream */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>oper <font color="#990000">==</font> <font color="#FF0000">'%'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">for</font></b><font color="#990000">(</font>sample_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> sample_idx <font color="#990000">&lt;</font> sample_num<font color="#990000">;</font> sample_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                    <font color="#009900">int</font> sample<font color="#990000">;</font>
+                                
+                    cin <font color="#990000">&gt;&gt;</font> sample<font color="#990000">;</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>sample <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> sample <font color="#990000">&lt;=</font> <font color="#993399">255</font><font color="#990000">);</font>
+                    
+                    streams<font color="#990000">[</font>name<font color="#990000">].</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>sample<font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* A = operator is a filter definition */</font></i>
+            <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                string filter<font color="#990000">;</font>                
+                <b><font color="#000000">getline</font></b><font color="#990000">(</font>cin<font color="#990000">,</font> filter<font color="#990000">);</font>
+                filters<font color="#990000">[</font>name<font color="#990000">]</font> <font color="#990000">=</font> filter<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* SANITY CHECK: Need at least one input and output stream */</font></i>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>filters<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> streams<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">());</font>
+
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Compute and print out the samples in each output stream. The STL map</font></i>
+<i><font color="#9A1900">         * in filterset_t guarantees the filter names are already sorted in</font></i>
+<i><font color="#9A1900">         * alphabetical order.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        filterset_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> filters<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> filters<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#000000">compute</font></b><font color="#990000">(</font>i<font color="#990000">-&gt;</font>first<font color="#990000">,</font> streams<font color="#990000">,</font> filters<font color="#990000">,</font> sample_num<font color="#990000">);</font>
+            cout <font color="#990000">&lt;&lt;</font> i<font color="#990000">-&gt;</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" %"</font> <font color="#990000">&lt;&lt;</font> streams<font color="#990000">[</font>i<font color="#990000">-&gt;</font>first<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/3.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/3.cpp.html (2024-06-20 13:27)</a> (Wayback snapshot 2024-06-20 13:27; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620132701/https://acm2008.scusa.lsu.edu/results/problems/3.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/3.cpp.html">live</a></div>

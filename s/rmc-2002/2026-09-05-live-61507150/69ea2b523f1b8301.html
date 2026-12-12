@@ -1,0 +1,216 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob7/prob7.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB7: ROUTES</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob7/prob7.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob7/prob7.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob7/prob7.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob7/prob7.html">live</a></div>
+
+<h4>PROB7: <font color="blue">ROUTES</font>
+</h4>
+<ul>
+        
+<p>Find trucking routes between two terminal stations.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+        
+<p>The Truckee Freight Company has a network consisting of a number of <i>terminal stations</i> and <i>transfer stations</i>.
+<ul>
+
+<li>At the terminal stations, the company deals with its customers, i.e., they accept cargo from senders and deliver cargo to recipients. When a cargo is shipped from a particular terminal station (the "source") to another terminal station (the "destination"), it must pass through one or more transfer stations.</li>
+
+<li>The company's stations are ordered into a tree-like hierarchy.</li>
+
+<li>The main transfer station is at the highest level of the hierarchy (the root of the tree). </li>
+
+<li>Every station (be it a terminal station or a transfer station), except the main transfer station, is connected to exactly one station on the next higher level of the hierarchy, called the parent station. A terminal station is not connected to any other station except for its parent. A transfer station is connected to one or more stations on the next lower level of the hierarchy; its children.</li>
+
+<li>The entire network will have at least two terminal stations.</li>
+
+<li>Every station appears only once in the shipping network, and is labeled by a unique upper case letter.</li>
+
+</ul>
+
+</p>
+
+
+<p>Consider the example shown in the figure. The main transfer station is T, and its children are B, W, D, and E. The terminal stations are F, H, R, J, K, W, L, and E. The transfer stations are T, B, M, and D.
+<table>
+
+<tr>
+<td align="center"><img src="../../_assets/ed/ed2605c0d7fe8122b0e28c82b4856bb301c38fad3d486751e26a0b42d9786dec.gif"></td>
+</tr>
+
+<tr>
+<td align="center">Graph representation of the trucking network <tt>T(B(FHM(RJK))WD(L)E)</tt></td>
+</tr>
+
+</table>
+
+</p>
+
+
+<p>Given the  particular arrangement of routes for the Truckee Freight Company, you are to determine routes for transporting a list of customer packages.</p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob7.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain a sequence of routing problems separated by a single blank line.  A given routing problem will have the form:
+<ul>
+
+<br>
+<tt>NETWORK</tt>
+
+<br>
+<tt>SOURCE_TERMINAL_STATION(1) DEST_TERMINAL_STATION(1)</tt>
+
+<br>
+<tt>SOURCE_TERMINAL_STATION(2) DEST_TERMINAL_STATION(2)</tt>
+
+<br>.
+<br>.
+<br>.
+<br>
+<tt>SOURCE_TERMINAL_STATION(N) DEST_TERMINAL_STATION(N)</tt>
+
+<br>
+
+<br>
+
+</ul>
+
+<ul>
+
+<li>
+<tt>NETWORK</tt> is a parenthesized expression version of the routing network.  For example, the network in figure 1 would be appear as 
+<ul>
+
+<tt>T(B(FHM(RJK))WD(L)E)</tt>
+
+<br>
+
+</ul>
+
+In this notation, the children of a node are listed in parenthesis after the node itself.  A valid grammar for such expressions is
+<b>
+<ul>
+
+<br>main-transfer-station ::= transfer-station
+<br>transfer-station ::= letter "(" children ")"
+<br>terminal-station ::= letter
+<br>children ::= child | child children
+<br>child ::= transfer-station | terminal-station
+<br>letter ::= "A" | "B" | ...  | "Z"
+<br>
+
+<br>
+
+</ul>
+</b>
+Here , the vertical bar means a logical "or" and the quoted items mean those literal symbols.</li>
+
+<li>
+<tt>SOURCE_TERMINAL_STATION(k)</tt> and <tt>DEST_TERMINAL_STATION(k)</tt> are the single uppercase characters representing which distinct terminal stations a customer package starts and where it should end.</li>
+
+</ul>
+
+</p>
+
+
+
+<p>An example input file using the network depicted in figure 1, along with a trivial routing configuration is:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   11111111112</font>
+<font color="red">       12345678901234567890</font>
+<font color="red">line 1:</font>T(B(FHM(RJK))WD(L)E)<font color="red">[EOL]</font>
+<font color="red">     2:</font>F H<font color="red">[EOL]</font>
+<font color="red">     3:</font>R H<font color="red">[EOL]</font>
+<font color="red">     4:</font>H R<font color="red">[EOL]</font>
+<font color="red">     5:</font>J E<font color="red">[EOL]</font>
+<font color="red">     6:</font>L F<font color="red">[EOL]</font>
+<font color="red">     7:</font><font color="red">[EOL]</font>
+<font color="red">     8:</font>M(AB)<font color="red">[EOL]</font>
+<font color="red">     9:</font>A B<font color="red">[EOL]</font>
+<font color="red">    10:</font>B A<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob7.out</tt></font>
+
+</h4>
+<ul>
+
+<p>Other than the standard leader and trailer, the output file has a line of output for each line of input:
+<ul>
+
+<li>The network configuration is echoed to the output file in the same format as the input.</li>
+
+<li>For each route in a given sequence of routes, the package path is written on a single line in the form:
+<ul>
+
+<br>
+<tt>STATION(1)-&gt;STATION(2)-&gt;...-&gt;STATION(N)</tt>
+
+<br>
+
+<br>
+
+</ul>
+The route with the fewest number of transfers is always chosen.
+</li>
+
+<li>Like the input file, multiple routing problems are separated by single blank line.</li>
+
+</ul>
+
+</p>
+
+
+<p>The correct output corresponding to the example input file would be:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 7 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>T(B(FHM(RJK))WD(L)E)<font color="red">[EOL]</font>
+<font color="red">     3:</font>F-&gt;B-&gt;H<font color="red">[EOL]</font>
+<font color="red">     4:</font>R-&gt;M-&gt;B-&gt;H<font color="red">[EOL]</font>
+<font color="red">     5:</font>H-&gt;B-&gt;M-&gt;R<font color="red">[EOL]</font>
+<font color="red">     6:</font>J-&gt;M-&gt;B-&gt;T-&gt;E<font color="red">[EOL]</font>
+<font color="red">     7:</font>L-&gt;D-&gt;T-&gt;B-&gt;F<font color="red">[EOL]</font>
+<font color="red">     8:</font><font color="red">[EOL]</font>
+<font color="red">     9:</font>M(AB)<font color="red">[EOL]</font>
+<font color="red">    10:</font>A-&gt;M-&gt;B<font color="red">[EOL]</font>
+<font color="red">    11:</font>B-&gt;M-&gt;A<font color="red">[EOL]</font>
+<font color="red">    12:</font>End of program 7 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+
+	<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://maratona.ime.usp.br/dicasLinux.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+		<meta http-equiv="content-type" content="text/html;charset=utf-8">
+		<title>Dicas do Maratona Linux</title>
+	</head>
+
+	<body bgcolor="white" vlink="blue" link="blue">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://maratona.ime.usp.br/dicasLinux.html">http://maratona.ime.usp.br/dicasLinux.html (2004-11-19 12:08)</a> (Wayback snapshot 2004-11-19 12:08; website copy, 47 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/brazil-2004.html">brazil-2004</a> &middot; <a href="https://web.archive.org/web/20041119120837/http://maratona.ime.usp.br/dicasLinux.html">wayback</a> &middot; <a href="http://maratona.ime.usp.br/dicasLinux.html">live</a></div>
+
+		<font size="5"><b>Dicas para o Maratona&nbsp;Linux</b></font>
+		<p>Vers&atilde;o do manual:&nbsp;4/setembro/2004 (para o Maratona Linux v0.99)</p>
+		<p><font size="1">Copyright (c) 2003-2004 Ulisses F. F. da Silva and Cassio P. de Campos.<br>
+		Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.2 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. A copy of the license may be found in <a href="https://web.archive.org/web/20041119120837/http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a></font></p>
+		<p>O Maratona Linux &eacute; um sistema para ser utilizado em competi&ccedil;&otilde;es como a Maratona de Programa&ccedil;&atilde;o da SBC. Trata-se de uma distribui&ccedil;&atilde;o Linux contendo um sistema de janelas (WindowMaker), um <i>browser</i> (Mozilla), editores (vi 6.1, evim 6.1, emacs 20.7.1, pico 4.2, eclipse 2.1.0), compiladores (gcc 2.96, g++ 2.96, j2sdk 1.4.2, fpc 1.0.6), depuradores (gdb 5.2 e ddd 3.3.1) e um sistema de gerenciamento da competi&ccedil;&atilde;o chamado de BOCA (vers&atilde;o1.0.4).</p>
+		<p>Cada time ter&aacute; em sua m&aacute;quina um disquete inserido no <i>drive</i>, de onde o Maratona Linux &eacute; iniciado. <b>Esse</b> <b>disquete n&atilde;o deve ser retirado em momento algum!</b> Isso caracteriza uma viola&ccedil;&atilde;o de conduta da equipe. Para utilizar o sistema o time dever&aacute; logar com o nome de usu&aacute;rio e senha <b>teamX </b>(onde X &eacute; o n&uacute;mero do seu time). Voc&ecirc; n&atilde;o precisa se preocupar com a seguran&ccedil;a desta senha, pois apenas o seu time tem autoriza&ccedil;&atilde;o para se logar apenas nesta m&aacute;quina. Depois de logar, o time estar&aacute; no sistema gerenciador de janelas chamado WindowMaker (caso esteja em modo texto, basta digitar o comando <i>startx</i>). Para ter acesso &agrave;s aplica&ccedil;&otilde;es, basta clicar com o bot&atilde;o direito do mouse na tela, que um menu aparecer&aacute;.<i> </i>Para ter acesso ao<i> browser</i> Mozilla, por exemplo, basta clicar com o bot&atilde;o direito do <i>mouse</i>, depois clicar em <i>Applications </i>e depois em Mozilla. As demais aplica&ccedil;&otilde;es podem ser acessadas de forma semelhante. Problemas com o ambiente devem ser comunicados ao pessoal de <i>staff</i>.</p>
+		<p>N&atilde;o &eacute; permitido o acesso &agrave; internet durante a competi&ccedil;&atilde;o, bem como n&atilde;o &eacute; permitido qualquer tipo de viola&ccedil;&atilde;o de acesso a &aacute;reas/usu&aacute;rios da pr&oacute;pria m&aacute;quina ou de outras. Toda a atividade das equipes estar&aacute; sendo monitorada pelo pessoal de administra&ccedil;&atilde;o do sistema e equipes infratoras ser&atilde;o punidas.</p>
+		<p>Dependendo da linguagem em que foram escritas, as solu&ccedil;&otilde;es submetida ser&atilde;o compiladas com compiladores e linhas de compila&ccedil;&atilde;o diferentes. A seguir est&atilde;o as linhas de compila&ccedil;&atilde;o que ser&atilde;o usadas pelos ju&iacute;zes para as linguagens dispon&iacute;veis. Todos os exemplos ter&atilde;o como nome do programa convhull mais o sufixo correspondente da linguagem:</p>
+		<table border="1">
+			<tr>
+				<td><i><b>Linguagem</b></i></td>
+				<td><i><b>Linha de comando de compila&ccedil;&atilde;o</b></i></td>
+			</tr>
+			<tr>
+				<td>C</td>
+				<td>gcc -lm convhull.c -oconvhull</td>
+			</tr>
+			<tr>
+				<td>C++</td>
+				<td>g++ -lm convhull.cpp -oconvhull</td>
+			</tr>
+			<tr>
+				<td>Java</td>
+				<td>javac convhull.java</td>
+			</tr>
+			<tr>
+				<td>Pascal</td>
+				<td>fpc -oconvhull convhull.pas</td>
+			</tr>
+		</table>
+		<p>(As extens&otilde;es dos arquivos utilizadas nos exemplos podem variar de acordo com a competi&ccedil;&atilde;o. Informe-se.) Estas linhas de compila&ccedil;&atilde;o poder&atilde;o ser usadas pelos times para testarem suas solu&ccedil;&otilde;es antes de as submeterem (no caso do Java, lembre-se que a classe principal deve ter <b>exatamente</b> o mesmo nome do arquivo fonte). Sugerimos que a equipe crie um arquivo texto de entrada, por exemplo <i>convhull.in</i>, e ent&atilde;o execute seu programa em uma janela <i>shell</i> usando esse arquivo no redirecionamento da entrada padr&atilde;o:</p>
+		<table border="1">
+			<tr>
+				<td><i><b>Linguagem</b></i></td>
+				<td><i><b>Linha de comando de execu&ccedil;&atilde;o</b></i></td>
+			</tr>
+			<tr>
+				<td>C</td>
+				<td>./convhull &lt; convhull.in</td>
+			</tr>
+			<tr>
+				<td>C++</td>
+				<td>./convhull &lt; convhull.in</td>
+			</tr>
+			<tr>
+				<td>Java</td>
+				<td>java convhull &lt; convhull.in</td>
+			</tr>
+			<tr>
+				<td>Pascal</td>
+				<td>./convhull &lt; convhull.in</td>
+			</tr>
+		</table>
+		<p>Os ju&iacute;zes far&atilde;o procedimento semelhante para compilar e testar os programas (claro que com outras op&ccedil;&otilde;es de seguran&ccedil;a no ambiente...). A tentativa de enviar/executar c&oacute;digos maliciosos ser&aacute; punida.</p>
+		<p>Sugerimos aos times testarem todas as aplica&ccedil;&otilde;es relevantes dispon&iacute;veis no sistema durante a sess&atilde;o de aquecimento (<i>warmup</i>), antes de iniciar a competi&ccedil;&atilde;o. 
+Também é interessante que os times façam algum tipo de preparação prévia com
+os aplicativos que irão encontrar no sistema (quase todo ambiente Linux possui tais aplicativos). Lembramos que os arquivos criados durante o <i>warmup</i> s&atilde;o apagados antes do in&iacute;cio da competi&ccedil;&atilde;o oficial.</p>
+		<p></p>
+		<p><font size="4"><b>Sobre o Maratona Linux</b></font></p>
+		<p>O Maratona Linux foi preparado por Cassio Polpo de Campos (PUC-SP), respons&aacute;vel pela administra&ccedil;&atilde;o dos sistemas da Maratona de Programa&ccedil;&atilde;o 2004. Esse manual foi feito por Ulisses Furquim Freire da Silva (IC-Unicamp) e alterado por Cassio Polpo de Campos.</p>
+		<hr>
+		<p><a href="https://web.archive.org/web/20041119120837/http://validator.w3.org/check?uri=referer"><img border="0" src="https://web.archive.org/web/20041119120837/http://www.w3.org/Icons/valid-html401" alt="Valid HTML 4.01!" height="31" width="88"></a>
+	</body>
+
+</html>

@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob3/prob3.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+BUILD GATES
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob3/prob3.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob3/prob3.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob3/prob3.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob3/prob3.html">live</a></div>
+
+
+<h4>PROB3: <font color=blue>BUILD GATES</font></h4>
+
+<ul>
+<p>Make do without an OR gate
+
+<p>Your cousin Bill has a patented process that produces AND and NOT
+circuits very efficiently.  Unfortunately, OR logic is very expensive.
+He offers to wash your laundry for the next year if you can fix the
+problem.
+</ul>
+
+<h4>INPUT: <font color=blue><tt>prob3.dat</tt></font></h4>
+
+<ul>
+<p>A sequence of logical expressions, one per line, which conform to
+the following grammar:
+<ul>
+<p><tt><b>E</b> <b>:=</b> '!' <b>E</b> <b>|</b> '(' <b>E</b> '&'
+<b>E</b> ')' <b>|</b> '(' <b>E</b> '|' <b>E</b> ')' <b>|</b>
+<b>V</b></tt>
+
+<p><tt><b>V</b> <b>:=</b> 'a' <b>|</b> 'b' <b>|</b> ... <b>|</b> 'z'</tt>
+</ul>
+<p>Here the <tt><b>bold</b></tt> are nonterminals or parts of the BNF
+grammar, while the <tt>'teletype'</tt> are terminals.  Of course '!'
+is unary NOT, '&' is binary AND, and '|' is binary OR.
+
+<p>Other than end-of-line terminators marking the end of each
+expression, there will be no white space in the input file.
+
+Here's an example:
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>x<font color=red>[EOL]</font>
+<font color=red>     2:</font>(x&!(y|!z))<font color=red>[EOL]</font>
+<font color=red>     3:</font>!(x|y)<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+<h4>OUTPUT: <font color=blue><tt>prob3.out</tt></font></h4>
+<ul>
+<p>For each expression in the input, you are to produce an equivalent
+expression in the output, i.e., one that gives the same truth value
+for all possible combinations of the input, but without using the
+'|' OR operation.
+
+<p>The generated expression must conform to the same grammar, with the
+same white space restrictions.  A correct output for the example input
+would be:
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 3 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>x<font color=red>[EOL]</font>
+<font color=red>     3:</font>(x&(!y&z))<font color=red>[EOL]</font>
+<font color=red>     4:</font>(!x&!y)<font color=red>[EOL]</font>
+<font color=red>     5:</font>End of program 3 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+</ul>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<HTML xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://midatl.cs.vt.edu/local/Prob5.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<META name=ProgId content=Word.Document>
+<META name=Generator content="Microsoft Word 9">
+<META name=Originator content="Microsoft Word 9">
+<TITLE>Problem 5</TITLE>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Educational Technologies</o:Author>
+  <o:LastAuthor>Tim McGaughey</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>17</o:TotalTime>
+  <o:Created>1999-09-21T01:31:00Z</o:Created>
+  <o:LastSaved>1999-09-21T01:31:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>195</o:Words>
+  <o:Characters>1115</o:Characters>
+  <o:Company>Virginia Tech</o:Company>
+  <o:Lines>9</o:Lines>
+  <o:Paragraphs>2</o:Paragraphs>
+  <o:CharactersWithSpaces>1369</o:CharactersWithSpaces>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>0</w:DisplayVerticalDrawingGridEvery>
+  <w:UseMarginsForDrawingGridOrigin/>
+  <w:Compatibility>
+   <w:FootnoteLayoutLikeWW8/>
+   <w:ShapeLayoutLikeWW8/>
+   <w:AlignTablesRowByRow/>
+   <w:ForgetLastTabAlignment/>
+   <w:LayoutRawTableWidth/>
+   <w:LayoutTableRowsApart/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<STYLE>
+<!--
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</STYLE>
+</HEAD>
+
+<BODY lang=EN-US style='tab-interval:.5in'>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://midatl.cs.vt.edu/local/Prob5.html">http://midatl.cs.vt.edu/local/Prob5.html (2004-01-08 05:08)</a> (Wayback snapshot 2004-01-08 05:08; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mausa-2004.html">mausa-2004</a> &middot; <a href="https://web.archive.org/web/20040108050833/http://midatl.cs.vt.edu/local/Prob5.html">wayback</a> &middot; <a href="http://midatl.cs.vt.edu/local/Prob5.html">live</a></div>
+
+
+<DIV class=Section1>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'>Program 5<O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'>ARITHMETIC EXPRESSIONS<O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal>Write an arithmetic expression interpreter which processes
+mixed numbers.<SPAN style="mso-spacerun: yes">  </SPAN>(a mixed number consists
+of an integer and a fraction.)</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Use the following grammar:</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>&lt;digit&gt; ::= 0|1|2|3|4|5|6|7|8|9</P>
+
+<P class=MsoNormal>&lt;natural&gt; ::= &lt;digit&gt; | &lt;natural&gt;&lt;digit&gt;</P>
+
+<P class=MsoNormal>&lt;natural not equal to zero&gt; ::= 1|2|3|4|5|6|7|8|9</P>
+
+<P class=MsoNormal>&lt;numerator&gt;<SPAN style="mso-spacerun: yes"> 
+</SPAN>::= &lt;natural&gt;</P>
+
+<P class=MsoNormal>&lt;demominator&gt; ::=&lt;natural and not equal to zero&gt;</P>
+
+<P class=MsoNormal>&lt;fraction&gt; ::= &lt;numerator&gt; / &lt;demominator&gt;</P>
+
+<P class=MsoNormal>&lt;number&gt; ::= &lt;natural&gt; | &lt;fraction&gt; |
+&lt;natural&gt; &lt;space&gt;&lt;fraction&gt;</P>
+
+<P class=MsoNormal><SPAN style="mso-spacerun: yes"> </SPAN>&lt;space&gt; ::=
+&quot; &quot; | &lt;space&gt;&quot; &quot;</P>
+
+<P class=MsoNormal>&lt;factor&gt; ::= &lt;number&gt; | (&lt;expression&gt;)</P>
+
+<P class=MsoNormal>&lt;term&gt; ::=
+&lt;factor&gt;|&lt;term&gt;&lt;multi-op&gt;&lt;factor&gt;</P>
+
+<P class=MsoNormal>&lt;mult-op&gt; ::= *|/</P>
+
+<P class=MsoNormal>&lt;expression&gt; ::=
+&lt;term&gt;|&lt;expression&gt;&lt;add-op&gt;&lt;term&gt;</P>
+
+<P class=MsoNormal>&lt;add-op&gt; ::= +|-</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Input consists of one expression per line.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Output should consist of the input expression followed on a
+separate line y an &quot;=&quot; followed by the result.<SPAN
+style="mso-spacerun: yes">  </SPAN>The result should be presented as a mixed
+number with the &lt;fraction&gt; less than one.<SPAN style="mso-spacerun:
+yes">  </SPAN>If either the integer portion or the fraction is zero it should
+not be printed.<SPAN style="mso-spacerun: yes">  </SPAN>If both are zero, a
+single &quot;0&quot; should be printed.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>If the expression syntax isnot correct, or if there is a
+division by zero, print an error message indicating where in the expression the
+error was detected.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Sample Input:</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>1 + 1</P>
+
+<P class=MsoNormal>1/2 + 1/4 + 1/4</P>
+
+<P class=MsoNormal>(2/3 + 3/4) *6</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Sample Output</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>1 + 1</P>
+
+<P class=MsoNormal>= 2</P>
+
+<P class=MsoNormal>1/2 + 1/4 + 1/4</P>
+
+<P class=MsoNormal>= 1</P>
+
+<P class=MsoNormal>(2/3 + 3/4) * 6</P>
+
+<P class=MsoNormal>= 8 1/2</P>
+
+</DIV>
+
+</BODY>
+
+</HTML>

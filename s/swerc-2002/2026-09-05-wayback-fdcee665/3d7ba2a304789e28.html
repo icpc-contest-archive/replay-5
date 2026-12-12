@@ -1,0 +1,156 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/H.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem H</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/H.html">http://swerc.up.pt/2002/Data/H.html (2007-07-09 12:23)</a> (Wayback snapshot 2007-07-09 12:23; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122300/http://swerc.up.pt/2002/Data/H.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/H.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem H</H1>
+
+<H1 align="center">Water Treatment Plants</H1>
+</font>
+
+<P align="justify">
+River polution control is a major challenge that authorities face
+in order to ensure future clean water supply. Sewage treatment plants
+are used to clean-up the dirty water comming from cities before being
+discharged into the river. 
+
+<P align="justify">
+As part of a coordinated plan, a pipeline is setup in order to connect
+cities to the sewage treatment plants distributed along the river.  It
+is more efficient to have treatment plants running at maximum capacity
+and less-used ones switched off for a period. So, each city has its own
+treatment plant by the river and also a pipe to its neighbouring city
+upstream and a pipe to the next city downstream along the riverside.
+At each city's treatment plant there are three choices:
+
+<UL>
+<LI><B>either</B> process any water it may receive from one neighbouring
+  city, together with its own dirty water, discharging the cleaned-up
+  water into the river; 
+</LI>
+<LI><B>or</B> send its own dirty water, plus any from its downstream
+  neighbour, along to the upstream neighbouring city's treatment plant
+  (provided that city is not already using the pipe to send it's dirty
+  water downstream); 
+</LI>
+<LI><B>or</B> send its own dirty water, plus any from the upstream
+  neighbour, to the downstream neighbouring city's plant, if the pipe
+  is not being used. 
+</LI>
+</UL>
+
+<DIV ALIGN="CENTER">
+<IMG BORDER="0" SRC="../../_assets/61/61dc19ed3705b41b18344b57d5eab7a28a55a21b0410b6e886a7d905ae31d6e1.jpg">
+</DIV>
+
+<P align="justify">
+The choices above ensure that:
+
+<UL>
+<LI>every city must have its water treated somewhere and 
+</LI>
+<LI>at least one city must discharge the cleaned water into the river.
+</LI>
+</UL>
+
+<P align="justify">
+Let's represent a city discharging water into the river as "<TT>V</TT>"
+(a downwards flow), passing water onto its neighbours as "<TT>&gt;</TT>" (to
+the next city on its right) or else "<TT>&lt;</TT>" (to the left). When we
+have several cities along the river bank, we assign a symbol to each
+(<TT>V</TT>, <TT>&lt;</TT> or <TT>&gt;</TT>) and list the cities symbols in order.
+For example, <B>two</B> cities, <TT>A</TT> and <TT>B</TT>, can
+
+<UL>
+<LI>each treat their own sewage and each discharges clean water into
+  the river. So <TT>A</TT>'s action is denoted <TT>V</TT> as is <TT>B</TT>'s
+  and we write "<TT>VV</TT>" ;  
+</LI>
+<LI>or else city <TT>A</TT> can send its sewage along the pipe (to the right)
+  to <TT>B</TT> for treatment and discharge, denoted "<TT>&gt;V</TT>";
+</LI>
+<LI>or else city <TT>B</TT> can send its sewage to (the left to) <TT>    A</TT>, which treats it with its own dirty water and discharges (<TT>V</TT>)
+  the cleaned water into the river. So <TT>A</TT> discharges (<TT>V</TT>)
+    and <TT>B</TT> passes  water to the left (<TT>&lt;</TT>), and we denote
+    this situation as "<TT>V&lt;</TT>".  
+</LI>
+</UL>
+
+<P align="justify">
+We could not have "<TT>&gt;&lt;</TT>" since this means <TT>A</TT> sends its water
+to <TT>B</TT> and <TT>B</TT> sends its own to <TT>A</TT>, so both are using the
+same pipe and this is not allowed. Similarly "<TT>&#171;</TT>" is not
+possible since <TT>A</TT>'s "<TT>&lt;</TT>" means it sends its water to a
+non-existent city on its left.
+
+<P align="justify">
+So we have just <B>3</B> possible set-ups that fit the conditions:
+
+<PRE>
+         A    B       A &gt; B       A &lt; B 
+         V    V           V       V             
+  RIVER~ ~ ~ ~ ~     ~ ~ ~ ~ ~   ~ ~ ~ ~ ~RIVER
+          "VV"        "&gt;V"         "V&lt;"
+</PRE>
+
+<P align="justify">
+If we now consider <B>three</B> cities, we can determine <B>8</B>
+possible set-ups.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+<P align="justify">
+Your task is to produce a program that given the number of cities 
+ <it>NC</it>
+(or treatment plants) in the river bank, determines the number of
+possible set-ups, <it>NS</it>, that can be made according to the rules define
+above.
+
+<P align="justify">
+You need to be careful with your design as the number of cities can be
+as large as 100.
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The input consists of a sequence of values, one per line, where each
+value represents the number of cities. 
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+Your output should be a sequence of values, one per line, where each
+value represents the number of possible set-ups for the corresponding
+number of cities read in the same input line.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+2
+3
+20
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+3
+8
+102334155
+</PRE>
+
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

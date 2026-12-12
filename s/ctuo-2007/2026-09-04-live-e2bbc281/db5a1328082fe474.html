@@ -1,0 +1,194 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/07prg/solved/t">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft9{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/07prg/solved/t">https://contest.felk.cvut.cz/07prg/solved/t</a> (live crawl 2026-09-03; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-2007.html">ctuo-2007</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/07prg/solved/t">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/07prg/solved/t">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:12;left:205"><span class="ft0">Czech ACM Student Chapter</span></div>
+<div style="position:absolute;top:27;left:170"><span class="ft1">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:45;left:199"><span class="ft1">Charles University in Prague</span></div>
+<div style="position:absolute;top:12;left:461"><span class="ft0"> Technical University of Ostrava</span></div>
+<div style="position:absolute;top:27;left:450"><span class="ft1">Slovak University of Technology</span></div>
+<div style="position:absolute;top:45;left:491"><span class="ft1">Masaryk University</span></div>
+<div style="position:absolute;top:22;left:712"><span class="ft2"> acm</span></div>
+<div style="position:absolute;top:38;left:720"><span class="ft2">cz</span></div>
+<div style="position:absolute;top:21;left:711"><span class="ft3">acm</span></div>
+<div style="position:absolute;top:37;left:720"><span class="ft3">cz</span></div>
+<div style="position:absolute;top:89;left:320"><span class="ft4">CTU Open Contest 2007</span></div>
+<div style="position:absolute;top:178;left:348"><span class="ft5">Hypertheseus</span></div>
+<div style="position:absolute;top:224;left:246"><span class="ft1">theseus.c, theseus.C, theseus.p, theseus.java</span></div>
+<div style="position:absolute;top:268;left:100"><span class="ft1">For one of their clients, ACM prepares a TV advertisement that features ancient heroes, for</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft1">example Prometheus, Achilles, Odysseus and many others. To demonstrate how di.cult was</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft1">life for these heroes, ACM runs computer simulations of their most famous tasks. In this problem,</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft1">we will try to solve the problem of Theseus.</span></div>
+<div style="position:absolute;top:352;left:100"><span class="ft1">Theseus was an Athenian hero who killed Minotaur, the half-man, half-bull monster residing in</span></div>
+<div style="position:absolute;top:370;left:100"><span class="ft1">an inescapable Labyrinth constructed by Daedalus. The hardest part of Theseus` task was not</span></div>
+<div style="position:absolute;top:389;left:100"><span class="ft1">killing the monster - the legend says Minotaur was just sleeping when Theseus came to him.</span></div>
+<div style="position:absolute;top:408;left:100"><span class="ft1">Thus, the hero was able to batter the monster with his bare hands. But then the real challenge</span></div>
+<div style="position:absolute;top:427;left:100"><span class="ft1">came: to find the way out. As you may know, Ariadne, beautiful daughter of king Minos, played</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft1">an important role in this part. But that`s a di.erent story.</span></div>
+<div style="position:absolute;top:473;left:100"><span class="ft1">As the technology advanced a lot since the ancient times, there are several important di.erences</span></div>
+<div style="position:absolute;top:492;left:100"><span class="ft1">in today`s simulations:</span></div>
+<div style="position:absolute;top:519;left:100"><span class="ft1">1. Labyrinth-making skills advanced as well. Two-dimensional labyrinths are not a big challenge</span></div>
+<div style="position:absolute;top:538;left:100"><span class="ft1">anymore. Thus, our labyrinth is d-dimensional. It looks like a regular &quot;grid&quot; of n</span></div>
+<div style="position:absolute;top:544;left:629"><span class="ft7">1</span></div>
+<div style="position:absolute;top:538;left:638"><span class="ft6"> ×n</span></div>
+<div style="position:absolute;top:544;left:660"><span class="ft7">2</span></div>
+<div style="position:absolute;top:538;left:668"><span class="ft6"> × ...×n</span></div>
+<div style="position:absolute;top:544;left:723"><span class="ft8">d</span></div>
+<div style="position:absolute;top:556;left:100"><span class="ft1">(hyper)cubes, each of them being either empty (corridor) or filled with a rock (wall). Theseus</span></div>
+<div style="position:absolute;top:575;left:100"><span class="ft1">moves in steps, each step means travelling between two neighboring empty hypercubes in any</span></div>
+<div style="position:absolute;top:594;left:100"><span class="ft1">dimension. Two hypercubes are considered neighboring, if and only if the di.erence in their</span></div>
+<div style="position:absolute;top:613;left:100"><span class="ft1">space coordinates is exactly one in one dimension, and zero in all other dimensions.</span></div>
+<div style="position:absolute;top:640;left:100"><span class="ft1">2. Our Minotaur is stronger, thus, it is no more possible to batter him with bare hands. Theseus</span></div>
+<div style="position:absolute;top:659;left:100"><span class="ft1">must use a sword which lies somewhere inside the labyrinth. Note that before he takes the sword,</span></div>
+<div style="position:absolute;top:678;left:100"><span class="ft1">he cannot go through the hypercube where Minotaur resides!</span></div>
+<div style="position:absolute;top:721;left:100"><span class="ft9">Input Specification</span></div>
+<div style="position:absolute;top:759;left:100"><span class="ft1">The input consists of several labyrinth descriptions. Each description begins with a line contain-</span></div>
+<div style="position:absolute;top:778;left:100"><span class="ft1">ing a single integer number d (2 . d . 20) - the number of dimensions. On the second line of</span></div>
+<div style="position:absolute;top:796;left:100"><span class="ft1">each description, there are d integer numbers n</span></div>
+<div style="position:absolute;top:803;left:407"><span class="ft7">1</span></div>
+<div style="position:absolute;top:796;left:413"><span class="ft1">, n</span></div>
+<div style="position:absolute;top:803;left:431"><span class="ft7">2</span></div>
+<div style="position:absolute;top:796;left:437"><span class="ft1">, ..., n</span></div>
+<div style="position:absolute;top:803;left:481"><span class="ft8">d</span></div>
+<div style="position:absolute;top:796;left:492"><span class="ft1"> separated by spaces. These numbers</span></div>
+<div style="position:absolute;top:815;left:100"><span class="ft1">give the size of the labyrinth in every dimension, measured in unit hypercubes (.i :2. n</span></div>
+<div style="position:absolute;top:822;left:683"><span class="ft8">i</span></div>
+<div style="position:absolute;top:815;left:687"><span class="ft1">). You</span></div>
+<div style="position:absolute;top:834;left:100"><span class="ft1">may assume that the total number of hypercubes in any labyrinth will not exceed 2</span></div>
+<div style="position:absolute;top:833;left:640"><span class="ft7">20</span></div>
+<div style="position:absolute;top:834;left:657"><span class="ft1"> = 1048576.</span></div>
+<div style="position:absolute;top:861;left:100"><span class="ft1">Then a labyrinth map follows, the description is defined recursively: Two-dimensional labyrinth</span></div>
+<div style="position:absolute;top:880;left:100"><span class="ft1">(of the size n</span></div>
+<div style="position:absolute;top:886;left:191"><span class="ft7">1</span></div>
+<div style="position:absolute;top:880;left:202"><span class="ft6"> × n</span></div>
+<div style="position:absolute;top:886;left:227"><span class="ft7">2</span></div>
+<div style="position:absolute;top:880;left:233"><span class="ft1">) is described by n</span></div>
+<div style="position:absolute;top:886;left:361"><span class="ft7">2</span></div>
+<div style="position:absolute;top:880;left:374"><span class="ft1"> lines containing n</span></div>
+<div style="position:absolute;top:886;left:494"><span class="ft7">1</span></div>
+<div style="position:absolute;top:880;left:507"><span class="ft1"> characters each. Every character</span></div>
+<div style="position:absolute;top:899;left:100"><span class="ft1">describes a single hypercube (&quot;square&quot; in the case of 2 dimensions) and is either "#&quot;(rock),".&quot;</span></div>
+<div style="position:absolute;top:918;left:100"><span class="ft1">(free space), or one of uppercase letters "T&quot; (Theseus` position), "M&quot; (Minotaur), and `S` (sword).</span></div>
+<div style="position:absolute;top:936;left:100"><span class="ft1">Each of these three objects will appear exactly once in the whole labyrinth. The hypercubes</span></div>
+<div style="position:absolute;top:955;left:100"><span class="ft1">containing the letters are considered &quot;empty&quot; otherwise, i.e., Theseus can walk (and must walk)</span></div>
+<div style="position:absolute;top:974;left:100"><span class="ft1">through them.</span></div>
+<div style="position:absolute;top:1001;left:100"><span class="ft1">For better clarity of the input, each two-dimensional map is followed by one empty line.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft9{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1126;left:100"><span class="ft1">For d&gt;2, any d-dimensional labyrinth is a sequence of n</span></div>
+<div style="position:absolute;top:1132;left:467"><span class="ft8">d</span></div>
+<div style="position:absolute;top:1126;left:478"><span class="ft1"> &quot;layers&quot;, each layer being a description</span></div>
+<div style="position:absolute;top:1144;left:100"><span class="ft1">of a (d - 1)-dimensional labyrinth.</span></div>
+<div style="position:absolute;top:1172;left:100"><span class="ft1">The last labyrinth description is followed by a line containing zero. This line terminates the</span></div>
+<div style="position:absolute;top:1190;left:100"><span class="ft1">input and no output should be produced for it.</span></div>
+<div style="position:absolute;top:1238;left:100"><span class="ft9">Output Specification</span></div>
+<div style="position:absolute;top:1276;left:100"><span class="ft1">For each labyrinth, output the sentence "Theseus needs S steps.&quot;, where S is the smallest</span></div>
+<div style="position:absolute;top:1295;left:100"><span class="ft1">possible amount of steps needed to reach the hypercube with the sword, the hypercube with</span></div>
+<div style="position:absolute;top:1314;left:100"><span class="ft1">Minotaur, and then back to the original Theseus` position (where the exit is supposed to be). It</span></div>
+<div style="position:absolute;top:1333;left:100"><span class="ft1">is not possible to leave the labyrinth area, i.e., all hypercubes outside the labyrinth are considered</span></div>
+<div style="position:absolute;top:1351;left:100"><span class="ft1">rocks. Exit may appear in an inner hypercube, it may not reside on the "border&quot;.</span></div>
+<div style="position:absolute;top:1379;left:100"><span class="ft1">If it is not possible to solve the situation at all, output sentences "No solution. Poor Theseus!&quot;</span></div>
+<div style="position:absolute;top:1433;left:100"><span class="ft9">Sample Input</span></div>
+<div style="position:absolute;top:1462;left:100"><span class="ft1">2</span></div>
+<div style="position:absolute;top:1481;left:100"><span class="ft1">33</span></div>
+<div style="position:absolute;top:1500;left:100"><span class="ft1">T..</span></div>
+<div style="position:absolute;top:1519;left:100"><span class="ft1">M#.</span></div>
+<div style="position:absolute;top:1538;left:100"><span class="ft1">S..</span></div>
+<div style="position:absolute;top:1575;left:100"><span class="ft1">2</span></div>
+<div style="position:absolute;top:1594;left:100"><span class="ft1">32</span></div>
+<div style="position:absolute;top:1613;left:100"><span class="ft1">T#S</span></div>
+<div style="position:absolute;top:1632;left:100"><span class="ft1">..M</span></div>
+<div style="position:absolute;top:1669;left:100"><span class="ft1">3</span></div>
+<div style="position:absolute;top:1688;left:100"><span class="ft1">443</span></div>
+<div style="position:absolute;top:1707;left:100"><span class="ft1">#S..</span></div>
+<div style="position:absolute;top:1726;left:100"><span class="ft1">###.</span></div>
+<div style="position:absolute;top:1745;left:100"><span class="ft1">#M..</span></div>
+<div style="position:absolute;top:1763;left:100"><span class="ft1">###.</span></div>
+<div style="position:absolute;top:1801;left:100"><span class="ft1">.###</span></div>
+<div style="position:absolute;top:1820;left:100"><span class="ft1">.###</span></div>
+<div style="position:absolute;top:1839;left:100"><span class="ft1">.###</span></div>
+<div style="position:absolute;top:1858;left:100"><span class="ft1">....</span></div>
+<div style="position:absolute;top:1895;left:100"><span class="ft1">....</span></div>
+<div style="position:absolute;top:1914;left:100"><span class="ft1">###.</span></div>
+<div style="position:absolute;top:1933;left:100"><span class="ft1">###T</span></div>
+<div style="position:absolute;top:1952;left:100"><span class="ft1">####</span></div>
+<div style="position:absolute;top:1989;left:100"><span class="ft1">0</span></div>
+<div style="position:absolute;top:1433;left:309"><span class="ft9"> Output for Sample Input</span></div>
+<div style="position:absolute;top:1462;left:309"><span class="ft1">Theseus needs 8 steps.</span></div>
+<div style="position:absolute;top:1481;left:309"><span class="ft1">No solution. Poor Theseus!</span></div>
+<div style="position:absolute;top:1500;left:309"><span class="ft1">Theseus needs 40 steps.</span></div>
+</body>
+</html>

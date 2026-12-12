@@ -1,0 +1,123 @@
+ <HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opge.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem E</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041113220348/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opge.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opge.html (2004-11-13 22:03)</a> (Wayback snapshot 2004-11-13 22:03; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041113220348/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opge.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opge.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem E - SimCity</H2>
+
+Gegeven een rechthoekige stad bestaande uit m bij n vakjes. Een vakje kan
+zijn bebouwd met een huis (H), een fabriek (F) of een sportveld (S). Als
+een vakje nog niet bebouwd is, is het vrij (V). De gemeenteraad wil ‚‚n
+van de vrije vakjes bebouwen, maar weet nog niet of het vakje met een
+huis, een fabriek of een sportveld bebouwd moet worden. <P>
+
+Uiteindelijk heeft de raad een bepaalde formule bedacht waarmee een waarde
+W kan worden bepaald van de hele stad. In deze formule zijn allerlei
+economische, sociologische en psychologische aspecten tot uitdrukking
+gebracht in ‚‚n waarde van de stad. De hierbij gebruikte definitie van
+afstand is de zogenaamde Manhattan-afstand. Deze wordt bepaald door het
+minst benodigde aantal horizontale plus verticale stapjes om van de ‚‚n
+naar de ander te komen. <P>
+
+Hoe meer fabrieken in een stad aanwezig zijn, hoe meer werkgelegenheid er
+bestaat. Hoe meer huizen er zijn, hoe groter de stad. De ontspanning voor
+de stedelingen mag niet te ver weg zijn. Voor elk huis wordt de afstand
+tot het dichtstbijzijnde sportveld bepaald. De grootste van deze afstanden
+is de ontspanningsafstand. Als de ontspanningsafstand niet kan worden
+bepaald, dient hiervoor de maximale afstand plus ‚‚n (=m+n-1) te worden
+genomen. Men wil natuurlijk zo ver mogelijk bij een fabriek vandaan wonen
+in verband met stank en geluidsoverlast. Voor elk huis wordt de afstand
+tot de dichtbijzijnde fabriek bepaald. De kleinste van van deze afstanden
+is de welzijnsafstand. Als de welzijnsafstand niet kan worden bepaald,
+dient hiervoor ook de maximale afstand plus ‚‚n (m+n-1) genomen te worden. <P>
+
+W wordt als volgt berekend: <BR>
+W = aantal fabrieken + aantal huizen + aantal sportvelden <BR>
+- 2 * ontspanningsafstand + 2 * welzijnsafstand
+
+<H2>Opgave</H2>
+
+Bepaal nu, bij een gegeven stad, of er een bebouwing van ‚‚n vrij veld
+mogelijk is die de waarde van de stad vergroot, en zo ja, welk(e)
+vakje(s).
+
+<H2>Beschrijving van de invoer</H2>
+
+Op de eerste regel van het invoerfile staat een getal s dat het aantal
+steden aangeeft waarvan bepaald moet worden of de waarde vergroot kan
+worden. Hierna volgt s maal een stadbeschrijving. Een stadbeschrijving
+begint op een nieuwe regel met het getal m (1 &LT;= m &LT;= 20), een
+spatie en het getal n (1 &LT;= n &LT;= 20), waarbij m en n het formaat van
+de stad weergeven. Hierna volgen n regels met op iedere regel m
+veldkarakters uit de verzameling {'F','H','S','V'}.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit s regels. Voor iedere stadsbeschrijving dienen op
+‚‚n regel die vrije vakjes te worden gegeven die bij bebouwing de waarde
+van de stad vergroten. Een vakje dient te worden gegeven als
+co”rdinatenpaar in de vorm '(x,y)', waarbij x (1 &LT;= x &LT;= m) de
+x-co”rdinaat van het betreffende vakje en y (1 &LT;= y &LT;= n) de
+y-co”rdinaat van het vrije vakje voorstellen. De co”rdinaten x en y worden
+gerekend vanaf 'linksboven', dus het eerste veldcharacter van een
+stadbeschrijving uit de invoer is het punt (1,1). De co”rdinatenparen
+dienen in volgorde van 'linksboven naar rechts' gegeven te worden.  Tevens
+dienen de co”rdinatenparen te zijn gescheiden door ‚‚n spatie. De invoer
+is zo gekozen dat de uitvoer van ‚‚n test altijd op een regel van 80
+karakters past.
+
+<H2>Voorbeeld</H2>
+<PRE>
+     1   2   3   4   5
+   ÚÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+ 1 ³ H ³ V ³ F ³ S ³ V ³
+   ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+ 2 ³ H ³ S ³ H ³ H ³ H ³
+   ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+ 3 ³ H ³ H ³ V ³ S ³ F ³
+   ÀÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+</PRE>
+
+De huidige waarde van de stad is hier 10 (2+7+3-2*2+2*1).
+<PRE>
+     1   2   3
+   ÚÄÄÄÂÄÄÄÂÄÄÄ¿
+ 1 ³ F ³ V ³ S ³
+   ÃÄÄÄÅÄÄÄÅÄÄÄ´
+ 2 ³ V ³ V ³ H ³
+   ÀÄÄÄÁÄÄÄÁÄÄÄÙ
+</PRE>
+
+De huidige waarde van de stad is hier 7 (1+1+1-2*1+2*3).
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+5 3
+HVFSV
+HSHHH
+HHVSF
+3 2
+FVS
+VVH
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+(2,1) (5,1) (3,3)
+(2,2)
+</PRE>
+
+</BODY>
+</HTML>

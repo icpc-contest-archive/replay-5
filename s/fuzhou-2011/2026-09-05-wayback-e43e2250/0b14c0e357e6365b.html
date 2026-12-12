@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.fjnu.edu.cn/p2039">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/content/themes/rouwan/styles.css" />
+<title>树形网络最远距离</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.fjnu.edu.cn/p2039">http://acm.fjnu.edu.cn/p2039 (2010-07-29 20:39)</a> (Wayback snapshot 2010-07-29 20:39; website copy, 145 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/fuzhou-2011.html">fuzhou-2011</a> &middot; <a href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn/p2039">wayback</a> &middot; <a href="http://acm.fjnu.edu.cn/p2039">live</a></div>
+
+<li class="inline"><a name="Pro" href="142c41226538b0f6.html" style="padding-right:4px" class="pro">ProblemSet</a></li>|
+<li class="inline"><a name="Sta" href="413b39ccec864928.html" style="padding-right:4px" class="pro">Status</a></li>|
+<li class="inline"><a name="Sum" href="b039d244d52e4eaa.html" style="padding-right:4px" class="pro">Submit</a></li>|
+<li class="inline"><a name="Ran" href="0e7892521243877f.html" style="padding-right:4px" class="pro">Rank</a></li>|
+<li class="inline"><a name="PaCo"href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/contestlist/Ended/" style="padding-right:4px" class="pro">Past Contests</a></li>
+
+<div id="user">
+			<li class="inline">
+				<a name="sign" href="2cbe1d281856347d.html"
+					style="color: red; text-decoration: none; font-family: 'Berlin Sans FB Demi'">Sign
+					In!</a>
+			</li>
+			|
+			<li class="inline">
+				<a name="set" href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/reg/">Register</a>
+			</li>
+</div><DIV class="line" style="right:14px"></DIV><br /><br />
+<div>
+<a href="ed2b39d704cfe979.html"><img width="308" src="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/content/themes/rouwan/images/icpclogo4_big.png" style="float:left"  border="0"/></a>
+<form action="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/put%20input%20int%20Searchnow" method="get">
+<input autocomplete="off" name="input" size="30%" class="" title="" value="" spellcheck="false" style="position: relative;top:15px; left: 40px;">
+<input name="search" onclick="###" type="submit" value="SearchNow!" style=" position: relative; top:15px;left:50px" /><br /><br /><span style=" padding-left:35px"></span>
+<input type="radio"  name="searchplayer;"/>SearchPlayerID<span style="position:relative; left:50px"><input type="radio"  name="searchproblem"/>SearchProblem</span></form>
+</div><table width="100%" height="20px" style="background-color: #c9d7f1;"></table>
+<center><div class="title">树形网络最远距离<br />
+        <span style="font-size:12px; padding-top:55px">Time Limit: 3000/1000 MS (JAVA/Others)</span><span style="font-size:12px; padding-left:20px">Memory Limit: 65536/32768 K (JAVA/Others)
+</span><br /><span style="font-size:12px; padding-right:20px">Total Sumits:27</span><span style="font-size:12px; color:red;padding-left:10px">Accepted: 8</span></div></center>
+
+<div class="panel_move">
+<div class=" panel_title">Description</div>
+<div class=" panel_content"><pre class="des">XXX研究室最近接到了YYY公司的一个很艰巨的任务。
+YYY公司有N个员工，每个员工有一台电脑，各个电脑之间用网线连起来，组成了一个网络。为了节省网线费用，该网络是一个树形结构。当初在构建这个网络的时候是以一种“后来居上”的方式连接的。即如果我们给电脑编号从1到N，刚开始的时候只有编号为1的电脑，然后编号2的电脑连接到编号1的电脑上，然后编号为3的电脑可以连接到编号为1或2的电脑上………编号为N的电脑可以连到编号为1到N-1的某台电脑上。
+YYY公司的所有电脑中M个电脑作为是广播站使用，现在YYY公司想知道这些广播站到最远那台电脑的距离。为了简化问题，假设有直连的两台电脑的距离为1。
+如果你是XXX研究室的一员，你能解决这个问题吗？
+
+</pre></div>
+<div class="panel_title">Input Format</div>
+<div class=" panel_content"><pre class="des">首先是一个T, 表示样例总数。
+对于每个样例:
+ 第一行一个N，表示电脑的个数。（2=<N<=10000）
+ 第二行有N-1的数。其中的第i个数d，表示编号为i+1的电脑所连接的那台电脑的编号。（1<=d <= i）
+ 第三行一个M,表示广播站的个数。(1=<M<=N)
+ 第四行有M个数，表示广播站的电脑编号。
+
+</pre></div>
+<div class="panel_title">Output Format</div>
+<div class=" panel_content"><pre class="des">输出只有一行，M个数，表示相应广播站到最远那台电脑的距离。每个数之间隔一个空格。</pre></div>
+<div class="panel_title">Sample Input</div>
+<div class=" panel_content"><pre>1
+5
+1 2 3 4
+5
+1 2 3 4 5
+
+</pre></div>
+<div class="panel_title">Sample Output</div>
+<div class=" panel_content"><pre>4 3 2 3 4
+
+</pre></div>
+<div class="panel_title">Hints</div>
+<div class=" panel_content"><pre class="des">本样例的网络连接为： 2-1，3-2，4-3，5-4。这样1离5最远，距离为4……
+
+</pre></div>
+<div class="panel_title">Source</div>
+<div class=" panel_content"><pre>Chen JiangYong@fjnu 
+
+</pre></div>
+<div><center><hr  color="#B8CCFA"/>
+<a href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/submit/?pid=2039"><img border="0" width="100" height="33" src="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/content/themes/rouwan/images/submit.gif" /></a>&nbsp;&nbsp;&nbsp;
+<a href="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/p2039/status/" ><img  border="0"  width="100" height="33" src="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/content/themes/rouwan/images/status.gif" /></a>&nbsp;&nbsp;&nbsp;
+<a href="####"><img border="0" width="100" height="33"src="https://web.archive.org/web/20100729203916/http://acm.fjnu.edu.cn:80/content/themes/rouwan/images/disscuss.gif" /></a>
+</center></div>
+<center><div style="padding-top:3%"> Copyright© 2009-2010　All Right Reserved</div>
+<div>Developed by PhoenixWright.Theme by 幻想小肉丸</div></center></div>
+</body>
+</html>
+
+

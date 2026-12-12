@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/91/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1991 ACM Finals, Problem C - Concurrency Simulator</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/91/prob_c.html">http://karrels.org/Ed/ACM/91/prob_c.html (2023-10-02 11:44)</a> (Wayback snapshot 2023-10-02 11:44; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002114454/http://karrels.org/Ed/ACM/91/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/91/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="730656477fc9061f.html">Problem D</a>
+ | <a href="55756a54c4082c1d.html">1991 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002114454/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1991 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T Computer Systems</h4>
+</em>
+<p>
+
+<h2>
+Problem C<br>
+Concurrency Simulator
+</h2>
+</center>
+
+<p>
+Programs executed concurrently on a uniprocessor system appear to be
+executed at the same time, but in reality the single CPU alternates
+between the programs, executing some number of instructions from each
+program before switching to the next. You are to simulate the
+concurrent execution of up to ten programs on such a system and
+determine the output that they will produce.
+
+<p>
+The program that is currently being executed is said to be <em>running</em>,
+while all programs awaiting execution are said to be <em>ready</em>.  A program
+consists of a sequence of no more than 25 statements, one per line,
+followed by an end statement. The statements available are listed
+below.
+
+<pre><strong>Statement Type</strong>          <strong>Syntax</strong>
+--------------          ------
+Assignment              <em>variable</em> = <em>constant</em>	
+Output                  <strong>print</strong> <em>variable</em>
+Begin Mutual Exclusion  <strong>lock</strong>
+End Mutual Exclusion    <strong>unlock</strong>
+Stop Execution          <strong>end</strong>
+</pre>
+
+A <em>variable</em> is any single lowercase alphabetic character 
+and a <em>constant</em> is an unsigned decimal number less than 
+100. There are only 26 variables in the computer 
+system, and they are shared among the programs. Thus 
+assignments to a variable in one program affect the value 
+that might be printed by a different program. All
+variables are initially set to zero.
+
+<p>
+Each statement requires an integral number of time units to
+execute. The running program is permitted to continue executing
+instructions for a period of time called its <em>quantum</em>. When a
+program's time quantum expires, another ready program will be
+selected to run. Any instruction currently being executed when the
+time quantum expires will be allowed to complete.
+
+<p>
+Programs are queued first-in-first-out for execution in a <em>ready
+queue</em>. The initial order of the ready queue corresponds to the
+original order of the programs in the input file. This order can
+change, however, as a result of the execution of <strong>lock</strong> and <strong>unlock</strong>
+statements.
+
+<p>
+The <strong>lock</strong> and <strong>unlock</strong> statements are
+used whenever a program wishes to claim mutually exclusive access to
+the variables it is manipulating. These statements always occur in
+pairs, bracketing one or more other statements.  A
+<strong>lock</strong> will always precede an <strong>unlock</strong>,
+and these statements will never be nested. Once a program successfully
+executes a <strong>lock</strong> statement, no other program may
+successfully execute a <strong>lock</strong> statement until the
+locking program runs and executes the corresponding
+<strong>unlock</strong> statement. Should a running program attempt to
+execute a <strong>lock</strong> while one is already in effect, this
+program will be placed at the end of the <em>blocked
+queue</em>. Programs blocked in this fashion lose any of their current
+time quantum remaining. When an <strong>unlock</strong> is executed,
+any program at the head of the blocked queue is moved to the head of
+the ready queue. The first statement this program will execute when it
+runs will be the <strong>lock</strong> statement that previously
+failed. Note that it is up to the programs involved to enforce the
+mutual exclusion protocol through correct usage of
+<strong>lock</strong> and <strong>unlock</strong> statements. (A
+renegade program with no <strong>lock</strong>/<strong>unlock</strong>
+pair could alter any variables it wished, despite the proper use of
+<strong>lock</strong>/<strong>unlock</strong> by the other programs.)
+
+<h3>Input and Output</h3>
+<p>
+The first line of the input file consists of seven integers separated
+by spaces.  These integers specify (in order): the number of programs
+which follow, the unit execution times for each of the five statements
+(in the order given above), and the number of time units comprising
+the time quantum. The remainder of the input consists of the programs,
+which are correctly formed from statements according to the rules
+described above.
+
+<p>
+All program statements begin in the first column of a line. Blanks
+appearing in a statement should be ignored.  Associated with each
+program is an identification number based upon its location in the
+input data (the first program has ID = 1, the second has ID = 2,
+etc.).
+
+<p>
+Your output will contain of the output generated by the print
+statements as they occur during the simulation.  When a print
+statement is executed, your program should display the program ID, a
+colon, a space, and the value of the selected variable. Output from
+separate print statements should appear on separate lines. A sample
+input and correct output are shown below.
+	
+
+<h3>
+<a href="https://web.archive.org/web/20231002114454/http://karrels.org/Ed/ACM/91/acm91c.c">Sample Solution</a><p>
+Sample Input
+</h3>
+<pre>
+3 1 1 1 1 1 1
+a = 4
+print a
+lock
+b = 9
+print b
+unlock
+print b
+end
+a = 3
+print a
+lock
+b = 8
+print b 
+unlock
+print b
+end
+b = 5
+a = 17
+print a
+print b
+lock
+b = 21
+print b
+unlock
+print b
+end
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+1: 3
+2: 3
+3: 17
+3: 9
+1: 9
+1: 9
+2: 8
+2: 8
+3: 21
+3: 21
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

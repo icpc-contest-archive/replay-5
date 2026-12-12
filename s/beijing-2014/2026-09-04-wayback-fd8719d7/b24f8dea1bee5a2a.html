@@ -1,0 +1,85 @@
+﻿<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bnu.edu.cn/contest/notice.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>BNU Online Judge</title>
+<link rel=stylesheet href="../../_assets/bb/bbbda33ee489783a8161cb13661eb93af22798eb4640bb1d567cbe7122d00259.css">
+<link rel="shortcut icon" href="../../_assets/09/094495378e9b37f8fb99fcd21445d4978956808492212120157781e098945a29.ico" />
+<link type="text/css" rel="stylesheet" href="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/sh_style.css">
+
+
+
+
+
+
+
+
+
+
+</head>
+<body onload="sh_highlightDocument();">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bnu.edu.cn/contest/notice.php">http://acm.bnu.edu.cn/contest/notice.php (2015-10-05 02:06)</a> (Wayback snapshot 2015-10-05 02:06; website copy, 106 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2014.html">beijing-2014</a> &middot; <a href="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn/contest/notice.php">wayback</a> &middot; <a href="http://acm.bnu.edu.cn/contest/notice.php">live</a></div>
+
+<center>
+<table class="webtop" width="98%">
+<tr>
+<th width="60%"><img src="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/BNUOJ.gif" /></th>
+<th width="20%">
+<form action="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/login.php" method=post><table width=100%><tr><td style='width:20%'>Username: </td><td><input type='text' name='username' style='height:25px;width:100％'></td></tr><tr><td style='width:20%'>Password: </td><td><input type='password' name='password' style='height:25px;width:100％'></td></tr><tr><td style='width:20%'>Cookie: </td><td><select size=1 name=cksave><option value=0 selected>Never</option><option value=1>One Day</option><option value=7>One Week</option><option value=30>One Month</option><option value=365>One Year</option></select></table><table width=100%><tr><th><input name='login' type='submit' size=10 value='Login'>&nbsp;&nbsp;<a href="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/register.php">Register</a></th><tr></table></form></th>
+</tr>
+</table>
+<table class="menu" width="98%">
+<tr>
+<th width="14%" class='menu'><a href="7abb5cbf440e31fc.html" class='menu'>Home </a></th>
+<th width="14%" class='menu'><a href="573ce782f31219b5.html" class='menu'>Ranklist </a></th>
+<th width="14%" class='menu'><a href="2fcc19b2cf3adbff.html" class='menu'>Status </a></th>
+<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/problem_list.php?page=1" class='menu'>Problem </a></th>
+<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020606/http://acm.bnu.edu.cn:80/contest/contest_list.php" class='menu'>Contest </a></th>
+<th width="14%" class='menu'><a href="bc75000d9d8af534.html" class='menu'>Submit </a></th>
+<!--<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020606/http://www.oiegg.com/forumdisplay.php?fid=407" target='_blank' class='menu'>BBS </a></th>-->
+<th width="14%" class='menu'><a href="3ebd23cc3d196ac6.html"class='menu'>Discuss </a></th>
+</tr>
+</table>
+</center><marquee direction="left" behavior="alternate" scrollamount="1"><span class="substitle"></span></marquee>
+
+
+<center><h2><font color='darkblue'>如何避免由于编译器差别带来的错误</font></h2></center>
+
+<div>
+
+<p align="justify"><font size="4" style="FONT-FAMILY: monospace" face="Calibri">1、判题系统使用的是G++编译器，和普通使用的TC，VC都有所不同，建议大家使用Dev C++作为IDE，或者用TC和VC写代码，提交前使用Dev C++编译，预防编译错误。</p>
+<p>提交C语言代码最好使用G++，G++兼容C和C++。C的代码可以用GCC也可用G++提交，而C++的代码不能够用GCC提交，只能用G++。</p>
+<p>2、G++包含库的时候不要使用iostream.h，应该使用&lt;iostream></p>
+<p>有些常用的函数所在的库会被VC自动包含，但是不会被G++包含。</p>
+<p>例如memset，strlen，strstr等和字符串处理相关的函数在库&lt;cstring>中；abs在&lt;cstdlib>中；fabs，sin，sqrt等数学函数在&lt;cmath>中</p>
+<p>为了避免CE，大家可以索性一次性把所有可能用到的库都给包含上。</p>
+<p>C++注意要使用using namespace std;</p>
+<p>3、关于整数，在G++下，long和int是完全一样的</p>
+<p>4、浮点数:使用double以减小误差，格式控制字符串是"%lf"(不要使用float)。浮点数的相等不能直接用==来判断，需要使用实数判等。</p>
+<p>5、标识符，G++中有一些在VC中没有的保留字，比如and，or，not等等，使用这些保留字作为标识符会产生CE。</p>
+<p>6、对于输入输出，建议不要使用cin和cout，这种输入输出方式会比较慢，在数据量大的时候容易引起超时。</p>
+<p>7、关于main函数，定义一定要是int型，并记得加上return 0。</p>
+<p>int main(){... return 0; }</p>
+<p>8、当使用类似于for (int i=0;i&lt;n;i++)这种形式对循环变量进行定义时，注意循环变量的作用域只在这个循环内。</p>
+<p>9、输入法在敲代码和提交代码的时候一定要确保关闭，代码中(除了注释部分)有全角字符会引起CE，注释建议使用英文。</p>
+<p>10、使用STL的同学请注意例如下面的声明是会引起CE的</p>
+<p>vector&lt;vector&lt;int>> adj; 应该改为 vector&lt;vector&lt;int> > adj;</p>
+<p>连续两个左右箭头间要一个空格。</font></p>
+
+</div>
+
+
+<br>
+<hr>
+<center>
+<p>
+Distrubuted under GPLv3 by BNU-ICPC Team<br>
+Front-end Author: <a href="mailto:yichaonet@gmail.com">Yi Chao</a>&nbsp;&nbsp;<a href="mailto:hongtaozhy@qq.com">Hong Tao</a>&nbsp;&nbsp;&nbsp;&nbsp;Back-end Author: <a href="mailto:yichaonet@gmail.com">Yi Chao</a>&nbsp;&nbsp;<a href="mailto:tangqiaoboy@qq.com">Tang Qiao</a><br>
+</p>
+</center>
+</body>
+</html>

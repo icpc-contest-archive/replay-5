@@ -1,0 +1,132 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgc.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem C</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041112033208/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgc.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgc.html (2004-11-12 03:32)</a> (Wayback snapshot 2004-11-12 03:32; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041112033208/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgc.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgc.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem C - Briks</H2>
+
+In een vierkant schema van 5 bij 5 staan hoofdletters. Een vakje in het
+schema kan leeg zijn. De schikking voldoet aan de volgende voorschriften: <BR>
+- Als een letter niet op de onderste regel staat, staat er een andere
+letter direct onder (het schema is onderhevig aan zwaartekracht, dus
+letters kunnen niet zweven); <BR>
+- Twee aangrenzende vakken (naast of boven elkaar) bevatten verschillende
+letters. <P>
+
+Een zet in dit schema bestaat uit het verplaatsen van een willekeurige
+letter naar een vrije ruimte direct naast (links of rechts van) de
+oorspronkelijke plaats van de letter. Na een zet worden bovengenoemde
+voorschriften hersteld door het herhaald toepassen van de volgende regels:
+<BR>
+- Een letter, die niet op een andere letter staat, 'valt' naar beneden tot
+hij wel op een andere letter rust; <BR>
+- Twee of meer dezelfde letters die aan elkaar grenzen verdwijnen, maar
+als een 'vallende' letter even langs een gelijke letter komt, leidt dit
+niet tot een verdwijning. <P>
+
+Het doel is zodanige zetten te doen dat na enige tijd alle letters
+verdwenen zijn.
+
+<H2>Opgave</H2>
+
+Maak een programma dat gegeven een schema uitzoekt of een oplossing voor
+het probleem bestaat. Als er een oplossing bestaat dan dient de reeks
+zetten gegeven te worden die tot een oplossing leiden. Bestaat er geen
+oplossing dan dient de tekst 'Geen oplossing' gegeven te worden.
+
+<H2>Beschrijving van de invoer</H2>
+
+Op de eerste regel van het invoerfile staat een getal s dat het aantal
+schema's in het invoerfile voorstelt. Hierna volgt s maal een schema. Een
+schema bestaat uit 5 regels met op iedere regel 5 karakters. De eerste
+regel is de hoogste rij van het schema en de vijfde regel is de onderste
+rij van het schema. Een karakter in het invoerfile is een hoofdletter
+['A'..'Z'] of een min-teken, waarbij een min-teken een lege plaats
+aangeeft. Een schema in het invoerfile voldoet aan bovengenoemde
+voorschriften.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit s regels. Per probleem dient een regel gegenereerd
+te worden met een reeks zetten die tot de oplossing leiden. Als er geen
+oplossing mogelijk is, dus er bestaat geen reeks zetten die tot een leeg
+schema leiden, dan dient de tekst 'Geen oplossing' gegeven te worden.  Een
+zet wordt weergegeven door eerst het rijnummer, direct daarna het
+kolomnummer, direct gevolgd door een 'R' als de letter naar rechts
+geschoven dient te worden of 'L' als de letter naar links geschoven dient
+te worden. Bijvoorbeeld '34R' betekent 'verplaats de letter in rij 3 en
+kolom 4 naar rechts'. Zetten dienen te zijn gescheiden door ‚‚n spatie.
+De invoer is zo gekozen dat een oplossing altijd op ‚‚n regel (80
+karakters) past.
+
+<H2>Voorbeeld</H2>
+
+Het volgende schema <PRE>
+      ÚÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+    5 ³   ³   ³   ³   ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    4 ³   ³   ³   ³ A ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    3 ³   ³   ³   ³ C ³ D ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    2 ³   ³   ³   ³ A ³ C ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    1 ³ X ³   ³ X ³ C ³ D ³
+      ÀÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+        1   2   3   4   5
+</PRE>
+
+heeft onder andere als mogelijke oplossingen <BR>
+44L 11R <BR>
+en <BR>
+24L 13L <P>
+
+Het volgende schema heeft geen oplossing <PRE>
+      ÚÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+    5 ³   ³ B ³   ³   ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    4 ³   ³ C ³   ³   ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    3 ³   ³ A ³   ³   ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    2 ³ B ³ C ³ B ³   ³   ³
+      ÃÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄ´
+    1 ³ X ³ Y ³ X ³ Y ³   ³
+      ÀÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+        1   2   3   4   5
+</PRE>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+-----
+---A-
+---CD
+---AC
+X-XCD
+-B---
+-C---
+-A---
+BCB--
+XYXY-
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+44L 13L
+Geen oplossing
+</PRE>
+
+</BODY>
+</HTML>

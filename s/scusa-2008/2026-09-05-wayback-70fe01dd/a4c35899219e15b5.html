@@ -1,0 +1,404 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/4.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Lego</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># This program is a recursive hog.  We have to set the maximum</font></i>
+<i><font color="#9A1900"># recursion depth a little higher than usual.</font></i>
+sys<font color="#990000">.</font><b><font color="#000000">setrecursionlimit</font></b><font color="#990000">(</font><font color="#993399">1600</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># As usual, we use classes as structures.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printConstruction prints a construction.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printConstruction</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+         loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> loc<font color="#990000">.</font>empty<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+               to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"~"</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+               to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"."</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"X"</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># immerse dunks a construction under water and fills it up.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">immerse</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+<i><font color="#9A1900">####</font></i>
+
+   <i><font color="#9A1900"># We could empty the entire structure, but we're lazy; if</font></i>
+   <i><font color="#9A1900"># water is in there from a previous run, we'll make use of</font></i>
+   <i><font color="#9A1900"># it.  First things first: fill up the entire border with</font></i>
+   <i><font color="#9A1900"># water.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+         cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet <font color="#990000">=</font> <font color="#009900">True</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+         cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet <font color="#990000">=</font> <font color="#009900">True</font>
+
+   <i><font color="#9A1900"># Now, we loop through the structure, filling any cells</font></i>
+   <i><font color="#9A1900"># that are adjacent to extant water, finishing when nothing</font></i>
+   <i><font color="#9A1900"># new was filled.</font></i>
+
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Assume we're done.  If anything gets wet, we'll unset this.</font></i>
+      done <font color="#990000">=</font> <font color="#009900">True</font>
+
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)):</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+            this<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">]</font>
+
+            <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># See if this location gets wet due to being adjacent</font></i>
+               <i><font color="#9A1900"># to water.</font></i>
+               <b><font color="#0000FF">for</font></b> i<font color="#009900">_</font>delta <b><font color="#0000FF">in</font></b> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">):</font>
+                  <b><font color="#0000FF">for</font></b> j<font color="#009900">_</font>delta <b><font color="#0000FF">in</font></b> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">):</font>
+                     new<font color="#009900">_</font>i <font color="#990000">=</font> i <font color="#990000">+</font> i<font color="#009900">_</font>delta
+                     new<font color="#009900">_</font>j <font color="#990000">=</font> j <font color="#990000">+</font> j<font color="#009900">_</font>delta
+                     <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>new<font color="#009900">_</font>i <font color="#990000">&gt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> new<font color="#009900">_</font>i <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> new<font color="#009900">_</font>j <font color="#990000">&gt;=</font> <font color="#993399">0</font>
+                      <b><font color="#0000FF">and</font></b> new<font color="#009900">_</font>j <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+                        <b><font color="#0000FF">if</font></b> cons<font color="#990000">.</font>map<font color="#990000">[</font>new<font color="#009900">_</font>i<font color="#990000">][</font>new<font color="#009900">_</font>j<font color="#990000">].</font>wet<font color="#990000">:</font>
+                           this<font color="#009900">_</font>loc<font color="#990000">.</font>wet <font color="#990000">=</font> <font color="#009900">True</font>
+                           done <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"After immersion:"</font><font color="#990000">)</font>
+      <b><font color="#000000">printConstruction</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># recursePool recursively marks pools of water with an id.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">recursePool</font></b><font color="#990000">(</font>cons<font color="#990000">,</font> i<font color="#990000">,</font> j<font color="#990000">,</font> pool<font color="#009900">_</font>id<font color="#990000">):</font>
+
+   this<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">]</font>
+
+   <i><font color="#9A1900"># Bail if this location is already marked, isn't water, etc.</font></i>
+   <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>pool<font color="#009900">_</font>id <b><font color="#0000FF">or</font></b> <b><font color="#0000FF">not</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">or</font></b> <b><font color="#0000FF">not</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">None</font>
+
+   <i><font color="#9A1900"># Mark ...</font></i>
+   this<font color="#009900">_</font>loc<font color="#990000">.</font>pool<font color="#009900">_</font>id <font color="#990000">=</font> pool<font color="#009900">_</font>id
+
+   to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#990000">[(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font>
+
+   <i><font color="#9A1900"># And recurse on our eight neighbours.</font></i>
+   <b><font color="#0000FF">for</font></b> i<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <font color="#990000">(</font>i <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> i<font color="#990000">,</font> i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <font color="#990000">(</font>j <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> j<font color="#990000">,</font> j <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+         <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>i<font color="#009900">_</font>loop <font color="#990000">&gt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> i<font color="#009900">_</font>loop <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)</font> <b><font color="#0000FF">and</font></b>
+             j<font color="#009900">_</font>loop <font color="#990000">&gt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> j<font color="#009900">_</font>loop <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+            pool<font color="#009900">_</font>locs <font color="#990000">=</font> <b><font color="#000000">recursePool</font></b><font color="#990000">(</font>cons<font color="#990000">,</font> i<font color="#009900">_</font>loop<font color="#990000">,</font> j<font color="#009900">_</font>loop<font color="#990000">,</font> pool<font color="#009900">_</font>id<font color="#990000">)</font>
+            <b><font color="#0000FF">if</font></b> pool<font color="#009900">_</font>locs<font color="#990000">:</font>
+               to<font color="#009900">_</font><b><font color="#0000FF">return</font></b><font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>pool<font color="#009900">_</font>locs<font color="#990000">)</font>
+
+   <b><font color="#0000FF">return</font></b> to<font color="#009900">_</font><b><font color="#0000FF">return</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># markPools marks the various pools in the construction with unique integers.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">markPools</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First, mark all locations as unpooled.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+         cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>pool<font color="#009900">_</font>id <font color="#990000">=</font> <font color="#009900">None</font>
+
+   <i><font color="#9A1900"># Now, loop through each location; if it's water,</font></i>
+   <i><font color="#9A1900"># we check to see if it's already pooled.  If not, we call recursePool()</font></i>
+   <i><font color="#9A1900"># to have it flagged as part of a pool.  Easy!</font></i>
+
+   curr<font color="#009900">_</font>pool<font color="#009900">_</font>id <font color="#990000">=</font> <font color="#993399">0</font>
+   cons<font color="#990000">.</font>pool<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+         this<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">and</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>wet <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>pool<font color="#009900">_</font>id<font color="#990000">:</font>
+            curr<font color="#009900">_</font>pool<font color="#009900">_</font>id <font color="#990000">+=</font> <font color="#993399">1</font>
+            pool<font color="#009900">_</font>locs <font color="#990000">=</font> <b><font color="#000000">recursePool</font></b><font color="#990000">(</font>cons<font color="#990000">,</font> i<font color="#990000">,</font> j<font color="#990000">,</font> curr<font color="#009900">_</font>pool<font color="#009900">_</font>id<font color="#990000">)</font>
+            cons<font color="#990000">.</font>pool<font color="#009900">_</font>dict<font color="#990000">[</font>curr<font color="#009900">_</font>pool<font color="#009900">_</font>id<font color="#990000">]</font> <font color="#990000">=</font> pool<font color="#009900">_</font>locs
+
+   <i><font color="#9A1900"># Return the number of pools thus found.</font></i>
+   <b><font color="#0000FF">return</font></b> curr<font color="#009900">_</font>pool<font color="#009900">_</font>id
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># drain drains the water from a construction.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">drain</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Draining is a repeated process.  We drain water down and also</font></i>
+   <i><font color="#9A1900"># sideways.  Basically, as long as you don't have to go up to an</font></i>
+   <i><font color="#9A1900"># already drained location, you're okay.</font></i>
+
+   <i><font color="#9A1900"># We did the border for a reason, and here it is: we know the entire</font></i>
+   <i><font color="#9A1900"># border will drain, giving us guaranteed dry bits to run against.</font></i>
+   <i><font color="#9A1900"># Use that.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+         cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+         cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># Now we do the simulation.  Up is, conveniently, always (-1, 0).</font></i>
+   <i><font color="#9A1900"># The directions that water can drain are all of the other standard</font></i>
+   <i><font color="#9A1900"># deltas.</font></i>
+   deltas <font color="#990000">=</font> <font color="#990000">((</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">))</font>
+   up<font color="#009900">_</font>delta <font color="#990000">=</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">)</font>
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># As before, we assume we're done and unmark this if we do things.</font></i>
+      done <font color="#990000">=</font> <font color="#009900">True</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+            this<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">]</font>
+            <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">and</font></b> this<font color="#009900">_</font>loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+
+               <b><font color="#0000FF">for</font></b> delta <b><font color="#0000FF">in</font></b> deltas<font color="#990000">:</font>
+                  adj<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]][</font>j <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]]</font>
+                  <b><font color="#0000FF">if</font></b> adj<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> adj<font color="#009900">_</font>loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+  
+                     <i><font color="#9A1900"># Drain!</font></i>
+                     this<font color="#009900">_</font>loc<font color="#990000">.</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+                     done <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"After basic draining:"</font><font color="#990000">)</font>
+      <b><font color="#000000">printConstruction</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># We've done the easy bit.  Now we have to handle pools.  The way we do</font></i>
+   <i><font color="#9A1900"># this is:</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900"># * We mark every bit of water with a unique number.</font></i>
+   <i><font color="#9A1900"># * We coalesce those numbers so that connected water all has the same</font></i>
+   <i><font color="#9A1900">#   number.</font></i>
+   <i><font color="#9A1900"># * For each number, we find the lowest surface according to the delta,</font></i>
+   <i><font color="#9A1900">#   and eliminate all water higher than that with the same number.</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900"># Surfaces have empty space above them, /not/ blocks, as the empty space</font></i>
+   <i><font color="#9A1900"># implies draining.</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900"># Of course, we can combine those first two steps by doing a recursive</font></i>
+   <i><font color="#9A1900"># mark-and-fill run on each bit of water we touch.  Which is precisely</font></i>
+   <i><font color="#9A1900"># what we'll do.</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900"># Problems occur when this draining makes the water separate into different</font></i>
+   <i><font color="#9A1900"># pools.  That means we have to run this until no pools drain any more</font></i>
+   <i><font color="#9A1900"># water, and only drain the highest level of water from a pool.</font></i>
+
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+      
+      <i><font color="#9A1900"># Assume draining is complete.  Unmark otherwise.</font></i>
+      done <font color="#990000">=</font> <font color="#009900">True</font>
+
+      pool<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">markPools</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Determine what directions are "ups" for finding surfaces.</font></i>
+      ups <font color="#990000">=</font> <font color="#990000">((-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">))</font>
+
+      <i><font color="#9A1900"># We now go through the pool dictionary, finding surfaces and emptying</font></i>
+      <i><font color="#9A1900"># spaces that are higher than the lowest surface.</font></i>
+      <b><font color="#0000FF">for</font></b> pool<font color="#009900">_</font>list <b><font color="#0000FF">in</font></b> cons<font color="#990000">.</font>pool<font color="#009900">_</font>dict<font color="#990000">.</font><b><font color="#000000">values</font></b><font color="#990000">():</font>
+         lowest<font color="#009900">_</font>surface <font color="#990000">=</font> <font color="#009900">None</font>
+         highest<font color="#009900">_</font>height <font color="#990000">=</font> <font color="#009900">None</font>
+         <b><font color="#0000FF">for</font></b> i<font color="#990000">,</font> j <b><font color="#0000FF">in</font></b> pool<font color="#009900">_</font>list<font color="#990000">:</font>
+            <b><font color="#0000FF">for</font></b> up <b><font color="#0000FF">in</font></b> ups<font color="#990000">:</font>
+               up<font color="#009900">_</font>loc <font color="#990000">=</font> cons<font color="#990000">.</font>map<font color="#990000">[</font>i <font color="#990000">+</font> up<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]][</font>j <font color="#990000">+</font> up<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]]</font>
+               <b><font color="#0000FF">if</font></b> up<font color="#009900">_</font>loc<font color="#990000">.</font>empty <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> up<font color="#009900">_</font>loc<font color="#990000">.</font>wet<font color="#990000">:</font>
+
+                  <i><font color="#9A1900"># Surface!  If we haven't found a surface yet, this is</font></i>
+                  <i><font color="#9A1900"># obviously the lowest; otherwise, we check the deltas.</font></i>
+                  surface<font color="#009900">_</font>height <font color="#990000">=</font> i <font color="#990000">+</font> up<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+                  <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> lowest<font color="#009900">_</font>surface<font color="#990000">:</font>
+                     lowest<font color="#009900">_</font>surface <font color="#990000">=</font> surface<font color="#009900">_</font>height
+                  <b><font color="#0000FF">elif</font></b> surface<font color="#009900">_</font>height <font color="#990000">&gt;</font> lowest<font color="#009900">_</font>surface<font color="#990000">:</font>
+                     lowest<font color="#009900">_</font>surface <font color="#990000">=</font> surface<font color="#009900">_</font>height
+
+            <i><font color="#9A1900"># Also track the highest height of water.</font></i>
+            <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> highest<font color="#009900">_</font>height<font color="#990000">:</font>
+               highest<font color="#009900">_</font>height <font color="#990000">=</font> i
+            <b><font color="#0000FF">elif</font></b> i <font color="#990000">&lt;</font> highest<font color="#009900">_</font>height<font color="#990000">:</font>
+               highest<font color="#009900">_</font>height <font color="#990000">=</font> i
+
+         <i><font color="#9A1900"># Now that we know the lowest surface and the highest bits of water,</font></i>
+         <i><font color="#9A1900"># drain the water that's at the highest level if it's higher than</font></i>
+         <i><font color="#9A1900"># the lowest surface.</font></i>
+         <b><font color="#0000FF">for</font></b> i<font color="#990000">,</font> j <b><font color="#0000FF">in</font></b> pool<font color="#009900">_</font>list<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> i <font color="#990000">&lt;=</font> lowest<font color="#009900">_</font>surface <b><font color="#0000FF">and</font></b> i <font color="#990000">==</font> highest<font color="#009900">_</font>height<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Too high.  Drain and note we're not done.</font></i>
+               cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+               done <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"After pool draining:"</font><font color="#990000">)</font>
+      <b><font color="#000000">printConstruction</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+         
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># countWater counts the amount of water remaining in a construction.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">countWater</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   total <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+         <b><font color="#0000FF">if</font></b> cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>wet<font color="#990000">:</font>
+            total <font color="#990000">+=</font> <font color="#993399">1</font>
+
+   <b><font color="#0000FF">return</font></b> total
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># rotate rotates the construction.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">rotate</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Start with a new map.</font></i>
+   new<font color="#009900">_</font>map <font color="#990000">=</font> <font color="#990000">[]</font>
+
+   <i><font color="#9A1900"># Build it.  Loop through the rows as columns and vice versa.</font></i>
+   width <font color="#990000">=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])</font>
+   <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>width<font color="#990000">):</font>
+      new<font color="#009900">_</font>row <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">)):</font>
+         new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>width <font color="#990000">-</font> <font color="#993399">1</font> <font color="#990000">-</font> j<font color="#990000">])</font>
+      new<font color="#009900">_</font>map<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>new<font color="#009900">_</font>row<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Replace the old map with the new one.</font></i>
+   cons<font color="#990000">.</font>map <font color="#990000">=</font> new<font color="#009900">_</font>map
+
+   <i><font color="#9A1900"># Switch the height and width.</font></i>
+   cons<font color="#990000">.</font>height<font color="#990000">,</font> cons<font color="#990000">.</font>width <font color="#990000">=</font> cons<font color="#990000">.</font>width<font color="#990000">,</font> cons<font color="#990000">.</font>height
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># simulate runs the dunk-and-empty simulation.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">simulate</font></b><font color="#990000">(</font>cons<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># We'll track the water held in the four directions via a list.</font></i>
+   water<font color="#009900">_</font>held <font color="#990000">=</font> <font color="#990000">[]</font>
+
+   <i><font color="#9A1900"># There are four directions that water can flow, and therefore four</font></i>
+   <i><font color="#9A1900"># deltas to run simulations on.  That said, we don't actually care about</font></i>
+   <i><font color="#9A1900"># the deltas themselves, as we're just going to rotate the entire structure</font></i>
+   <i><font color="#9A1900"># three times.  (I tried doing clever things with the deltas, but the math</font></i>
+   <i><font color="#9A1900"># got ridiculous.)</font></i>
+
+   <b><font color="#0000FF">for</font></b> direction <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">4</font><font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Part 1: Immersion.</font></i>
+      <b><font color="#000000">immerse</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Part 2: Draining.</font></i>
+      <b><font color="#000000">drain</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Part 3: Counting.  Count the number of cells that still have water.</font></i>
+      water<font color="#009900">_</font>remaining <font color="#990000">=</font> <b><font color="#000000">countWater</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      water<font color="#009900">_</font>held<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>water<font color="#009900">_</font>remaining<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Lastly, rotate the entire structure if this isn't the last run (no</font></i>
+      <i><font color="#9A1900"># need to waste CPU on a last rotation).</font></i>
+      <b><font color="#0000FF">if</font></b> direction <font color="#990000">&lt;</font> <font color="#993399">3</font><font color="#990000">:</font>
+         <b><font color="#000000">rotate</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+   <b><font color="#0000FF">return</font></b> water<font color="#009900">_</font>held
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># getEmpty builds an empty location.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">getEmpty</font></b><font color="#990000">():</font>
+
+   loc <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+   loc<font color="#990000">.</font>empty <font color="#990000">=</font> <font color="#009900">True</font>
+   loc<font color="#990000">.</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">return</font></b> loc
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># getBlock returns a location with a block.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">getBlock</font></b><font color="#990000">():</font>
+   loc <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+   loc<font color="#990000">.</font>empty <font color="#990000">=</font> <font color="#009900">False</font>
+   loc<font color="#990000">.</font>wet <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">return</font></b> loc
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># New construction.</font></i>
+      cons <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+      cons<font color="#990000">.</font>height<font color="#990000">,</font> cons<font color="#990000">.</font>width <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+       sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+      <i><font color="#9A1900"># Read in the construction.  We surround the entire thing with</font></i>
+      <i><font color="#9A1900"># empty space, because that makes later water calculations easier.</font></i>
+      cons<font color="#990000">.</font>map <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+         new<font color="#009900">_</font>row <font color="#990000">=</font> <font color="#990000">[]</font>
+         <b><font color="#0000FF">if</font></b> i <font color="#990000">==</font> <font color="#993399">0</font> <b><font color="#0000FF">or</font></b> i <font color="#990000">==</font> cons<font color="#990000">.</font>height <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># These are the empty rows at top and bottom.</font></i>
+            <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>cons<font color="#990000">.</font>width <font color="#990000">+</font> <font color="#993399">2</font><font color="#990000">):</font>
+               new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">getEmpty</font></b><font color="#990000">())</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Add a blank to the left side of the row ...</font></i>
+            new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">getEmpty</font></b><font color="#990000">())</font>
+
+            <i><font color="#9A1900"># Handle all of the actual locations.</font></i>
+            representation <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+            <b><font color="#0000FF">for</font></b> elem <b><font color="#0000FF">in</font></b> representation<font color="#990000">:</font>
+               <b><font color="#0000FF">if</font></b> elem <font color="#990000">==</font> <font color="#FF0000">"."</font><font color="#990000">:</font>
+                  new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">getEmpty</font></b><font color="#990000">())</font>
+               <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+                  new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">getBlock</font></b><font color="#990000">())</font>
+
+            <i><font color="#9A1900"># Add a blank to the right side too.</font></i>
+            new<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">getEmpty</font></b><font color="#990000">())</font>
+
+         <i><font color="#9A1900"># Add the row to the map.</font></i>
+         cons<font color="#990000">.</font>map<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>new<font color="#009900">_</font>row<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">printConstruction</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># All right.  Time to simulate.</font></i>
+      water<font color="#009900">_</font>held <font color="#990000">=</font> <b><font color="#000000">simulate</font></b><font color="#990000">(</font>cons<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Sort the list of amount of water held.</font></i>
+      water<font color="#009900">_</font>held<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+      water<font color="#009900">_</font>held<font color="#990000">.</font><b><font color="#000000">reverse</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Print!</font></i>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">.</font><b><font color="#000000">join</font></b><font color="#990000">([</font><b><font color="#000000">repr</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> water<font color="#009900">_</font>held<font color="#990000">]))</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/4.python.html">https://acm2008.scusa.lsu.edu/results/problems/4.python.html (2024-06-20 11:18)</a> (Wayback snapshot 2024-06-20 11:18; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620111836/https://acm2008.scusa.lsu.edu/results/problems/4.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/4.python.html">live</a></div>

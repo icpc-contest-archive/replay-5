@@ -1,0 +1,150 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+body{
+  background-image: url(../6a/6ae7c02d0be0eba876ba735a0192863485148fc0e148846791d2f52e37e780d3.gif);
+}
+
+#head{
+  width: 800px;
+  height: 100px;
+}
+
+#title{
+  float: left;
+  width: 90%;
+  color: blue;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#language{
+  float: right;
+  width: 10%;
+  text-align: center;
+  margin-top: 60px;
+}
+
+
+#main{
+  margin-top: 15px;
+  margin-left: 10px;
+}
+
+table.content{
+  border: 0;
+  width: 800px;
+  cellspacing: 0;
+  cellpadding: 0;
+}
+
+
+#left{
+  width: 200px;
+  height: 320px;
+  border-style: solid;
+  border-width: 0 0 2px 2px;
+  border-color: #000099;
+  margin-left: 15px;
+  margin-top: 15px;
+  text-align: right;
+}
+
+#left2{
+  width: 200px;
+  margin-left: 15px;
+  margin-top: 15px;
+  text-aligh: center;
+}
+
+#arrow{
+  width: 50px;
+  margin-top: 20px;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+#middle{
+  width: 550px;
+  margin-left: 0;
+  margin-top: 15px;
+  position: relative;
+}
+
+img.back{
+  width: 530px;
+}
+
+img.menu{
+  border: 0;
+  align: right;
+}
+
+#right{
+  width: 170px;
+  margin-top: 15px;
+  margin-left: 10px;
+  border-style: solid;
+  border-width: 0 0 0 2px;
+  border-color: #000099;
+  padding-left: 10px;
+}
+
+
+#content{
+  position: absolute;
+  top: 25px;
+  left: 15px;
+  width: 500px;
+}
+
+#content2{
+  position: absolute;
+  top: 25px;
+  left: 50px;
+  width: 500px;
+}
+
+
+#footer{
+  height: 40px;
+  width: 800px;
+  text-align: right;
+  color: white;
+  background-color: #5555ff;
+  margin-left: 5%;
+  margin-right: 5%;
+  padding-top: 10px;
+}
+
+
+img.sponser100{
+  margin: 0px;
+  border: 0px;
+  align: center;
+}
+
+img.sponserIBM{
+  margin: 18px;
+  border: 0px;
+  align: center;
+}
+
+
+img.sponser50{
+  margin: 7px;
+  border: 0px;
+  align: center;
+}
+
+img.sponser30{
+  margin: 7px;
+  border: 0px;
+  align: center;
+}
+
+#list{
+  margin: 20px;
+}

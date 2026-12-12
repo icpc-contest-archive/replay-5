@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/ec92/prob_e.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM East-Central Regional, Problem E - Money For Nothing</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/ec92/prob_e.html">http://karrels.org/Ed/ACM/ec92/prob_e.html (2023-10-03 11:36)</a> (Wayback snapshot 2023-10-03 11:36; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003113644/http://karrels.org/Ed/ACM/ec92/prob_e.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/ec92/prob_e.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="ab2dd4d5b70612c3.html"> Problem F </a>
+ | <a href="d4581ed62bf9f10c.html">1992 ACM East-Central Regional problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003113644/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center><img src="https://web.archive.org/web/20231003113644/http://karrels.org/Ed/ACM/ec92/header.gif" alt="1992 ACM East Central Regional Programming Contest" width=561 height=21></center>
+<p>
+
+<center>
+<img src="https://web.archive.org/web/20231003113644/http://karrels.org/Ed/ACM/ec92/probe.gif" width=233 height=94><br>
+<img src="https://web.archive.org/web/20231003113644/http://karrels.org/Ed/ACM/ec92/money4nothing.gif" width=290 height=89 alt="Money For Nothing">
+</center>
+<p>
+
+Every Wednesday and Saturday night, thousands of Ohioans watch Karen
+Harris oversee the selection of that evening's winning Super Lotto
+numbers.  Forty-seven numbered balls are released into a mixing
+chamber, and six are randomly extracted to establish the winning
+combination.  Cash prizes await those who match four, five, or all six
+of the winning numbers.  The cash prizes increase significantly in
+magnitude between these three prize levels--that's the <em>good</em>
+news for lottery players.
+<p>
+
+According to the rules of combinatorics, the number or unique winning
+combinations of these balls is given by the formula 47!/(6!*(47-6)!).
+This means that the odds of a single wet of six numbers beting
+selected is 1 is 10,737,573--and that's the <em>bad</em> news for
+lottery players.
+<p>
+
+The Ohio Lottery Commission must be capable of processing millions of
+tickets for each drawing.  Its staff must be able to record the
+numbers on each ticket sold, recall these numbers, and quickly verify
+them whenever winning tickets (if any) are presented.  In order to do
+this effectively, a <em>sequence number</em> must be assigned to each
+winning combination.  This naturally entails the development of an
+ordering scheme over the set of possible combinations.  Note that when
+viewed from this perspective, the Ohio Lottery is really picking only
+one sequence number from the 10,737,573 possible combinations which
+exist--the use of the individually numbered balls, while providing an
+entertaining and suspense-filled method of selecting the winning
+combination, also serves to somewhat conceal the true nature of the
+game.
+<p>
+
+Suppose that there are to be <em>n</em> balls selected from a pool of
+<em>m</em>.  Consider numbering the combinations according to the
+following scheme: two different combinations of balls are represented
+by A1, A2, ..., A<em>n</em> and B1, B2, ..., B<em>n</em>, where
+A<em>i</em> < A(<em>i</em>+1) and B<em>i</em> < B(<em>i</em>+1).  To
+determine which combination appears first in the ordering, each
+corresponding ball number is examined beginning with A1 and B1 until a
+difference is found.  The combination with the lower differing number
+comes earlier in the ordering.  Because this produces a deterministic
+ordering, sequence numbers may be applied directly.
+<p>
+
+Consider the following example:  suppose that 3 balls are to be chosen from a pool of 8 to determine a winning combination.  Two possible combinations are 2-3-8 and 2-4-7.  Both combinations begin with a 2, so the second element of each triple must be considered.  Since 3 comes before 4, the combination 2-3-8 comes earlier in the ordering.  1-2-3 is the first combination in the ordering, so it has the sequence number of 1.  6-7-8 is the last combination in this case, with a sequence number of 56.
+<p>
+
+Write a program that will accept a lottery description as outlined
+above (total number of balls and number of balls drawn to determine a
+winner) along with a sequence number for that lottery, and generate
+the set of winning numbers corresponding to the supplied sequence
+number.
+<p>
+
+<h3>Input</h3>
+
+The input file will consist of an unknown number of lottery records.
+Each lottery record will consist of three integers on a single line
+separated by at least one space.  The first integer will give the
+number of balls in the pool, the second will indicate the number of
+balls drawn from the pool, and the third will be the sequence number
+of a particular combination.  You may assume that when there are
+<em>m</em> balls in the pool that these balls will be numbered from 1
+to <em>m</em> and that 3&nbsp;&lt;=&nbsp;<em>m</em>&nbsp;&lt;=&nbsp;50
+in every case.  You may also assume that when <em>n</em> balls are
+drawn from the pool, that
+2&nbsp;&lt;=&nbsp;<em>n</em>&nbsp;&lt;=&nbsp;15 in every case.
+Furthermore, <em>m</em> will always be strictly greater than
+<em>n</em>.  Note that there is no guarantee, however, that the
+sequence number requested will necessarily correspond to a combination
+which actually exists in the lottery described.
+<p>
+
+All data values which appear in the input file will be positive integer values.
+<p>
+
+<h3>Output</h3>
+
+Your program will output a sentence for each lottery record in the
+input file.  Each sentence will be of the form:
+<blockquote>
+<pre>In <em>n</em> of <em>m</em> lotteries, <em>combination</em> has sequence number <em>s</em>.
+</pre>
+</blockquote>
+
+where <em>n</em> is the number of balls selected to determine the
+winning combination, <em>m</em> is the total number of balls in the
+pool of available numbers, and <em>combination</em> is the list of
+numbers (in the format detailed below) which correspond to sequence
+number s.
+<p>
+
+In each output sentence, requested lottery number combinations must be
+separated by hyphen characters (hyphern characters which lead off or
+trail behind the requested lottery combination are not acceptable).
+All of the characters in the output sentence must appear as given,
+including the comma (with its trailing space) and the period.
+<p>
+
+Should a requested sequence number not exist for an input lottery description, the output sentence should read:
+<blockquote>
+<pre>In <em>n</em> of <em>m</em> lotteries, no combination corresponds to sequence number <em>s</em>.
+</pre>
+</blockquote>
+
+<h3>Sample Input</h3>
+<pre>
+8 3 4
+8 3 1
+8 3 56
+8 3 57
+8 5 10
+5 2 7
+47 6 2034
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+In 3 of 8 lotteries, 1-2-6 has sequence number 4.
+In 3 of 8 lotteries, 1-2-3 has sequence number 1.
+In 3 of 8 lotteries, 6-7-8 has sequence number 56.
+In 3 of 8 lotteries, no combination corresponds to sequence number 57.
+In 5 of 8 lotteries, 1-2-3-7-8 has sequence number 10.
+In 2 of 5 lotteries, 2-5 has sequence number 7.
+In 6 of 47 lotteries, 1-2-3-6-14-25 has sequence number 2034.
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 12, 1999
+</body>
+</html>

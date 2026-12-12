@@ -1,0 +1,102 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob2/prob2.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+PROB2: IP ADDRESS ANALYSIS
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob2/prob2.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob2/prob2.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob2/prob2.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob2/prob2.html">live</a></div>
+
+<h4>PROB2: <font color=blue>IP ADDRESS ANALYSIS</font></h4>
+
+<ul>
+<p>Determine the network prefix and host suffix for an IPV4 address
+</ul>
+
+Version 4 of the Internet Protocol (IP) defines class A, class B, and class C addresses. The following table shows an example of each of the three classes of addresses.  In the familiar "dotted decimal" notation, each of the four numerical fields of the address is a non-negative integer not exceeding 255. In the binary form, each field of the address is expressed in base 2 as an 8-bit "octet". For example, the number 200, written as a sum of powers of 2, equals 128+64+8 = 2^7 + 2^6 + 2^3 = 11001000 binary.
+
+<ul><table columns=3 rows=4 border=2>
+<tr><td><b>Class</b></td><td><b>IP address in "dotted decimal" notation</b></td><td><b>IP address in binary</b></td></tr>
+<tr><td>A</td><td>64.200.128.3</td><td>01000000.11001000.10000000.00000011</td></tr>
+<tr><td>B</td><td>160.200.128.3</td><td>10100000.11001000.10000000.00000011</td></tr>
+<tr><td>C</td><td>202.200.128.3</td><td>11001010.11001000.10000000.00000011</td></tr>
+</table></ul>
+
+<h4>Definitions:</h4>
+<ul>
+<p><b>Class A address:</b> The leftmost bit of the leftmost field of the binary representation is 0.
+<p><b>Class B address:</b> The leftmost two bits of the leftmost field of the binary representation are 10.
+<p><b>Class C address:</b> The leftmost three bits of the leftmost field of the binary representation are 110.
+</ul>
+
+<h4>Components of a Class A address:</h4>
+<p>The leftmost bit is used only to identify the type of address, therefore it is not part of the actual address.
+The remaining bits of the leftmost field (in the above example, 1000000) constitute the network prefix (which identifies a particular subnet within the Internet).
+The remaining fields (11001000.10000000.00000011) are concatenated to form the host suffix (which identifies a particular computer within a subnet).
+<p>Therefore, in the above example,
+<ul>
+Network prefix = 1000000 binary = 64 decimal
+<br>Host Suffix =  110010001000000000000011 binary = 13139971 decimal
+</ul>
+
+<h4>Components of a Class B address:</h4>
+<p>The leftmost two bits are used only to identify the type of address, therefore they are not part of the actual address.
+The remaining bits of the leftmost field (in the above example, 100000), concatenated with the second-leftmost field (11001000) constitute the network prefix.
+The remaining fields (10000000.00000011) are concatenated to form the host suffix.
+<p>Therefore, in the above example,
+<ul>
+Network prefix = 10000011001000 binary = 8392 decimal
+<br>Host Suffix =  1000000000000011 binary = 32771 decimal
+</ul>
+
+<h4>Components of a Class C address:</h4>
+<p>The leftmost three bits are used only to identify the type of address, therefore they are not part of the actual address.
+The remaining bits of the leftmost field (in the above example, 01010), concatenated with the second- and third-leftmost fields (11001000.10000000) constitute the network prefix.
+The remaining field (00000011) forms the host suffix.
+<p>Therefore, in the above example,
+<ul>
+Network prefix = 010101100100010000000 binary = 706688
+<br>Host Suffix =  00000011 binary = 3
+</ul>
+
+<h4>INPUT: <font color=blue><tt>prob2.dat</tt></font></h4>
+One or more IP-addresses in dotted decimal form, for example,
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>64.200.128.3<font color=red>[EOL]</font>
+<font color=red>     2:</font>160.200.128.3<font color=red>[EOL]</font>
+<font color=red>     3:</font>202.200.128.3<font color=red>[EOL]</font>
+<font color=red>     4:</font>127.255.255.255<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+<ul>
+<li>Each line of the input will contain exactly one IP address.
+<li>There will be no leading, trailing, or embedded spaces or tabs.
+<li>Each IP address will contain four numerical fields. Adjacent fields will be separated by one period ("dot").
+<li>Each numerical field will be a non-negative integer, not exceeding 255.
+</ul>
+
+<h4>OUTPUT: <font color=blue><tt>prob2.out</tt></font></h4>
+Each line of input will give rise to one line of output, containing the network prefix and host suffix, in the format illustrated by the following example (which comes from the above input example):
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223333333333</font>
+<font color=red>       123456789012345678901234567890123456789</font>
+<font color=red>line 1:</font>Program 2 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>prefix =       64  suffix = 13139971<font color=red>[EOL]</font>
+<font color=red>     3:</font>prefix =     8392  suffix =    32771<font color=red>[EOL]</font>
+<font color=red>     4:</font>prefix =   706688  suffix =        3<font color=red>[EOL]</font>
+<font color=red>     5:</font>prefix =      127  suffix = 16777215<font color=red>[EOL]</font>
+<font color=red>     6:</font>End of program 2 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+Note, in particular, that each numerical quantity is right-justified in a field of width 9 following the equals sign. Each equals sign is also preceded by one blank space, and the word "suffix" is preceded by two blank spaces.
+
+</body>
+</html>

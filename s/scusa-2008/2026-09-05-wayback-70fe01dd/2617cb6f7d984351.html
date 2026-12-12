@@ -1,0 +1,74 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/7.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> image_idx<font color="#990000">,</font> image_num<font color="#990000">;</font>
+        <font color="#009900">int</font> total <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+        cin <font color="#990000">&gt;&gt;</font> image_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> image_num <font color="#990000">&amp;&amp;</font> image_num <font color="#990000">&lt;=</font> <font color="#993399">10</font><font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Compute size (in sq.in) of a complete pattern */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>image_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> image_idx <font color="#990000">&lt;</font> image_num<font color="#990000">;</font> image_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> sqin<font color="#990000">,</font> ratio<font color="#990000">;</font>
+            
+            cin <font color="#990000">&gt;&gt;</font> sqin <font color="#990000">&gt;&gt;</font> ratio<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> sqin <font color="#990000">&amp;&amp;</font> sqin <font color="#990000">&lt;=</font> <font color="#993399">1000</font><font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> ratio <font color="#990000">&amp;&amp;</font> ratio <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+            
+            total <font color="#990000">+=</font> sqin <font color="#990000">*</font> ratio<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * There are 36*36=1296 inches in one square yard. Print out how many</font></i>
+<i><font color="#9A1900">         * complete image patterns will fit within 1, 2, and 3 square yards.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#993399">1296</font> <font color="#990000">/</font> total <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#993399">1296</font> <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">/</font> total <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#993399">1296</font> <font color="#990000">*</font> <font color="#993399">3</font> <font color="#990000">/</font> total <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/7.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/7.cpp.html (2024-06-20 13:14)</a> (Wayback snapshot 2024-06-20 13:14; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620131415/https://acm2008.scusa.lsu.edu/results/problems/7.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/7.cpp.html">live</a></div>

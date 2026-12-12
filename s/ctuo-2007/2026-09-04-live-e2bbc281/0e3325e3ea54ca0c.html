@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/07prg/solved/r">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:11px;font-family:Arial;color:#000000;}
+.ft7{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/07prg/solved/r">https://contest.felk.cvut.cz/07prg/solved/r</a> (live crawl 2026-09-03; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-2007.html">ctuo-2007</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/07prg/solved/r">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/07prg/solved/r">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:12;left:205"><span class="ft0">Czech ACM Student Chapter</span></div>
+<div style="position:absolute;top:27;left:170"><span class="ft1">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:45;left:199"><span class="ft1">Charles University in Prague</span></div>
+<div style="position:absolute;top:12;left:461"><span class="ft0"> Technical University of Ostrava</span></div>
+<div style="position:absolute;top:27;left:450"><span class="ft1">Slovak University of Technology</span></div>
+<div style="position:absolute;top:45;left:491"><span class="ft1">Masaryk University</span></div>
+<div style="position:absolute;top:22;left:712"><span class="ft2"> acm</span></div>
+<div style="position:absolute;top:38;left:720"><span class="ft2">cz</span></div>
+<div style="position:absolute;top:21;left:711"><span class="ft3">acm</span></div>
+<div style="position:absolute;top:37;left:720"><span class="ft3">cz</span></div>
+<div style="position:absolute;top:89;left:320"><span class="ft4">CTU Open Contest 2007</span></div>
+<div style="position:absolute;top:178;left:299"><span class="ft5">Railway Transportation</span></div>
+<div style="position:absolute;top:224;left:246"><span class="ft1">railway.c, railway.C, railway.p, railway.java</span></div>
+<div style="position:absolute;top:268;left:100"><span class="ft1">ACM has created a new series of huge billboards. Now, they have to be transported using a train.</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft1">Unfortunately, the carriages of the train get somehow mixed, but ACM wants the billboards to</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft1">be delivered in an appropriate order.</span></div>
+<div style="position:absolute;top:368;left:239"><span class="ft6">13524</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft1">In a small example, we have 5 carriages approaching a railroad station with 3 parallel tracks.</span></div>
+<div style="position:absolute;top:465;left:100"><span class="ft1">Each carriage may enter any track, but once it is there, it cannot go back anymore. At the other</span></div>
+<div style="position:absolute;top:484;left:100"><span class="ft1">end, the tracks are merged back to a single railroad and cannot go back, again. We want the</span></div>
+<div style="position:absolute;top:502;left:100"><span class="ft1">carriages to leave their tracks in the correct order.</span></div>
+<div style="position:absolute;top:530;left:100"><span class="ft1">Possible solution is illustrated in the second figure. We may send carriage 4 to the first track,</span></div>
+<div style="position:absolute;top:548;left:100"><span class="ft1">then the carriage number 2 to the second one, number 5 to the first, number 3 to the second,</span></div>
+<div style="position:absolute;top:567;left:100"><span class="ft1">and finally, number 1 to the third track, which may immediately leave it to its correct position.</span></div>
+<div style="position:absolute;top:586;left:100"><span class="ft1">The other carriages will follow as needed.</span></div>
+<div style="position:absolute;top:634;left:506"><span class="ft6"> 4</span></div>
+<div style="position:absolute;top:665;left:506"><span class="ft6">2</span></div>
+<div style="position:absolute;top:634;left:469"><span class="ft6">5</span></div>
+<div style="position:absolute;top:665;left:469"><span class="ft6">3</span></div>
+<div style="position:absolute;top:665;left:362"><span class="ft6">1</span></div>
+<div style="position:absolute;top:743;left:100"><span class="ft1">Your task is to write a program that sends carriages to correct tracks and merges them at the</span></div>
+<div style="position:absolute;top:762;left:100"><span class="ft1">other end. You may assume that the tracks are long enough to hold any number of carriages.</span></div>
+<div style="position:absolute;top:810;left:100"><span class="ft7">Input Specification</span></div>
+<div style="position:absolute;top:847;left:100"><span class="ft1">The input consists of several scenarios, each of them described on two lines. End of the input is</span></div>
+<div style="position:absolute;top:866;left:100"><span class="ft1">signalized by two zeros.</span></div>
+<div style="position:absolute;top:893;left:100"><span class="ft1">The first line of each scenario contains two positive integers N and M , separated with a space,</span></div>
+<div style="position:absolute;top:912;left:100"><span class="ft8">N . 200000, M . 200000. N is the number of carriages, M is the number of tracks.</span></div>
+<div style="position:absolute;top:939;left:100"><span class="ft1">The second line will contain N non-negative integers representing carriages and their intended</span></div>
+<div style="position:absolute;top:958;left:100"><span class="ft1">order on the other end of the station. Some carriages may have identical numbers, in such a case,</span></div>
+<div style="position:absolute;top:977;left:100"><span class="ft1">their mutual order is not significant.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:11px;font-family:Arial;color:#000000;}
+.ft7{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft7">Output Specification</span></div>
+<div style="position:absolute;top:1162;left:100"><span class="ft1">For each scenario, output two lines. The first line will contain N numbers, each of them between</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft1">1andM inclusive. Each number corresponds to one carriage (in the order they were given in</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft1">the input) and determines a track the carriage is to be moved to. The second line also contains</span></div>
+<div style="position:absolute;top:1219;left:100"><span class="ft8">N numbers, they specify from what tracks and in which order are the carriages sent to the other</span></div>
+<div style="position:absolute;top:1238;left:100"><span class="ft1">end of the station.</span></div>
+<div style="position:absolute;top:1265;left:100"><span class="ft1">If carriages are manipulated according to your answer, they must leave the station in a non-</span></div>
+<div style="position:absolute;top:1284;left:100"><span class="ft1">descending order. When there are more solutions, you may print any of them. If there is no</span></div>
+<div style="position:absolute;top:1303;left:100"><span class="ft1">solution, print only one line containing the words "Transportation failed&quot;.</span></div>
+<div style="position:absolute;top:1350;left:100"><span class="ft7">Sample Input</span></div>
+<div style="position:absolute;top:1388;left:100"><span class="ft1">53</span></div>
+<div style="position:absolute;top:1407;left:100"><span class="ft1">42531</span></div>
+<div style="position:absolute;top:1426;left:100"><span class="ft1">53</span></div>
+<div style="position:absolute;top:1445;left:100"><span class="ft1">54321</span></div>
+<div style="position:absolute;top:1464;left:100"><span class="ft1">00</span></div>
+<div style="position:absolute;top:1528;left:100"><span class="ft7">Output for Sample Input</span></div>
+<div style="position:absolute;top:1566;left:100"><span class="ft1">12123</span></div>
+<div style="position:absolute;top:1585;left:100"><span class="ft1">32211</span></div>
+<div style="position:absolute;top:1604;left:100"><span class="ft1">Transportation failed</span></div>
+</body>
+</html>

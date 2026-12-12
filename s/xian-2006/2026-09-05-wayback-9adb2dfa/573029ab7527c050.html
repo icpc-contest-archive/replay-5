@@ -1,0 +1,223 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm.xidian.edu.cn/faqs.cn.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Welcome To Online Judge</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm.xidian.edu.cn/faqs.cn.php">https://acm.xidian.edu.cn/faqs.cn.php (2022-05-19 17:41)</a> (Wayback snapshot 2022-05-19 17:41; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/faqs.cn.php">wayback</a> &middot; <a href="https://acm.xidian.edu.cn/faqs.cn.php">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		Home						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>Web Board</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>ProblemSet</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>Status</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>Ranklist</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>1<span class=red>&nbsp;Contest</span></a>
+		
+<!--
+		<a class='btn ' href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>Recent</a>
+-->		
+		
+		<a class='btn ' href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/faqs.php">
+                <i class="icon-info-sign"></i>F.A.Qs</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+			</div><!--end menu-->
+<div id=profile > 
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+
+<hr>
+<center>
+  <font size="+3">Xidian Programming Contest Online Judge Online Judge FAQ</font>
+</center>
+<hr>
+<p><font color=green>Q</font>:这个在线裁判系统使用什么样的编译器和编译选项?<br>
+  <font color=red>A</font>:系统运行于<a href="https://web.archive.org/web/20220519174136/http://www.debian.org/">Debian</a>/<a href="https://web.archive.org/web/20220519174136/http://www.ubuntu.com">Ubuntu</a> Linux. 使用<a href="https://web.archive.org/web/20220519174136/http://gcc.gnu.org/">GNU GCC/G++</a> 作为C/C++编译器，用 <a href="https://web.archive.org/web/20220519174136/http://openjdk.java.net/">OpenJDK 17</a> 编译 Java. 对应的编译选项如下:<br>
+</p>
+<table border="1">
+  <tr>
+    <td>C:</td>
+    <td><font color=blue>gcc -pipe -std=c17 -O2 main.c -o main -lm</font></td>
+  </tr>
+  <tr>
+    <td>C++:</td>
+    <td><font color=blue>g++ -pipe -std=c++17 -O2 main.cc -o main</font></td>
+  </tr>
+  <tr>
+    <td>Java:</td>
+    <td>
+      编译：<font color="blue">javac -encoding UTF-8 -sourcepath . -d . Main.java</font>
+    <br>
+      运行：<font color="blue">java -Dfile.encoding=UTF-8 -XX:+UseSerialGC -Xms%m -Xmx%m Main</font>
+    <br>
+    <font size="-1" color="red">%m 会被替换为题目内存限制。</font>
+    </td>
+  </tr>
+</table>
+<p><font color=red>所有语言的时间和内存限制都相同。</font></p>
+<p>  编译和运行环境版本为（系统可能升级软件包版本，这里仅供参考）:<br>
+  <font color=blue>gcc 11.2.0</font><br>
+  <font color=blue>glibc 2.35</font><br>
+<font color=blue>
+openjdk 17.0.3<br>
+</font></p>
+<hr>
+<p><font color=green>Q</font>:程序怎样取得输入、进行输出?<br>
+  <font color=red>A</font>:你的程序应该从标准输入 stdin('Standard Input')获取输出 并将结果输出到标准输出 stdout('Standard Output').例如,在C语言可以使用 'scanf' ，在C++可以使用'cin' 进行输入；在C使用 'printf' ，在C++使用'cout'进行输出.</p>
+<p>用户程序不允许直接读写文件, 如果这样做可能会判为运行时错误 "<font color=green>Runtime Error</font>"。<br>
+  <br>
+下面是 1000题的参考答案</p>
+<p> C++:<br>
+</p>
+<pre><font color="blue">
+#include &lt;iostream&gt;
+using namespace std;
+int main(){
+    int a,b;
+    while(cin >> a >> b)
+        cout << a+b << endl;
+	return 0;
+}
+</font></pre>
+C:<br>
+<pre><font color="blue">
+#include &lt;stdio.h&gt;
+int main(){
+    int a,b;
+    while(scanf("%d %d",&amp;a, &amp;b) != EOF)
+        printf("%d\n",a+b);
+	return 0;
+}
+</font></pre>
+
+Java:<br>
+<pre><font color="blue">
+import java.util.*;
+public class Main{
+	public static void main(String args[]){
+		Scanner cin = new Scanner(System.in);
+		int a, b;
+		while (cin.hasNext()){
+			a = cin.nextInt(); b = cin.nextInt();
+			System.out.println(a + b);
+		}
+	}
+}</font></pre>
+
+<hr>
+<font color=green>Q</font>:为什么我的程序在自己的电脑上正常编译，而系统告诉我编译错误!<br>
+<font color=red>A</font>:GCC的编译标准与VC6有些不同，更加符合c/c++标准:<br>
+<ul>
+  <li><font color=blue>main</font> 函数必须返回<font color=blue>int</font>, <font color=blue>void main</font> 的函数声明会报编译错误。<br> 
+  <li><font color=green>i</font> 在循环外失去定义 "<font color=blue>for</font>(<font color=blue>int</font> <font color=green>i</font>=0...){...}"<br>
+  <li><font color=green>itoa</font> 不是ansi标准函数.<br>
+  <li><font color=green>__int64</font> 不是ANSI标准定义，只能在VC使用, 但是可以使用<font color=blue>long long</font>声明64位整数。<br>如果用了__int64,试试提交前加一句#define __int64 long long
+</ul>
+<hr>
+<font color=green>Q</font>:系统返回信息都是什么意思?<br>
+<font color=red>A</font>:详见下述:<br>
+<p><font color=blue>Pending</font> : 系统忙，你的答案在排队等待. </p>
+<p><font color=blue>Pending Rejudge</font>: 因为数据更新或其他原因，系统将重新判你的答案.</p>
+<p><font color=blue>Compiling</font> : 正在编译.<br>
+</p>
+<p><font color="blue">Running &amp; Judging</font>: 正在运行和判断.<br>
+</p>
+<p><font color=blue>Accepted</font> : 程序通过!<br>
+  <br>
+  <font color=blue>Presentation Error</font> : 答案基本正确，但是格式不对。<br>
+  <br>
+  <font color=blue>Wrong Answer</font> : 答案不对，仅仅通过样例数据的测试并不一定是正确答案，一定还有你没想到的地方.<br>
+  <br>
+  <font color=blue>Time Limit Exceeded</font> : 运行超出时间限制，检查下是否有死循环，或者应该有更快的计算方法。<br>
+  <br>
+  <font color=blue>Memory Limit Exceeded</font> : 超出内存限制，数据可能需要压缩，检查内存是否有泄露。<br>
+  <br>
+  <font color=blue>Output Limit Exceeded</font>: 输出超过限制，你的输出比正确答案长了两倍.<br>
+  <br>
+  <font color=blue>Runtime Error</font> : 运行时错误，非法的内存访问，数组越界，指针漂移，调用禁用的系统函数。<del>请点击后获得详细输出。</del>
+点击后会看到我们<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/reinfo.php">不提供详细输出的理由</a>。<br>
+</p>
+<p>  <font color=blue>Compile Error</font> : 编译错误，请点击后获得编译器的详细输出。<br>
+  <br>
+</p>
+<hr>
+<font color=green>Q</font>:如何参加在线比赛?<br>
+<font color=red>A</font>:<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/registerpage.php">注册</a> 一个帐号，然后就可以练习，点击比赛列表Contests可以看到正在进行的比赛并参加。<br>
+<br>
+<hr>
+<center>
+  <font color=green size="+2">其他问题请访问<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/discuss/discuss.php">Xidian Programming Contest Online Judge论坛系统</a></font>
+</center>
+<hr>
+<center>
+  <table width=100% border=0>
+    <tr>
+      <td align=right width=65%>
+      <a href = "11821e7f68bbdeef.html"><font color=red>Xidian Programming Contest Online Judge</font></a> 
+      <a href = "https://web.archive.org/web/20220519174136/http://code.google.com/p/hustoj/source/detail?r=1981"><font color=red>R1981+</font></a></td>
+    </tr>
+  </table>
+</center>
+<div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:1148716581 AT qq DOT com">admin</a>
+		
+		<br>
+		All Copyright Reserved 2010-2022 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20220519174136/https://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20220519174136/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

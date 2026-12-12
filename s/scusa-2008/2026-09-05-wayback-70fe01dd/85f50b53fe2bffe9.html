@@ -1,0 +1,411 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/5.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;ctype.h&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;algorithm&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, the program will show the transformed</font></i>
+<i><font color="#9A1900"> * scripts (on stderr) for each NPC that avoid collisions and are always</font></i>
+<i><font color="#9A1900"> * inherently cyclic. If compiled -DSTEP, the program will show the town state</font></i>
+<i><font color="#9A1900"> * (also on stderr) after every single turn. Note that using -DSTEP makes the</font></i>
+<i><font color="#9A1900"> * entire program too slow to actually finish running the master data sets.</font></i>
+<i><font color="#9A1900"> * With -DSTEP we no longer do the "modulo optimization" that takes advantage</font></i>
+<i><font color="#9A1900"> * of cyclic nature of the NPCs walk scripts.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Max width/height of a town */</font></i>
+<b><font color="#000080">#define</font></b> MAXSIZE <font color="#993399">40</font>
+
+<i><font color="#9A1900">/* Return the minimum of two values */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">min</font></b><font color="#990000">(</font>a<font color="#990000">,</font>b<font color="#990000">)</font> <font color="#990000">((</font>a<font color="#990000">)</font> <font color="#990000">&lt;</font> <font color="#990000">(</font>b<font color="#990000">)</font> <font color="#990000">?</font> <font color="#990000">(</font>a<font color="#990000">)</font> <font color="#990000">:</font> <font color="#990000">(</font>b<font color="#990000">))</font>
+
+<i><font color="#9A1900">/* Generic integer pair used for several things in the program */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> coord_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Dictionary to map verb names to indices into the VERB array */</font></i>
+map<font color="#990000">&lt;</font>string<font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> NAMES<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* DEBUG ONLY: Array mapping VERB array indices to string names for printing */</font></i>
+<b><font color="#0000FF">const</font></b> <font color="#009900">char</font> <font color="#990000">*</font>PRINT<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <font color="#FF0000">"NORTH"</font><font color="#990000">,</font> <font color="#FF0000">"SOUTH"</font><font color="#990000">,</font> <font color="#FF0000">"EAST"</font><font color="#990000">,</font> <font color="#FF0000">"WEST"</font><font color="#990000">,</font> <font color="#FF0000">"PAUSE"</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* These are the "reversed" verb numbers for each of the commands in NAMES[] */</font></i>
+<b><font color="#0000FF">const</font></b> <font color="#009900">int</font> REVERSE<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">3</font><font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">,</font> <font color="#993399">4</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * The effect that each of the command verbs has on a NPC's position can be</font></i>
+<i><font color="#9A1900"> * encoded in terms of a row and column offset that's applied to the position</font></i>
+<i><font color="#9A1900"> * every turn. This array is in the same order as NAMES to facilitate easy</font></i>
+<i><font color="#9A1900"> * lookup. The offsets are of the form (row, col).</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">const</font></b> coord_t VERB<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <b><font color="#000000">coord_t</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">),</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">)</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Index into VERB[] for the pause command */</font></i>
+<b><font color="#000080">#define</font></b> PAUSE <font color="#993399">4</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * A command is a (verb, value) pair where "verb" is an integer between 0 and 4</font></i>
+<i><font color="#9A1900"> * (matching the VERB[] array) and "value" is an integer indicating how far to</font></i>
+<i><font color="#9A1900"> * move or how long to pause for. The command map associates each command list</font></i>
+<i><font color="#9A1900"> * with the NPC single character id as read from the input data set.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>coord_t<font color="#990000">&gt;</font> cmdlist_t<font color="#990000">;</font>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> cmdlist_t<font color="#990000">&gt;</font> cmdmap_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Maps an NPC char id (number or letter) to the NPC position as (row, col) */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> coord_t<font color="#990000">&gt;</font> npcmap_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * The array is used to hold the town layout but only for tracking the</font></i>
+<i><font color="#9A1900"> * open vs wall spaces. Actual NPC locations are only stored in a datalist_t</font></i>
+<i><font color="#9A1900"> * object since that's an easier format to update as the NPCs move around.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> <font color="#009900">char</font> grid_t<font color="#990000">[</font>MAXSIZE<font color="#990000">][</font>MAXSIZE<font color="#990000">];</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Print the town layout to the "out" stream and show the location of every</font></i>
+<i><font color="#9A1900"> * NPC in "npcmap" by printing the appropriate NPC character on top of the</font></i>
+<i><font color="#9A1900"> * layout.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">output</font></b><font color="#990000">(</font>ostream <font color="#990000">&amp;</font>out<font color="#990000">,</font> grid_t grid<font color="#990000">,</font> npcmap_t <font color="#990000">&amp;</font>npcmap<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    npcmap_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Temporarily add the NPCs to the grid for printing */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> npcmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> npcmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        grid<font color="#990000">[</font>i<font color="#990000">-&gt;</font>second<font color="#990000">.</font>first<font color="#990000">][</font>i<font color="#990000">-&gt;</font>second<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">=</font> i<font color="#990000">-&gt;</font>first<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            out <font color="#990000">&lt;&lt;</font> grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+        <font color="#FF0000">}</font>
+        out <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>    
+
+    <i><font color="#9A1900">/* Reset NPC locations back to empty spaces */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> npcmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> npcmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        grid<font color="#990000">[</font>i<font color="#990000">-&gt;</font>second<font color="#990000">.</font>first<font color="#990000">][</font>i<font color="#990000">-&gt;</font>second<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">'.'</font><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Simulate one turn for a given NPC. The current command in</font></i>
+<i><font color="#9A1900"> * "cmdlist" (current as determined by "instptr") is executed and the NPC</font></i>
+<i><font color="#9A1900"> * position "pos" updated. Once the current command has finished executing,</font></i>
+<i><font color="#9A1900"> * the "instptr" is advanced (possibly wrapping around) to the next command.</font></i>
+<i><font color="#9A1900"> */</font></i> 
+<font color="#009900">void</font> <b><font color="#000000">simulate_one</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">,</font> coord_t <font color="#990000">&amp;</font>instptr<font color="#990000">,</font>
+    cmdlist_t <font color="#990000">&amp;</font>cmdlist<font color="#990000">,</font> coord_t <font color="#990000">&amp;</font>pos<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> ip <font color="#990000">=</font> instptr<font color="#990000">.</font>first<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * If NPC's command is finished, increment instruction pointer but skip</font></i>
+<i><font color="#9A1900">     * over any commands who had their delay value reduced to zero by fixup().</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(</font>instptr<font color="#990000">.</font>second <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        ip <font color="#990000">=</font> <font color="#990000">(</font>ip <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#990000">%</font>  cmdlist<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font>
+        instptr<font color="#990000">.</font>first <font color="#990000">=</font> ip<font color="#990000">;</font>
+        instptr<font color="#990000">.</font>second <font color="#990000">=</font> cmdlist<font color="#990000">[</font>ip<font color="#990000">].</font>second<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Execute current command and decrement instruction delay */</font></i>
+    pos<font color="#990000">.</font>first <font color="#990000">+=</font> VERB<font color="#990000">[</font>cmdlist<font color="#990000">[</font>ip<font color="#990000">].</font>first<font color="#990000">].</font>first<font color="#990000">;</font>
+    pos<font color="#990000">.</font>second <font color="#990000">+=</font> VERB<font color="#990000">[</font>cmdlist<font color="#990000">[</font>ip<font color="#990000">].</font>first<font color="#990000">].</font>second<font color="#990000">;</font>
+    instptr<font color="#990000">.</font>second<font color="#990000">--;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Simulate one turn across all NPCs in the data set. The</font></i>
+<i><font color="#9A1900"> * "instptr" map holds "instruction pointers" for every NPC. Every</font></i>
+<i><font color="#9A1900"> * instruction pointer is a pair (cmdnum, delay) where "cmdnum" is an index</font></i>
+<i><font color="#9A1900"> * into cmdmap of the currently executing command and "delay" is the number</font></i>
+<i><font color="#9A1900"> * of turns remaining until the current command finishes executing.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">simulate_all</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">,</font> npcmap_t <font color="#990000">&amp;</font>instptr<font color="#990000">,</font>
+    cmdmap_t <font color="#990000">&amp;</font>cmdmap<font color="#990000">,</font> npcmap_t <font color="#990000">&amp;</font>npcmap<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    npcmap_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Move each NPC by one turn */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> npcmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> npcmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>        
+        <font color="#009900">char</font> npc <font color="#990000">=</font> i<font color="#990000">-&gt;</font>first<font color="#990000">;</font>
+        
+        <b><font color="#000000">simulate_one</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">,</font> instptr<font color="#990000">[</font>npc<font color="#990000">],</font>
+            cmdmap<font color="#990000">[</font>npc<font color="#990000">],</font> npcmap<font color="#990000">[</font>npc<font color="#990000">]);</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Execute a command "cmd" a single turn by updating the position of "oldpos" If</font></i>
+<i><font color="#9A1900"> * this command caused the NPC to hit a solid object or the edge of the map,</font></i>
+<i><font color="#9A1900"> * then return true and don't update "oldpos". Used by fixup() to detect</font></i>
+<i><font color="#9A1900"> * collisions in the script and to re-write the script accordingly.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">execute</font></b><font color="#990000">(</font>coord_t cmd<font color="#990000">,</font> coord_t <font color="#990000">&amp;</font>oldpos<font color="#990000">,</font> grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    coord_t pos<font color="#990000">;</font>
+
+    pos<font color="#990000">.</font>first <font color="#990000">=</font> oldpos<font color="#990000">.</font>first <font color="#990000">+</font> VERB<font color="#990000">[</font>cmd<font color="#990000">.</font>first<font color="#990000">].</font>first<font color="#990000">;</font>
+    pos<font color="#990000">.</font>second <font color="#990000">=</font> oldpos<font color="#990000">.</font>second <font color="#990000">+</font> VERB<font color="#990000">[</font>cmd<font color="#990000">.</font>first<font color="#990000">].</font>second<font color="#990000">;</font>
+
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos<font color="#990000">.</font>first <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> pos<font color="#990000">.</font>second <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> pos<font color="#990000">.</font>first <font color="#990000">&gt;=</font> height <font color="#990000">||</font>
+        pos<font color="#990000">.</font>second <font color="#990000">&gt;=</font> width <font color="#990000">||</font> grid<font color="#990000">[</font>pos<font color="#990000">.</font>first<font color="#990000">][</font>pos<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">'.'</font><font color="#990000">)</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+    
+    oldpos <font color="#990000">=</font> pos<font color="#990000">;</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Execute the "cmdlist" script one time through and if any collisions are</font></i>
+<i><font color="#9A1900"> * found, re-write it to a form that avoids the collisions all together by</font></i>
+<i><font color="#9A1900"> * inserting the appropriate number of PAUSEs. Also if the script is not</font></i>
+<i><font color="#9A1900"> * already inherently cyclic, make it so by appending a reversed version</font></i>
+<i><font color="#9A1900"> * of the collision-free script that will return the NPC to its original</font></i>
+<i><font color="#9A1900"> * location. Finally, this function computes the total cycle length (in turns)</font></i>
+<i><font color="#9A1900"> * of the NPC's walk script and returns it. The cycle length is used for</font></i>
+<i><font color="#9A1900"> * a modulo optimization later on.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">fixup</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> coord_t pos<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">,</font> cmdlist_t <font color="#990000">&amp;</font>cmdlist<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    cmdlist_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+    coord_t start <font color="#990000">=</font> pos<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * Execute through all the commands in the list and run each command for the</font></i>
+<i><font color="#9A1900">     * specified number of turns. If we hit a wall or edge, split this command</font></i>
+<i><font color="#9A1900">     * into a shortened original and a PAUSE for the remainder of the</font></i>
+<i><font color="#9A1900">     * "collision" time.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        coord_t cmd <font color="#990000">=</font> <font color="#990000">*</font>i<font color="#990000">;</font>
+        
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> j <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> j <font color="#990000">&lt;</font> cmd<font color="#990000">.</font>second<font color="#990000">;</font> j<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">execute</font></b><font color="#990000">(</font>cmd<font color="#990000">,</font> pos<font color="#990000">,</font> grid<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">))</font> <font color="#FF0000">{</font>
+                <font color="#990000">*</font>i <font color="#990000">=</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font>cmd<font color="#990000">.</font>first<font color="#990000">,</font> j<font color="#990000">);</font>
+                <font color="#990000">++</font>i<font color="#990000">;</font>
+                i <font color="#990000">=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>i<font color="#990000">,</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font>PAUSE<font color="#990000">,</font> cmd<font color="#990000">.</font>second <font color="#990000">-</font> j<font color="#990000">));</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If the script is reversible, make it cyclic */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>pos <font color="#990000">!=</font> start<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> size <font color="#990000">=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font>
+        cmdlist<font color="#990000">.</font><b><font color="#000000">resize</font></b><font color="#990000">(</font>size <font color="#990000">*</font> <font color="#993399">2</font><font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Append a duplicated and reversed command list */</font></i>
+        <b><font color="#000000">copy</font></b><font color="#990000">(&amp;</font>cmdlist<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font> <font color="#990000">&amp;</font>cmdlist<font color="#990000">[</font>size<font color="#990000">],</font> <font color="#990000">&amp;</font>cmdlist<font color="#990000">[</font>size<font color="#990000">]);</font>
+        <b><font color="#000000">reverse</font></b><font color="#990000">(&amp;</font>cmdlist<font color="#990000">[</font>size<font color="#990000">],</font> <font color="#990000">&amp;</font>cmdlist<font color="#990000">[</font>size <font color="#990000">*</font> <font color="#993399">2</font><font color="#990000">]);</font>
+        
+        <i><font color="#9A1900">/* Reverse directions of individual commands in list */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> size<font color="#990000">;</font> i <font color="#990000">&lt;</font> size <font color="#990000">*</font> <font color="#993399">2</font><font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            cmdlist<font color="#990000">[</font>i<font color="#990000">].</font>first <font color="#990000">=</font> REVERSE<font color="#990000">[</font>cmdlist<font color="#990000">[</font>i<font color="#990000">].</font>first<font color="#990000">];</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Calculate the total cycle length of the walk script */</font></i>
+    <font color="#009900">int</font> total <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> cmdlist<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        total <font color="#990000">+=</font> i<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    <b><font color="#0000FF">return</font></b> total<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Initialize the global NAMES[] dictionary */</font></i>
+    NAMES<font color="#990000">[</font><font color="#FF0000">"NORTH"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    NAMES<font color="#990000">[</font><font color="#FF0000">"SOUTH"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+    NAMES<font color="#990000">[</font><font color="#FF0000">"EAST"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">2</font><font color="#990000">;</font>
+    NAMES<font color="#990000">[</font><font color="#FF0000">"WEST"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">3</font><font color="#990000">;</font>
+    NAMES<font color="#990000">[</font><font color="#FF0000">"PAUSE"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">4</font><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>   
+        <font color="#009900">int</font> npc_num<font color="#990000">,</font> npc_idx<font color="#990000">;</font>     <i><font color="#9A1900">/* For looping over command lists */</font></i>
+        <font color="#009900">int</font> width<font color="#990000">,</font> height<font color="#990000">,</font> turns<font color="#990000">;</font> <i><font color="#9A1900">/* Parameters from data set input */</font></i>
+        npcmap_t npcmap<font color="#990000">;</font>          <i><font color="#9A1900">/* Tracks position of each NPC */</font></i>
+        npcmap_t instptr<font color="#990000">;</font>         <i><font color="#9A1900">/* DEBUG ONLY: current command during sim */</font></i>
+        cmdmap_t cmdmap<font color="#990000">;</font>          <i><font color="#9A1900">/* Command list per NPC */</font></i>
+        map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> cycle<font color="#990000">;</font>     <i><font color="#9A1900">/* Total walk cycle length per NPC */</font></i>        
+        grid_t grid<font color="#990000">;</font>              <i><font color="#9A1900">/* Town layout */</font></i>
+        
+        cin <font color="#990000">&gt;&gt;</font> npc_num <font color="#990000">&gt;&gt;</font> height <font color="#990000">&gt;&gt;</font> width<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> npc_num <font color="#990000">&amp;&amp;</font> npc_num <font color="#990000">&lt;=</font> <font color="#993399">35</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> height <font color="#990000">&amp;&amp;</font> height <font color="#990000">&lt;=</font> <font color="#993399">40</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> width <font color="#990000">&amp;&amp;</font> width <font color="#990000">&lt;=</font> <font color="#993399">40</font><font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Read in the town grid */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> npc<font color="#990000">;</font>
+                
+                cin <font color="#990000">&gt;&gt;</font> npc<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Numbers and letters are NPC locations; record in npcmap */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">isalnum</font></b><font color="#990000">(</font>npc<font color="#990000">))</font> <font color="#FF0000">{</font>
+                    npcmap<font color="#990000">[</font>npc<font color="#990000">]</font> <font color="#990000">=</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">);</font>
+                    grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">'.'</font><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+                
+                <i><font color="#9A1900">/* Otherwise it's a wall or empty space; record in grid */</font></i>
+                <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>npc <font color="#990000">==</font> <font color="#FF0000">'.'</font> <font color="#990000">||</font> npc <font color="#990000">==</font> <font color="#FF0000">'#'</font><font color="#990000">);</font>
+                    grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> npc<font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>        
+        <i><font color="#9A1900">/* Read in the command scripts for each NPC */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>npc_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> npc_idx <font color="#990000">&lt;</font> npc_num<font color="#990000">;</font> npc_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>            
+            <font color="#009900">int</font> cmd_idx<font color="#990000">,</font> cmd_num<font color="#990000">;</font>
+            <font color="#009900">char</font> npc<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* Read NPC id and command count */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> npc <font color="#990000">&gt;&gt;</font> cmd_num<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>npcmap<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>npc<font color="#990000">)</font> <font color="#990000">!=</font> npcmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> cmd_num <font color="#990000">&amp;&amp;</font> cmd_num <font color="#990000">&lt;=</font> <font color="#993399">20</font><font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* DEBUG ONLY: Init "instruction pointer" used by simulate_all() */</font></i>
+            instptr<font color="#990000">[</font>npc<font color="#990000">]</font> <font color="#990000">=</font> <b><font color="#000000">coord_t</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">);</font>
+
+            <i><font color="#9A1900">/* Read the list of commands into cmdmap[npc] list */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>cmd_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> cmd_idx <font color="#990000">&lt;</font> cmd_num<font color="#990000">;</font> cmd_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                string word<font color="#990000">;</font>
+                <font color="#009900">int</font> value<font color="#990000">;</font>
+                
+                cin <font color="#990000">&gt;&gt;</font> word <font color="#990000">&gt;&gt;</font> value<font color="#990000">;</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>NAMES<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>word<font color="#990000">)</font> <font color="#990000">!=</font> NAMES<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> value <font color="#990000">&lt;=</font> <font color="#993399">40</font><font color="#990000">);</font>
+                
+                cmdmap<font color="#990000">[</font>npc<font color="#990000">].</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font><b><font color="#000000">coord_t</font></b><font color="#990000">(</font>NAMES<font color="#990000">[</font>word<font color="#990000">],</font> value<font color="#990000">));</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Detect collisions and make reversible walks cyclic */</font></i>
+            cycle<font color="#990000">[</font>npc<font color="#990000">]</font> <font color="#990000">=</font> <b><font color="#000000">fixup</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> npcmap<font color="#990000">[</font>npc<font color="#990000">],</font> width<font color="#990000">,</font> height<font color="#990000">,</font> cmdmap<font color="#990000">[</font>npc<font color="#990000">]);</font>
+            
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font>
+            <i><font color="#9A1900">/* DEBUG ONLY: Show transformed command list with no collisions */</font></i>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Transformed script "</font> <font color="#990000">&lt;&lt;</font> npc <font color="#990000">&lt;&lt;</font> <font color="#FF0000">":"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            
+            cmdlist_t<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> cmdmap<font color="#990000">[</font>npc<font color="#990000">].</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> cmdmap<font color="#990000">[</font>npc<font color="#990000">].</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cerr <font color="#990000">&lt;&lt;</font> PRINT<font color="#990000">[</font>i<font color="#990000">-&gt;</font>first<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> i<font color="#990000">-&gt;</font>second <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Cycle length: "</font> <font color="#990000">&lt;&lt;</font> cycle<font color="#990000">[</font>npc<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> endl <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Read the number of turns to simulate for */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> turns<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> turns <font color="#990000">&amp;&amp;</font> turns <font color="#990000">&lt;=</font> <font color="#993399">1000000</font><font color="#990000">);</font>
+
+<b><font color="#000080">#ifdef</font></b> STEP
+        <i><font color="#9A1900">/* DEBUG ONLY: Show initial grid layout before simulation */</font></i>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Initial layout:"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> grid<font color="#990000">,</font> npcmap<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">);</font>
+        cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* DEBUG ONLY: Run a full simulation to show how NPCs move */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> turns<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>        
+            <b><font color="#000000">simulate_all</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">,</font> instptr<font color="#990000">,</font> cmdmap<font color="#990000">,</font> npcmap<font color="#990000">);</font>
+            
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Turn "</font> <font color="#990000">&lt;&lt;</font> i <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">":"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">output</font></b><font color="#990000">(</font>cerr<font color="#990000">,</font> grid<font color="#990000">,</font> npcmap<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">);</font>
+            cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+<b><font color="#000080">#else</font></b>
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Because every NPC movement is cyclic, we can reduce the computation</font></i>
+<i><font color="#9A1900">         * time by separately simulating only "turns modulo cycle length" for</font></i>
+<i><font color="#9A1900">         * every NPC.</font></i>
+<i><font color="#9A1900">         */</font></i>      
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>npcmap_t<font color="#990000">::</font>iterator i <font color="#990000">=</font> npcmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> npcmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> ip <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            <font color="#009900">char</font> npc <font color="#990000">=</font> i<font color="#990000">-&gt;</font>first<font color="#990000">;</font>
+            <font color="#009900">int</font> npcturns <font color="#990000">=</font> turns <font color="#990000">%</font> cycle<font color="#990000">[</font>npc<font color="#990000">];</font>
+
+            coord_t <font color="#990000">&amp;</font>pos <font color="#990000">=</font> npcmap<font color="#990000">[</font>npc<font color="#990000">];</font>
+            cmdlist_t <font color="#990000">&amp;</font>cmdlist <font color="#990000">=</font> cmdmap<font color="#990000">[</font>npc<font color="#990000">];</font>
+            
+            <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">             * We can get a further optimization by executing a single command</font></i>
+<i><font color="#9A1900">             * per loop iteration and "scaling" the distance moved by the</font></i>
+<i><font color="#9A1900">             * command's "value".</font></i>
+<i><font color="#9A1900">             */</font></i>
+            <b><font color="#0000FF">while</font></b><font color="#990000">(</font>npcturns<font color="#990000">)</font> <font color="#FF0000">{</font>                              
+                <font color="#009900">int</font> verb <font color="#990000">=</font> cmdlist<font color="#990000">[</font>ip<font color="#990000">].</font>first<font color="#990000">;</font>
+                <font color="#009900">int</font> value <font color="#990000">=</font> <b><font color="#000000">min</font></b><font color="#990000">(</font>npcturns<font color="#990000">,</font> cmdlist<font color="#990000">[</font>ip<font color="#990000">].</font>second<font color="#990000">);</font>
+
+                <i><font color="#9A1900">/* Execute current command and decrement instruction delay */</font></i>
+                pos<font color="#990000">.</font>first <font color="#990000">+=</font> VERB<font color="#990000">[</font>verb<font color="#990000">].</font>first <font color="#990000">*</font> value<font color="#990000">;</font>
+                pos<font color="#990000">.</font>second <font color="#990000">+=</font> VERB<font color="#990000">[</font>verb<font color="#990000">].</font>second <font color="#990000">*</font> value<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Advance to next instruction in command list */</font></i>
+                npcturns <font color="#990000">-=</font> value<font color="#990000">;</font>
+                ip <font color="#990000">=</font> <font color="#990000">(</font>ip <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#990000">%</font> cmdlist<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>     
+        <i><font color="#9A1900">/* Show the final state of the town */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <b><font color="#000000">output</font></b><font color="#990000">(</font>cout<font color="#990000">,</font> grid<font color="#990000">,</font> npcmap<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">);</font>        
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font> 
+
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/5.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/5.cpp.html (2024-06-20 12:05)</a> (Wayback snapshot 2024-06-20 12:05; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620120533/https://acm2008.scusa.lsu.edu/results/problems/5.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/5.cpp.html">live</a></div>

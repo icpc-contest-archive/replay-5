@@ -1,0 +1,282 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/8.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># A solution for Influence, written in Python.</font></i>
+<i><font color="#9A1900"># by Phil Bordelon</font></i>
+
+<i><font color="#9A1900"># 0 1 2</font></i>
+<i><font color="#9A1900">#  . . . 0 </font></i>
+<i><font color="#9A1900">#   . . . 1</font></i>
+<i><font color="#9A1900">#    . . . 2</font></i>
+<i><font color="#9A1900">#</font></i>
+<i><font color="#9A1900"># (1,1) is adjacent to (1,0), (1,2), (0,1), (2,1) (the obvious ones),</font></i>
+<i><font color="#9A1900"># plus (2,0) and (0,2) (the less-obvious ones).</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<i><font color="#9A1900"># This number should be larger than any possible distance in the problem.</font></i>
+<font color="#009900">MAX_DISTANCE</font> <font color="#990000">=</font> <font color="#993399">999</font>
+
+<i><font color="#9A1900"># This number should be the maximum size of the grid.</font></i>
+<font color="#009900">MAX_SIZE</font> <font color="#990000">=</font> <font color="#993399">26</font>
+
+<i><font color="#9A1900"># Debug?</font></i>
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">distance </font></b><font color="#990000">(</font>x1<font color="#990000">,</font> y1<font color="#990000">,</font> x2<font color="#990000">,</font> y2<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Calculate the raw numeric differences.  We also need the magnitudes</font></i>
+   <i><font color="#9A1900"># of the differences, for the "less-obvious" adjacency math.</font></i>
+   x<font color="#009900">_</font>delta <font color="#990000">=</font> x2 <font color="#990000">-</font> x1
+   y<font color="#009900">_</font>delta <font color="#990000">=</font> y2 <font color="#990000">-</font> y1
+   x<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">=</font> <b><font color="#000000">abs</font></b><font color="#990000">(</font>x<font color="#009900">_</font>delta<font color="#990000">)</font>
+   y<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">=</font> <b><font color="#000000">abs</font></b><font color="#990000">(</font>y<font color="#009900">_</font>delta<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># First, do the math if it's the less-obvious adjacencies, which only</font></i>
+   <i><font color="#9A1900"># occurs if the two deltas are going in different directions.</font></i>
+   <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>x<font color="#009900">_</font>delta <font color="#990000">&lt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> y<font color="#009900">_</font>delta <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">)</font> <b><font color="#0000FF">or</font></b> <font color="#990000">(</font>x<font color="#009900">_</font>delta <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> y<font color="#009900">_</font>delta <font color="#990000">&lt;</font> <font color="#993399">0</font><font color="#990000">):</font>
+
+      <i><font color="#9A1900"># The distance is the number of steps diagonally (taken from</font></i>
+      <i><font color="#9A1900"># both numbers), plus the length of the larger leg.  So the</font></i>
+      <i><font color="#9A1900"># math can be done as short leg + (long leg - short leg).</font></i>
+      <b><font color="#0000FF">if</font></b> x<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">&lt;</font> y<font color="#009900">_</font>delta<font color="#009900">_</font>mag<font color="#990000">:</font>
+         distance <font color="#990000">=</font> x<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">+</font> <font color="#990000">(</font>y<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">-</font> x<font color="#009900">_</font>delta<font color="#009900">_</font>mag<font color="#990000">)</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         distance <font color="#990000">=</font> y<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">+</font> <font color="#990000">(</font>x<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">-</font> y<font color="#009900">_</font>delta<font color="#009900">_</font>mag<font color="#990000">)</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Boring distance math.</font></i>
+      distance <font color="#990000">=</font> x<font color="#009900">_</font>delta<font color="#009900">_</font>mag <font color="#990000">+</font> y<font color="#009900">_</font>delta<font color="#009900">_</font>mag
+
+   <b><font color="#0000FF">return</font></b> distance
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">precalcGrid </font></b><font color="#990000">():</font>
+
+   <i><font color="#9A1900"># We precalculate the distances for every cell from every other cell,</font></i>
+   <i><font color="#9A1900"># because this makes the actual solution phase of the problem a series</font></i>
+   <i><font color="#9A1900"># of calls into look-up tables.</font></i>
+
+   grid <font color="#990000">=</font> <font color="#990000">{}</font>
+   <b><font color="#0000FF">for</font></b> x1 <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">MAX_SIZE</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> y1 <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">MAX_SIZE</font><font color="#990000">):</font>
+         new<font color="#009900">_</font>location <font color="#990000">=</font> <font color="#990000">{}</font>
+         <b><font color="#0000FF">for</font></b> x2 <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">MAX_SIZE</font><font color="#990000">):</font>
+            <b><font color="#0000FF">for</font></b> y2 <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">MAX_SIZE</font><font color="#990000">):</font>
+               new<font color="#009900">_</font>location<font color="#990000">[(</font>x2<font color="#990000">,</font>y2<font color="#990000">)]</font> <font color="#990000">=</font> <b><font color="#000000">distance</font></b><font color="#990000">(</font>x1<font color="#990000">,</font> y1<font color="#990000">,</font> x2<font color="#990000">,</font> y2<font color="#990000">)</font>
+         grid<font color="#990000">[(</font>x1<font color="#990000">,</font>y1<font color="#990000">)]</font> <font color="#990000">=</font> new<font color="#009900">_</font>location
+
+   <b><font color="#0000FF">return</font></b> grid
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">drawBoard</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This is a quick little debug function that draws a representation of the</font></i>
+   <i><font color="#9A1900"># board.</font></i>
+   lookup <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"."</font><font color="#990000">,</font> <font color="#FF0000">"!"</font><font color="#990000">,</font> <font color="#FF0000">"@"</font><font color="#990000">,</font> <font color="#FF0000">"#"</font><font color="#990000">,</font> <font color="#FF0000">"$"</font><font color="#990000">)</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>size<font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>i<font color="#990000">):</font>
+         <b><font color="#0000FF">print</font></b> <font color="#FF0000">" "</font><font color="#990000">,</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>size<font color="#990000">):</font>
+         <b><font color="#0000FF">if</font></b> grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">" %s "</font> <font color="#990000">%</font> lookup<font color="#990000">[</font>grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]],</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%s%02d"</font> <font color="#990000">%</font> <font color="#990000">(</font>lookup<font color="#990000">[</font>grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"closest_owner"</font><font color="#990000">]],</font> grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"closest_distance"</font><font color="#990000">]),</font>
+      <b><font color="#0000FF">print</font></b>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">calculateScoreAndUpdateGrid</font></b><font color="#990000">(</font>grid<font color="#990000">):</font>
+   
+   <i><font color="#9A1900"># As the rather verbose function title states, this function calculates the</font></i>
+   <i><font color="#9A1900"># score for various players given a particular board layout, along with</font></i>
+   <i><font color="#9A1900"># updating the grid's knowledge of the closest pieces to each location,</font></i>
+   <i><font color="#9A1900"># which is used for when we try to place new pieces.  Yes, it's bad form to</font></i>
+   <i><font color="#9A1900"># do both of these things in the same function, but it makes sense to not</font></i>
+   <i><font color="#9A1900"># run through the board twice, and this /is/ programming contest code.</font></i>
+
+   <i><font color="#9A1900"># Easy part first; start scores out as the count of pieces.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">4</font><font color="#990000">):</font>
+      grid<font color="#990000">[</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font><font color="#FF0000">"score"</font><font color="#990000">]</font> <font color="#990000">=</font> grid<font color="#990000">[</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font><font color="#FF0000">"count"</font><font color="#990000">]</font>
+
+   <i><font color="#9A1900"># Loop through the empty spaces on the grid.</font></i>
+   <b><font color="#0000FF">for</font></b> i<font color="#990000">,</font> j <b><font color="#0000FF">in</font></b> grid<font color="#990000">[</font><font color="#FF0000">"emptylist"</font><font color="#990000">]:</font>
+      
+      <i><font color="#9A1900"># For each location, find the owner, if any, and the distance to</font></i>
+      <i><font color="#9A1900"># said closest piece.  This is easy.  We loop over every pieces on the</font></i>
+      <i><font color="#9A1900"># board and find the closest ones.  If there's more than one player</font></i>
+      <i><font color="#9A1900"># with the closest pieces, no one owns it.</font></i>
+      closest<font color="#009900">_</font>owner <font color="#990000">=</font> <font color="#993399">0</font>
+      closest<font color="#009900">_</font>distance <font color="#990000">=</font> <font color="#009900">MAX_DISTANCE</font>
+      <b><font color="#0000FF">for</font></b> k<font color="#990000">,</font> l<font color="#990000">,</font> owner <b><font color="#0000FF">in</font></b> grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">]:</font>
+         distance <font color="#990000">=</font> grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][(</font>k<font color="#990000">,</font>l<font color="#990000">)]</font>
+         <b><font color="#0000FF">if</font></b> distance <font color="#990000">&lt;</font> closest<font color="#009900">_</font>distance<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Clear new winner.  Record.</font></i>
+            closest<font color="#009900">_</font>distance <font color="#990000">=</font> distance
+            closest<font color="#009900">_</font>owner <font color="#990000">=</font> owner
+         <b><font color="#0000FF">elif</font></b> distance <font color="#990000">==</font> closest<font color="#009900">_</font>distance<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># If two players are closest, we need to set the owner to</font></i>
+            <i><font color="#9A1900"># zero.  If we've already determined it's contested, it</font></i>
+            <i><font color="#9A1900"># needs to stay that way.</font></i>
+            <b><font color="#0000FF">if</font></b> closest<font color="#009900">_</font>owner <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> owner <font color="#990000">!=</font> closest<font color="#009900">_</font>owner<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># The piece is contested.</font></i>
+               closest<font color="#009900">_</font>owner <font color="#990000">=</font> <font color="#993399">0</font>
+
+      <i><font color="#9A1900"># Save the closest distance and closest owner.</font></i>
+      grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"closest_distance"</font><font color="#990000">]</font> <font color="#990000">=</font> closest<font color="#009900">_</font>distance
+      grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"closest_owner"</font><font color="#990000">]</font> <font color="#990000">=</font> closest<font color="#009900">_</font>owner
+
+      <i><font color="#9A1900"># If the closest owner is an actual player (as opposed to the contested</font></i>
+      <i><font color="#9A1900"># value), increment their score.</font></i>
+      <b><font color="#0000FF">if</font></b> closest<font color="#009900">_</font>owner<font color="#990000">:</font>
+         grid<font color="#990000">[</font>closest<font color="#009900">_</font>owner<font color="#990000">][</font><font color="#FF0000">"score"</font><font color="#990000">]</font> <font color="#990000">+=</font> <font color="#993399">1</font>
+
+   <i><font color="#9A1900"># Return the updated grid.</font></i>
+   <b><font color="#0000FF">return</font></b> grid
+   
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">setupGrid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Here we set up the grid for a particular data set, clearing out scores</font></i>
+   <i><font color="#9A1900"># and reading in the pieces and empty spaces from the input.</font></i>
+
+   <i><font color="#9A1900"># First, clear out the piece counts for each player.</font></i>
+   grid<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"count"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#FF0000">"score"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">}</font>
+   grid<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"count"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#FF0000">"score"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">}</font>
+   grid<font color="#990000">[</font><font color="#993399">3</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"count"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#FF0000">"score"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">}</font>
+   grid<font color="#990000">[</font><font color="#993399">4</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"count"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#FF0000">"score"</font><font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">}</font>
+
+   <i><font color="#9A1900"># Also clear out the lists of pieces and empty locations.</font></i>
+   grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[]</font>
+   grid<font color="#990000">[</font><font color="#FF0000">"emptylist"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[]</font>
+
+   <i><font color="#9A1900"># Now, read in each piece and put it in the grid, incrementing counts</font></i>
+   <i><font color="#9A1900"># as necessary.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>size<font color="#990000">):</font>
+      line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Get the actual characters from the line, whitespace-free.</font></i>
+      pieces<font color="#009900">_</font>in<font color="#009900">_</font>line <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> line<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">()</font> <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">]</font>
+
+      <i><font color="#9A1900"># Mild error checking.</font></i>
+      <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>pieces<font color="#009900">_</font>in<font color="#009900">_</font>line<font color="#990000">)</font> <font color="#990000">!=</font> size<font color="#990000">:</font>
+         sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Wrong number of pieces in line with piece setup %s!"</font> <font color="#990000">%</font> line<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Loop through each piece in this line.</font></i>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>pieces<font color="#009900">_</font>in<font color="#009900">_</font>line<font color="#990000">)):</font>
+         piece <font color="#990000">=</font> pieces<font color="#009900">_</font>in<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> piece <font color="#990000">==</font> <font color="#FF0000">"."</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># An empty space.  Append this location to the empty list, and set</font></i>
+            <i><font color="#9A1900"># its owner to no one.</font></i>
+            grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+            grid<font color="#990000">[</font><font color="#FF0000">"emptylist"</font><font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font>j<font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> piece <font color="#990000">==</font> <font color="#FF0000">"!"</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># A piece for the first player.  Add this location to the piece</font></i>
+            <i><font color="#9A1900"># list, increment their count of pieces by one, and set its owner</font></i>
+            <i><font color="#9A1900"># to the first player.</font></i>
+            grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+            grid<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">][</font><font color="#FF0000">"count"</font><font color="#990000">]</font> <font color="#990000">+=</font> <font color="#993399">1</font>
+            grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font>j<font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> piece <font color="#990000">==</font> <font color="#FF0000">"@"</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># The second player ...</font></i>
+            grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">2</font>
+            grid<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">][</font><font color="#FF0000">"count"</font><font color="#990000">]</font> <font color="#990000">+=</font> <font color="#993399">1</font>
+            grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font>j<font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> piece <font color="#990000">==</font> <font color="#FF0000">"#"</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># ... the third ...</font></i>
+            grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">3</font>
+            grid<font color="#990000">[</font><font color="#993399">3</font><font color="#990000">][</font><font color="#FF0000">"count"</font><font color="#990000">]</font> <font color="#990000">+=</font> <font color="#993399">1</font>
+            grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font>j<font color="#990000">,</font> <font color="#993399">3</font><font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> piece <font color="#990000">==</font> <font color="#FF0000">"$"</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># ... and the fourth.</font></i>
+            grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][</font><font color="#FF0000">"piece"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">4</font>
+            grid<font color="#990000">[</font><font color="#993399">4</font><font color="#990000">][</font><font color="#FF0000">"count"</font><font color="#990000">]</font> <font color="#990000">+=</font> <font color="#993399">1</font>
+            grid<font color="#990000">[</font><font color="#FF0000">"piecelist"</font><font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font>j<font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">))</font>
+
+   <i><font color="#9A1900"># Now that we've read every piece in the grid, calculate each empty</font></i>
+   <i><font color="#9A1900"># space's shortest distance to a piece and the current score.</font></i>
+   grid <font color="#990000">=</font> <b><font color="#000000">calculateScoreAndUpdateGrid</font></b><font color="#990000">(</font>grid<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Return.</font></i>
+   <b><font color="#0000FF">return</font></b> grid
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">bestScore</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">,</font> player<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Here we determine the best possible score for a player if they have</font></i>
+   <i><font color="#9A1900"># one more move.</font></i>
+
+   <i><font color="#9A1900"># The score can never be worse than the score the player already has.</font></i>
+   score <font color="#990000">=</font> grid<font color="#990000">[</font>player<font color="#990000">][</font><font color="#FF0000">"score"</font><font color="#990000">]</font>
+   best<font color="#009900">_</font>additional<font color="#009900">_</font>points <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      best<font color="#009900">_</font>spot <font color="#990000">=</font> <font color="#FF0000">"NONE"</font>
+
+   <i><font color="#9A1900"># Now, try putting a piece for this player in each empty location.</font></i>
+   <b><font color="#0000FF">for</font></b> i<font color="#990000">,</font> j <b><font color="#0000FF">in</font></b> grid<font color="#990000">[</font><font color="#FF0000">"emptylist"</font><font color="#990000">]:</font>
+
+      additional<font color="#009900">_</font>points <font color="#990000">=</font> <font color="#993399">0</font>
+      <i><font color="#9A1900"># Check every /other/ empty location to see if this spot is closer</font></i>
+      <i><font color="#9A1900"># to it than any other player's piece.</font></i>
+      <b><font color="#0000FF">for</font></b> k<font color="#990000">,</font> l <b><font color="#0000FF">in</font></b> grid<font color="#990000">[</font><font color="#FF0000">"emptylist"</font><font color="#990000">]:</font>
+
+         distance <font color="#990000">=</font> grid<font color="#990000">[(</font>i<font color="#990000">,</font>j<font color="#990000">)][(</font>k<font color="#990000">,</font>l<font color="#990000">)]</font>
+         <b><font color="#0000FF">if</font></b> distance <font color="#990000">&lt;</font> grid<font color="#990000">[(</font>k<font color="#990000">,</font>l<font color="#990000">)][</font><font color="#FF0000">"closest_distance"</font><font color="#990000">]:</font>
+
+            <i><font color="#9A1900"># Well, this is indeed closer than any other piece, but we</font></i>
+            <i><font color="#9A1900"># can't count the location twice if the player already /had/</font></i>
+            <i><font color="#9A1900"># the closest piece to this location.</font></i>
+            <b><font color="#0000FF">if</font></b> player <font color="#990000">!=</font> grid<font color="#990000">[(</font>k<font color="#990000">,</font>l<font color="#990000">)][</font><font color="#FF0000">"closest_owner"</font><font color="#990000">]:</font>
+               additional<font color="#009900">_</font>points <font color="#990000">+=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Record this if it's the best number of additional points we've</font></i>
+      <i><font color="#9A1900"># found.</font></i>
+      <b><font color="#0000FF">if</font></b> additional<font color="#009900">_</font>points <font color="#990000">&gt;</font> best<font color="#009900">_</font>additional<font color="#009900">_</font>points<font color="#990000">:</font>
+         best<font color="#009900">_</font>additional<font color="#009900">_</font>points <font color="#990000">=</font> additional<font color="#009900">_</font>points
+
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            best<font color="#009900">_</font>spot <font color="#990000">=</font> <font color="#990000">(</font>i<font color="#990000">,</font>j<font color="#990000">)</font>
+ 
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b> <font color="#FF0000">"The best spot is: "</font> <font color="#990000">+</font> <b><font color="#000000">repr</font></b><font color="#990000">(</font>best<font color="#009900">_</font>spot<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Return the best number of points we've found for this player.</font></i>
+   <b><font color="#0000FF">return</font></b> score <font color="#990000">+</font> best<font color="#009900">_</font>additional<font color="#009900">_</font>points
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   <i><font color="#9A1900"># Precalculate the adjacencies for the grid.</font></i>
+   grid <font color="#990000">=</font> <b><font color="#000000">precalcGrid</font></b><font color="#990000">()</font>
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b> <font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Get the count of players and the size of the board.</font></i>
+      player<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      size <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Read the board in, populating our representation with distances</font></i>
+      <i><font color="#9A1900"># to the nearest pieces.</font></i>
+      grid <font color="#990000">=</font> <b><font color="#000000">setupGrid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">drawBoard</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Lastly, find the best new spots for pieces for each player.</font></i>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>player<font color="#009900">_</font>count<font color="#990000">):</font>
+         <b><font color="#0000FF">print</font></b> <b><font color="#000000">bestScore</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> size<font color="#990000">,</font> i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/8.python.html">https://acm2007.scusa.lsu.edu/regional/8.python.html (2024-10-13 03:57)</a> (Wayback snapshot 2024-10-13 03:57; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013035705/https://acm2007.scusa.lsu.edu/regional/8.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/8.python.html">live</a></div>

@@ -1,0 +1,105 @@
+﻿/* begin Box, Sheet */
+.art-Sheet-tl
+{
+	clip: rect(auto 36px 36px auto);
+}
+
+.art-Sheet-tr
+{
+	clip: rect(auto auto 36px 36px);
+}
+
+.art-Sheet-bl
+{
+	clip: rect(36px 36px auto auto);
+}
+
+.art-Sheet-br
+{
+	clip: rect(36px auto auto 36px);
+}
+
+.art-Sheet-tc
+{
+	clip: rect(auto auto 36px auto);
+}
+
+.art-Sheet-bc
+{
+	clip: rect(36px auto auto auto);
+}
+
+.art-Sheet-cr
+{
+	clip: rect(auto auto auto 36px);
+}
+
+.art-Sheet-cl
+{
+	clip: rect(auto 36px auto auto);
+}
+/* end Box, Sheet */
+
+/* begin MenuItem */
+.art-menu a .r
+{
+	clip: rect(auto auto auto 403px);
+}
+/* end MenuItem */
+
+/* begin Box, Block */
+.art-Block-tl
+{
+	clip: rect(auto 13px 13px auto);
+}
+
+.art-Block-tr
+{
+	clip: rect(auto auto 13px 13px);
+}
+
+.art-Block-bl
+{
+	clip: rect(13px 13px auto auto);
+}
+
+.art-Block-br
+{
+	clip: rect(13px auto auto 13px);
+}
+
+.art-Block-tc
+{
+	clip: rect(auto auto 13px auto);
+}
+
+.art-Block-bc
+{
+	clip: rect(13px auto auto auto);
+}
+
+.art-Block-cr
+{
+	clip: rect(auto auto auto 13px);
+}
+
+.art-Block-cl
+{
+	clip: rect(auto 13px auto auto);
+}
+/* end Box, Block */
+
+/* begin PostContent */
+.art-PostContent
+{
+	height:1%;
+}
+/* end PostContent */
+
+/* begin Button */
+.art-button-wrapper .r
+{
+	clip: rect(auto auto auto 407px);
+}
+/* end Button */
+

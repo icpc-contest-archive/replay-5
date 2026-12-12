@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.njust.edu.cn/Local/1056">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <title>Local 1056 - 前序、中序转变为后序遍历 - 南京理工大学开放式在线判题平台</title>
+    
+    
+    
+    
+    
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/Layout.css" rel="stylesheet" type="text/css"></link>
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/Common.css" rel="stylesheet" type="text/css"></link>
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/Navigation.css" rel="stylesheet" type="text/css"></link>
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/HeadWidget.css" rel="stylesheet" type="text/css"></link>
+    
+    
+    
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/OnlineJudge.css" rel="stylesheet" type="text/css"></link>
+    
+    <link href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Themes/Default/Problem.css" rel="stylesheet" type="text/css"></link>
+
+
+    <link rel="shortcut icon" href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Content/ICPC-Logo.ico" />
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.njust.edu.cn/Local/1056">http://icpc.njust.edu.cn/Local/1056 (2012-11-03 09:00)</a> (Wayback snapshot 2012-11-03 09:00; website copy, 149 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nanjing-2013.html">nanjing-2013</a> &middot; <a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn/Local/1056">wayback</a> &middot; <a href="http://icpc.njust.edu.cn/Local/1056">live</a></div>
+
+    
+    <div id="head-widget">
+        <ul class="menu">
+            
+            <!--<li><a href="5643f71b68acae5c.html">首页</a></li>-->
+            <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/OnlineJudge">平台</a></li>
+            <li><a href="fc5e7800e09c8f8c.html">竞赛</a></li>
+            <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Contest/DIY/running/Page1">DIY</a></li>
+            <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/App/Center">应用</a></li>
+            <li>
+                <a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn/Forum">论坛</a>
+            </li>
+        </ul>
+        <div id="search-bar">
+            <form id="global-search" action="e34ab71090f284da.html">
+            <label class="searchLabel" for="keyword">搜索...</label>
+            <input id="keyword" name="keyword" class="search" type="text" />
+            </form>
+        </div>
+    </div>
+    <div id="layout-head">
+        <div id="logo">
+            <img alt="Fish Team" src="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Content/Whale.png" />
+        </div>
+        <div id="title">
+            <h1>南京理工大学开放式在线评测平台</h1>
+            <h2>NJUST Open Judge System <span>Milestone 4</span></h2>
+        </div>
+        <div id="user-info">
+                <p>
+        [<a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Logon?redirect=http%3A%2F%2Ficpc.njust.edu.cn%2FLocal%2F1056">登录</a>]
+        [<a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Register">注册</a>]
+    </p>
+
+        </div>
+    </div>
+    <div id="layout-middle">
+        <div id="layout-left">
+            
+        <h2>
+        本地OJ平台</h2>
+    <ul>
+        <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/ProblemSet">题库题目</a></li>
+        <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/Recommend">为我推荐</a></li>
+        <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/Submission/Page1">交题动态</a></li>
+        <li><a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/Code/Submit">提交代码</a></li>
+    </ul>
+
+    
+
+        </div>
+        <div id="layout-body">
+            <div id="body">
+                
+
+    <img class="provider-logo" src="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Content/ProviderLogo/Local.png" alt="本地OJ平台" title="本地OJ平台" />
+
+<div class="problem-body">
+    <h1 class="title">1056 - 前序、中序转变为后序遍历</h1>
+    <table class="limit">
+        <tr>
+            <td><span>时间限制:</span></td>
+            <td>1000 ms
+            </td>
+        </tr>
+        <tr>
+            <td><span>内存限制: </span></td>
+            <td>65535 ms
+            </td>
+        </tr>
+    </table>
+    <h3 class="collaspable">问题描述</h3>
+    <div class="description">
+        二叉树是一个使用且有趣的数据结构，在其应用中，常要求在在树种查找没肿特征的结点，或逐个进行处理，这就提出了遍历二叉树的问题，其中遍历又可以分为前序、中序和后序遍历，于是在学习过程中，我遇到了一个问题，我们能否根据所给出的前序和中序遍历，将其转换为后序遍历呢？烦请那位高手帮我解决这个问题。
+    </div>
+        <h3 class="collaspable">输入说明</h3>
+        <div class="input">
+            第一行输入一个整数t，表示cases ；对于每个case ，包括2行，分别输入前序，中序遍历(字符串长度在1到1000000之间)。
+        </div>
+        <h3 class="collaspable">输出说明</h3>
+        <div class="output">
+            输出后序遍历
+        </div>
+        <h3 class="collaspable">输入样例</h3>
+        <div class="sample-input">
+            <pre>2
+FCADBEGHP
+ACBDFEHGP
+	
+HDACBGFE
+ADCBHFEG
+</pre>
+        </div>
+        <h3 class="collaspable">输出样例</h3>
+        <div class="sample-output">
+            <pre>ABDCHPGEF
+ABCDEFGH
+
+</pre>
+        </div>
+        <h3 class="collaspable">来源</h3>
+        <div class="source">
+            JiHongkun
+        </div>
+    <hr />
+    <p>
+    </p>
+    <div class="action">
+        <a class="button" href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/Submit/1056" title="提交您的解题方案">试试手气</a>
+        <!--
+        <a class="button" href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Local/Bug/Report?url=http%3A%2F%2Ficpc.njust.edu.cn%2FLocal%2F1056" title="如果您发现这道题有问题，请戳我">报告Bug</a>
+        -->
+        <a href="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn/DE/Tip/List?url=http://icpc.njust.edu.cn/Local/1056&amp;title=[题目讨论]%20Local1056%20-%20%e5%89%8d%e5%ba%8f%e3%80%81%e4%b8%ad%e5%ba%8f%e8%bd%ac%e5%8f%98%e4%b8%ba%e5%90%8e%e5%ba%8f%e9%81%8d%e5%8e%86" target="_blank">讨论区</a>
+    </div>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+    <div id="layout-footer">
+        <div id="server-info">
+            <p>
+                服务器时间: 2012/11/3 17:00:43
+            </p>
+            <p>
+                您正在使用的浏览器: Unknown, 版本 0.0
+            </p>
+        </div>
+        <img id="icpc-logo" alt="Nanjing University of Science and Technology" height="100px" src="https://web.archive.org/web/20121103090045/http://icpc.njust.edu.cn:80/Content/ICPC-Logo.png" />
+        <div id="copyright">
+            <p>
+                南京理工大学开放式在线评测系统
+            </p>
+            <p>
+                &copy;版权所有 2010-2012，南京理工大学FishTeam开发组，保留一切权利
+            </p>
+        </div>
+    </div>
+</body>
+</html>

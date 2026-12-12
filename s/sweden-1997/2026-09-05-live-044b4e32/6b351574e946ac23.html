@@ -1,0 +1,73 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c97/press.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <TITLE>Press</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c97/press.html">https://fileadmin.cs.lth.se/contest/c97/press.html</a> (live crawl 2026-09-05; website copy, 11 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1997.html">sweden-1997</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c97/press.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c97/press.html">live</a></div>
+
+<H2><CENTER>Problem D<BR>
+Press</CENTER>
+</H2>
+<P><CENTER><BR>
+K&auml;llkod: press.pas, press.p, press.c eller press.cc</CENTER>
+<P>I det italienska barnspelet Pressen skall man f&ouml;rskjuta ett antal
+block i sidled och d&auml;refter pressa samman spelplanen s&aring; mycket
+det g&aring;r. Lyckas man pressa ihop spelplanen s&aring; att den best&aring;r
+av endast en &quot;rad&quot; har man lyckats besegra spelet. Spelet har
+en v&auml;ldigt vacker design i sin kommersiella variant, men f&ouml;r att
+underl&auml;tta beskrivningen av spelet kan man beskriva den rektangul&auml;ra
+spelplanen med att den best&aring;r av ett antal rader, d&auml;r det finns
+exakt ett block per rad. Varje block best&aring;r i sin tur av ett antal
+kvadratiska segment av fix storlek, d&auml;r vissa &auml;r ihoppressbara
+(p&aring; h&ouml;jden, men ej p&aring; bredden) medan de andra inte &auml;r
+det. Spelet g&aring;r ut p&aring; att skjuta varje block i sidled p&aring;
+sin rad och d&auml;refter pressa ihop spelplanen. Best&aring;r spelplanen
+nu bara av en rad har man lyckats &quot;l&ouml;sa&quot; spelet. <BR>
+<BR>
+Nedanst&aring;ende exempelspel visar ett press-spel med 4 block.<BR>
+<BR>
+<IMG SRC="../../_assets/60/60524b287bb231e876eadfb551b7e18da37d163c7ba3b1be04adb6387a98b5f0.gif">																													<BR>
+Uppgiften &auml;r allts&aring; att skriva ett program som avg&ouml;r om
+det g&aring;r att pressa ihop ett givet antal block i &quot;pressen&quot;,
+eller ej.<BR>
+<H4>Indata:</H4>
+F&ouml;rsta raden anger antalet testfall programmet skall behandla (N).
+D&auml;refter f&ouml;ljer de N testfallen. F&ouml;rsta raden i varje testfall
+anger pressens storlek genom antalet block (M&lt; 5) samt pressens bredd
+(B &lt; 15). F&ouml;ljande M rader beskriver blockens utseende, med ett
+block per rad. Varje blockrad inneh&aring;ller ett antal s och p (solid
+resp. pressable) som beskriver blockets olika segment. Ett block inneh&aring;ller
+alltid minst ett icke ihoppressbart segment, och totalt h&ouml;gst B segment.<BR>
+<H4>Utdata:</H4>
+Skall best&aring; av N rader, en f&ouml;r varje testfall med texten 'Possible'om
+det &auml;r m&ouml;jligt att placera blocken s&aring; att de g&aring;r att
+pressa ihop till en rad, eller texten 'Impossible', om det inte g&aring;r.<BR>
+<H4>Exempel:<BR>
+</H4>
+<BLOCKQUOTE>
+<H4>Indata:</H4>
+2<BR>
+4 8<BR>
+s<BR>
+spss<BR>
+ppsps<BR>
+sps<BR>
+4 8<BR>
+s<BR>
+spss<BR>
+sspps<BR>
+sps<BR>
+</BLOCKQUOTE>
+<BLOCKQUOTE>
+<H4>Utdata:</H4>
+Possible<BR>
+Impossible</BLOCKQUOTE>
+<BR>
+</BODY>
+</HTML>

@@ -1,0 +1,389 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/1.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Chess</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># Let's have some constants for the piece types.</font></i>
+<font color="#009900">KING</font> <font color="#990000">=</font> <font color="#009900">KINGS</font> <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"K"</font><font color="#990000">,</font> <font color="#FF0000">"k"</font><font color="#990000">)</font>
+<font color="#009900">QUEEN</font> <font color="#990000">=</font> <font color="#009900">QUEENS</font> <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"Q"</font><font color="#990000">,</font> <font color="#FF0000">"q"</font><font color="#990000">)</font>
+<font color="#009900">ROOK</font> <font color="#990000">=</font> <font color="#009900">ROOKS</font> <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"R"</font><font color="#990000">,</font> <font color="#FF0000">"r"</font><font color="#990000">)</font>
+<font color="#009900">BISHOP</font> <font color="#990000">=</font> <font color="#009900">BISHOPS</font> <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"B"</font><font color="#990000">,</font> <font color="#FF0000">"b"</font><font color="#990000">)</font>
+<font color="#009900">KNIGHT</font> <font color="#990000">=</font> <font color="#009900">KNIGHTS</font> <font color="#990000">=</font> <font color="#990000">(</font><font color="#FF0000">"N"</font><font color="#990000">,</font> <font color="#FF0000">"n"</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># And constants for the sides.</font></i>
+<font color="#009900">BLACK</font> <font color="#990000">=</font> <font color="#FF0000">"B"</font>
+<font color="#009900">WHITE</font> <font color="#990000">=</font> <font color="#FF0000">"w"</font>
+
+<i><font color="#9A1900"># And constants for the results.</font></i>
+<font color="#009900">SAFE</font> <font color="#990000">=</font> <font color="#FF0000">"SAFE"</font>
+<font color="#009900">CHECKED</font> <font color="#990000">=</font> <font color="#FF0000">"CHECKED"</font>
+<font color="#009900">CHECKMATED</font> <font color="#990000">=</font> <font color="#FF0000">"CHECKMATED"</font>
+
+<i><font color="#9A1900"># Chessboards are 8x8, but juuust in caaaaase ...</font></i>
+<font color="#009900">N</font> <font color="#990000">=</font> <font color="#993399">8</font>
+
+<i><font color="#9A1900"># Ah, classes as structs, how I love you.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printBoard prints a chessboard; debugariffic.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printBoard</font></b><font color="#990000">(</font>board<font color="#990000">):</font>
+
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">N</font><font color="#990000">):</font>
+
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">N</font><font color="#990000">):</font>
+
+         <b><font color="#0000FF">if</font></b> board<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>contents<font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> board<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>contents<font color="#990000">.</font>representation
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"."</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># readBoard reads in a chessboard.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">readBoard</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Literal representations of boards are passe, but hey.  They look</font></i>
+   <i><font color="#9A1900"># neat.</font></i>
+   game<font color="#990000">.</font>board <font color="#990000">=</font> <font color="#990000">[]</font>
+
+   <i><font color="#9A1900"># Initialize the lists of pieces.  Kings stored separately as well.</font></i>
+   game<font color="#990000">.</font>pieces <font color="#990000">=</font> <font color="#990000">{</font><font color="#009900">BLACK</font><font color="#990000">:</font> <font color="#990000">[],</font> <font color="#009900">WHITE</font><font color="#990000">:</font> <font color="#990000">[]}</font>
+   game<font color="#990000">.</font>kings <font color="#990000">=</font> <font color="#990000">{</font><font color="#009900">BLACK</font><font color="#990000">:</font> <font color="#009900">None</font><font color="#990000">,</font> <font color="#009900">WHITE</font><font color="#990000">:</font> <font color="#009900">None</font><font color="#990000">}</font>
+
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">N</font><font color="#990000">):</font>
+      board<font color="#009900">_</font>line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+      board<font color="#009900">_</font>row <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>board<font color="#009900">_</font>line<font color="#990000">)):</font>
+
+         <i><font color="#9A1900"># New location.</font></i>
+         this<font color="#009900">_</font>loc <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+         this<font color="#009900">_</font>loc<font color="#990000">.</font>x <font color="#990000">=</font> i
+         this<font color="#009900">_</font>loc<font color="#990000">.</font>y <font color="#990000">=</font> j
+
+         this<font color="#009900">_</font>char <font color="#990000">=</font> board<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>char <font color="#990000">==</font> <font color="#FF0000">'.'</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Empty space.</font></i>
+            this<font color="#009900">_</font>loc<font color="#990000">.</font>contents <font color="#990000">=</font> <font color="#009900">None</font>
+
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># An actual chess piece!  Make a new object to track.</font></i>
+            piece <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+            piece<font color="#990000">.</font>representation <font color="#990000">=</font> this<font color="#009900">_</font>char
+
+            <i><font color="#9A1900"># Note its location.</font></i>
+            piece<font color="#990000">.</font>x <font color="#990000">=</font> i
+            piece<font color="#990000">.</font>y <font color="#990000">=</font> j
+
+            <i><font color="#9A1900"># What side is it on?</font></i>
+            <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>char<font color="#990000">.</font><b><font color="#000000">upper</font></b><font color="#990000">()</font> <font color="#990000">==</font> this<font color="#009900">_</font>char<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Capital letters are black.</font></i>
+               piece<font color="#990000">.</font>side <font color="#990000">=</font> <font color="#009900">BLACK</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+               piece<font color="#990000">.</font>side <font color="#990000">=</font> <font color="#009900">WHITE</font>
+
+            <i><font color="#9A1900"># Now, what type is it?</font></i>
+            <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>char <b><font color="#0000FF">in</font></b> <font color="#009900">KINGS</font><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># We track kings separately from the other pieces.</font></i>
+               piece<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#009900">KING</font>
+               game<font color="#990000">.</font>kings<font color="#990000">[</font>piece<font color="#990000">.</font>side<font color="#990000">]</font> <font color="#990000">=</font> piece
+
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Others.</font></i>
+               <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>char <b><font color="#0000FF">in</font></b> <font color="#009900">QUEENS</font><font color="#990000">:</font>
+                  piece<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#009900">QUEEN</font>
+               <b><font color="#0000FF">elif</font></b> this<font color="#009900">_</font>char <b><font color="#0000FF">in</font></b> <font color="#009900">BISHOPS</font><font color="#990000">:</font>
+                  piece<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#009900">BISHOP</font>
+               <b><font color="#0000FF">elif</font></b> this<font color="#009900">_</font>char <b><font color="#0000FF">in</font></b> <font color="#009900">ROOKS</font><font color="#990000">:</font>
+                  piece<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#009900">ROOK</font>
+               <b><font color="#0000FF">elif</font></b> this<font color="#009900">_</font>char <b><font color="#0000FF">in</font></b> <font color="#009900">KNIGHTS</font><font color="#990000">:</font>
+                  piece<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#009900">KNIGHT</font>
+               <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Unknown piece type %s!"</font> <font color="#990000">%</font> this<font color="#009900">_</font>char<font color="#990000">)</font>
+
+            <i><font color="#9A1900"># No matter what type of piece it is, let's put it in the right</font></i>
+            <i><font color="#9A1900"># list.</font></i>
+            game<font color="#990000">.</font>pieces<font color="#990000">[</font>piece<font color="#990000">.</font>side<font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">(</font>piece<font color="#990000">)</font>
+
+            <i><font color="#9A1900"># Put this piece in this location.</font></i>
+            this<font color="#009900">_</font>loc<font color="#990000">.</font>contents <font color="#990000">=</font> piece
+
+         <i><font color="#9A1900"># Append this location to the list, empty or full.</font></i>
+         board<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>this<font color="#009900">_</font>loc<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Append this row to the board.</font></i>
+      game<font color="#990000">.</font>board<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>board<font color="#009900">_</font>row<font color="#990000">)</font>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#000000">printBoard</font></b><font color="#990000">(</font>game<font color="#990000">.</font>board<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># isValid returns whether a particular coordinate is valid.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">isValid</font></b><font color="#990000">(</font>coord<font color="#990000">):</font>
+   
+   <b><font color="#0000FF">if</font></b> coord <font color="#990000">&gt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> coord <font color="#990000">&lt;</font> <font color="#009900">N</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">True</font>
+   <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># getMovelist returns a list of valid moves for a particular piece.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">getMovelist</font></b><font color="#990000">(</font>game<font color="#990000">,</font> piece<font color="#990000">):</font>
+
+   movelist <font color="#990000">=</font> <font color="#990000">[]</font>
+
+   <i><font color="#9A1900"># For knights and kings, we don't even bother preculling invalid locations,</font></i>
+   <i><font color="#9A1900"># because we do that check for safety's sake later.  We don't bother culling</font></i>
+   <i><font color="#9A1900"># moves on top of our own pieces for any moves until later as well.</font></i>
+   <b><font color="#0000FF">if</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">KNIGHT</font><font color="#990000">:</font>
+      <b><font color="#0000FF">for</font></b> delta <b><font color="#0000FF">in</font></b> <font color="#990000">((</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">2</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">2</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font>
+       <font color="#990000">(-</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)):</font>
+         movelist<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>piece<font color="#990000">.</font>x <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font> piece<font color="#990000">.</font>y <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]))</font>
+
+   <b><font color="#0000FF">elif</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">KING</font><font color="#990000">:</font>
+      <b><font color="#0000FF">for</font></b> xd <b><font color="#0000FF">in</font></b> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">):</font>
+         <b><font color="#0000FF">for</font></b> yd <b><font color="#0000FF">in</font></b> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">):</font>
+            movelist<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>piece<font color="#990000">.</font>x <font color="#990000">+</font> xd<font color="#990000">,</font> piece<font color="#990000">.</font>y <font color="#990000">+</font> yd<font color="#990000">))</font>
+
+   <i><font color="#9A1900"># For the sliders, we stop once we hit an edge or another piece.  We</font></i>
+   <i><font color="#9A1900"># don't care what type of piece it is; we'll use the later cull to remove</font></i>
+   <i><font color="#9A1900"># it if it's our own.</font></i>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># We use deltas for directions.</font></i>
+      deltas <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">if</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">ROOK</font> <b><font color="#0000FF">or</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">QUEEN</font><font color="#990000">:</font>
+         deltas<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">([(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">)])</font>
+      <b><font color="#0000FF">if</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">BISHOP</font> <b><font color="#0000FF">or</font></b> piece<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#009900">QUEEN</font><font color="#990000">:</font>
+         deltas<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">([(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">)])</font>
+
+      <b><font color="#0000FF">for</font></b> delta <b><font color="#0000FF">in</font></b> deltas<font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Assume that we're not done.</font></i>
+         done <font color="#990000">=</font> <font color="#009900">False</font>
+         i <font color="#990000">=</font> piece<font color="#990000">.</font>x <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+         j <font color="#990000">=</font> piece<font color="#990000">.</font>y <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font>
+
+         <b><font color="#0000FF">while</font></b> <b><font color="#000000">isValid</font></b><font color="#990000">(</font>i<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> <b><font color="#000000">isValid</font></b><font color="#990000">(</font>j<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># No matter what, this is a potential spot to move to.</font></i>
+            movelist<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font> j<font color="#990000">))</font>
+
+            <b><font color="#0000FF">if</font></b> game<font color="#990000">.</font>board<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>contents<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># There's a piece here.  We're done.</font></i>
+               done <font color="#990000">=</font> <font color="#009900">True</font>
+
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Not done yet; follow the delta and continue.</font></i>
+               i <font color="#990000">+=</font> delta<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+               j <font color="#990000">+=</font> delta<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font>
+
+   <i><font color="#9A1900"># Cull time.  Remove all moves where we end on top of our own pieces.</font></i>
+   <i><font color="#9A1900"># Opponents are fine, though; those are captures!</font></i>
+   real<font color="#009900">_</font>movelist <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> move <b><font color="#0000FF">in</font></b> movelist<font color="#990000">:</font>
+      x <font color="#990000">=</font> move<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+      y <font color="#990000">=</font> move<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font>
+
+      <i><font color="#9A1900"># The move needs to be valid, and the cell needs to be empty or</font></i>
+      <i><font color="#9A1900"># have an opponent's piece.</font></i>
+      <b><font color="#0000FF">if</font></b> <b><font color="#000000">isValid</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> <b><font color="#000000">isValid</font></b><font color="#990000">(</font>y<font color="#990000">)</font> <b><font color="#0000FF">and</font></b> <font color="#990000">((</font><b><font color="#0000FF">not</font></b> game<font color="#990000">.</font>board<font color="#990000">[</font>x<font color="#990000">][</font>y<font color="#990000">].</font>contents<font color="#990000">)</font> <b><font color="#0000FF">or</font></b>
+       <font color="#990000">(</font>game<font color="#990000">.</font>board<font color="#990000">[</font>x<font color="#990000">][</font>y<font color="#990000">].</font>contents<font color="#990000">.</font>side <font color="#990000">!=</font> piece<font color="#990000">.</font>side<font color="#990000">)):</font>
+         real<font color="#009900">_</font>movelist<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>move<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Return that mess!</font></i>
+   <b><font color="#0000FF">return</font></b> real<font color="#009900">_</font>movelist
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># inCheck determines whether a king is in check.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">inCheck</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># The way we determine whether a king is in check is simple.  We get the</font></i>
+   <i><font color="#9A1900"># move list of every piece on the other side; if that move list contains</font></i>
+   <i><font color="#9A1900"># the king's location, the king is in check.</font></i>
+   pieces<font color="#009900">_</font>to<font color="#009900">_</font>analyze <font color="#990000">=</font> game<font color="#990000">.</font>pieces<font color="#990000">[</font>game<font color="#990000">.</font>other<font color="#009900">_</font>side<font color="#990000">]</font>
+   king<font color="#009900">_</font>loc <font color="#990000">=</font> <font color="#990000">(</font>game<font color="#990000">.</font>kings<font color="#990000">[</font>game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze<font color="#990000">].</font>x<font color="#990000">,</font>
+    game<font color="#990000">.</font>kings<font color="#990000">[</font>game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze<font color="#990000">].</font>y<font color="#990000">)</font>
+
+   <b><font color="#0000FF">for</font></b> piece <b><font color="#0000FF">in</font></b> pieces<font color="#009900">_</font>to<font color="#009900">_</font>analyze<font color="#990000">:</font>
+      movelist <font color="#990000">=</font> <b><font color="#000000">getMovelist</font></b><font color="#990000">(</font>game<font color="#990000">,</font> piece<font color="#990000">)</font>
+      <b><font color="#0000FF">if</font></b> king<font color="#009900">_</font>loc <b><font color="#0000FF">in</font></b> movelist<font color="#990000">:</font>
+         
+         <i><font color="#9A1900"># Bail early for speed reasons; definitely in check.</font></i>
+         <b><font color="#0000FF">return</font></b> <font color="#009900">True</font>
+
+   <i><font color="#9A1900"># We never bailed, so the king wasn't in check.</font></i>
+   <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># isCheckmated analyzes a board and determines whether the side to analyze</font></i>
+<i><font color="#9A1900"># has no moves that would get them out of check.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">isCheckmated</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># We assume that the player cannot get out of check.</font></i>
+   still<font color="#009900">_</font>in<font color="#009900">_</font>check <font color="#990000">=</font> <font color="#009900">True</font>
+
+   <i><font color="#9A1900"># For every piece the side to analyze has, let's see if it can get us out</font></i>
+   <i><font color="#9A1900"># of check.</font></i>
+   i <font color="#990000">=</font> <font color="#993399">0</font>
+   pieces<font color="#009900">_</font>to<font color="#009900">_</font><b><font color="#0000FF">try</font></b> <font color="#990000">=</font> game<font color="#990000">.</font>pieces<font color="#990000">[</font>game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze<font color="#990000">]</font>
+   <b><font color="#0000FF">while</font></b> still<font color="#009900">_</font>in<font color="#009900">_</font>check <b><font color="#0000FF">and</font></b> i <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>pieces<font color="#009900">_</font>to<font color="#009900">_</font><b><font color="#0000FF">try</font></b><font color="#990000">):</font>
+
+      this<font color="#009900">_</font>piece <font color="#990000">=</font> pieces<font color="#009900">_</font>to<font color="#009900">_</font><b><font color="#0000FF">try</font></b><font color="#990000">[</font>i<font color="#990000">]</font>
+      movelist <font color="#990000">=</font> <b><font color="#000000">getMovelist</font></b><font color="#990000">(</font>game<font color="#990000">,</font> this<font color="#009900">_</font>piece<font color="#990000">)</font>
+      original<font color="#009900">_</font>x <font color="#990000">=</font> this<font color="#009900">_</font>piece<font color="#990000">.</font>x
+      original<font color="#009900">_</font>y <font color="#990000">=</font> this<font color="#009900">_</font>piece<font color="#990000">.</font>y
+      j <font color="#990000">=</font> <font color="#993399">0</font>
+      <b><font color="#0000FF">while</font></b> still<font color="#009900">_</font>in<font color="#009900">_</font>check <b><font color="#0000FF">and</font></b> j <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>movelist<font color="#990000">):</font>
+
+         move <font color="#990000">=</font> movelist<font color="#990000">[</font>j<font color="#990000">]</font>
+
+         <i><font color="#9A1900"># For every move, we're going to move the piece there, do analysis,</font></i>
+         <i><font color="#9A1900"># and move back for the next move.  If the space is empty, this is</font></i>
+         <i><font color="#9A1900"># easy.  If not, it's a bit more complex.</font></i>
+         move<font color="#009900">_</font>x <font color="#990000">=</font> move<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+         move<font color="#009900">_</font>y <font color="#990000">=</font> move<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font>
+
+         <i><font color="#9A1900"># Either way, the original location is temporarily vacated and the</font></i>
+         <i><font color="#9A1900"># piece moves.</font></i>
+         game<font color="#990000">.</font>board<font color="#990000">[</font>original<font color="#009900">_</font>x<font color="#990000">][</font>original<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> <font color="#009900">None</font>
+         this<font color="#009900">_</font>piece<font color="#990000">.</font>x <font color="#990000">=</font> move<font color="#009900">_</font>x
+         this<font color="#009900">_</font>piece<font color="#990000">.</font>y <font color="#990000">=</font> move<font color="#009900">_</font>y
+
+         <b><font color="#0000FF">if</font></b> game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># A capture.  We need to remove the enemy piece, but not</font></i>
+            <i><font color="#9A1900"># permanently, and analyze.</font></i>
+            captured<font color="#009900">_</font>piece <font color="#990000">=</font> game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents
+            game<font color="#990000">.</font>pieces<font color="#990000">[</font>game<font color="#990000">.</font>other<font color="#009900">_</font>side<font color="#990000">].</font><b><font color="#000000">remove</font></b><font color="#990000">(</font>captured<font color="#009900">_</font>piece<font color="#990000">)</font>
+            game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> this<font color="#009900">_</font>piece
+            <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> <b><font color="#000000">inCheck</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+
+               <i><font color="#9A1900"># Woo!  Not in check any more.</font></i>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"This move got us out of checkmate:"</font><font color="#990000">)</font>
+                  <b><font color="#000000">printBoard</font></b><font color="#990000">(</font>game<font color="#990000">.</font>board<font color="#990000">)</font>
+
+               still<font color="#009900">_</font>in<font color="#009900">_</font>check <font color="#990000">=</font> <font color="#009900">False</font>
+
+            <i><font color="#9A1900"># Return the board to its prior state.</font></i>
+            game<font color="#990000">.</font>pieces<font color="#990000">[</font>game<font color="#990000">.</font>other<font color="#009900">_</font>side<font color="#990000">].</font><b><font color="#000000">append</font></b><font color="#990000">(</font>captured<font color="#009900">_</font>piece<font color="#990000">)</font>
+            game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> captured<font color="#009900">_</font>piece
+
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Just move and analyze.</font></i>
+            game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> this<font color="#009900">_</font>piece
+            <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> <b><font color="#000000">inCheck</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"This move got us out of checkmate:"</font><font color="#990000">)</font>
+                  <b><font color="#000000">printBoard</font></b><font color="#990000">(</font>game<font color="#990000">.</font>board<font color="#990000">)</font>
+
+               still<font color="#009900">_</font>in<font color="#009900">_</font>check <font color="#990000">=</font> <font color="#009900">False</font>
+
+            <i><font color="#9A1900"># Empty the square we moved to after said move.</font></i>
+            game<font color="#990000">.</font>board<font color="#990000">[</font>move<font color="#009900">_</font>x<font color="#990000">][</font>move<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> <font color="#009900">None</font>
+
+         <i><font color="#9A1900"># Return the moved piece to its original location for the next go.</font></i>
+         game<font color="#990000">.</font>board<font color="#990000">[</font>original<font color="#009900">_</font>x<font color="#990000">][</font>original<font color="#009900">_</font>y<font color="#990000">].</font>contents <font color="#990000">=</font> this<font color="#009900">_</font>piece
+         this<font color="#009900">_</font>piece<font color="#990000">.</font>x <font color="#990000">=</font> original<font color="#009900">_</font>x
+         this<font color="#009900">_</font>piece<font color="#990000">.</font>y <font color="#990000">=</font> original<font color="#009900">_</font>y
+
+         <i><font color="#9A1900"># Increment j to go to the next move.</font></i>
+         j <font color="#990000">+=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Increment i to go to the next piece.</font></i>
+      i <font color="#990000">+=</font> <font color="#993399">1</font>
+
+   <i><font color="#9A1900"># We return whether, after all that analysis, we were still in check every</font></i>
+   <i><font color="#9A1900"># time or not.</font></i>
+   <b><font color="#0000FF">return</font></b> still<font color="#009900">_</font>in<font color="#009900">_</font>check
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># analyze analyzes a chessboard and determines whether the side to analyze</font></i>
+<i><font color="#9A1900"># is safe, checked, or checkmated.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">analyze</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># If we determine that the side to analyze is checked, we'll set it.</font></i>
+   <i><font color="#9A1900"># If we determine that it's checkmated, we'll set that too.  For now,</font></i>
+   <i><font color="#9A1900"># assume not.</font></i>
+   is<font color="#009900">_</font>checked <font color="#990000">=</font> <font color="#009900">False</font>
+   is<font color="#009900">_</font>checkmated <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># First, we determine if the king to analyze is in check.</font></i>
+   <b><font color="#0000FF">if</font></b> <b><font color="#000000">inCheck</font></b><font color="#990000">(</font>game<font color="#990000">):</font>
+      is<font color="#009900">_</font>checked <font color="#990000">=</font> <font color="#009900">True</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      is<font color="#009900">_</font>checked <font color="#990000">=</font> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># Now, determine whether the king to analyze is checkmated.</font></i>
+   is<font color="#009900">_</font>checkmated <font color="#990000">=</font> <b><font color="#000000">isCheckmated</font></b><font color="#990000">(</font>game<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Now that we've done our analysis, we need to return the state of the</font></i>
+   <i><font color="#9A1900"># analyzed side.  The order of precedence is:</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900"># Checkmated, otherwise</font></i>
+   <i><font color="#9A1900"># Checked, otherwise</font></i>
+   <i><font color="#9A1900"># safe</font></i>
+   <b><font color="#0000FF">if</font></b> is<font color="#009900">_</font>checkmated<font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">CHECKMATED</font>
+   <b><font color="#0000FF">elif</font></b> is<font color="#009900">_</font>checked<font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">CHECKED</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">SAFE</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># New game.</font></i>
+      game <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Get the side to analyze.  Store its opposite too.</font></i>
+      game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+      <b><font color="#0000FF">if</font></b> game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze <font color="#990000">==</font> <font color="#009900">BLACK</font><font color="#990000">:</font>
+         game<font color="#990000">.</font>other<font color="#009900">_</font>side <font color="#990000">=</font> <font color="#009900">WHITE</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         game<font color="#990000">.</font>other<font color="#009900">_</font>side <font color="#990000">=</font> <font color="#009900">BLACK</font>
+
+      <i><font color="#9A1900"># Read in the board.</font></i>
+      <b><font color="#000000">readBoard</font></b><font color="#990000">(</font>game<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Get the result of analysis.</font></i>
+      result <font color="#990000">=</font> <b><font color="#000000">analyze</font></b><font color="#990000">(</font>game<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Print the results.</font></i>
+      <b><font color="#0000FF">if</font></b> game<font color="#990000">.</font>side<font color="#009900">_</font>to<font color="#009900">_</font>analyze <font color="#990000">==</font> <font color="#009900">WHITE</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"WHITE IS %s"</font> <font color="#990000">%</font> result<font color="#990000">)</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"BLACK IS %s"</font> <font color="#990000">%</font> result<font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/1.python.html">https://acm2008.scusa.lsu.edu/results/problems/1.python.html (2024-06-20 12:06)</a> (Wayback snapshot 2024-06-20 12:06; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620120643/https://acm2008.scusa.lsu.edu/results/problems/1.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/1.python.html">live</a></div>

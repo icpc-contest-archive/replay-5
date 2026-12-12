@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.0//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/environment.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE>CERC in Prague, Computing Environment</TITLE>
+   <META NAME="Description" CONTENT="Description of the computing
+         environment used during Central European Regional ACM International
+         Collegiate Programming Contest at the Czech Technical University
+         in Prague.">
+   <META NAME="Keywords" CONTENT="Programming Contest, CERC, Environment">
+   <META NAME="Author" CONTENT="Martin Kacer">
+   <META NAME="Generator" CONTENT="hand made (using NEdit)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/environment.html">http://contest.felk.cvut.cz/environment.html (2000-12-17 13:53)</a> (Wayback snapshot 2000-12-17 13:53; website copy, 67 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2000.html">cerc-2000</a> &middot; <a href="https://web.archive.org/web/20001217135300/http://contest.felk.cvut.cz/environment.html">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/environment.html">live</a></div>
+
+
+
+<!-- ***** definice klikacich map ***** -->
+
+<!-- linka s mailem -->
+<MAP NAME="map-mail">
+   <AREA SHAPE="Circle" COORDS="471,15,16" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   <AREA SHAPE="Rect" COORDS="471,20, 510,31" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   
+   <AREA SHAPE="Circle" COORDS="535,15,16" ALT="how to use these pages?"
+   HREF="887d41835d733cf3.html">
+   <AREA SHAPE="Rect" COORDS="535,20, 578,31" ALT="how to use these pages?"
+   HREF="887d41835d733cf3.html">
+</MAP>
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="../../_assets/af/afd77512326ca7a52fd9f12111caccabab2494a79fc037e6f111f2a63403ddde.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="../../_assets/9b/9b5214eb1393624ea8354f338590deee5f02b574568a4e07aa08b69c45250156.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="../../_assets/2f/2fccce48b893b434d2bd28654ff19c949fe3d28d840ee70f70407173beb4b27c.gif" WIDTH=592 HEIGHT=32 ALT="e-mail"
+BORDER=0 USEMAP="#map-mail">
+
+
+<!-- ***** operacni system a spol. ***** -->
+
+<P><TABLE WIDTH=600 BORDER=0>
+<TR><TD>
+
+<H1 ALIGN="Center">Contest Environment</H1>
+
+<P>Each team will use exactly one Linux based workstation with six text
+terminals. Unfortunately, there are not enough computationally equivalent
+X terminals for all the teams. We prefer the fast system responses to any
+kind of graphic design.
+
+<P>We cannot guarantee any of information provided bellow. It is always
+subject to change without a notice. The actual used environment will be
+announced several days before the Contest. All contestants will have
+a chance to test the enviroment (including our Evaluation System) one day
+before the Contest during the <I>Practice Session</I>.
+
+<P>The components we are going to use:
+   <TABLE BORDER=1>
+   <TR>
+   <TH COLSPAN=2>Component</TH>
+   <TH>Version
+   <TR>
+   <TD><B>Operating System</B></TD>
+   <TD>Linux</TD>
+   <TD>2.0.33 or higher
+   <TR>
+   <TD><B>C Compiler</B></TD>
+   <TD>GNU C Compiler (<TT>gcc</TT>)</TD>
+   <TD>2.7.2 or higher
+   <TR>
+   <TD><B>Pascal Compiler</B></TD>
+   <TD>GNU Pascal Compiler (<TT>gpc</TT>)</TD>
+   <TD>2.7.2 or higher
+   <TR>
+   <TD><B>C++ Compiler</B></TD>
+   <TD>GNU C++ Compiler (<TT>g++</TT>)</TD>
+   <TD>2.7.2 or higher
+   <TR>
+   <TD><B>Editors</B></TD>
+   <TD COLSPAN=2><TT>joe</TT>, <TT>jstar</TT>, <TT>vi</TT>, <TT>emacs</TT>,
+   <TT>mc</TT>, or some other Linux editors
+   </TABLE>
+
+
+<!-- ***** prikazy systemu ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2>Commands</H2>
+
+<P>The contestants may use most of the commands usual in Unix systems. We
+are planning to publish a short description of basic commands but it is
+not yet prepared.
+
+<P>In addition to these "traditional" commands there are some Contest
+specific utilities for communication with judges. These utilities are:
+
+<DL>
+   <DT><TT>compile <I>filename.extension</I></TT>
+   <DD>Tries to compile the source code and creates a binary file if the
+   source is ok. <I>filename</I> is the name of the problem and
+   <I>extension</I> identifies the used language.
+   
+   <DT><TT>submit <I>filename.extension</I></TT>
+   <DD>Sends the source code to judges. After some time, some response
+   should appear back to the team. See the
+   <A HREF="9183c92eaf2d75e5.html">Contest Rules</A> for the description of responses.
+   Parameter is the same as in the previous case.
+   
+   <DT><TT>print <I>filename</I></TT>
+   <DD>Allows to print a text file with the given name (source code, program
+   output). The printed papers are then brought by organizers.
+   
+   <DT><TT>service</TT>
+   <DD>This command may be used in case of any problems with the workstation
+   or with understanding a problem statement. It is used for sending
+   <I>clarification requests</I> and for reading replies
+   (<I>clarifications</I>). The exact semantics will be specified later.
+</DL>
+
+
+<!-- ***** povolene funkce ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<H2>Permitted Function Calls</H2>
+
+<P>Contestants are allowed to use only a restricted subset of functions
+provided by each programming language. In general, it is possible to use all
+the functions which are used for reading standard input (<TT>scanf</TT>,
+<TT>sscanf</TT>, <TT>getchar</TT>, <TT>gets</TT>), creating standard output
+(<TT>printf</TT>, <TT>putchar</TT>), working with memory (<TT>malloc</TT>,
+<TT>free</TT>), and computation (<TT>sqrt</TT>, <TT>qsort</TT>). Restricted
+functions are those that could be "dangerous" or "nasty" under some
+circumstances. That means contestants are not able to open any files
+(<TT>open</TT>, <TT>fopen</TT>), nor do any other system calls
+(<TT>signal</TT>, <TT>fork</TT>).
+
+<P>In <I>C</I> and <I>C++</I> languages, the allowed functions are declared
+in the following header files (note that not all of the functions declared
+by these headers are allowed):
+<UL COMPACT>
+   <LI>stdio.h
+   <LI>stdlib.h
+   <LI>ctype.h
+   <LI>string.h
+   <LI>math.h
+   <LI>limits.h
+   <LI>complex.h
+   <LI>iostream.h
+</UL>
+
+<P>In <I>Pascal</I>, no extensions to the standard library are permitted.
+
+<P>The following table lists the most frequent <I>C</I> and <I>Pascal</I>
+functions, stating which are permitted and which are not. The list may not
+be complete.
+   <TABLE BORDER=1>
+   <TR>
+   <TH>Language</TH>
+   <TH>Allowed Functions</TH>
+   <TH>Restricted Functions
+   <TR>
+   <TH>C<BR>C++</TH>
+   <TD VALIGN="Top"><CODE>abs atoi bsearch bzero calloc ceil drem exit exp
+   fflush fgetc fgets floor fmod free getc getchar gets hypot
+   isalnum isalpha isdigit ispunct isspace log malloc memcmp memcpy memmove
+   memset pow printf puts qsort realloc scanf setbuf sprintf sqrt sscanf
+   strcasecmp strcat strchr strcmp strcpy strlen strncasecmp strncmp strncpy
+   strrchr strstr strtok strtol tolower toupper ungetc</CODE></TD>
+   <TD VALIGN="Top"><CODE>accept bind fopen fork gethostbyaddr herror listen
+   perror raise signal sleep socket sockgetstr sockread sockwrite time times
+   vfork waitpid</CODE>
+   <TR>
+   <TH>Pascal</TH>
+   <TD VALIGN="Top"><CODE>dispose eof eoln get new read write</CODE>, <I>and
+   mathematical functions</I></TD>
+   <TD VALIGN="Top"><CODE>assign reset rewrite</CODE>
+   </TABLE>
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<P><TABLE BORDER=0>
+<TR><TD>You are visitor number
+<TD>
+<IMG WIDTH=128 HEIGHT=48
+SRC="https://web.archive.org/web/20001217135300/http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?environment">
+<TD>since August 12th, 1998.
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+</HTML>

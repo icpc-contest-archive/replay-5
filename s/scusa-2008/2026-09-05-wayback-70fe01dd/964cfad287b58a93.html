@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday/4.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><title>Another Brick in the Wall</title>
+
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20240714042057/https://acm2008.scusa.lsu.edu/localdoc/friday/4_files/main-style.css">
+
+</head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/4.html">https://acm2008.scusa.lsu.edu/localdoc/friday/4.html (2024-07-14 04:20)</a> (Wayback snapshot 2024-07-14 04:20; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240714042057/https://acm2008.scusa.lsu.edu/localdoc/friday/4.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/4.html">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20240714042057/http://acmtst.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20240714042057/https://acm2008.scusa.lsu.edu/localdoc/friday/4_files/scusa.gif" alt="SCUSA Region" border="0" height="76" width="95"></a>
+<a href="https://web.archive.org/web/20240714042057/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20240714042057/https://acm2008.scusa.lsu.edu/localdoc/friday/4_files/acm-contest-logo.gif" alt="ACM Balloon Logo" border="0" height="70" width="115"></a>
+<a href="https://web.archive.org/web/20240714042057/http://acm2008.cct.lsu.edu/"><img src="https://web.archive.org/web/20240714042057/https://acm2008.scusa.lsu.edu/localdoc/friday/4_files/aaa.gif" alt="ICPC Masthead" border="0" height="28" width="351"></a>
+<br>
+2008 South Central USA Regional Programming Contest</div>
+
+
+
+<div class="contentPaper"><!-- <h2>Title of page</h2> --><h2 align="center">Another Brick in the Wall</h2><p>
+<b>Introduction</b>
+</p><p>
+After years as a brick-layer, you've been called upon to analyze the
+structural integrity of various brick walls built by the Tetrad
+Corporation.  Instead of using regular-sized bricks, the Tetrad
+Corporation seems overly fond of bricks made out of strange shapes.
+The structural integrity of a wall can be approximated by the fewest
+number of bricks that could be removed to create a gap from the top
+to the bottom.  Can you determine that number for various odd walls
+created by Tetrad?
+</p><p>
+<b>Input</b>
+</p><p>
+</p><p>Input to this problem will begin with a line containing a single integer
+<i>X</i> (1 ≤ <i>X</i> ≤ 100) indicating the number of data sets.  Each
+data set consists of two components:
+</p><ul>
+<li>A single line, "<i>M N</i>" (1 ≤ <i>M,N</i> ≤ 20) where <i>M</i> and
+<i>N</i> indicate the height and width (in units), respectively, of a brick
+wall;
+</li><li>A series of <i>M</i> lines, each <i>N</i> alphabetic characters in length.
+Each character will indicate to which brick that unit of the wall belongs
+to.  Note that bricks will be contiguous; each unit of a brick will
+be adjacent (diagonals do not count as adjacent) to another unit of
+that brick.  Multiple bricks may use the same characters for their
+representation, but any bricks that use identical characters will
+not be adjacent to each other.  All letters will be uppercase.
+</li>
+</ul>
+<p>
+<b>Output</b>
+</p><p>
+</p><p>For each data set,
+output the fewest number of bricks to remove to create a gap that
+leads from some point at the top of the wall, to some point at the
+bottom of the wall.  Assume that bricks are in fixed locations and do
+not "fall" if bricks are removed from beneath them.  A
+gap consists of contiguous units of removed bricks; each unit of a
+gap must be adjacent (diagonals do not count) to another unit of the
+gap.
+<br><br>
+<b>Sample Input</b>
+<br>
+</p><pre>3
+5 7
+AABBCCD
+EFFGGHH
+IIJJKKL
+MNNOOPP
+QQRRSST
+5 7
+AABBCCD
+AFFBGGD
+IIJBKKD
+MNNOOPD
+QQRRSST
+6 7
+ABCDEAB
+ABCFEAB
+AEAABAB
+ACDAEEB
+FFGAHIJ
+KLMANOP
+</pre>
+<b>Sample Output</b>
+<br>
+<pre>5
+2
+2
+</pre>
+<!-- Content goes here. --></div><div class="footer">The statements and
+opinions included in these pages are those of the Hosts of the South
+Central USA Regional Programming Contest only. Any statements and
+opinions included in these pages are not those of Louisiana State
+University or the LSU Board of Supervisors.
+<br>© 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 South Central USA Regional Programming Contest</div>
+</div>
+
+
+</body></html>

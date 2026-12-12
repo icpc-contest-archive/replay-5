@@ -1,0 +1,1017 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.2//EN">
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/99prg/problems.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta charset="utf-8">
+   <TITLE>CTU Open 1999 Contest - Zadání úloh</TITLE>
+   <META NAME="Description" CONTENT="ACM International Collegiate
+         Programming Contest, zadání úloh čekého kola (CTU Open) 1999.">
+   <META NAME="Keywords" CONTENT="ACM, Programming Contest, CTU Open">
+   <META NAME="Author" CONTENT="Michal Ševčenko, Martin Kačer">
+   <META NAME="Generator" CONTENT="hand made (using NEdit)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/99prg/problems.html">https://contest.felk.cvut.cz/99prg/problems.html</a> (live crawl 2026-09-03; website copy, 7 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-1999.html">ctuo-1999</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/99prg/problems.html">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/99prg/problems.html">live</a></div>
+
+
+<!-- ***** klikaci mapy ***** -->
+
+<!-- linka s vyberem kodovani -->
+<MAP NAME="map-czset">
+<!--
+   <AREA SHAPE="Circle" COORDS="386,15,16" ALT="ISO-8859-2"
+   HREF="https://contest.felk.cvut.cz/iso2/99prg/problems.html">
+   <AREA SHAPE="Circle" COORDS="419,15,16" ALT="Windows 1250"
+   HREF="https://contest.felk.cvut.cz/1250/99prg/problems.html">
+   <AREA SHAPE="Circle" COORDS="452,15,16" ALT="IBM CP 852"
+   HREF="https://contest.felk.cvut.cz/852/99prg/problems.html">
+   <AREA SHAPE="Circle" COORDS="484,15,16" ALT="Macintosh EE"
+   HREF="https://contest.felk.cvut.cz/mac/99prg/problems.html">
+   <AREA SHAPE="Circle" COORDS="518,15,16" ALT="Ascii 7-bit"
+   HREF="https://contest.felk.cvut.cz/ascii/99prg/problems.html">
+   <AREA SHAPE="Rect" COORDS="518,19,580,31" ALT="vybrat kódování"
+   HREF="e22d2a12136947b7.html">
+   -->
+   <AREA SHAPE="Circle" COORDS="78,15,16" ALT="English Version"
+   HREF="https://contest.felk.cvut.cz/99prg/problemsE.html">
+   <AREA SHAPE="Rect" COORDS="14,19,72,31" ALT="English Version"
+   HREF="https://contest.felk.cvut.cz/99prg/problemsE.html">
+</MAP>
+
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="https://contest.felk.cvut.cz/img/counter.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="https://contest.felk.cvut.cz/img/contest.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="https://contest.felk.cvut.cz/img/line-czech-2.gif" WIDTH=592 HEIGHT=32 BORDER=0
+ALT="kódování češtiny" USEMAP="#map-czset">
+
+
+
+<!-- ***** ulohy ***** -->
+
+
+<P><TABLE WIDTH=600 BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD>
+
+<P ALIGN="Center">Katedra počítačů ČVUT FEL &amp; Czech ACM Chapter
+
+<P ALIGN="Center">Soutěž v programování 1999
+
+
+<P>Vážení soutěžící,
+
+<P>Jako každým rokem, i letos jsme pro vás připravili sadu úloh
+z&nbsp;reálného života. Tentokrát nám půjde o sestavení jedinečné
+<B>Kolekce oblíbených kolektivních odborných, deskových a karetních her</B>,
+ve zkratce KOKODáKH. Měla by obsahovat mnoho tradičních i méně známých her a
+očekáváme obrovský komerční úspěch po jejím uvedení na trh. Byli bychom rádi,
+kdybyste nám s&nbsp;realizací této ušlechtilé myšlenky (nezapomeňte, kdo si
+hraje, nezlobí) pomohli. Za odměnu vám slibujeme, že polovinu veškerých
+zisků, které nám nová kolekce přinese, rozdělíme mezi soutěžící v&nbsp;poměru
+počtu odevzdaných správných řešení. Máte tedy letos o motivaci více
+k&nbsp;tomu, abyste se s&nbsp;vervou pustili do řešení příkladů.
+
+<P>Vypracování uživatelského rozhraní bylo zadáno grafické firmě, proto nám
+jde již pouze o samotné algoritmy. Všechny programy, které máte vytvořit,
+budou číst vstupní data ze standardního vstupu a výsledky vypisovat na
+standardní výstup. V&nbsp;obou případech je nutné dodržet přesný formát, aby
+byla možná pozdější integrace s&nbsp;grafickým rozhraním. Je-li vstupem více
+hodnot na jednom řádku a není-li uvedeno jinak, jsou čísla oddělena právě
+jednou mezerou. Vstup ani výstup neobsahuje žádné přebytečné mezery, není-li
+v&nbsp;zadání příslušné úlohy uvedeno jinak.
+
+<P>Protože některé situace vyžadují dávkové zpracování více herních situací,
+musí být vámi vytvořené programy schopny řešit více instancí úlohy najednou.
+Obvykle je na prvním řádku uveden počet úloh, pak následují postupně všechna
+zadání. Přesný formát je uveden u každého příkladu. Pokud se v&nbsp;zadání
+vyskytují celá čísla a pokud není u konkrétní úlohy uvedeno něco jiného, pak
+je velikost čísel volena vždy tak, aby se všechna tato čísla i případné
+výsledky vešly do standardního typu <I>integer</I>.
+
+<P>Nyní nám již zbývá pouze vám popřát mnoho úspěchů při řešení těchto úloh.
+
+<P ALIGN="Right">Vaši organizátoři
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="jack"></A><H2 ALIGN="Center">Jack</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>jack.c, jack.p, jack.C</TT>)
+
+<P>
+V&nbsp;kolekci KOKODáKH samozřejmě musí být alespoň jedna čistě počítačová hra.
+Jedna z&nbsp;nejtypičtějších, která se vyskytla snad již v&nbsp;miliónech různých
+variant, by se dala popsat jako ,,honička ve městě''. Usměvavý ksichtík,
+nazývaný v&nbsp;našem případě Jack, jezdí městem rozděleným na políčka, z&nbsp;nichž
+některá jsou zastavěna zdí a tedy se na ně nesmí. Sbírá přitom puntíky, za
+které získává body, a snaží se vyhýbat zákeřným monstrům, která se mu staví
+do cesty. Jestliže Jack pozře speciální tečku nebo hvězdičku, situace se na
+chvilku obrací a Jack může honit monstra. A tak dále, pořád dokola. Určitě
+jste takovou hru alespoň šestkrát viděli (a ještě alespoň šestkrát uvidíte).
+
+<P>
+Elektronický automat generuje město náhodně. Jack vždy začíná v&nbsp;levém horním
+rohu hrací plochy a ,,bonusová hvězdička'' je v&nbsp;pravém dolním rohu.
+V&nbsp;nejtěžší variantě hry je vše načasováno tak, aby hvězdička zmizela právě
+po takovém počtu kroků, za jaký se Jack dostane z&nbsp;rohu do rohu, pokud bude
+dělat pouze kroky doprava a dolů. Jakmile by udělal jediný krok jiným
+směrem, nemohl by již bonus stihnout. Přitom se však stále musí monstrům
+vyhýbat, je tedy potřeba vybrat správnou cestu. Vaším úkolem je určit, kolik
+takových cest v&nbsp;daném bludišti existuje.
+
+
+<H3>Specifikace vstupu</H3>
+
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé
+zadání začíná řádkem obsahujícím dvě celá kladná čísla <VAR>R</VAR> a <VAR>S</VAR>
+(<VAR>1 &lt;= R,S &lt;= 1000</VAR>),
+která udávají počet řádek a sloupců města.
+Dále následuje <VAR>R</VAR> řádků, na každém z&nbsp;nich je právě <VAR>S</VAR> znaků, každý znak je
+buď křížek (<CODE>#</CODE>) nebo tečka (<CODE>.</CODE>). Křížek znamená zeď, tedy
+políčko, na které není možné vstoupit. Tečka označuje volné místo.
+V&nbsp;levém horním a pravém dolním rohu zeď nikdy nemůže být.
+
+
+<H3>Specifikace výstupu</H3>
+
+Pro každé zadání vypíše program větu "<CODE>Existuje <VAR>X</VAR> ruznych cest.</CODE>",
+kde <VAR>X</VAR> je počet všech existujících navzájem různých cest délky <VAR>R+S-2</VAR>,
+které začínají v&nbsp;levém horním rohu a končí v&nbsp;pravém dolním rohu. Kroky
+lze provádět pouze doprava nebo dolů, nikoli šikmo. Žádná cesta nesmí
+procházet políčkem, na kterém je zeď.
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+2
+3 3
+...
+.#.
+...
+1 6
+...#..
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+Existuje 2 ruznych cest.
+Existuje 0 ruznych cest.
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="kaleidoskop"></A><H2 ALIGN="CENTER">Kaleidoskop</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>kaleidoskop.c, kaleidoskop.p, kaleidoskop.C</TT>)
+
+<P>
+Předpokládáme, že s&nbsp;naší novou kolekcí KOKODáKH si budou hrát i nejmenší
+děti. Proto je v&nbsp;ní kromě všech možných her a hádanek také jedna hračka,
+k&nbsp;jejímuž používání není zapotřebí žádných znalostí ani dovedností. Přesto je
+velmi oblíbená nejen u dětí, ale i u dospělých. Touto hračkou je
+kaleidoskop. Jistě všichni znáte onu magickou rourku, do které lze zasněně
+hledět celé hodiny a hodiny a stále přitom nacházet nové a nové obrazce,
+které se nikdy neopakují. Dávejte však takové hračky do ruky malým dětem!
+Všechno hned zničí, každá rozbitná věc jim v&nbsp;nestřeženém okamžiku spadne
+z&nbsp;ruky na zem. Zvláště jemná soustava sklíček v&nbsp;kaleidoskopu je na takové
+zacházení velmi náchylná. Proto je kaleidoskop dodávaný v&nbsp;naší kolekci plně
+elektronický. Jeho hlavní výhodou je to, že je absolutně nerozbitný,
+nárazuvzdorný, ohnivzdorný, vlhkuvzdorný, ziměvzdorný, vodotěsný a
+nehořlavý. Kromě toho obsahuje speciální přepěťovou ochranu proti
+rozkousání. Umí totiž detekovat dotek chrupu na svém povrchu a každý takový
+pokus okamžitě trestá elektrošokem.
+
+<P>
+Zakladním problémem, který ale bylo nutné v&nbsp;elektronickém kaleidoskopu
+vyřešit, bylo generování obrazu. Aby dosahoval kvalit svého mechanického
+předchůdce, musí být obraz složen z&nbsp;podobných či stejných kousíčků, které se
+k&nbsp;sobě navzájem skládají pomocí otáčení a zrcadlení. Jak jistě mnozí z&nbsp;vás
+vědí, k&nbsp;otáčení, převracení, zvětšování, zmenšování a podobným hrátkám
+s&nbsp;obrazem se v&nbsp;oblasti grafiky používají transformační matice. Příslušná
+transformace se pak provede násobením matice maticí. Takto lze provést i
+velký počet transformací za sebou. Protože transformace v&nbsp;kaleidoskopu mohou
+být velmi složité, jsou rozměry matice někdy poměrně velké. Úkolem vašeho
+programu je právě vynásobení matice postupně řadou dalších matic.
+
+<P>
+Jestliže násobíme matici <VAR>A</VAR> o rozměrech  <VAR>m&nbsp;x&nbsp;p</VAR>
+maticí <VAR>B</VAR> o rozměrech
+<VAR>p&nbsp;x&nbsp;n</VAR>
+dostaneme výslednou matici <VAR>C</VAR> s&nbsp;rozměry 
+<VAR>m&nbsp;x&nbsp;n</VAR>.
+Každý
+prvek na souřadnicích <VAR>i</VAR>,<VAR>j</VAR> v&nbsp;této výsledné matici je skalárním součinem
+<VAR>i</VAR>-tého řádku matice <VAR>A</VAR> a <VAR>j</VAR>-tého sloupce matice <VAR>B</VAR>:
+
+<P ALIGN="Center">
+<IMG WIDTH="118" HEIGHT="55" SRC="../../_assets/03/03cacc98d012d257e26c958427e5c2d83e0d98e363f7efc07ce56dc52c4e7fd7.gif">
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání začíná
+řádkem s&nbsp;číslem <VAR>X</VAR> (<VAR>1 &lt;= X &lt;= 10000</VAR>)
+udávajícím počet matic, které je
+třeba vynásobit. Dále následuje <VAR>X</VAR> popisů matic. Popis matice začíná řádkem
+se dvěma čísly <VAR>M</VAR> a <VAR>N</VAR>
+(<VAR>1 &lt;= M,N &lt;= 100</VAR>), která udávají počet řádků a
+sloupců. Dalších <VAR>M</VAR> řádků odpovídá řádkům matice. Každý z&nbsp;nich obsahuje
+právě <VAR>N</VAR> čísel oddělených navzájem mezerou a udávajících prvky matice na
+daném řádku, zleva doprava. Je zaručeno, že matice bude možné násobit. Tedy
+s&nbsp;výjimkou první matice je číslo <VAR>M</VAR> každé matice rovno číslu <VAR>N</VAR> u matice
+předchozí. Velikost všech čísel je volena tak, aby se prvky výsledné matice
+vešly do standardního typu <EM>integer</EM>. Stejně tak by se do
+něj měly vejít prvky každé ,,mezivýsledné'' matice při postupném násobení
+v&nbsp;tom pořadí, v&nbsp;jakém jsou matice zadány.
+
+
+<H3>Specifikace výstupu</H3>
+
+<P>
+Pro každé zadání vypíše program výslednou matici o rozměrech 
+<VAR>m&nbsp;x&nbsp;n</VAR>.
+Výstup bude tvořen <VAR>m</VAR> řádky, na každém z&nbsp;nich bude <VAR>n</VAR> čísel oddělených
+mezerou. Za každým zadáním (včetně posledního) vytiskněte jeden prázdný
+řádek. Prázdný řádek obsahuje pouze znak ukončení řádku (<I>newline</I>).
+Jinak nesmí výstup obsahovat žádné přebytečné mezery a prázdné řádky.
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+2
+2
+3 1
+1
+2
+3
+1 3
+3 2 1
+2
+2 2
+-1 1
+-1 1
+2 2
+1 2
+3 4
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+3 2 1
+6 4 2
+9 6 3
+
+2 2
+2 2
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="logik"></A><H2 ALIGN="CENTER">Logik</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>logik.c, logik.p, logik.C</TT>)
+
+<P>
+Součástí kolekce KOKODáKH je také logická hra ,,na lháře a poctivce'', kterou
+může hrát téměř libovolný počet hráčů a nejsou k&nbsp;ní třeba žádné speciální
+pomůcky. Pravidla jsou jednoduchá: na začátku si každý hráč hodí korunou a
+podle výsledku se určí, zda je lhářem nebo poctivcem. Všichni ostatní hráči
+to o něm vědí. Od chvíle, kdy se všichni takto rozlosují, musí poctivci za
+všech okolností mluvit pravdu a lháři musí vždy lhát. Kdo první toto
+jednoduché pravidlo poruší, hru zkazil a prohrává. Nevěřili byste, jak se
+někteří jedinci při hraní této hry náramně baví. S&nbsp;trochou praxe pak dovedou
+vyslovovat i velice komplikované výroky, o jejichž pravdivosti je často velmi
+obtížné rozhodnout. Špičkoví hráči pak dělají chyby jen velmi zřídka a jedno
+kolo tak může trvat i několik dní, během kterých otce rodin marně hledají
+ženy i děti.
+
+<P>
+Za největší zábavu je pak považováno, když do hrací místnosti vejde
+nezasvěcený pozorovatel. Hráči samozřejmě nepřestanou, spíše naopak. Snaží se
+zapůsobit na nově příchozího a vytvářejí věty, nad kterými zůstává rozum
+stát. Jedinou možností dotyčného nešťastníka je pak odhalit, kdo je lhářem a
+kdo poctivcem, aby se v&nbsp;konverzaci trochu vyznal. Ideální je pak přistihnout
+někoho při omylu, protože tím hra končí. Bohužel, toto odhalení není vůbec
+jednoduché. Vaším úkolem je napsat program, který vyslechne debatu hráčů a
+pokusí se určit, kdo je kdo.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání.
+
+<P>
+Každé zadání začíná jedním prázdným řádkem, který jej odděluje od předchozího
+textu. Dále je na samostatném řádku uvedeno číslo <VAR>P</VAR>
+(<VAR>1 &lt;= P &lt;= 10</VAR>)
+udávající počet hráčů. Pak následuje <VAR>P</VAR> řádků, na každém jedno jméno hráče.
+Jméno se vždy skládá pouze z&nbsp;písmen, první písmeno je velké, ostatní 
+malá. V&nbsp;celém zbytku vstupu jsou pak jména uváděna přesně v&nbsp;tomto tvaru, ve
+kterém byla poprvé uvedena. Jméno hráče má minimálně 1 a maximálně 10&nbsp;znaků,
+nikdy nemůže být tvořeno řetězcem "<TT>Lharu</TT>" ani "<TT>Poctivcu</TT>".
+
+<P>
+Dále je na samostatném řádku číslo <VAR>M</VAR> (<VAR>0 &lt;= M &lt;= 500</VAR>)
+udávající počet
+pronesených výroků. Poté je uvedeno <VAR>M</VAR> řádků, každý z&nbsp;nich dodržuje přesně
+tento tvar: jméno hráče, dvojtečka, jedna mezera, příslušný výrok a tečka.
+Žádný řádek není delší než 1000 znaků. Výroky mohou mít následující tvar
+(<VAR>X</VAR>,<VAR>Y</VAR>,<VAR>Z</VAR> jsou celá nezáporná čísla; <VAR>H</VAR>,<VAR>F</VAR> jsou jména hráčů; <VAR>V</VAR>,<VAR>W</VAR> jsou
+výroky). Všimněte si, že výrok <A HREF="#says">4</A> je ukončen tečkou, ostatní výroky
+nikoli:
+
+<P>
+<DL COMPACT>
+<DT>1.
+<DD><CODE><VAR>X</VAR> + <VAR>Y</VAR> = <VAR>Z</VAR></CODE>
+<DT>2.
+<DD><CODE><VAR>H</VAR> je poctivec</CODE>
+<DT>3.
+<DD><CODE><VAR>H</VAR> je lhar</CODE>
+<DT>4.
+<DD><CODE><A NAME="says"></A><VAR>H</VAR> rika "<VAR>V</VAR>".</CODE>
+<DT>5.
+<DD><CODE><A NAME="sayst"></A><VAR>H</VAR> rika "<VAR>V</VAR>" a je to opravdu tak</CODE>
+<DT>6.
+<DD><CODE><A NAME="saysf"></A><VAR>H</VAR> rika "<VAR>V</VAR>", ale neni to pravda</CODE>
+<DT>7.
+<DD><CODE><A NAME="cntfst"></A>Poctivcu je mene nez <VAR>X</VAR></CODE>
+<DT>8.
+<DD><CODE>Poctivcu je vice nez <VAR>X</VAR></CODE>
+<DT>9.
+<DD><CODE>Poctivcu je alespon <VAR>X</VAR></CODE>
+<DT>10.
+<DD><CODE>Lharu je mene nez <VAR>X</VAR></CODE>
+<DT>11.
+<DD><CODE>Lharu je vice nez <VAR>X</VAR></CODE>
+<DT>12.
+<DD><CODE><A NAME="cntlst"></A>Lharu je alespon <VAR>X</VAR></CODE>
+<DT>13.
+<DD><CODE><A NAME="and"></A>(<VAR>V</VAR>) a zaroven (<VAR>W</VAR>)</CODE>
+<DT>14.
+<DD><CODE><A NAME="or"></A>(<VAR>V</VAR>) nebo (<VAR>W</VAR>)</CODE>
+</DL>
+
+<P>
+Výrok <A HREF="#says">4</A> je pravdivý, pokud hráč <VAR>H</VAR> mohl podle pravidel pronést
+výrok <VAR>V</VAR> (tj. pokud <VAR>V</VAR> není pravda a <VAR>H</VAR> je lhář, nebo pokud <VAR>V</VAR> je pravda
+a <VAR>H</VAR> je
+poctivec). Výroky <A HREF="#sayst">5</A> a <A HREF="#saysf">6</A> jsou
+vlastně dva nezávislé výroky (,,<VAR>H</VAR> říká <VAR>V</VAR>'' a
+,,<VAR>V</VAR> platí/neplatí''). Pokud je tedy autor výroku
+lhář, musí být obě části nepravdivé, pokud je poctivec, musí být obě
+pravdivé. Takový výrok, kde by jedna z&nbsp;těchto částí platila a
+druhá ne, se nazývá nesplnitelný a nikdo jej nemůže vyslovit, aniž by tím
+porušil pravidla. Výroky <A HREF="#cntfst">7</A> až <A HREF="#cntlst">12</A>
+označují celkový počet lhářů či poctivců, tedy včetně hráče, který je pronesl.
+Výrok <A HREF="#and">13</A> je pravdivý, pokud jsou obě části současně
+pravdivé, a nepravdivý, pokud je alespoň jedna z&nbsp;nich nepravdivá.
+Výrok <A HREF="#or">14</A> je pravdivý, pokud je alespoň jedna z&nbsp;jeho
+částí pravdivá. Pokud je jedna z&nbsp;obou částí výroku typu <A
+HREF="#and">13</A> nebo <A HREF="#or">14</A>
+nesplnitelná, přihlíží se k&nbsp;ní, jako by byla nepravdivá. Dva nesplnitelné
+výroky spojené spojkou <EM>a zaroven</EM> nebo <EM>nebo</EM> dávají tedy výsledek
+nepravdivý, nikoli nesplnitelný. Lhář tedy takový výrok smí vyslovit.
+
+
+<H3>Specifikace výstupu</H3>
+
+<P>
+Pro každé zadání vypíše program nejprve řádek
+"<CODE>Hra cislo <VAR>X</VAR>:</CODE>",
+kde <VAR>X</VAR> je pořadové číslo daného zadání, počítáno od jedničky.
+
+<P>
+Nejprve je třeba předpokládat, že nikdo z&nbsp;hráčů neporušil pravidla, tedy že
+lháři říkají nepravdivé výroky a poctivci pravdivé. Pokud existuje takové
+rozdělení hráčů na lháře a poctivce, při kterém by mohly být všechny dané
+výroky proneseny, říkáme množině výroků <EM>splnitelná</EM>. Jestliže byla
+na vstupu splnitelná množina, musí program vypsat roli všech hráčů, u kterých
+ji lze s&nbsp;určitostí zjistit. Každé takové tvrzení musí být na samostatném
+řádku a má buď tvar "<CODE><VAR>H</VAR> je lhar.</CODE>" nebo
+"<CODE><VAR>H</VAR> je poctivec.</CODE>".
+Je-li tvrzení více, musí být uvedena v tom pořadí, v&nbsp;jakém byli zadáni hráči
+na vstupu. Pokud nelze s&nbsp;určitostí zjistit zařazení žádného hráče, bude
+výstupem řádek "<CODE>Neda se nic zjistit.</CODE>".
+
+<P>
+Jestliže je daná množina výroků dle pravidel nesplnitelná, je zřejmé, že
+někdo pravidla porušil, hru zkazil a tím i prohrál. V&nbsp;takovém případě je
+třeba odhalit, kdo to byl. Předpokládá se, že se to stalo pouze jedinému
+hráči. Jestliže hráč <VAR>F</VAR> porušil pravidla, je třeba přestat brát v&nbsp;úvahu
+všechny výroky, které on sám pronesl. Všechny ,,vnořené výroky'' typu
+,,<VAR>F</VAR> říká <VAR>V</VAR>'' však zůstávají zachovány a mají stále smysl, neboť jejich
+sémantika je ,,<VAR>F</VAR> by mohl říct <VAR>V</VAR>, aniž by tím porušil pravidla''.
+
+<P>
+Pokud existuje právě jeden hráč <VAR>F</VAR> takový, že po vyškrtnutí všech jeho
+,,hlavních'' výroků vznikne splnitelná množina, bude výstupem jediný řádek
+s&nbsp;textem: "<CODE><VAR>F</VAR> prohral.</CODE>". Pokud existuje více takových
+hráčů <VAR>F</VAR>, pro které platí, že po vyškrtnutí všech jejich výroků bude
+množina splnitelná, vypíše program jediný řádek:
+"<CODE>Prohral nektery z techto hracu:
+<VAR>F1</VAR>, <VAR>F2</VAR>, <VAR>F3</VAR>.</CODE>".
+
+<P>
+Jestliže neexistuje žádný hráč, jehož výroky stačí vyškrtnout, abychom
+dostali splnitelnou množinu, vypíše program řádek:
+"<CODE>Pravidla porusilo vice hracu.</CODE>".
+
+<P>
+Za každým zadáním (včetně posledního) vypište jeden prázdný řádek.
+Prázdný řádek obsahuje pouze znak ukončení řádku (<I>newline</I>).
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+2
+
+3
+Petr
+Josef
+Marie
+1
+Petr: Petr je lhar.
+
+3
+Petr
+Josef
+Marie
+1
+Josef: Marie rika "Marie je lhar" a je to opravdu tak.
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+Hra cislo 1:
+Petr prohral.
+
+Hra cislo 2:
+Josef je lhar.
+Marie je poctivec.
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="mocneni"></A><H2 ALIGN="CENTER">Mocnění</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>mocneni.c, mocneni.p, mocneni.C</TT>)
+
+<P>
+Lidé jsou různí. Někteří v&nbsp;noci potajmu čtou časopisy se
+zvláštními obrázky slečen, jiní potajmu staví ve sklepě atomovou bombu,
+další rádi používají Windows a někteří se dokonce baví složitými
+matematickými hříčkami. Poslední marketingový výzkum ukázal, že tento
+segment trhu byl dosud značně podceňován a takových her je zatím velký
+nedostatek. Proto bylo rozhodnuto do edice KOKODáKH také takovou hru
+zahrnout. Její pravidla jsou následující:
+
+<P>
+Každý hráč si sám vymyslí dvojici čísel <VAR>A<SUB>i</SUB></VAR> a
+<VAR>B<SUB>i</SUB></VAR> a napíše ji na
+papírek tak, aby ji ostatní neviděli. V&nbsp;daný okamžik všichni najednou své
+papírky
+ukáží ostatním. Úkolem hráčů je nyní určit součet všech výrazů
+<VAR>A<SUB>i</SUB><SUP>B<SUB>i</SUB></SUP></VAR> od
+všech hráčů včetně sebe a zjistit zbytek tohoto součtu po dělení předem daným
+číslem <VAR>M</VAR>. Kdo první stanoví správný výsledek, vyhrál. Podle zkušenosti
+hráčů lze snadno volit obtížnost zvětšováním daných čísel.
+
+<P>
+Vaším úkolem je napsat program, který spočítá výsledek a umožní tak hráčům
+zjistit, kdo z&nbsp;nich vyhrál.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání začíná
+řádkem s&nbsp;celým číslem <VAR>M</VAR> (<VAR>1 &lt;= M &lt;= 45000</VAR>),
+kterým se má výsledek
+dělit. Na dalším řádku je počet hráčů <VAR>H</VAR>
+(<VAR>1 &lt;= H &lt;= 45000</VAR>).
+Dále následuje přesně <VAR>H</VAR> řádků, na každém z&nbsp;nich jsou právě dvě
+celá čísla <VAR>A<SUB>i</SUB></VAR> a <VAR>B<SUB>i</SUB></VAR> oddělená
+mezerou
+(<VAR>0 &lt;= A<SUB>i</SUB>,B<SUB>i</SUB> &lt;= 2000000</VAR>).
+Nikdy nejsou obě čísla současně rovna nule.
+
+
+<H3>Specifikace výstupu</H3>
+
+Program vypíše pro každé zadání jediný řádek, na kterém bude jedno celé
+číslo, výsledek výrazu
+
+<P ALIGN="CENTER"><VAR>
+(A<SUB>1</SUB><SUP>B<SUB>1</SUB></SUP>
++
+A<SUB>2</SUB><SUP>B<SUB>2</SUB></SUP>
++ ... +
+A<SUB>H</SUB><SUP>B<SUB>H</SUB></SUP>)
+mod M</VAR>.
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+3
+16
+4
+2 3
+3 4
+4 5
+5 6
+36123
+1
+2374859 3029382
+17
+1
+3 18132
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+2
+13195
+13
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="nejvyssi"></A><H2 ALIGN="CENTER">Nejvyšší zisky</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>nejvyssi.c, nejvyssi.p, nejvyssi.C</TT>)
+
+<P>
+Tento program nebude přímo součástí kolekce KOKODáKH, ale možná je dokonce i
+důležitější než samotné hry. Má totiž sloužit pracovníkům marketingu, aby
+nalezli vhodný postup při propagaci a prodeji hotové kolekce. Proto si na něm
+dejte obzvášť záležet.
+
+<P>
+Rozsáhlá případová studie z&nbsp;oboru marketingu se snažila prokázat, že celkové
+výnosy z&nbsp;prodeje výrobku jsou polynomiální funkcí počtu spokojených
+zákazníků. Experimenty prokázaly, že sice výsledky podle této hypotézy nejsou
+v&nbsp;přímé korelaci se skutečností, ale přesto se tato metoda hojně používá.
+Pravděpodobně proto, že se zatím nikomu nepodařilo nalézt lepší postup.
+Jestliže tedy označíme počet spokojených zákazníků písmenem <VAR>y</VAR>, můžeme zisky
+(označené <VAR>x</VAR>) vyjádřit jako
+
+<P ALIGN="CENTER">
+<VAR>x = P(y) =
+a<SUB>0</SUB> +
+a<SUB>1</SUB>.y +
+a<SUB>2</SUB>.y<SUP>2</SUP> + ... +
+a<SUB>m</SUB>.y<SUP>m</SUP></VAR>
+
+<P>	
+Počet spokojených zákazníků přitom záleží na ceně výrobku a opět existuje
+hypotéza, že tato závislost je polynomiální. Jestliže označíme cenu jako
+<VAR>z</VAR>, můžeme tedy psát
+
+<P ALIGN="CENTER">
+<VAR>y = Q(x) =
+b<SUB>0</SUB> +
+b<SUB>1</SUB>.z +
+b<SUB>2</SUB>.z<SUP>2</SUP> + ... +
+b<SUB>n</SUB>.z<SUP>n</SUP></VAR>
+
+<P>	
+Koeficienty <VAR>a<SUB>i</SUB></VAR> a <VAR>b<SUB>i</SUB></VAR> jsou
+silně závislé na ročním období, fázi měsíce,
+kupní síle obyvatelstva, míře inflace a další stovce parametrů. Mimo jiné
+samozřejmě také na druhu výrobku a jeho kvalitě. Jejich empirickým výzkumem
+se však zabývalo již velké množství vědeckých prací, proto jsou pro různé
+kombinace vstupních parametrů uvedeny v&nbsp;Pyšvejcových marketingových
+tabulkách. Není tedy problém jejich hodnotu zjistit. Problémem však je, že
+stupeň obou polynomů je obvykle poměrně vysoký, a tak není snadné oba vzorce
+do sebe navzájem dosadit a spočítat závislost zisku na ceně. A tato závislost
+nás většinou zajímá nejvíce, abychom mohli nasadit optimální cenu výrobku.
+
+<P>
+Vaším úkolem je tedy napsat program, který dokáže dosadit polynom <VAR>Q</VAR> do
+polynomu <VAR>P</VAR> a určit výsledný polynom <VAR>R</VAR> udávající závislost zisku na ceně:
+
+<P ALIGN="CENTER">
+<VAR>x = R(z) =
+c<SUB>0</SUB> +
+c<SUB>1</SUB>.z +
+c<SUB>2</SUB>.z<SUP>2</SUP> + ... +
+c<SUB>p</SUB>.z<SUP>p</SUP></VAR>
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání je tvořeno
+právě třemi řádky. Na prvním řádku jsou dvě celá čísla <VAR>m</VAR> a <VAR>n</VAR>
+(<VAR>0 &lt;= n,m &lt;= 100</VAR>)
+oddělená mezerou. Tato čísla udávají stupně polynomů
+<VAR>Q</VAR> a <VAR>P</VAR>. Na druhém řádku je <VAR>m+1</VAR> celých čísel
+<VAR>a<SUB>0</SUB></VAR> až <VAR>a<SUB>m</SUB></VAR>, která určují
+koeficienty polynomu <VAR>P</VAR>. Na třetím řádku je <VAR>n+1</VAR> celých čísel
+<VAR>b<SUB>0</SUB></VAR> až <VAR>b<SUB>n</SUB></VAR>. Vždy je
+<VAR>a<SUB>m</SUB> &lt;&gt; 0</VAR> a <VAR>b<SUB>n</SUB> &lt;&gt; 0</VAR>.
+Koeficienty <VAR>a<SUB>i</SUB></VAR> a <VAR>b<SUB>i</SUB></VAR> jsou
+navzájem odděleny jednou mezerou a jejich velikost je volena tak, aby se
+každý z&nbsp;výsledných koeficientů <VAR>c<SUB>i</SUB></VAR> vešel do
+standardního typu <I>integer</I>.
+
+
+<H3>Specifikace výstupu</H3>
+
+<P>
+Pro každé zadání vypíše program právě jeden řádek, na kterém bude <VAR>p+1</VAR> čísel
+udávajících koeficienty výsledného polynomu <VAR>c<SUB>0</SUB></VAR> až
+<VAR>c<SUB>p</SUB></VAR>. Koeficienty musí
+být odděleny mezerou a řádek nesmí obsahovat žádné přebytečné mezery navíc.
+Koeficient v&nbsp;nejvyšším řádu (<VAR>c<SUB>p</SUB></VAR>) musí být nenulový.
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+3
+0 0
+7
+-2
+1 1
+6 6
+9 -6
+3 3
+-3 6 -5 1
+0 3 -3 1
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+7
+60 -36
+-3 18 -63 123 -156 138 -86 36 -9 1
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="osmismerka"></A><H2 ALIGN="CENTER">Osmisměrka</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>osmismerka.c, osmismerka.p, osmismerka.C</TT>)
+
+<P>
+Co by to bylo za soustavu her a hádanek, kdyby v&nbsp;ní chyběla slavná a dobře
+známá osmisměrka! Proto i KOKODáKH musí zákonitě tuto hříčku obsahovat.
+Klasická osmisměrka se skládá z&nbsp;obdélníkového pole vyplněného písmeny a ze
+seznamu slov. Tato slova je třeba uvnitř pole najít a všechna jejich písmena
+vyškrtnout. Vyškrtnutím se písmeno z&nbsp;pole neztrácí, stále může sloužit jako
+součást některého z&nbsp;dalších slov (slova se tedy mohou různě křížit i
+překrývat). Po vyškrtnutí všech slov ze seznamu zbydou v&nbsp;obrazci písmenka,
+která se po řádcích přečtou a vytvoří tak tajenku. Slova je možno nalézat ve
+všech osmi směrech (odtud název), mohou tedy běžet i šikmo.
+
+<P>
+Je jasné, že KOKODáKH musí i do této známé hry přinést jistou inovaci. Proto
+zavedl nové pravidlo, že slovo může ,,překročit'' hranice pole a pokračovat
+na jeho protější straně. Horní řádek tedy vlastně sousedí se spodním a levý
+sloupec s&nbsp;pravým. Pokud očíslujeme řádky čísly 0 až <VAR>R-1</VAR> a sloupce čísly
+0 až <VAR>S-1</VAR>, můžeme jednotlivá políčka s&nbsp;písmeny značit pomocí souřadnic.
+Například (0,0) odpovídá levému hornímu rohu. Slovo začínající na pozici
+(<VAR>x</VAR>,<VAR>y</VAR>) tedy může být tvořeno posloupností znaků se souřadnicemi
+(<VAR>x</VAR>,<VAR>y</VAR>), 
+(<VAR>(x+i+R) mod R</VAR>, <VAR>(y+j+S) mod S</VAR>), 
+(<VAR>(x+2i+R) mod R</VAR>, <VAR>(y+2j+S) mod S</VAR>)
+atd. Namísto  <VAR>i</VAR> a <VAR>j</VAR> lze libovolně dosadit čísla
+-1, 0 a +1, pouze nesmějí být obě nulová.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání se skládá
+z&nbsp;pole vyplněného písmeny a ze seznamu slov, které je třeba vyhledat.
+Popis pole začíná řádkem se dvěma celými čísly <VAR>R</VAR> a <VAR>S</VAR> oddělenými mezerou,
+<VAR>1 &lt;= R,S &lt;= 200</VAR>.
+<VAR>R</VAR> je počet řádků osisměrky, <VAR>S</VAR> počet sloupců.
+Dále následuje R řádků, každý z&nbsp;nich obsahuje přesně <VAR>S</VAR> znaků malé abecedy,
+tedy pouze písmena <TT>a</TT> až <TT>z</TT>. Na dalším řádku je celé číslo <VAR>K</VAR>
+(<VAR>0 &lt;= K &lt;= 1000</VAR>)
+udávající počet slov, která se v&nbsp;osmisměrce hledají.
+Dále následuje <VAR>K</VAR> řádků, na každém z&nbsp;nich je právě jedno slovo. Maximální
+délka slova nepřesahuje 20 znaků. Slovo se v&nbsp;osmisměrce nemusí vůbec
+vyskytnout a může se vyskytnout i vícekrát. V&nbsp;takovém případě se vyškrtávají
+všechny jeho výskyty. Slova se v&nbsp;seznamu mohou opakovat.
+
+
+<H3>Specifikace výstupu</H3>
+
+Program vypíše pro každé zadání jediný řádek. Na něm budou postupně všechna
+písmena z&nbsp;osmisměrky, která tam zbyla po vyškrtání všech výskytů všech slov.
+Písmena nejsou nijak oddělena a jsou seřazena tak, jak se vyskytovala v&nbsp;poli,
+od levého horního rohu postupně po řádcích. Na konec seznamu písmen se přidá
+pouze znak konce řádku (<EM>newline</EM>). Jestliže po vyškrtání všech slov
+nezbyde v&nbsp;osmisměrce žádné písmeno, vypíše program pro dané zadání prázdný
+řádek.
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+1
+3 7
+kroksun
+pranyra
+cmakrom
+7
+syr
+kra
+kroksunkrok
+pranyr
+rak
+mak
+makro
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+acm
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="patnactka"></A><H2 ALIGN="CENTER">Patnáctka</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>patnactka.c, patnactka.p, patnactka.C</TT>)
+
+<P>
+Snad každý dobře zná populární hlavolam nazývaný <EM>patnáctka</EM>. Je tvořen
+patnácti očíslovanými kameny, které jsou umístěny ve čtvercové krabičce
+s&nbsp;rozměry 4 x 4, jedna pozice je volná. Cílem je pomocí opakovaného
+přesouvání sousedních kamenů na tuto volnou pozici přeskupit kameny
+v&nbsp;krabičce tak, aby byly uspořádány podle svého čísla. Kámen s&nbsp;číslem 1 má
+být v&nbsp;levém horním rohu a další kameny seřazeny vzestupně po řádcích.
+Poslední pozice v&nbsp;krabičce (v&nbsp;pravém dolním rohu) zůstane v&nbsp;koncovém
+uspořádání prázdná.
+
+<P>
+Také KOKODáKH obsahuje variantu této hry. Vzhledem k&nbsp;tomu, že kolekce je
+určena pro pokročilé hráče, nevystačíme si samozřejmě s&nbsp;patnácti kameny a
+můžeme zvolit téměř libovolný rozměr hracího pole. Vaším úkolem je napsat
+program, který bude simulovat činnost tohoto hlavolamu. Pro zadanou výchozí
+pozici musí umět provést libovolnou sekvenci platných tahů a zobrazit koncový
+stav skládačky. Platným tahem je pouze přesun kamene na sousední volnou
+pozici vpravo, vlevo, nahoru nebo dolů. Všechny ostatní tahy jsou neplatné.
+
+
+<H3>Specifikace vstupu</H3>
+
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání se skládá
+z&nbsp;popisu výchozího stavu skládačky a seznamu tahů, které má program provést.
+
+<P>
+Popis stavu začíná řádkem, na kterém jsou dvě celá čísla <VAR>R</VAR> a <VAR>S</VAR>
+(<VAR>2 &lt;= R,S &lt;= 1000</VAR>)
+oddělená mezerou. <VAR>R</VAR> udává počet řádků a <VAR>S</VAR> počet
+sloupců skládačky. Poté následuje <VAR>R</VAR> řádků vstupu popisujících <VAR>R</VAR> řádků
+skládačky postupně shora dolů. Každý z&nbsp;těchto řádků obsahuje právě <VAR>S</VAR> celých
+čísel navzájem oddělených jednou až deseti mezerami. Na začátku řádku může
+(ale nemusí) být až deset mezer, které by měly být ignorovány. Na konci řádku
+žádné mezery nejsou. Každé číslo udává číslo jednoho kamene v&nbsp;daném řádku
+postupně zleva doprava. První číslo prvního řádku tedy odpovídá levému
+hornímu rohu skládačky. Všechna čísla jsou z&nbsp;intervalu 0 až
+<VAR>R.S-1</VAR> a každé číslo se vyskytuje právě jednou. Nula se
+v&nbsp;popisu pozice vyskytuje také právě jednou a udává polohu prázdného pole.
+
+<P>
+Dále následuje seznam tahů, který může být i prázdný. Každý tah je uveden na
+samostatném řádku a je tvořen jedním číslem <VAR>T</VAR>
+(<VAR>0 &lt; T &lt;= R.S-1</VAR>), které
+představuje číslo kamene, kterým se má tah provést. Za seznamem je řádek
+obsahující pouze číslici 0. Tato nula pouze ukončuje vstup a není součástí
+seznamu tahů.
+
+
+<H3>Specifikace výstupu</H3>
+
+Pro každé zadání vypíše program řádek
+"<CODE>Skladacka cislo <VAR>C</VAR>:</CODE>",
+kde za <VAR>C</VAR> se dosadí pořadové číslo zadání. Zadání se číslují
+vzestupně od jedné.
+
+<P>
+Pro každý tah v&nbsp;seznamu program zjistí, zda je takový tah platný. Tah je
+platný, pokud se vedle kamene s&nbsp;daným číslem vyskytuje prázdné pole. Pro
+každý platný tah vypíše program na samostatný řádek větu:
+"<CODE>Kamen <VAR>T</VAR> presunut <VAR>KAM</VAR>.</CODE>", kde
+<VAR>T</VAR> je číslo kamene a <VAR>KAM</VAR> je právě
+jeden z&nbsp;řetězců "<TT>doprava</TT>", "<TT>doleva</TT>", "<TT>nahoru</TT>" nebo
+"<TT>dolu</TT>". Pokud je daný tah neplatný, vypíše se věta
+"<CODE>Neplatny tah kamenem <VAR>T</VAR>.</CODE>".
+
+<P>
+Po skončení seznamu tahů vypíše program koncový stav skládačky v&nbsp;podobném
+formátu, jaký byl použit na vstupu. Výstup musí být tvořen <VAR>R</VAR> řádky, na
+každém z&nbsp;nich bude právě <VAR>S</VAR> čísel. Jediným rozdílem oproti vstupu je to, že
+čísla musí být oddělena právě jednou mezerou a na začátku řádku nesmí být
+žádné přebytečné mezery. Za každým zadáním (včetně posledního) pak program
+vypíše jeden prázdný řádek. Prázdný řádek obsahuje pouze znak ukončení
+řádku (<I>newline</I>).
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+2
+4 4
+ 1  2  3  4
+ 5  6  7  8 
+ 9 10 11 12
+13 14 15  0
+15
+11
+7
+0
+4 4
+ 1  2  3  4
+ 5  6  7  8
+ 9 10 11 12
+13 14  0 15
+1
+0
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+Skladacka cislo 1:
+Kamen 15 presunut doprava.
+Kamen 11 presunut dolu.
+Kamen 7 presunut dolu.
+1 2 3 4
+5 6 0 8
+9 10 7 12
+13 14 11 15
+
+Skladacka cislo 2:
+Neplatny tah kamenem 1.
+1 2 3 4
+5 6 7 8
+9 10 11 12
+13 14 0 15
+</PRE>
+
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+<A NAME="quorf"></A><H2 ALIGN="CENTER">Quorf</H2>
+<P ALIGN="Center">(<B>název programu:</B>
+<TT>quorf.c, quorf.p, quorf.C</TT>)
+
+<P>
+Aby KOKODáKH dostála slůvku ,,karetních'' ve svém názvu, obsahuje také
+jednu méně známou karetní hru nazvanou <B>Quorf</B>. Jsou k&nbsp;ní potřeba tři
+stejné balíčky karet. Druh karet přitom může být téměř jakýkoli, stačí
+například i očíslované kartičky,
+důležité však je, že se každá karta smí v&nbsp;každém balíčku vyskytovat pouze
+jednou. Hra probíhá tak, že dva hráči připraví úkol třetímu a ten se jej
+snaží vyřešit. Velkou výhodou této hry je to, že se dá za jistých okolností
+provozovat i jako Solitér, tedy hra pro jednoho hráče. A právě tuto variantu
+má KOKODáKH obsahovat. Počítačový program, který máte za úkol napsat, bude
+vlastně zastávat úlohu obou ,,připravujících'' hráčů.
+
+<P>
+Princip hry je velmi jednoduchý. Každý ze dvou připravujících hráčů
+vybere z&nbsp;jednoho balíčku libovolné karty a ty zamíchá do náhodného pořadí,
+které se již nesmí měnit. Hlavní hráč má
+potom možnost si oba balíčky rychle prohlédnout a seřadit svůj třetí
+balíček do libovolného pořadí. Samozřejmě se jej snaží zvolit tak, aby
+v&nbsp;nadcházející hře vyhrál.
+
+<P>
+Samotná hra probíhá tak, že oba soupeři (které v&nbsp;našem případě představuje
+program) otočí vrchní kartu ze svého balíčku a položí ji na stůl. Hlavní hráč
+pak postupně bere karty z&nbsp;vrchu svého balíčku a postupně je také otáčí a
+ukazuje. Pokud přitom narazí na kartu, kterou má některý z&nbsp;jeho soupeřů
+otočenu na stole, vypadává tato karta ze hry a dotyčný soupeř musí otočit
+další. Pokud mají oba soupeři stejnou kartu a hráč ji vytáhne ze svého
+balíčku, vypadávají obě jejich karty a oba musí otočit další. Hra pokračuje
+tak dlouho, dokud hlavnímu hráči nedojde jeho balíček karet. Jestliže
+některému z&nbsp;protihráčů zbyla alespoň jedna karta, hráč prohrál. Pokud ani
+jeden z&nbsp;nich již žádnou kartu nemá, hráč vyhrál.
+
+<P>
+Roli protihráčů má tedy zastupovat program. Vygenerování obsahu obou balíčků
+není nijak náročná záležitost. Horší je to se zjištěním, zda hráč má možnost
+vyhrát. Vaším úkolem je napsat program, který bude schopen tuto skutečnost
+ověřit.
+
+
+<H3>Specifikace vstupu</H3>
+
+Vstup se skládá ze <VAR>Z</VAR> zadání. První řádek vstupu obsahuje právě jedno celé
+kladné číslo <VAR>Z</VAR>. Dále následují jednotlivá zadání. Každé zadání začíná
+řádkem s&nbsp;dvojicí čísel <VAR>N</VAR> a <VAR>M</VAR>
+(<VAR>1 &lt;= M,N &lt;= 100000</VAR>) oddělených
+mezerou. Dále následují dva řádky. Na prvním je právě <VAR>N</VAR> čísel
+<VAR>a<SUB>i</SUB></VAR>oddělených mezerou. Na druhém řádku je stejným
+způsobem právě <VAR>M</VAR> čísel
+<VAR>b<SUB>i</SUB></VAR>. Tato čísla udávají udávají pořadí jednotlivých
+karet v&nbsp;balíčcích obou připravujících hráčů.
+Žádné číslo se nevyskytuje v&nbsp;žádné z&nbsp;těchto posloupností dvakrát.
+Tedy platí, že pro každé <VAR>i</VAR>,<VAR>j</VAR>
+pokud <VAR>a<SUB>i</SUB> = a<SUB>j</SUB></VAR> nebo
+<VAR>b<SUB>i</SUB> = b<SUB>j</SUB></VAR>, potom
+<VAR>i = j</VAR>.
+
+
+<H3>Specifikace výstupu</H3>
+
+Úkolem programu je pro každé zadání určit, zda existuje posloupnost
+<VAR>c<SUB>1</SUB></VAR>, <VAR>c<SUB>2</SUB></VAR>, ..., <VAR>c<SUB>x</SUB></VAR>
+taková, že se v&nbsp;ní také žádné číslo nevyskytuje dvakrát
+a přitom seřazení karet do této posloupnosti vede k&nbsp;výhře. Pokud taková
+vítězná posloupnost existuje, vypíše program jediný řádek s&nbsp;větou
+"<TT>Hrac ma sanci vyhrat.</TT>", jestliže žádná taková posloupnost neexistuje,
+pak bude výstupem věta "<TT>Spatne usporadani.</TT>".
+
+
+<H3>Příklad vstupu</H3>
+<PRE>
+2
+4 4
+1 2 3 4
+4 3 2 1
+4 4
+1 3 5 7
+2 4 6 8
+</PRE>
+
+
+<H3>Příklad výstupu</H3>
+<PRE>
+Spatne usporadani.
+Hrac ma sanci vyhrat.
+</PRE>
+
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="https://contest.felk.cvut.cz/img/line.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!--
+<P><TABLE BORDER=0>
+<TR><TD>Na těchto stránkách jste návštěvníkem číslo
+<TD><IMG SRC="http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?99prg"
+WIDTH=128 HEIGHT=48>
+<TD>od 19.&nbsp;září 1999.
+</TABLE>
+-->
+</CENTER>
+
+</BODY>
+</HTML>

@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/rank/kommentarer.shtml">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>NM i programmering 2001: Oppgave C</title>
+  <link rev=made href="mailto:dag@ifi.uio.no">
+</head>
+
+
+
+<body bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/rank/kommentarer.shtml">http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/rank/kommentarer.shtml (2007-07-07 00:15)</a> (Wayback snapshot 2007-07-07 00:15; website copy, 11 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/norway-2001.html">norway-2001</a> &middot; <a href="https://web.archive.org/web/20070707001540/http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/rank/kommentarer.shtml">wayback</a> &middot; <a href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/rank/kommentarer.shtml">live</a></div>
+
+
+
+<h1>Norgesmesterskapet i programmering 2001</h1>
+
+<h2>Oppgave C: «Tournament ranking»</h2> 
+Oppgaven ber deg om å lage en topologisk sortering av lagene dersom
+det er mulig. Oppgaven løses enklest ved at man bygger en rettet graf
+der lagene er noder og der et lag peker på et annet dersom det har
+vunnet over det. 
+
+<p>
+Et steg av algoritmen blir da å finne den noden som
+kommer først i alfabetet og som har inngradtall null. Denne legges inn
+i en kø og fjernes fra grafen sammen med tilliggende kanter. Dersom
+man ikke finner noen node med ingradtall null, må det være en sykel i
+grafen og lagene kan ikke rangeres. Dersom alle lagene kunne rangeres,
+skrives rangeringen ut.
+
+<hr>
+<address>
+  Sist oppdatert 17.10.2001 av
+  <a href="https://web.archive.org/web/20070707001540/http://heim.ifi.uio.no/~dag/">Dag Langmyhr</a>.
+</address>
+</body>
+</html>

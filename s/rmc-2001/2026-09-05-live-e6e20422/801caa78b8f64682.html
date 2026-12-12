@@ -1,0 +1,116 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob8/prob8.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+100's GAME
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob8/prob8.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob8/prob8.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob8/prob8.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob8/prob8.html">live</a></div>
+
+<h4>PROB8: <font color=blue>100's GAME</font></h4>
+<ul>
+<p>Play to win the 100's game.  This is a children's math game.
+</ul>
+
+<h4>INPUT: <font color=blue><tt>prob8.dat</tt></font></h4>
+
+<ul>
+<p>A sequence of 100's game deals.  Each card is marked with a single digit.
+The first line lists six cards.  Each subsequent deal is four cards
+until the end of the game, marked by a blank line or the end-of-file.
+A typical input file would look like this:
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>675356<font color=red>[EOL]</font>
+<font color=red>     2:</font>2912<font color=red>[EOL]</font>
+<font color=red>     3:</font>7093<font color=red>[EOL]</font>
+<font color=red>     4:</font>6062<font color=red>[EOL]</font>
+<font color=red>     5:</font>6187<font color=red>[EOL]</font>
+<font color=red>     6:</font><font color=red>[EOL]</font>
+<font color=red>     7:</font>202375<font color=red>[EOL]</font>
+<font color=red>     8:</font>9228<font color=red>[EOL]</font>
+<font color=red>     9:</font>9736<font color=red>[EOL]</font>
+<font color=red>    10:</font>1293<font color=red>[EOL]</font>
+<font color=red>    11:</font>1947<font color=red>[EOL]</font>
+<font color=red>    12:</font>8450<font color=red>[EOL]</font>
+<font color=red>    13:</font>3610<font color=red>[EOL]</font>
+<font color=red>    14:</font>6320<font color=red>[EOL]</font>
+<font color=red>    15:</font>6155<font color=red>[EOL]</font>
+<font color=red>    16:</font>4765<font color=red>[EOL]</font>
+<font color=red>    17:</font>6937<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+<h4>GAME</h4>
+<ul>
+<p>After each deal, you have six cards in your hands.  You play by choosing
+two pairs of cards so they represent numbers between 00 and 99.  Your
+goal is to pick them so that the sum of the two numbers is as close as
+possible to 100.  Your score (a penalty) is how close to 100 your sum
+is.
+
+<p>Even though the sequence of cards is represented in the input file, in
+actual play you are not aware of which cards will come
+next. Therefore, your algorithm must be greedy: choosing one of the
+best plays of the given hand irrespective of how that may benefit or
+cost the value of a later hand.
+
+<p>After you play, the cards you play are discarded, but the two
+remaining are left for the next round of cards.
+
+<p>Your score is the sum of penalties for each hand.
+</ul>
+
+<h4>OUTPUT: <font color=blue><tt>prob8.out</tt></font></h4>
+
+<ul>
+<p>For each round, you should generate a line of output corresponding to
+(one of the) closest picks available from your hand.  The format for
+this is
+<ul>
+<br><tt>number+number=sum</tt>
+</ul>
+<br>
+where there are no intervening spaces.  Leading zeros are printed
+for each number on the left.
+After a game, the total penalty should be printed, in the form:
+<ul><br><tt>score: <i>SCORE</i></tt></ul><br>
+
+For the example input file, a correct output sequence would be:
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 8 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>65+35=100<font color=red>[EOL]</font>
+<font color=red>     3:</font>79+21=100<font color=red>[EOL]</font>
+<font color=red>     4:</font>07+93=100<font color=red>[EOL]</font>
+<font color=red>     5:</font>66+26=92<font color=red>[EOL]</font>
+<font color=red>     6:</font>20+81=101<font color=red>[EOL]</font>
+<font color=red>     7:</font>score: 9<font color=red>[EOL]</font>
+<font color=red>     8:</font>23+75=98<font color=red>[EOL]</font>
+<font color=red>     9:</font>02+98=100<font color=red>[EOL]</font>
+<font color=red>    10:</font>22+79=101<font color=red>[EOL]</font>
+<font color=red>    11:</font>31+69=100<font color=red>[EOL]</font>
+<font color=red>    12:</font>21+79=100<font color=red>[EOL]</font>
+<font color=red>    13:</font>43+58=101<font color=red>[EOL]</font>
+<font color=red>    14:</font>40+60=100<font color=red>[EOL]</font>
+<font color=red>    15:</font>33+62=95<font color=red>[EOL]</font>
+<font color=red>    16:</font>51+50=101<font color=red>[EOL]</font>
+<font color=red>    17:</font>46+56=102<font color=red>[EOL]</font>
+<font color=red>    18:</font>61+39=100<font color=red>[EOL]</font>
+<font color=red>    19:</font>score: 12<font color=red>[EOL]</font>
+<font color=red>    20:</font>End of program 8 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+<p>Note that there are potentially many correct optimal plays
+corresponding to a given game.
+
+</ul>

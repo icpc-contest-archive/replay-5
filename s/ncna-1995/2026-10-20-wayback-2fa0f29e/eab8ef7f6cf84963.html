@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 plus SQ/ICADD Tables//EN" "html.dtd"
+>
+<HTML><HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/longmult.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<TITLE>Problem 1</TITLE></HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/longmult.htm">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/longmult.htm (2009-07-13 22:47)</a> (Wayback snapshot 2009-07-13 22:47; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1995.html">ncna-1995</a> &middot; <a href="https://web.archive.org/web/20090713224756/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/longmult.htm">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/longmult.htm">live</a></div>
+<H1>Problem 1 -- Long Multiplication -- Filename <TT>LONGMULT</TT></H1>
+<P></P> In traditional "long multiplication" we determine the product
+of two integers, x and y, by  multiplying x and the individual digits of
+y, in turn, starting with the units digit.  The results of  these
+multiplications are arranged appropriately and added, yielding the
+completed product.<P></P>  The representation of these operations is
+usually done in a particular manner.  Consider the  multiplication of
+123 by 95:<PRE>
+        123
+         95
+        ---
+        615
+      1107
+      -----
+      11685
+
+</PRE>
+<P></P>The numbers to be multiplied, x and y, are each displayed on a
+separate line, followed by a  horizontal line.  The results of
+multiplying each digit of y by x are then displayed on separate lines, 
+followed by another horizontal line, and then the final product.  In
+this problem you are to  perform a sequence of such multiplications,
+displaying the results in this traditional representation.
+<H3>
+Input
+</H3>Each line of the input data, except the last, will contain two
+integers, x and y, separated by  whitespace (one or more blanks and tab
+characters).  Whitespace may also precede the first  integer and follow
+the second integer.  Each integer will have no more than 10 digits.  The
+last  line of the input data will contain only whitespace, and marks the
+end of the input. 
+<H3>Output
+</H3>For each pair of integers (that is, each input line except the
+last), perform the multiplication of x  by y, displaying the results in
+the form shown above and in the examples shown below.  Follow  the
+output for each multiplication by a blank line.  If y contains only a
+single significant digit, omit  the second horizontal line and the sum
+(since in that case it would be superfluous).  Display 0  digits only
+when they are significant. 
+<P></P>The number of hyphens in the first horizontal line should be the
+same as the number of digits in  the larger of x and y.  The number of
+hyphens in the second horizontal line, if it is produced,  should be the
+same as the number of digits in the product of x and y.         
+<H3>Example Input</H3>
+<PRE>   4 7
+135  46
+    12345   862
+<I>this line is blank</I>
+
+
+</PRE><H3>Expected Output  </H3><PRE>          4
+          7
+          -
+         28
+
+        135
+         46
+        ---
+        810
+       540
+       ----
+       6210
+
+      12345
+        862
+      -----
+      24690
+     74070
+    98760
+   --------
+   10641390
+</PRE></BODY></HTML>
+

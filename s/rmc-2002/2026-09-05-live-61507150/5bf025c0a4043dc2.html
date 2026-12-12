@@ -1,0 +1,355 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/FAQ.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>ACM RMRC FAQ</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/FAQ.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/FAQ.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/FAQ.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/FAQ.html">live</a></div>
+
+<center>
+<h3>Association for Computing Machinery</h3>
+<h3>Rocky Mountain Regional Contest</h3>
+<h3>Frequently Asked Questions</h3>
+</center>
+<p>Q. <i>How many teams can be from one institution?</i>
+<ul>
+A maximum of four teams from any one institution is allowed.
+</ul>
+
+<p>Q. <i>How many people can be on a team?</i>
+<ul>
+<p>Exactly three (only a subset might actually appear at the contest)
+and one substitute. At most one can have completed a Baccalaureate
+degree, but cannot have two years or more of gradate studies or a
+graduate degree. 
+</ul>
+
+<p>Q. <i>What languages & platforms will be used for the contest?</i>
+<ul>
+<p>Site specific, but C++, C, and Java will be supported.
+Expect to use Unix (usually Solaris or Linux) workstations.
+</ul>
+<p>Q. <i>What can we bring?</i>
+<ul>
+<p>Books, printouts, scratch paper.  Basically, nothing electronic, or
+electronically readable media.  <i>This includes pocket calculators
+and PDA's</i> 
+</ul>
+<p>Q. <i>What do you provide?</i>
+<ul>
+<p>Site specific, but your team will have a single workstation, be
+fed, and have access to a classroom (or part of one) or similar place
+to work in relative privacy. 
+</ul>
+<p>Q. <i>What problems should we do first?</i>
+<ul>
+<p>Since the time penalty for each correct problem is from the start
+of the contest, you should get the easiest problems done first.  Note
+that determining which problems are easy is part of the contest!
+Seeing how other teams are progressing on the problems can help your
+team determine this.
+</ul>
+
+<p>Q. <i>What do we submit?</i>
+<ul>
+<p>A <i>single</i> source file which (if correct) solves the problem.
+
+The source file name has very specific constraints:
+<ul>
+<li>The base name should be <b>prob<i>N</i></b>, where <b><i>N</i></b>
+is the problem number.
+
+<li>The extension should be <b>.cc</b> for C++ programs, <b>.c</b> for
+C programs and <b>.java</b> for Java programs.  If your site supports
+other languages, ask about the expected extension for those languages.
+</ul>
+Thus a C++ submission for problem 3 should be named <b>prob3.cc</b>.
+
+<p>C and C++ programs must be console applications where execution
+begins from the <tt>main</tt> function with the prototype
+<ul>
+<br><tt>int main(int argc, char *argv[])</tt>
+</ul>
+<br>Here are <a href="ac78095aaa598e65.html">C</a> and <a
+href="dc1a2d71879d23d1.html">C++</a> templates. 
+
+<p>Java programs must be console applictations where execution begins
+from the <tt>main</tt> method in the <tt>Main</tt> class.  The source
+file should declare no public outer classes (which would otherwise
+restrict the possible name of the source file) and be defined in the
+default (no-name) package.
+
+<p>Here is a <a href="a7f7b8888db04d4d.html">Java</a> template.
+
+<p>Note that there is a team/problem specific header and trailer line
+which is required in the output file for each problem.  The header is
+<ul>
+<br>Program PROBLEM by team TEAM
+</ul>
+<br>
+and the trailer is
+<ul>
+<br>End of program PROBLEM by team TEAM
+</ul>
+<br>
+Here PROBLEM is the problem number, and TEAM is your team number.  The above
+templates automatically create the correct header and trailer lines in
+the output file.
+
+</ul>
+
+<p>Q. <i>How do we edit/compile/run our code?</i>
+<ul>
+<p>Again site specific.  Assuming you are using a unix-like operating
+system the least-common-denominator editor is probably <b>pico</b>,
+which you can run by typing
+<ul>
+<br>pico <i>source file name</i>
+</ul>
+<br>
+at the command prompt.
+<b>emacs</b> and <b>vi</b> have (many) more features, but a harder learning
+curve. <b>xemacs</b>, if available, is pretty easy to use and has a lot of
+features. 
+
+<p>To compile a C program:
+<ul>
+<br><b>gcc</b> -g -lm -o prob<i>N</i> prob<i>N</i>.c
+</ul>
+<br>
+<p>To run a C program in the current working directory:
+<ul>
+<br><b>./</b>prob<i>N</i>
+</ul>
+<br>
+<p>To compile a C++ program:
+<ul>
+<br><b>g++</b> -g -lm -o prob<i>N</i> prob<i>N</i>.cc
+</ul>
+<br>
+<p>To run a C++ program in the current working directory:
+<ul>
+<br><b>./</b>prob<i>N</i>
+</ul>
+<br>
+<p>To compile a Java program:
+<ul>
+<br><b>javac</b> -classpath . prob<i>N</i>.java
+</ul>
+<br>
+<p>To run a Java program in the current working directory:
+<ul>
+<br><b>java</b> -classpath . Main
+</ul>
+<br>
+</ul>
+
+<p>Q. <i>How do we test our code?</i>
+<ul>
+<p>Here's a test checklist:
+<br>
+<br>
+<li>Does it work correctly agains the sample data?  Use diff (unix)
+<ul>
+<tt>diff myoutputfile.out exampleoutputfile.out</tt>
+</ul>
+or windiff (windows) to make a detailed comparison.  Case and spacing
+matters!
+
+<p>Note that some problems are <i>nondeterministic</i>, in that they
+allow for more than one correct answer for a given input.  
+<b>diff</b> is inadequate for determining the correctness of such
+programs.  The judges, of course, will not use diff to determine the
+correctness of such problems.
+
+<li>Does it work correctly against additional test cases?
+The data set used to judge your problem will almost certainly be more
+complex than the data provided as an example.  The judge data will
+conform to the specifications of the problem, however.  Create other
+data sets to test the correctness of your solution before submitting a
+problem. 
+<li>Does it generate any additional output? Turn off any debugging
+statements before submitting the problem.
+
+<li>Does it use the correct file names?  The specific file names are
+given in the problem.  <i>Do not specify any absolute path names</i>. 
+
+<p>Unix is <i>case sensitive</i> and our convention is to only use
+lower case for the names of input and output files.     Here are three
+language-specific ways to open the input and output files: 
+<br>
+<br>
+<table border=2>
+<tr><td><b>Language</b><td><b>File</b?><td>I/O<td>Code</tr>
+<tr><td>Java
+    <td><tt>prob1.dat</tt>
+    <td>Input
+    <td>BufferedReader in=new BufferedReader(new FileReader("prob1.dat"));
+    </td>
+</tr>
+<tr><td>Java
+    <td><tt>prob1.out</tt>
+    <td>Output
+    <td>PrintWriter out=new PrintWriter(new BufferedWriter(new FileWriter("prob1.out")));
+    </td>
+</tr>
+<tr><td>C
+    <td><tt>prob1.dat</tt>
+    <td>Input
+    <td>FILE *in=fopen("prob1.dat","r");
+    </td>
+</tr>
+<tr><td>C
+    <td><tt>prob1.out</tt>
+    <td>Output
+    <td>FILE *out=fopen("prob1.out","w");
+    </td>
+</tr>
+<tr><td>C++
+    <td><tt>prob1.dat</tt>
+    <td>Input
+    <td>ifstream in("prob1.dat");
+    </td>
+<tr><td>C++
+    <td><tt>prob1.out</tt>
+    <td>Output
+    <td>ofstream out("prob1.out");
+    </td>
+</tr>
+</table>
+</ul>
+
+<p>Q. <i>How do we debug our code?</i>
+<ul>
+<p>More site specific.  <b>gdb</b> is the command line debugger for C and
+C++ programs, and you might have <b>ddd</b>, which is a gui-interface
+for this.  Read the banners and <b>h</b> is for help.  Ask about Java;
+but don't expect much.  Think print statements.
+</ul>
+
+<p>Q. <i>How do we submit a problem?</i>
+<ul>
+<p>Site specific.  If your site is using centralized judging, point a
+      browser to <a 
+      href="https://acm.mesastate.edu/~acm/submit.html">https://acm.mesastate.edu/~acm/submit.html</a>
+      and fill in the form.  The password is a 7-digit phone
+      number-like code.  You cannot change this password for the
+      duration of the contest.
+</ul>
+<p>Q. <i>When we submit a problem, what should we expect back?</i>
+<ul>
+The time it takes to judge a problem depends on how busy the judges are and how hard it is to judge your specific submission.  Once your submission is judged, your team should receive one of the following responses:
+<br>
+<br>
+<li><b>CORRECT!</b> Be happy!
+
+<li><b>Presentation Error</b> You failed to follow the instructions
+       for submitting your program; for example, you submitted it
+       under a wrong file name. A presentation error is typically
+       detected before any attempt to compile the submitted program. 
+
+       <p>An exceedingly unlikely presentation error would be to
+       present a source file which is too large: each source file is
+       limited to 100KB.
+
+<li><b>Syntax Error</b> Submitted program will not compile /
+       build. 
+
+<p>The judges will only compile using non-optimized and debugging options, and only link against the standard libraries, along with the math libraries (-lm).  Don't expect more than that when your program is built to run against the judge data.  Warnings generated by the compiler are ignored.
+<p>Note that, by ignoring warnings, what might be flagged as a
+compile-time error may produce a run-time error instead.
+<ul>
+<li><b>C/C++</b>The judges will only link against the math libraries
+(-lm) and use debugging code generation (-g).
+<li><b>Java</b>
+<ul>
+<li>The judges will use the site-published JDK.  Type <b>javac -version</b>
+to discover which version of the compiler you are using.
+<li>The main method <i>must</i> be declared from the class Main.
+<li>To prevent consistency errors between the file name and the
+classes which it contains, use only the default package (no
+<b>package</b> declaration), and make no <b>public</b> classes.
+</ul>
+<li>Contact your site administrator about site-specific language
+support and conventions.
+</ul>
+
+</ul>
+<p>If the submission resulted neither in Presentation Error nor in Syntax Error, the judges will first attempt to run the submitted program on the sample input data provided in the problem statements,
+then on additional input data. Along with any error verdict consequent to running the program, the judges will indicate whether the verdict is based on a run using sample input data or additional
+input data. In the latter case, it can be assumed that the run on
+sample input data was successful.
+<ul>
+<li><b>Run-Time System Error</b>  Running the program resulted in a
+system error message or malfunction.
+
+<p><ul>This could be caused by exceeding a run-time memory limit or output
+limit which is specified for each problem.
+</ul>
+<br>
+
+<li><b>Time-Limit Exceeded</b>  The program took too long to run. The
+       time limits imposed will depend on the specific problem and on
+       computer processor speed. 
+
+<li><b>Incorrect Output</b> This is the most likely (and frustrating) possible outcome of an incorrect submission.  This could be caused by a format error, a logic error, or a rounding error.  If the error was generated against the example data, then you should carefully check that the output is exactly correct when your program is run against the example data.  You should also make sure that the input and output file names exactly match the names specified in the problem statement.
+<!--
+There are three sub-categories: 
+<ul>
+    <li><b>Format Error</b> Examples of format errors are: a misspelled
+              word, a missing or extraneous blank space or blank line,
+              an upper / lower case inversion error, wrong program
+              number on the first or last line of output. Typically,
+              format errors affect those components of the output
+              which the judges expect to be hard-wired into the
+              program.  Trailing whitespace which cannot be detected by
+              visual inspection of the output does not constitute an
+              error.  
+    <li><b>Numerical Content Error</b> Numbers which the
+              judges expect to be computed by the program are wrong.
+    <li><b>Non-Numerical Content Error</b> Any case of incorrect
+              output which does not fall into one of the two previous 
+              sub-categories.
+</ul>
+-->
+
+</ul>
+<p>Q. <i>How do we clarify a problem?</i>
+<ul>
+<p>Site specific.  If your site is using centralized judging, point a
+      browser to <a 
+      href="https://acm.mesastate.edu/~acm/clarify.html">https://acm.mesastate.edu/~acm/clarify.html</a>
+      and fill in the form.  The password is a 7-digit phone
+      number-like code (the same one used for submitting a program).
+      You cannot change this password for the duration of the contest.
+
+<p>All substantial clarifications (i.e., not "please reread the problem") are posted to all teams.  Check for clarifications on the problems!
+</ul>
+<p>Q. <i>How are teams ranked?</i>
+<ul>
+<p>Teams are first ranked by number of correct solutions: the more problems which are finished by a team, the higher the rank.
+
+<p>Teams that have finished the same number of problems are then ranked by fewest penalty points: the fewer points, the higher the rank.  The penalty points accrued for your team is the sum of:
+<ul>
+<li>20 points for each incorrect submission of a problem <i>that was eventually submitted correctly by your team</i>.
+<li>The number of minutes from the start of the contest to the submission time of the correct solution to a problem.
+</ul>
+
+<p>Example: The contest starts at 10:00 am; Team Zorbo, turns in problem 1 correctly at 10:43, makes two incorrect submissions of problem 2 before submitting a correct solution at 12:35, and makes 3 incorrect submissions for problem 3 without ever turning in a correct solution.  The Zorbos would have 225 penalty points, broken down in the following table:
+<br>
+<br>
+<table border=2>
+<tr><td><b>Problem</b> <td>Submission Penalty<td>Time Penalty<td>Total</tr>
+<tr><td>      1        <td>0*20 = 0          <td>0:43 = 43   <td align=right>43</tr>
+<tr><td>      2        <td>2*20 = 40          <td>2:25 = 145   <td align=right>185</tr>
+<tr><td><b>total</b>   <td>2*20 = 40         <td>3:08 = 188    <td align=right><b>225</b></tr>
+</table>
+
+<p>Note that there is no penalty accrued for problem 3, since it was never submitted correctly
+</ul>
+
+<b><i>Enjoy the contest!</i></b>
+</body>
+</html>

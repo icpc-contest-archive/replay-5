@@ -1,0 +1,118 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/6.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Rout</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">simulate </font></b><font color="#990000">(</font>strongholds<font color="#990000">,</font> invader<font color="#009900">_</font>strength<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This is the main simulation section of the code.</font></i>
+
+   <i><font color="#9A1900"># Invaders start at distance 0, and they've yet to encounter any</font></i>
+   <i><font color="#9A1900"># strongholds.</font></i>
+   invader<font color="#009900">_</font>pos <font color="#990000">=</font> <font color="#993399">0</font>
+   stronghold<font color="#009900">_</font>num <font color="#990000">=</font> <font color="#993399">0</font>
+
+   <i><font color="#9A1900"># We use a while 1 loop because, uh, I change styles reguarly while</font></i>
+   <i><font color="#9A1900"># coding under pressure for projects that don't last.  This is</font></i>
+   <i><font color="#9A1900"># ostensibly the "Pythonic" way; those of us trained on single-exit</font></i>
+   <i><font color="#9A1900"># loops may find it a little bothersome, but it works surprisingly</font></i>
+   <i><font color="#9A1900"># well.</font></i>
+   <b><font color="#0000FF">while</font></b> <font color="#993399">1</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Pull out the information from the stronghold.</font></i>
+      location<font color="#990000">,</font> blocking<font color="#009900">_</font>force <font color="#990000">=</font> strongholds<font color="#990000">[</font>stronghold<font color="#009900">_</font>num<font color="#990000">]</font>
+
+      <i><font color="#9A1900"># Calculate the routing force, based on the distance from where the</font></i>
+      <i><font color="#9A1900"># invaders currently are to the location of the stronghold.</font></i>
+      distance <font color="#990000">=</font> location <font color="#990000">-</font> invader<font color="#009900">_</font>pos
+      routing<font color="#009900">_</font>force <font color="#990000">=</font> distance <font color="#990000">*</font> invader<font color="#009900">_</font>strength
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b> <font color="#FF0000">"I = %d | R = %d | B = %d"</font> <font color="#990000">%</font> <font color="#990000">(</font>invader<font color="#009900">_</font>strength<font color="#990000">,</font> routing<font color="#009900">_</font>force<font color="#990000">,</font> blocking<font color="#009900">_</font>force<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># If they're not strong enough, we're done; they have to retreat.</font></i>
+      <b><font color="#0000FF">if</font></b> routing<font color="#009900">_</font>force <font color="#990000">&lt;=</font> blocking<font color="#009900">_</font>force<font color="#990000">:</font>
+         <b><font color="#0000FF">return</font></b> <font color="#FF0000">"RETREAT!"</font>
+
+      <i><font color="#9A1900"># It seems the routing force is greater; reduce the invader's</font></i>
+      <i><font color="#9A1900"># strength, using the formula from the problem ... except that</font></i>
+      <i><font color="#9A1900"># with Python it's not quite that easy.  int(ceil(num)) generally</font></i>
+      <i><font color="#9A1900"># works ... except for when ceil(num) actually returns something</font></i>
+      <i><font color="#9A1900"># just a /wee/ bit above the number, thanks to floating point</font></i>
+      <i><font color="#9A1900"># craziness.</font></i>
+      <i><font color="#9A1900">#</font></i>
+      <i><font color="#9A1900"># I originally had an annoying hack in here to handle that (adding .999</font></i>
+      <i><font color="#9A1900"># to the number and relying on the fact that int(n) rounds down towards</font></i>
+      <i><font color="#9A1900"># zero), which worked fine.  However, a much more elegant solution</font></i>
+      <i><font color="#9A1900"># reveals itself if you actually take the equation for calculating the</font></i>
+      <i><font color="#9A1900"># new invader strength and simplify:</font></i>
+      <i><font color="#9A1900">#</font></i>
+      <i><font color="#9A1900"># Inew = ceil(Iold * (1 - B / F))</font></i>
+      <i><font color="#9A1900"># Inew = ceil(Iold - Iold * B / F)</font></i>
+      <i><font color="#9A1900"># Inew = ceil(Iold - Iold * B / (Iold * D))</font></i>
+      <i><font color="#9A1900"># Inew = ceil(Iold - B / D)</font></i>
+      <i><font color="#9A1900">#</font></i>
+      <i><font color="#9A1900"># That's right; the only actual factor that's relevant is B / D.</font></i>
+      <i><font color="#9A1900"># So we calculate that, and use Python's int(n) round-towards-zero to</font></i>
+      <i><font color="#9A1900"># substitute for having to use ceil(), as the results are identical.</font></i>
+      <i><font color="#9A1900"># Clever, no?</font></i>
+
+      reduction<font color="#009900">_</font>factor <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font><b><font color="#000000">float</font></b><font color="#990000">(</font>blocking<font color="#009900">_</font>force<font color="#990000">)</font> <font color="#990000">/</font> distance<font color="#990000">)</font>
+      invader<font color="#009900">_</font>strength <font color="#990000">-=</font> reduction<font color="#009900">_</font>factor
+
+      <i><font color="#9A1900"># ... and move them to their new location at the stronghold.</font></i>
+      invader<font color="#009900">_</font>pos <font color="#990000">=</font> location
+
+      <i><font color="#9A1900"># Increment the stronghold number ...</font></i>
+      stronghold<font color="#009900">_</font>num <font color="#990000">+=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># ... and if we're at the end of the strongholds, the rout succeeded.</font></i>
+      <b><font color="#0000FF">if</font></b> stronghold<font color="#009900">_</font>num <font color="#990000">==</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>strongholds<font color="#990000">):</font>
+         <b><font color="#0000FF">return</font></b> <font color="#FF0000">"ROUT!"</font>
+      
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Read in the strongholds.</font></i>
+      strongholds <font color="#990000">=</font> <font color="#990000">[]</font>
+      stronghold<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">for</font></b> stronghold<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>stronghold<font color="#009900">_</font>count<font color="#990000">):</font>
+
+         <i><font color="#9A1900"># Break out the elements of each stronghold.</font></i>
+         distance<font color="#990000">,</font> def<font color="#009900">_</font>strength<font color="#990000">,</font> strong<font color="#009900">_</font>strength <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+          sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+         <i><font color="#9A1900"># There's no reason to keep around the separate values for</font></i>
+         <i><font color="#9A1900"># strongholds; the only relevant value is Blocking Force.</font></i>
+         blocking<font color="#009900">_</font>force <font color="#990000">=</font> def<font color="#009900">_</font>strength <font color="#990000">*</font> strong<font color="#009900">_</font>strength <font color="#990000">*</font> strong<font color="#009900">_</font>strength
+
+         <i><font color="#9A1900"># Store the distance and blocking force.</font></i>
+         strongholds<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>distance<font color="#990000">,</font> blocking<font color="#009900">_</font>force<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Sort the strongholds by distance.  Yay for Python tuples!</font></i>
+      strongholds<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Read in the invader's strength.</font></i>
+      invader<font color="#009900">_</font>strength <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Run the rout simulation.</font></i>
+      <b><font color="#0000FF">print</font></b> <b><font color="#000000">simulate</font></b><font color="#990000">(</font>strongholds<font color="#990000">,</font> invader<font color="#009900">_</font>strength<font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/6.python.html">https://acm2007.scusa.lsu.edu/regional/6.python.html (2024-10-13 04:51)</a> (Wayback snapshot 2024-10-13 04:51; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013045118/https://acm2007.scusa.lsu.edu/regional/6.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/6.python.html">live</a></div>

@@ -1,0 +1,196 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob3/prob3.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB3: MATCH</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob3/prob3.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob3/prob3.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob3/prob3.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob3/prob3.html">live</a></div>
+
+<h4>PROB3: <font color="blue">MATCH</font>
+</h4>
+<ul>
+        
+<p>Be a match maker.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+
+<p>The dating service MatchMaker.com has a list of men and a list of women. The number of men is equal to the number of women. In addition to their names, MatchMaker.com keeps track of two attributes about each of their clients: the person's IQ (intelligence quotient) and the person's height. MatchMaker.com wishes to match each man with a woman in an optimal way, so that the deviations of the two attributes in the resulting man / woman pairs are minimized. </p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob3.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will consist of one or more data sets of the form
+<ul>
+
+<br>
+<tt>N</tt>
+
+<br>
+<tt>WOMAN_NAME(1) WOMAN_IQ(1) WOMAN_HEIGHT(1)</tt>
+
+<br>
+<tt>WOMAN_NAME(2) WOMAN_IQ(2) WOMAN_HEIGHT(2)</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>WOMAN_NAME(N) WOMAN_IQ(N) WOMAN_HEIGHT(N)</tt>
+
+<br>
+<tt>MAN_NAME(1) MAN_IQ(1) MAN_HEIGHT(1)</tt>
+
+<br>
+<tt>MAN_NAME(2) MAN_IQ(2) MAN_HEIGHT(2)</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>MAN_NAME(N) MAN_IQ(N) MAN_HEIGHT(N)</tt>
+
+<br>
+
+<br>
+
+</ul>
+
+<tt>N</tt> will be a positive integer not larger than 13.  The <tt>NAME</tt> of men and women will consist of no more than 11 lower case alphanumeric characters (a-z, 0-9).  The <tt>IQ</tt> will be an integer in the range 10..199.  The <tt>HEIGHT</tt> will be an integer in the range 145..189.  One or more blank spaces will separate the <tt>NAME</tt>, <tt>IQ</tt> and <tt>HEIGHT</tt> values, but there will be no leading or trailing white space.
+</p>
+
+<p>Here is an example of an input file:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   11111111112</font>
+<font color="red">       12345678901234567890</font>
+<font color="red">line 1:</font>7<font color="red">[EOL]</font>
+<font color="red">     2:</font>mindy    70 145<font color="red">[EOL]</font>
+<font color="red">     3:</font>jennifer 80 155<font color="red">[EOL]</font>
+<font color="red">     4:</font>kathy    90 165<font color="red">[EOL]</font>
+<font color="red">     5:</font>allison 100 175<font color="red">[EOL]</font>
+<font color="red">     6:</font>alice   105  156<font color="red">[EOL]</font>
+<font color="red">     7:</font>jenna   110  158<font color="red">[EOL]</font>
+<font color="red">     8:</font>mary    115  160<font color="red">[EOL]</font>
+<font color="red">     9:</font>john   110   175<font color="red">[EOL]</font>
+<font color="red">    10:</font>jack   85    170<font color="red">[EOL]</font>
+<font color="red">    11:</font>steve  115   170<font color="red">[EOL]</font>
+<font color="red">    12:</font>bill   105   149<font color="red">[EOL]</font>
+<font color="red">    13:</font>bob     80   155<font color="red">[EOL]</font>
+<font color="red">    14:</font>thomas  75   179<font color="red">[EOL]</font>
+<font color="red">    15:</font>mike   120   168<font color="red">[EOL]</font>
+<font color="red">    16:</font>3<font color="red">[EOL]</font>
+<font color="red">    17:</font>mindy 100   180<font color="red">[EOL]</font>
+<font color="red">    18:</font>jenny 120   155<font color="red">[EOL]</font>
+<font color="red">    19:</font>kathy 105   168<font color="red">[EOL]</font>
+<font color="red">    20:</font>jack 104    169<font color="red">[EOL]</font>
+<font color="red">    21:</font>bob  119    156<font color="red">[EOL]</font>
+<font color="red">    22:</font>bill  99    179<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob3.out</tt></font>
+
+</h4>
+<ul>
+
+<p>For each <tt>N</tt> man-woman pairs in the input data set, there will be <tt>N+2</tt> lines of output in the format:
+<ul>
+
+<br>
+<tt>N</tt>
+
+<br>
+<tt>WOMAN_PAIR_NAME(1) MAN_PAIR_NAME(1) PAIR_DEVIATION(1)</tt>
+
+<br>
+<tt>WOMAN_PAIR_NAME(2) MAN_PAIR_NAME(2) PAIR_DEVIATION(2)</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>.</tt>
+
+<br>
+<tt>WOMAN_PAIR_NAME(N) MAN_PAIR_NAME(N) PAIR_DEVIATION(N)</tt>
+
+<br>
+<tt>TOTAL_DEVIATION</tt>
+
+<br>
+
+<br>
+
+</ul>
+Each woman-man pair name is separated by exactly one blank space.  The <tt>PAIR_DEVIATION</tt> is defined as the absolute value of the difference in IQ, plus the absolute value of the difference in height of the pair.</p>
+
+
+<p>The <tt>TOTAL_DEVIATION</tt> is the sum of the <tt>PAIR_DEVIATION</tt>.  The crucial constraint on the output is that the pairing should minimize the <tt>TOTAL_DEVIATION</tt> compared to all possible man-woman pairings.  Note that there may be more than one such minimal configuration.</p>
+
+
+<p>One of several possible correct outputs corresponding to the example input would be:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 3 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>7<font color="red">[EOL]</font>
+<font color="red">     3:</font>mindy thomas 39<font color="red">[EOL]</font>
+<font color="red">     4:</font>jenna mike 20<font color="red">[EOL]</font>
+<font color="red">     5:</font>allison john 10<font color="red">[EOL]</font>
+<font color="red">     6:</font>kathy jack 10<font color="red">[EOL]</font>
+<font color="red">     7:</font>mary steve 10<font color="red">[EOL]</font>
+<font color="red">     8:</font>alice bill 7<font color="red">[EOL]</font>
+<font color="red">     9:</font>jennifer bob 0<font color="red">[EOL]</font>
+<font color="red">    10:</font>96<font color="red">[EOL]</font>
+<font color="red">    11:</font>3<font color="red">[EOL]</font>
+<font color="red">    12:</font>jenny bob 2<font color="red">[EOL]</font>
+<font color="red">    13:</font>kathy jack 2<font color="red">[EOL]</font>
+<font color="red">    14:</font>mindy bill 2<font color="red">[EOL]</font>
+<font color="red">    15:</font>6<font color="red">[EOL]</font>
+<font color="red">    16:</font>End of program 3 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

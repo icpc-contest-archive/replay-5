@@ -1,0 +1,260 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/8.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;fstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;limits&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;set&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Maximum edge cost; used to indicate that a node is unreachable */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">MAXCOST </font></b><font color="#990000">(</font>numeric_limits<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;::</font><b><font color="#000000">max</font></b><font color="#990000">())</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * This adjacency list data structure holds the list of all edges in the data</font></i>
+<i><font color="#9A1900"> * set (and associated "aging" costs; years "gained back" are negative cost</font></i>
+<i><font color="#9A1900"> * edges). It maps a (departure, arrival) pair to the years aged by traveling</font></i>
+<i><font color="#9A1900"> * through the wormhole. It also contains "implicit" edges that represent</font></i>
+<i><font color="#9A1900"> * having to wait for some number of years while a new wormhole arrives.</font></i>
+<i><font color="#9A1900"> * </font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> edge_t<font color="#990000">;</font>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>edge_t<font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> costmap_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Use the Bellman-Ford algorithm to find the shortest path from start year</font></i>
+<i><font color="#9A1900"> * to end year and return the total cost along that path. Becuase the graph</font></i>
+<i><font color="#9A1900"> * contains negative cost edges, the less efficient Bellman-Ford algorithm</font></i>
+<i><font color="#9A1900"> * must be used instead of Dijkstra's algorithm because Dijkstra's optimizes</font></i>
+<i><font color="#9A1900"> * too early and could produce incorrect results. We also don't need an</font></i>
+<i><font color="#9A1900"> * explicit check for negative cost cycles because the problem statement</font></i>
+<i><font color="#9A1900"> * simply won't allow them.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">findpath</font></b><font color="#990000">(</font>costmap_t <font color="#990000">&amp;</font>costmap<font color="#990000">,</font> set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> <font color="#990000">&amp;</font>years<font color="#990000">,</font> <font color="#009900">int</font> start<font color="#990000">,</font> <font color="#009900">int</font> end<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    map<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> dist<font color="#990000">;</font>
+    map<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> pred<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Initialize "shortest path distance" map to default "unreachable" cost */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;::</font>iterator i <font color="#990000">=</font> years<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> years<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+        dist<font color="#990000">[*</font>i<font color="#990000">]</font> <font color="#990000">=</font> MAXCOST<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* The node we start from is 0 years away by definition */</font></i>
+    dist<font color="#990000">[</font>start<font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * Run the main body of the Bellman-Ford algorithm. Note that we could </font></i>
+<i><font color="#9A1900">     * break out of the loop as soon as a complete iteration makes no</font></i>
+<i><font color="#9A1900">     * more changes to the "dist" map. However, looping the full amount</font></i>
+<i><font color="#9A1900">     * helps establish the maximum running time for the algorithm.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> years<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>        
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>costmap_t<font color="#990000">::</font>iterator j <font color="#990000">=</font> costmap<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> j <font color="#990000">!=</font> costmap<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>j<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>dist<font color="#990000">[</font>j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>first<font color="#990000">]</font> <font color="#990000">!=</font> MAXCOST<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <font color="#009900">int</font> cost <font color="#990000">=</font> dist<font color="#990000">[</font>j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>first<font color="#990000">]</font> <font color="#990000">+</font> j<font color="#990000">-&gt;</font>second<font color="#990000">;</font>
+                
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cost <font color="#990000">&lt;</font> dist<font color="#990000">[</font>j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>second<font color="#990000">])</font> <font color="#FF0000">{</font>
+                    dist<font color="#990000">[</font>j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">=</font> cost<font color="#990000">;</font>
+                    pred<font color="#990000">[</font>j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">=</font> j<font color="#990000">-&gt;</font>first<font color="#990000">.</font>first<font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * DEBUG ONLY: Show the shortest path by highlighting the nodes on the</font></i>
+<i><font color="#9A1900">     * path in the Graphiviz output file.</font></i>
+<i><font color="#9A1900">     */</font></i>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>dist<font color="#990000">[</font>end<font color="#990000">]</font> <font color="#990000">!=</font> MAXCOST<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> i<font color="#990000">,</font> j<font color="#990000">;</font>
+        cerr <font color="#990000">&lt;&lt;</font> end<font color="#990000">;</font>
+
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> end<font color="#990000">;</font> pred<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>i<font color="#990000">)</font> <font color="#990000">!=</font> pred<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> i <font color="#990000">=</font> j<font color="#990000">)</font> <font color="#FF0000">{</font>
+            j <font color="#990000">=</font> pred<font color="#990000">[</font>i<font color="#990000">];</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" &lt;&lt;"</font> <font color="#990000">&lt;&lt;</font> costmap<font color="#990000">[</font><b><font color="#000000">edge_t</font></b><font color="#990000">(</font>j<font color="#990000">,</font> i<font color="#990000">)]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"&lt;&lt; "</font><font color="#990000">;</font>
+            cerr <font color="#990000">&lt;&lt;</font> j<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" = "</font> <font color="#990000">&lt;&lt;</font> dist<font color="#990000">[</font>end<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+    
+    <b><font color="#0000FF">return</font></b> dist<font color="#990000">[</font>end<font color="#990000">];</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> years<font color="#990000">;</font>     <i><font color="#9A1900">/* Any year seen in input; all nodes in graph */</font></i>
+        vector<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> agents<font color="#990000">;</font> <i><font color="#9A1900">/* List of destinations for each agent */</font></i>
+        costmap_t costs<font color="#990000">;</font>    <i><font color="#9A1900">/* Adjecency list of wormholes &amp; implicit waits */</font></i>
+        <font color="#009900">int</font> start<font color="#990000">;</font>          <i><font color="#9A1900">/* Starting year for all agents */</font></i>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        <i><font color="#9A1900">/* DEBUG ONLY: Write a graph representation to "dot" file */</font></i>
+        ostringstream filename<font color="#990000">;</font>        
+        filename <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"time-travel"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">".dot"</font><font color="#990000">;</font>
+        
+        ofstream <b><font color="#000000">graph</font></b><font color="#990000">(</font>filename<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">().</font><b><font color="#000000">c_str</font></b><font color="#990000">(),</font> ios<font color="#990000">::</font>trunc<font color="#990000">);</font>
+        graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"digraph G {"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+        <i><font color="#9A1900">/* Read in total number of wormholes W */</font></i>
+        <font color="#009900">int</font> hole_num<font color="#990000">,</font> hole_idx<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> hole_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> hole_num <font color="#990000">&amp;&amp;</font> hole_num <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+
+        <i><font color="#9A1900">/* Read in the list of wormholes for this data set */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>hole_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> hole_idx <font color="#990000">&lt;</font> hole_num<font color="#990000">;</font> hole_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> depart<font color="#990000">,</font> arrive<font color="#990000">,</font> cost<font color="#990000">;</font>
+            cin <font color="#990000">&gt;&gt;</font> depart <font color="#990000">&gt;&gt;</font> arrive<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> depart <font color="#990000">&amp;&amp;</font> depart <font color="#990000">&lt;=</font> <font color="#993399">9999</font><font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> arrive <font color="#990000">&amp;&amp;</font> arrive <font color="#990000">&lt;=</font> <font color="#993399">9999</font><font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* Add to set of all nodes in graph; usef for implicit edges */</font></i>
+            years<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>depart<font color="#990000">);</font>
+            years<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>arrive<font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* Compute wormhole traveling costs (negative for backwards) */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>depart <font color="#990000">&lt;=</font> arrive<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cost <font color="#990000">=</font> <font color="#990000">(</font>arrive <font color="#990000">-</font> depart<font color="#990000">)</font> <font color="#990000">/</font> <font color="#993399">2</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                cost <font color="#990000">=</font> <font color="#990000">(</font>arrive <font color="#990000">-</font> depart<font color="#990000">)</font> <font color="#990000">/</font> <font color="#993399">4</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Record the cost in the adjacency list */</font></i>
+            costs<font color="#990000">[</font><b><font color="#000000">edge_t</font></b><font color="#990000">(</font>depart<font color="#990000">,</font> arrive<font color="#990000">)]</font> <font color="#990000">=</font> cost<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"    "</font> <font color="#990000">&lt;&lt;</font> depart <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" -&gt; "</font> <font color="#990000">&lt;&lt;</font> arrive <font color="#990000">&lt;&lt;</font>
+                <font color="#FF0000">" [label="</font> <font color="#990000">&lt;&lt;</font> cost <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"]"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>                       
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Read in the starting year */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> start<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> start <font color="#990000">&amp;&amp;</font> start <font color="#990000">&lt;=</font> <font color="#993399">9999</font><font color="#990000">);</font>
+        years<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>start<font color="#990000">);</font>
+        
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"    "</font> <font color="#990000">&lt;&lt;</font> start <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" [label=</font><font color="#CC33CC">\"</font><font color="#FF0000">"</font> <font color="#990000">&lt;&lt;</font> start <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\\</font><font color="#FF0000">n(S)</font><font color="#CC33CC">\"</font><font color="#FF0000">]"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>        
+        
+        <i><font color="#9A1900">/* Read in total number of missions/agents M */</font></i>
+        <font color="#009900">int</font> agent_num<font color="#990000">,</font> agent_idx<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> agent_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> agent_num <font color="#990000">&amp;&amp;</font> agent_num <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+                
+        <i><font color="#9A1900">/* Read in the list of final destinations for each agent */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>agent_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> agent_idx <font color="#990000">&lt;</font> agent_num<font color="#990000">;</font> agent_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> dest<font color="#990000">;</font>
+            cin <font color="#990000">&gt;&gt;</font> dest<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> dest <font color="#990000">&amp;&amp;</font> dest <font color="#990000">&lt;=</font> <font color="#993399">9999</font><font color="#990000">);</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"    "</font> <font color="#990000">&lt;&lt;</font> dest <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" [label=</font><font color="#CC33CC">\"</font><font color="#FF0000">"</font> <font color="#990000">&lt;&lt;</font> dest <font color="#990000">&lt;&lt;</font>
+                <font color="#FF0000">"</font><font color="#CC33CC">\\</font><font color="#FF0000">n("</font> <font color="#990000">&lt;&lt;</font> agent_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">")</font><font color="#CC33CC">\"</font><font color="#FF0000">]"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>                    
+            years<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>dest<font color="#990000">);</font>
+            agents<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>dest<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * For every pair of years (X, Y) in the input such that X &lt; Y, compute</font></i>
+<i><font color="#9A1900">         * an "implicit" edge that represents having to wait from year X to</font></i>
+<i><font color="#9A1900">         * year Y if there was no explicit wormhole edge (X, Y) in data set.</font></i>
+<i><font color="#9A1900">         * Note that STL sets are already in ascending order therefore an</font></i>
+<i><font color="#9A1900">         * explicit sort() is not required.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;::</font>iterator i<font color="#990000">,</font> j<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> j <font color="#990000">=</font> years<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> <font color="#990000">++</font>j<font color="#990000">;</font> j <font color="#990000">!=</font> years<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">,</font> <font color="#990000">++</font>j<font color="#990000">)</font> <font color="#FF0000">{</font>
+            edge_t <b><font color="#000000">edge</font></b><font color="#990000">(*</font>i<font color="#990000">,</font> <font color="#990000">*</font>j<font color="#990000">);</font>
+
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>costs<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>edge<font color="#990000">)</font> <font color="#990000">==</font> costs<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                costs<font color="#990000">[</font>edge<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">*</font>j <font color="#990000">-</font> <font color="#990000">*</font>i<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"    "</font> <font color="#990000">&lt;&lt;</font> <font color="#990000">*</font>i <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" -&gt; "</font> <font color="#990000">&lt;&lt;</font> <font color="#990000">*</font>j <font color="#990000">&lt;&lt;</font>
+                    <font color="#FF0000">" [label="</font> <font color="#990000">&lt;&lt;</font> <font color="#990000">*</font>j <font color="#990000">-</font> <font color="#990000">*</font>i <font color="#990000">&lt;&lt;</font> <font color="#FF0000">", style=dashed]"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>  
+
+        <i><font color="#9A1900">/* Print the data set label */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Now for each mission, compute the cost of traveling from the</font></i>
+<i><font color="#9A1900">         * start to destination year and back. If that cost is less than</font></i>
+<i><font color="#9A1900">         * MAXCOST then the mission is possible.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>agent_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> agent_idx <font color="#990000">&lt;</font> agent_num<font color="#990000">;</font> agent_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> end <font color="#990000">=</font> agents<font color="#990000">[</font>agent_idx<font color="#990000">];</font>        
+            
+            <font color="#009900">int</font> travelcost <font color="#990000">=</font> <b><font color="#000000">findpath</font></b><font color="#990000">(</font>costs<font color="#990000">,</font> years<font color="#990000">,</font> start<font color="#990000">,</font> end<font color="#990000">);</font>
+            <font color="#009900">int</font> returncost <font color="#990000">=</font> <b><font color="#000000">findpath</font></b><font color="#990000">(</font>costs<font color="#990000">,</font> years<font color="#990000">,</font> end<font color="#990000">,</font> start<font color="#990000">);</font>            
+            <font color="#009900">int</font> totalcost<font color="#990000">;</font>
+
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>travelcost <font color="#990000">==</font> MAXCOST <font color="#990000">||</font> returncost <font color="#990000">==</font> MAXCOST<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"IMPOSSIBLE"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"IMPOSSIBLE"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> travelcost <font color="#990000">+</font> returncost <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> travelcost <font color="#990000">+</font> returncost <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <font color="#FF0000">}</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        graph <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"}"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        graph<font color="#990000">.</font><b><font color="#000000">close</font></b><font color="#990000">();</font>
+<b><font color="#000080">#endif</font></b>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>eofbit <font color="#990000">|</font> ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/8.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/8.cpp.html (2025-12-15 01:19)</a> (Wayback snapshot 2025-12-15 01:19; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20251215011936/https://acm2008.scusa.lsu.edu/results/problems/8.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/8.cpp.html">live</a></div>

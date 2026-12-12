@@ -1,0 +1,252 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm.sjtu.edu.cn/ds/exam3">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>
+    exam3    [Data Structure 2012]
+  </title>
+
+  <meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="date" content="2012-04-14T20:56:22+0800"/>
+<meta name="keywords" content="exam3"/>
+<link rel="search" type="application/opensearchdescription+xml" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/exe/opensearch.php" title="Data Structure 2012"/>
+<link rel="start" href="99993b68e1806b1d.html"/>
+<link rel="contents" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/exam3?do=index" title="Sitemap"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/feed.php?mode=list&amp;ns="/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/_export/xhtml/exam3"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/_export/raw/exam3"/>
+<link rel="canonical" href="e67eac2fc8f7e5ef.html"/>
+<link rel="stylesheet" media="screen" type="text/css" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="all" type="text/css" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?s=all&amp;t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="print" type="text/css" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?s=print&amp;t=default&amp;tseed=1330182366"/>
+
+
+  <link rel="shortcut icon" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/favicon.ico" />
+<link rel="apple-touch-icon" href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/apple-touch-icon.png" />
+
+  </head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm.sjtu.edu.cn/ds/exam3">https://acm.sjtu.edu.cn/ds/exam3 (2019-08-25 13:33)</a> (Wayback snapshot 2019-08-25 13:33; website copy, 107 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/shanghai-2004.html">shanghai-2004</a> &middot; <a href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/exam3">wayback</a> &middot; <a href="https://acm.sjtu.edu.cn/ds/exam3">live</a></div>
+
+<div class="dokuwiki">
+  
+  <div class="stylehead">
+
+    <div class="header">
+      <div class="pagename">
+        [[<a href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/exam3?do=backlink"  title="Backlinks">exam3</a>]]
+      </div>
+      <div class="logo">
+        <a href="99993b68e1806b1d.html"  name="dokuwiki__top" id="dokuwiki__top" accesskey="h" title="[H]">Data Structure 2012</a>      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+    
+    <div class="bar" id="bar__top">
+      <div class="bar-left" id="bar__topleft">
+        <form class="button btn_source" method="post" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>      </div>
+
+      <div class="bar-right" id="bar__topright">
+        <form class="button btn_recent" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="recent" /><input type="submit" value="Recent changes" class="button" accesskey="r" title="Recent changes [R]" /></div></form>        <form action="99993b68e1806b1d.html" accept-charset="utf-8" class="search" id="dw__search" method="get"><div class="no"><input type="hidden" name="do" value="search" /><input type="text" id="qsearch__in" accesskey="f" name="id" class="edit" title="[F]" /><input type="submit" value="Search" class="button" title="Search" /><div id="qsearch__out" class="ajax_qsearch JSpopup"></div></div></form>&nbsp;
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+        <div class="breadcrumbs">
+      <span class="bchead">Trace:</span> <span class="bcsep">&bull;</span> <span class="curid"><a href="e67eac2fc8f7e5ef.html"  class="breadcrumbs" title="exam3">exam3</a></span>          </div>
+    
+    
+  </div>
+  
+  
+  <div class="page">
+    <!-- wikipage start -->
+    <!-- TOC START -->
+<div class="toc">
+<div class="tocheader toctoggle" id="toc__header">Table of Contents</div>
+<div id="toc__inside">
+
+<ul class="toc">
+<li class="level3"><div class="li"><span class="li"><a href="#section2106" class="toc">2106</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#section2107" class="toc">2107</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#section2108" class="toc">2108</a></span></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h3 class="sectionedit1"><a name="section2106" id="section2106">2106</a></h3>
+<div class="level3">
+
+<p>
+这道题目有很多种做法，下面我说一下我的做法：
+</p>
+
+<p>
+这道题目的本质就是求一个会聚点，使得两个分身到达本体的时间和最小。
+</p>
+
+<p>
+由于本体不会移动，所以只需要枚举三次即可。
+</p>
+
+<p>
+剩下的问题就是如何求分身到达本体的时间了，这个是一个单源最短路模型。
+</p>
+
+<p>
+其实可以直接用BFS暴力过掉，暴力过掉当然还需要一些技巧，我用的就是SPFA。
+</p>
+
+<p>
+至于什么是SPFA，请看：<a href="https://web.archive.org/web/20190825133359/http://wcipeg.com/wiki/Shortest_Path_Faster_Algorithm" class="urlextern" title="http://wcipeg.com/wiki/Shortest_Path_Faster_Algorithm"  rel="nofollow">SPFA reference</a>
+</p>
+
+<p>
+当然，这道题的主人佘召臣有一个巧妙的构图方法，大家可以找他问一下。
+</p>
+
+</div>
+
+<h3 class="sectionedit2"><a name="section2107" id="section2107">2107</a></h3>
+<div class="level3">
+
+<p>
+这是作业题中的翻版，首先说一下这道题的数据容易引起误解。
+</p>
+
+<p>
+比如A和B是Group1和Group2的强者，每次询问后不是输出max(A/2,B/2)，而是输出Group1和Group2并成一堆后，最强者。
+</p>
+
+<p>
+然后就是怎么做这道题目了，熟读了题目之后发现这道题目涉及合并操作，以及找最大值操作。
+</p>
+
+<p>
+对于合并操作，我们能想到并查集，就是每次合并，将一堆人的首领和另一堆人的首领合并。
+</p>
+
+<p>
+下面就是找最大值的问题了，考场上有不少同学没思考清楚，直接在并查集的基础上做了一些不科学的改动，拿不到满分。
+</p>
+
+<p>
+其实想一想，找最大值用堆维护不就行了嘛。
+</p>
+
+<p>
+总结一下思路，这道题可以用并查集加上堆来解决，具体地说就是每一个集合里面建一个大根堆。
+</p>
+
+<p>
+初始时有N个堆，每个堆只有一个元素。
+</p>
+
+<p>
+每次合并，就将一堆删去，并入另外一堆。
+</p>
+
+<p>
+这样的确很暴力，不过至少可以通过7个点，已经很不错了。
+</p>
+
+<p>
+当然，由于作业里面出现了左堆，那么可以直接将堆换成左堆，大大减少了合并时间，数据就全过了。
+</p>
+
+</div>
+
+<h3 class="sectionedit3"><a name="section2108" id="section2108">2108</a></h3>
+<div class="level3">
+
+<p>
+这道题目就是N路合并问题，如果不知道什么是N路合并，可以考虑N=2的情形。
+</p>
+
+<p>
+两个有序队列做合并，数据结构课里面应该讲过怎么做吧。现在我们将N扩大，然后就是N个有序队列做合并。
+</p>
+
+<p>
+“配对I” 这个题有2种做法 by 蒋舜宁：
+</p>
+<ol>
+<li class="level1"><div class="li"> N路归并。先将A,B排序，考虑A[i]+B[j], j=1..N这个数列，对于每一个i都有一个N个数的有序数列，我们选取当前剩下的序列头中最小的那个，自然就是当前最小的一对。然后这就成了一个N路归并的问题。如果没法一下子想清楚，就画个图试试看吧，N行，每行N个数，每次比较这N行的头，然后把选了的那个头划掉，划N次。</div>
+</li>
+</ol>
+<ol>
+<li class="level1"><div class="li"> 二分答案套二分查找。我们发现，我们可以把第N大的数找出来。事实上，如果我们知道了一个数T，就可以算出比他小的有多少个，这个通过排序A,B，枚举每个i，然后二分得到B[j]⇐T-A[i]的个数，再加起来，就可以搞出来，这一步的复杂度是kNlogN，k是个常数(&lt;32)。最后，我们可以用算出来的答案ret，还原最后一次二分：再枚举i=1到N，将所有A[i]+B[j]⇐ret的扔进数组，排序输出即可。</div>
+</li>
+</ol>
+
+<p>
+上述两种方法都可以通过此题。
+</p>
+
+</div>
+
+    <!-- wikipage stop -->
+  </div>
+
+  <div class="clearer"></div>
+
+  
+  <div class="stylefoot">
+
+    <div class="meta">
+      <div class="user">
+              </div>
+      <div class="doc">
+        exam3.txt &middot; Last modified: 2012/04/14 20:56 by xcyan      </div>
+    </div>
+
+   
+    <div class="bar" id="bar__bottom">
+      <div class="bar-left" id="bar__bottomleft">
+        <form class="button btn_source" method="post" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>              </div>
+      <div class="bar-right" id="bar__bottomright">
+                <form class="button btn_media" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="media" /><input type="submit" value="Media Manager" class="button" title="Media Manager" /></div></form>                        <form class="button btn_login" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="login" /><input type="hidden" name="sectok" value="6b9d4284fb0fec21439c07a9be0d30e1" /><input type="submit" value="Login" class="button" title="Login" /></div></form>        <form class="button btn_index" method="get" action="e67eac2fc8f7e5ef.html"><div class="no"><input type="hidden" name="do" value="index" /><input type="submit" value="Sitemap" class="button" accesskey="x" title="Sitemap [X]" /></div></form>        <a class="nolink" href="#dokuwiki__top"><input type="button" class="button" value="Back to top" onclick="window.scrollTo(0, 0)" title="Back to top" /></a>&nbsp;
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+  </div>
+
+  
+</div>
+
+<div class="footerinc">
+
+  <a  href="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/feed.php" title="Recent changes RSS feed"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-rss.png" width="80" height="15" alt="Recent changes RSS feed" /></a>
+
+  
+  <a  href="https://web.archive.org/web/20190825133359/http://www.dokuwiki.org/donate" title="Donate"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-donate.gif" alt="Donate" width="80" height="15" /></a>
+
+  <a  href="https://web.archive.org/web/20190825133359/http://www.php.net" title="Powered by PHP"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-php.gif" width="80" height="15" alt="Powered by PHP" /></a>
+
+  <a  href="https://web.archive.org/web/20190825133359/http://validator.w3.org/check/referer" title="Valid XHTML 1.0"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-xhtml.png" width="80" height="15" alt="Valid XHTML 1.0" /></a>
+
+  <a  href="https://web.archive.org/web/20190825133359/http://jigsaw.w3.org/css-validator/check/referer?profile=css3" title="Valid CSS"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-css.png" width="80" height="15" alt="Valid CSS" /></a>
+
+  <a  href="https://web.archive.org/web/20190825133359/http://dokuwiki.org/" title="Driven by DokuWiki"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-dw.png" width="80" height="15" alt="Driven by DokuWiki" /></a>
+
+
+
+</div>
+
+<div class="no"><img src="https://web.archive.org/web/20190825133359/https://acm.sjtu.edu.cn/ds/lib/exe/indexer.php?id=exam3&amp;1566740039" width="2" height="1" alt="" /></div>
+</body>
+</html>

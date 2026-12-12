@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/94/prob_e.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1994 ACM Finals, Problem E - Switching Channels</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/94/prob_e.html">http://karrels.org/Ed/ACM/94/prob_e.html (2023-10-02 10:44)</a> (Wayback snapshot 2023-10-02 10:44; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002104448/http://karrels.org/Ed/ACM/94/prob_e.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/94/prob_e.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="cda6fc912a2f11cd.html">Problem F</a>
+ | <a href="983c1a6342ade49f.html">1994 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002104448/http://www.karrels.org/Ed/">my home page</a>]
+<br>
+<hr>
+
+<center>
+<em>
+<h2>1994 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by Microsoft &#174;</h4>
+</em>
+<p>
+
+<h2>
+Problem E
+<br>
+Switching Channels
+</h2>
+</center>
+
+CPN (The Couch Potato Network) owns several cable channels. They would
+like to arrange the timing of programmes so viewers can switch
+channels without missing the end of one programme or the beginning of
+another. To do this they have identified certain times, called
+"alignment points," where ideally one programme should end and another
+should begin. Some of these alignment points are more important than
+others. For example, the time when the nightly news begins is an
+important alignment point. Since many viewers watch the news, they
+would be less likely to watch a CPN programme whose ending time causes
+them to miss the beginning of the news, or which starts before the
+news finishes. Your task is to write a solution which determines the
+best order in which programmes can be shown on one channel.
+<p>
+
+A "miss" time is the absolute value of the difference between the time
+of an alignment point and the nearest time of the beginning or end of
+a programme. The "total miss time" at a particular level of importance
+is the sum of all the miss times for alignment points at that level of
+importance. One programme order is better than another if it has a
+lower total miss time at some level of importance and the same total
+miss time at all higher levels of importance (if any).
+<p>
+
+<h3>Input</h3>
+Your solution must accept multiple input data sets. Each set will
+begin with an integer, <em>p</em> (0&lt;= <em>p</em> &lt;=8),
+specifying the number of programmes to be ordered. When a data set
+beginning with 0 is encountered, your solution should
+terminate. Following p on the same line will be <em>p</em> integers
+specifying the lengths of the programmes in minutes.  There is no
+significance to the order in which these are given.
+<p>
+
+The next line of input specifies the alignment points. The total
+number of such points, a (0&lt;= <em>a</em> &lt;=8), appears first
+followed by a pairs of integers. The first integer in each pair,
+<em>i</em> (1&lt;= <em>i</em> &lt;=5), gives the importance of the
+alignment point. Alignment points marked 1 are most important; those
+marked 2 are of secondary importance, etc. The second integer in each
+pair, <em>t</em>, specifies the time when the alignment point
+occurs. No two alignment points in the same data set will have the
+same value of <em>t</em>.
+<p>
+
+<h3>Output</h3>
+Your solution must output three lines for each data set. The first
+line identifies the data set being processed and should be in the
+form:
+<blockquote>
+<code>Data set <em>n</em></code>
+</blockquote>
+where <em>n</em> is the number of the data set (1 for the first data
+set, 2 for the second, etc.). On the following line, your solution
+should output the lengths of the programmes in the order in which they
+should be shown to achieve the best synchronization with the alignment
+points. On the third line, output the total number of minutes by which
+the alignment points were missed (the sum of all total miss times).
+
+There may be more than one best programme order for an input data
+set. Any one of these best orders is acceptable.
+
+
+
+<h3>
+Sample Input
+</h3>
+<pre>
+4  30 45 45 15
+3  1 60  2 90  3 15
+6  10 15 13 18 25 33
+4  1 30  2 15  2 45  1 60
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Data set 1
+  Order: 15 45 30 45 
+  Error: 0
+Data set 2
+  Order: 15 13 33 25 18 10
+  Error: 19
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

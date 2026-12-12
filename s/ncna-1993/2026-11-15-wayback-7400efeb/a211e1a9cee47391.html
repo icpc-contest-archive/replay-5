@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/91/prob_f.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1991 ACM Finals, Problem F - Message Decoding</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/91/prob_f.html">http://karrels.org/Ed/ACM/91/prob_f.html (2023-10-02 12:13)</a> (Wayback snapshot 2023-10-02 12:13; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002121332/http://karrels.org/Ed/ACM/91/prob_f.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/91/prob_f.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="402308e9be222302.html">Problem G</a>
+ | <a href="55756a54c4082c1d.html">1991 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002121332/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1991 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T Computer Systems</h4>
+</em>
+<p>
+
+<h2>
+Problem F<br>
+Message Decoding
+</h2>
+</center>
+
+Some message encoding schemes require that an encoded message be sent
+in two parts.  The first part, called the header, contains the
+characters of the message.  The second part contains a pattern that
+represents the message.  You must write a program that can decode
+messages under such a scheme.
+<p>
+
+The heart of the encoding scheme for your program is a sequence of
+"key" strings of 0's and 1's as follows:
+
+<blockquote>0,00,01,10,000,001,010,011,100,101,110,0000,0001,. . .,1011,1110,00000, . . .</blockquote>
+
+The first key in the sequence is of length 1, the next 3 are of length
+2, the next 7 of length 3, the next 15 of length 4, etc.  If two
+adjacent keys have the same length, the second can be obtained from
+the first by adding 1 (base 2).  Notice that there are no keys in the
+sequence that consist only of 1's.
+<p>
+
+The keys are mapped to the characters in the header in order.  That
+is, the first key (0) is mapped to the first character in the header,
+the second key (00) to the second character in the header, the kth key
+is mapped to the kth character in the header.  For example, suppose
+the header is:
+
+<blockquote>AB#TANCnrtXc</blockquote>
+
+Then 0 is mapped to A, 00 to B, 01 to #, 10 to T, 000 to A, ..., 110
+to X, and 0000 to c.
+<p>
+
+The encoded message contains only 0's and 1's and possibly carriage
+returns, which are to be ignored.  The message is divided into
+segments.  The first 3 digits of a segment give the binary
+representation of the length of the keys in the segment.  For example,
+if the first 3 digits are 010, then the remainder of the segment
+consists of keys of length 2 (00, 01, or 10).  The end of the segment
+is a string of 1's which is the same length as the length of the keys
+in the segment.  So a segment of keys of length 2 is terminated by 11.
+The entire encoded message is terminated by 000 (which would signify a
+segment in which the keys have length 0).  The message is decoded by
+translating the keys in the segments one-at-a-time into the header
+characters to which they have been mapped.
+
+<h3>Input and Output</h3>
+
+The input file contains several data sets.  Each data set consists of
+a header, which is on a single line by itself, and a message, which
+may extend over several lines.  The length of the header is limited
+only by the fact that key strings have a maximum length of 7 (111 in
+binary).  If there are multiple copies of a character in a header,
+then several keys will map to that character.  The encoded message
+contains only 0's and 1's, and it is a legitimate encoding according
+to the described scheme.  That is, the message segments begin with the
+3-digit length sequence and end with the appropriate sequence of 1's.
+The keys in any given segment are all of the same length, and they all
+correspond to characters in the header.  The message is terminated by
+000.  Carriage returns may appear anywhere within the message
+part. They are <em>not</em> to be considered as part of the message.
+<p>
+
+For each data set, your program must write its decoded message on a
+separate line.  There should not be blank lines between messages.
+Sample input and corrresponding correct output are shown below.
+<p>
+
+<h3>
+<a href="https://web.archive.org/web/20231002121332/http://karrels.org/Ed/ACM/91/acm91f.c">Sample Solution</a><p>
+Sample Input
+</h3>
+<pre>
+TNM AEIOU
+0010101100011
+1010001001110110011
+11000
+$#**\
+0100000101101100011100001000
+</pre>
+
+<em>I think this sample output is incorrect.
+I believe the 23rd digit in the last line should
+be a 1.</em><p>
+<h3>Revised Sample Input</h3>
+<pre>
+TNM AEIOU
+0010101100011
+1010001001110110011
+11000
+$#**\
+0100000101101100011100101000
+</pre>
+
+
+<h3>Sample Output</h3>
+<pre>
+TAN ME
+##*\$
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

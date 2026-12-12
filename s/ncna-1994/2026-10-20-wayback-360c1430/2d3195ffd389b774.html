@@ -1,0 +1,203 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94d.c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Problem D sample solution</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94d.c">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94d.c (2008-05-08 04:42)</a> (Wayback snapshot 2008-05-08 04:42; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1994.html">ncna-1994</a> &middot; <a href="https://web.archive.org/web/20080508044253/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94d.c">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94d.c">live</a></div>
+
+
+<PRE>
+/*
+   ACM North Central Region, 1994-95
+   Problem D, Identifying Concurrent Events
+
+   Ed Karrels, May 1996
+*/
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct Node {
+   int idx;
+   char *name;
+   struct Node *next, *child, *sibling;
+} Node;
+
+Node *head=0, *tail=0;
+int n_nodes = 0;
+
+Node *FindNode(char *str) {
+   Node *p;
+   p = head;
+   while (p &amp;&amp; strcmp(p-&gt;name, str)) p = p-&gt;next;
+   if (!p) {
+      fprintf(stderr, &quot;name '%s' not found.\n&quot;, str);
+      exit(1);
+   }
+   return p;
+}
+
+Node *IndNode(int i) {
+   Node *p;
+   p = head;
+   while (i--) p = p-&gt;next;
+   return p;
+}
+
+
+void FreeNodes() {
+   Node *node;
+   node = head;
+   while (node) {
+      head = node-&gt;next;
+      free((char*)node);
+      node = head;
+   }
+   head = tail = 0;
+   n_nodes = 0;
+}
+
+void AddChild(Node *par, Node *child) {
+   Node *node;
+   if (par-&gt;child) {
+      node = par-&gt;child;
+      while (node-&gt;sibling) node = node-&gt;sibling;
+      node-&gt;sibling = child;
+   } else {
+      par-&gt;child = child;
+   }
+}
+
+Node *NewNode(char *name, Node *parent) {
+   Node *node;
+
+   node = (Node*)malloc(sizeof(Node));
+   node-&gt;idx = n_nodes++;
+   node-&gt;name = strdup(name);
+   if (parent) AddChild(parent, node);
+   if (tail) {
+      tail-&gt;next = node;
+      tail = tail-&gt;next;
+   } else {
+      head = tail = node;
+   }
+   node-&gt;next = node-&gt;child = node-&gt;sibling = 0;
+   
+   return node;
+}
+
+#define REL(i, j) rel[i*n_nodes + j]
+
+void MarkKids(Node *node, Node *child, int *rel) {
+   if (child) {
+      REL(node-&gt;idx, child-&gt;idx) = 1;
+      REL(child-&gt;idx, node-&gt;idx) = 1;
+      MarkKids(node, child-&gt;child, rel);
+      MarkKids(node, child-&gt;sibling, rel);
+   }
+}
+
+void Print(int *rel) {
+   Node *node;
+   int i, j;
+
+   node = head;
+   while (node) {
+      printf(&quot;%2d: %s, next=%s, child=%s, sibling=%s\n&quot;,
+	     node-&gt;idx, node-&gt;name, node-&gt;next ? node-&gt;next-&gt;name : &quot;&lt;&gt;&quot;,
+	     node-&gt;child ? node-&gt;child-&gt;name : &quot;&lt;&gt;&quot;,
+	     node-&gt;sibling ? node-&gt;sibling-&gt;name : &quot;&lt;&gt;&quot;);
+      node = node-&gt;next;
+   }
+   
+   for (i=0; i&lt;n_nodes; i++) {
+      for (j=0; j&lt;n_nodes; j++) {
+	 printf(&quot;%d &quot;, REL(i, j));
+      } putchar('\n');
+   }
+
+   putchar('\n');
+}
+
+int main() {
+   int a, b, c=1, i, j, *rel;  /* rel == 'related' */
+   char str[100];
+   Node *node1, *node2;
+
+   scanf(&quot;%d&quot;, &amp;a);
+   while (a) {
+      for (i=0; i&lt;a; i++) {
+	 scanf(&quot;%d&quot;, &amp;b);
+	 node1 = 0;
+	 for (j=0; j&lt;b; j++) {
+	    scanf(&quot;%s&quot;, str);
+	    node1 = NewNode(str, node1);
+	 }
+      }
+
+      rel = (int*)malloc(sizeof(int) * n_nodes * n_nodes);
+      for (i=0; i&lt;n_nodes; i++)
+	 for (j=0; j&lt;n_nodes; j++)
+	    REL(i, j) = 0;
+      
+      scanf(&quot;%d&quot;, &amp;b);
+      for (j=0; j&lt;b; j++) {
+	 scanf(&quot;%s&quot;, str);
+	 node1 = FindNode(str);
+	 scanf(&quot;%s&quot;, str);
+	 node2 = FindNode(str);
+	 /* printf(&quot;message from %s to %s\n&quot;, node1-&gt;name, node2-&gt;name); */
+	 AddChild(node1, node2);
+      }
+
+      node1 = head;
+      while (node1) {
+	 MarkKids(node1, node1-&gt;child, rel);
+	 node1 = node1-&gt;next;
+      }
+
+      /* Print(rel); */
+      
+      b = 0;
+      for (i=0; i&lt;n_nodes; i++) {
+	 for (j=i+1; j&lt;n_nodes; j++) {
+	    if (!REL(i, j)) {
+	       /* printf(&quot; (%s, %s)\n&quot;, IndNode(i)-&gt;name, IndNode(j)-&gt;name); */
+	       b++;
+	    }
+	 }
+      }
+      if (b) {
+	 printf(&quot;Case %d, %d concurrent events: \n&quot;, c++, b);
+	 if (b&gt;2) b=2;
+	 for (i=0; i&lt;n_nodes &amp;& b; i++) {
+	    for (j=i+1; j&lt;n_nodes &amp;& b; j++) {
+	       if (!REL(i, j)) {
+		  printf(&quot;(%s,%s) &quot;, IndNode(i)-&gt;name, IndNode(j)-&gt;name);
+		  b--;
+	       }
+	    }
+	 }
+	 putchar('\n');
+      } else {
+	 printf(&quot;Case %d, no concurrent events.\n&quot;, c++);
+      }
+
+      FreeNodes();
+      free((char*)rel);
+
+      scanf(&quot;%d&quot;, &amp;a);
+   }
+
+   return 0;
+}</PRE>
+</BODY>
+</HTML>

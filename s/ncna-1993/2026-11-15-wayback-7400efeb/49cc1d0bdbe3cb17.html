@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/91/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1991 ACM Finals, Problem B - Triangular Vertices</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/91/prob_b.html">http://karrels.org/Ed/ACM/91/prob_b.html (2023-10-02 10:39)</a> (Wayback snapshot 2023-10-02 10:39; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002103931/http://karrels.org/Ed/ACM/91/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/91/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="5f17ab5b8443ec29.html">Problem C</a>
+ | <a href="55756a54c4082c1d.html">1991 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002103931/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1991 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T Computer Systems</h4>
+</em>
+<p>
+
+<h2>
+Problem B<br>
+Triangular Vertices
+</h2>
+</center>
+
+Consider the points on an infinite grid of equilateral triangles as
+shown below:<br>
+
+
+<a href="https://web.archive.org/web/20231002103931/http://karrels.org/Ed/ACM/91/trimatrix.txt"><em>click here for text rendering</em></a>
+<center><img src="https://web.archive.org/web/20231002103931/http://karrels.org/Ed/ACM/91/trimatrix.gif" alt="matrix"></center><br>
+<p>
+
+Note that if we number the points from left to right and top to
+bottom, then groups of these points form the vertices of certain
+geometric shapes. For example, the sets of points {1,2,3} and {7,9,18}
+are the vertices of triangles, the sets {11,13,26,24} and {2,7,9,18}
+are the vertices of parallelograms, and the sets {4,5,9,13,12,7} and
+{8,10,17,21,32,34} are the vertices of hexagons.
+<p>
+
+Write a program which will repeatedly accept a set of points on this
+triangular grid, analyze it, and determine whether the points are the
+vertices of one of the following "acceptable" figures: triangle,
+parallelogram, or hexagon. In order for a figure to be acceptable, it
+must meet the following two conditions:
+
+<ol>
+<li>Each side of the figure must coincide with an edge in the grid.
+<li>All sides of the figure must be of the same length.
+</ol>
+
+<h3>Input and Output</h3>
+
+The input will consist of an unknown number of point sets. Each point
+set will appear on a separate line in the file. There are at most six
+points in a set and the points are limited to the range 1..32767.
+<p>
+
+For each point set in the input file, your program should deduce from
+the number of points in the set which geometric figure the set
+potentially represents; e.g., six points can only represent a hexagon,
+etc. The output must be a series of lines listing each point set
+followed by the results of your analysis.
+
+
+
+<h3>
+<a href="https://web.archive.org/web/20231002103931/http://karrels.org/Ed/ACM/91/acm91b.c">Sample Solution</a><p>
+Sample Input
+</h3>
+<pre>
+1 2 3	
+11 13 29 31
+26 11 13 24
+4 5 9 13 12 7
+1 2 3 4 5
+47	
+11 13 23 25
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+1 2 3 are the vertices of a triangle
+11 13 29 31 are not the vertices of an acceptable figure
+26 11 13 24 are the vertices of a parallelogram
+4 5 9 13 12 7 are the vertices of a hexagon
+1 2 3 4 5 are not the vertices of an acceptable figure
+47 are not the vertices of an acceptable figure
+11 13 23 25 are not the vertices of an acceptable figure
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

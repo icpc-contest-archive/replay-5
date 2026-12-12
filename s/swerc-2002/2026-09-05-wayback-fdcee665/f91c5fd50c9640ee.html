@@ -1,0 +1,136 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/I.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem I</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/I.html">http://swerc.up.pt/2002/Data/I.html (2007-07-09 12:26)</a> (Wayback snapshot 2007-07-09 12:26; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122624/http://swerc.up.pt/2002/Data/I.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/I.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem I</H1>
+
+<H1 align="center">Servers</H1>
+</font>
+
+<P align="justify">
+The Kingdom of Byteland decided to develop a large computer network of
+servers offering various services.
+
+<P align="justify">
+The network is built of <it>n</it> servers connected by bidirectional
+wires. Two servers can be directly connected by at most one wire. Each
+server can be 
+directly connected to at most 10 other servers and every two servers are
+connected with some path in the network. Each wire has a fixed positive data
+transmission time measured in milliseconds. The distance (in milliseconds)
+<it>d(V,W)</it> between two servers <it>V</it> and <it>W</it> is
+defined as the length of 
+the shortest (transmission time-wise) path connecting <it>V</it> and
+<it>W</it> in the network. For convenience we let <it>d(V,V)=0</it>
+ for all <it>V</it>.
+
+<P align="justify">
+Some servers offer more services than others. Therefore each server
+ <it>V</it> is marked with a natural number <it>r(V)</it>, called a
+ rank. The bigger the rank the 
+more powerful a server is.
+
+<P align="justify">
+At each server, data about nearby servers should be stored. However, not all
+servers are interesting. The data about distant servers with low ranks do
+not have to be stored. More specifically, a server <it>W</it> is
+interesting for 
+a server <it>V</it> if for every server <it>U</it> such that
+<it>d(v,U) &le; d(V,W)</it>
+ we have <it>r(U) &le; r(W)</it>.
+
+<P align="justify">
+For example, all servers of the maximal rank are interesting to all servers.
+If a server <it>V</it> has the maximal rank, then exactly the servers of the
+maximal rank are interesting for  <it>V</it>. Let  <it>B(V)</it>
+denote the set of servers interesting for a server 
+ <it>V</it>.
+
+<P align="justify">
+We want to compute the total amount of data about servers that need to be
+stored in the network being the total sum of sizes of all sets
+<it>B(V)</it>. The 
+Kingdom of Byteland wanted the data to be quite small so it built the
+network in such a way that this sum does not exceed 
+<it>30n</it>.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+Write a program that:
+
+<UL>
+<LI>reads the description of a server network from the standard input,
+</LI>
+<LI>computes the total amount of data about servers that need to be stored
+in the network,
+</LI>
+<LI>writes the result to the standard output.
+</LI>
+</UL>
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+In the first line there are two natural numbers  <it>n</it>,
+<it>m</it>, where <it>n</it> is the number of servers in the network
+ (<it>1 &le; n &le; 30000</it>) and  <it>m</it>
+is the number of wires (<it>1 &le; m &le; 5n</it>)). The numbers are 
+separated by single space.
+
+<P align="justify">
+In the next <it>n</it> lines the ranks of the servers are given. Line 
+<it>i</it> contains one integer <it>r<sub>i</sub></it> (<it>1 &le;
+ r<sub>i</sub> &le; 10</it>) -- the rank of <it>i</it>-th server.
+
+<P align="justify">
+In the following <it>m</it> lines the wires are described. Each wire
+is described by three numbers <it>a</it>, <it>b</it>, <it>t</it>
+(<it>11 &le; t &le; 1000</it>, <it>1 &le; a, b &le; n</it>, 
+<it>a &ne; b</it>), where <it>a</it> and <it>b</it> are
+numbers of the servers connected by the wire and 
+<it>t</it> is the transmission
+time of the wire in milliseconds.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+The output consists of a single integer equal to the total amount of
+data about servers that need to be stored in the network. 
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+4 3
+2
+3
+1
+1
+1 4 30
+2 3 20
+3 4 20
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+9
+</PRE>
+
+because <it>B(1)={1,2}, B(2)={2}, B(3)={2,3}, B(4)={1,2,3,4}</it>.
+
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

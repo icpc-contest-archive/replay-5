@@ -1,0 +1,73 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob13.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #13: &quot;Martian Boggle&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob13.html">http://mcpc.cs.rockhurst.edu/potw/prob13.html (2006-09-12 04:48)</a> (Wayback snapshot 2006-09-12 04:48; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044825/http://mcpc.cs.rockhurst.edu/potw/prob13.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob13.html">live</a></div>
+
+<H1>Programming Problem #13<BR>
+&quot;Martian Boggle&quot;</H1>
+
+Martians love word games and play a version of the game <CITE>Boggle</CITE>.  The
+Martian alphabet is the same as the English alphabet, with the exception that
+Y is never used as a vowel.  Martian words have zero or more vowel/consonant
+pairs followed by two vowels; for example, 'epee', 'aria', 'ai', 'azanigoo'
+and 'uxayoqie' are all Martian words.  The surprising thing is that <EM>every</EM>
+such combination of letters is a valid Martian word, and hence the Martians
+have an infinite vocabulary. <P>
+
+Martian Boggle is played using a 4x4 grid of letters.  The goal is to
+find as many distinct words as possible within the grid.  A word is in the grid
+if it is possible to spell the word by starting at a square and then moving
+either vertically, horizontally or diagonally one square at a time, without reusing a
+square.  (A square may be used at most once <EM>per word</EM>, but it may be used
+again in a <EM>different</EM> word.)  Your job is to determine the total numbers of
+words in a grid and find a word of maximum length. <P>
+
+The input consists of one or more grids separated by a blank line.  For each
+grid, find the total number of distinct words in the grid (words that occur
+multiple times in the grid are only counted once), and find any word of
+maximum length.  Output a line containing the total number of words right-justified
+in a field of width three, then one space, then any word of maximum length. <P>
+
+Input must be read from the file &quot;<CODE>prob13.in</CODE>&quot;,
+and output must be written to the file &quot;<CODE>prob13.out</CODE>&quot;.
+All output to the screen will be ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+suty
+kkar
+ezzx
+pkbu
+
+abcd
+efgh
+ijkl
+mnop
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+&#32; 7 ezau
+&#32;20 ojifae
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1986 Rocky Mountain Regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

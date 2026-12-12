@@ -1,0 +1,65 @@
+@import url('https://web.archive.org/web/20130502203922im_/http://www.radford.edu/etc/designs/radfordcore/mobile/css/mobile.css');
+
+@import url('https://web.archive.org/web/20130502203922im_/http://www.radford.edu/etc/designs/departments/administrative/mobile/css/base.css');
+@import url('https://web.archive.org/web/20130502203922im_/http://www.radford.edu/etc/designs/departments/administrative/mobile/css/home.css');
+
+body.home .homefeature3 .theme {
+    padding-bottom: 0px;
+}
+
+.homefeature1 {
+    height: auto;
+    margin-bottom: 5px !important;
+}
+.homefeature1>div.theme>div {
+    display: none;
+}
+.homefeature1>div.theme>div.image {
+    display: block;
+    width: auto;
+    margin: 0;
+}
+.homefeature1>div.theme>div.image>img {
+    max-width: 100%;
+}
+
+#top-menu + .menu-more a.active {
+    background-color: #2b6cbc;
+}
+
+#sidebar {
+    clear: both;
+}
+
+div.par div.image_left {
+    padding-right: 5px;
+}
+
+body.home div.cq-colctrl-lt4 {
+    background: none;
+    padding-top: 15px;
+}
+
+body.home div.cq-colctrl-lt1-c0,
+body.home div.cq-colctrl-lt1-c1,
+body.home div.cq-colctrl-lt4-c0,
+body.home div.cq-colctrl-lt4-c1,
+body.home div.cq-colctrl-lt4-c2,
+body.home div.cq-colctrl-lt5-c0,
+body.home div.cq-colctrl-lt5-c1{
+    width:auto;
+    float: none;
+}
+
+a:visited {
+    text-decoration: none;
+}
+
+#banner .image img {
+    max-width: 100%;
+    zoom: 1.3;
+}
+
+#top-menu td:first-child {
+    display: none;
+}

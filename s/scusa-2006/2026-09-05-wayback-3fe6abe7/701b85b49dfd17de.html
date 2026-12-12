@@ -1,0 +1,533 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/5.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iomanip&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;string.h&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Total number of memory cells in the simulated computer */</font></i>
+<b><font color=#000080>#define</font></b> NUMCELLS <font color=#993399>8000</font>
+
+<i><font color=#9A1900>/* Max number of instructions to execute before simulation is declared a tie */</font></i>
+<b><font color=#000080>#define</font></b> MAXINST <font color=#993399>32000</font>
+
+<i><font color=#9A1900>/* Macro to calculate the number of elements in an array */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>NUM</font></b><font color=#990000>(</font>x<font color=#990000>)</font> <font color=#990000>(</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font><font color=#990000>(</font>x<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>/</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font><font color=#990000>*</font><font color=#990000>(</font>x<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>)</font>
+
+<i><font color=#9A1900>/* Enumerated type for the different operand addressing modes */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>enum</font></b> <font color=#FF0000>{</font>
+    M_IMM<font color=#990000>,</font> M_DIR<font color=#990000>,</font> M_INDIR
+<font color=#FF0000>}</font> admode_t<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Enumerated type for each possible instruction opcode */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>enum</font></b> <font color=#FF0000>{</font>
+    O_DAT<font color=#990000>,</font> O_MOV<font color=#990000>,</font> O_ADD<font color=#990000>,</font> O_JMP<font color=#990000>,</font> O_JMZ<font color=#990000>,</font> O_SLT<font color=#990000>,</font> O_CMP
+<font color=#FF0000>}</font> opcode_t<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* String mnemonics for each opcode. Must be in the same order as enum type */</font></i>
+<font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font> <b><font color=#0000FF>const</font></b> mnemonics<font color=#990000>[</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font>
+    <font color=#FF0000>"DAT"</font><font color=#990000>,</font> <font color=#FF0000>"MOV"</font><font color=#990000>,</font> <font color=#FF0000>"ADD"</font><font color=#990000>,</font> <font color=#FF0000>"JMP"</font><font color=#990000>,</font> <font color=#FF0000>"JMZ"</font><font color=#990000>,</font> <font color=#FF0000>"SLT"</font><font color=#990000>,</font> <font color=#FF0000>"CMP"</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* String names for addressing modes; must be in the same order as enum */</font></i>
+<font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font> <b><font color=#0000FF>const</font></b> modes<font color=#990000>[</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font> <font color=#FF0000>"#"</font> <font color=#990000>,</font> <font color=#FF0000>"$"</font><font color=#990000>,</font> <font color=#FF0000>"@"</font> <font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Structure representing an instruction operand */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+    <font color=#009900>int</font> value<font color=#990000>;</font>       <i><font color=#9A1900>/* Numerical operand value (modulo NUMCELLS) */</font></i>
+    admode_t mode<font color=#990000>;</font>   <i><font color=#9A1900>/* Addressing mode for operand (one of M_xxx enums) */</font></i>
+<font color=#FF0000>}</font> operand_t<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A single memory cell which can hold one instruction */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+    opcode_t code<font color=#990000>;</font>   <i><font color=#9A1900>/* Opcode; one of O_xxx enums */</font></i>
+    operand_t op<font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font><font color=#990000>;</font> <i><font color=#9A1900>/* The A and B operand fields */</font></i>
+    <font color=#009900>int</font> modified<font color=#990000>;</font>    <i><font color=#9A1900>/* Last warrior to modify cell; 0 if never modified */</font></i>
+<font color=#FF0000>}</font> cell_t<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Handy enumerated type for accessing the cell_t's operands by name */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>enum</font></b> <font color=#FF0000>{</font> A<font color=#990000>,</font> B <font color=#FF0000>}</font> field_t<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* This holds the contents of the simulated memory */</font></i>
+cell_t cell<font color=#990000>[</font>NUMCELLS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return "value" modulo NUMCELLS. The % operator is really just a division</font></i>
+<i><font color=#9A1900> * remainder and not a true modulo in the mathematical sense. Therefore, this</font></i>
+<i><font color=#9A1900> * function has to explicitely deal with negative values.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font><font color=#009900>int</font> value<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    value <font color=#990000>=</font> value <font color=#990000>%</font> NUMCELLS<font color=#990000>;</font>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>value <font color=#990000>&lt;</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#990000>?</font> value <font color=#990000>+</font> NUMCELLS <font color=#990000>:</font> value<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* This class is an abstraction of instruction pointers */</font></i>
+<b><font color=#0000FF>class</font></b> ip_t <font color=#FF0000>{</font>
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <i><font color=#9A1900>/* Address of next instruction to be executed */</font></i> 
+        <font color=#009900>int</font> ip<font color=#990000>;</font>      
+        
+        <i><font color=#9A1900>/* Get info about operands of current instruction */</font></i>       
+        <font color=#009900>int</font> <b><font color=#000000>addr</font></b><font color=#990000>(</font>field_t oper<font color=#990000>)</font> <b><font color=#0000FF>const</font></b><font color=#990000>;</font>
+        <font color=#009900>int</font> <b><font color=#000000>value</font></b><font color=#990000>(</font>field_t oper<font color=#990000>,</font> field_t field<font color=#990000>)</font> <b><font color=#0000FF>const</font></b><font color=#990000>;</font>
+        <font color=#009900>bool</font> <b><font color=#000000>imm</font></b><font color=#990000>(</font>field_t oper<font color=#990000>)</font> <b><font color=#0000FF>const</font></b><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Convenient access to instruction pointer address */</font></i>
+        <b><font color=#0000FF>operator</font></b> <font color=#009900>int</font><font color=#990000>(</font><font color=#990000>)</font> <b><font color=#0000FF>const</font></b>    <font color=#FF0000>{</font> <b><font color=#0000FF>return</font></b> ip<font color=#990000>;</font> <font color=#FF0000>}</font>           
+        <font color=#009900>void</font> <b><font color=#0000FF>operator</font></b><font color=#990000>+</font><font color=#990000>+</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font>    <font color=#FF0000>{</font> ip <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>ip <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font><font color=#990000>;</font>   
+        <font color=#009900>void</font> <b><font color=#0000FF>operator</font></b><font color=#990000>=</font><font color=#990000>(</font><font color=#009900>int</font> i<font color=#990000>)</font>   <font color=#FF0000>{</font> ip <font color=#990000>=</font> i<font color=#990000>;</font> <font color=#FF0000>}</font><font color=#990000>;</font>             
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Each warrior needs it's own instruction pointer */</font></i>
+ip_t warrior<font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Either 0 or 1 indicating which warrior will execute the next instruction */</font></i>
+<font color=#009900>int</font> turn<font color=#990000>;</font>
+
+<b><font color=#000080>#if</font></b> <b><font color=#000000>defined</font></b><font color=#990000>(</font>DEBUG<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> <b><font color=#000000>defined</font></b><font color=#990000>(</font>STEP<font color=#990000>)</font>
+<i><font color=#9A1900>/* Print the instruction stored at location "addr" to stderr */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_inst</font></b><font color=#990000>(</font><font color=#009900>int</font> addr<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    cell_t <font color=#990000>&amp;</font>c <font color=#990000>=</font> cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Print out cell address */</font></i>
+    cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <b><font color=#000000>setw</font></b><font color=#990000>(</font><font color=#993399>4</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <b><font color=#000000>setfill</font></b><font color=#990000>(</font><font color=#FF0000>'0'</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> addr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>": "</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Print the string mnemonic */</font></i>
+    cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> mnemonics<font color=#990000>[</font>c<font color=#990000>.</font>code<font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Print out each operand */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>2</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"  "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> modes<font color=#990000>[</font> c<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>mode <font color=#990000>]</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <b><font color=#000000>setw</font></b><font color=#990000>(</font><font color=#993399>4</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> c<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>value<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Print the warrior number that modified this cell last */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c<font color=#990000>.</font>modified<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"  ("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> c<font color=#990000>.</font>modified <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>")"</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"     "</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Show instruction pointers if they are at this location */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>2</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>warrior<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> addr<font color=#990000>)</font> <font color=#FF0000>{</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"  &lt;=="</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> i <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"=="</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Dump the contents of all simulated memory. Used for DEBUG only */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>dump</font></b><font color=#990000>(</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Print cells only if modified or pointed to by instruction pointers */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> addr <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> addr <font color=#990000>&lt;</font> NUMCELLS<font color=#990000>;</font> addr<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>.</font>modified <font color=#990000>|</font><font color=#990000>|</font> warrior<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> addr <font color=#990000>|</font><font color=#990000>|</font> warrior<font color=#990000>[</font><font color=#993399>1</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> addr<font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#000000>print_inst</font></b><font color=#990000>(</font>addr<font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+<b><font color=#000080>#endif</font></b>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Update the "field" field of an instruction at address "addr" with "value"</font></i>
+<i><font color=#9A1900> * modulo NUMCELLS. We keep track of which warrior modified the cell (for</font></i>
+<i><font color=#9A1900> * DEBUG purposes).</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>op_write</font></b><font color=#990000>(</font><font color=#009900>int</font> addr<font color=#990000>,</font> <font color=#009900>int</font> field<font color=#990000>,</font> <font color=#009900>int</font> value<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    cell_t <font color=#990000>&amp;</font>c <font color=#990000>=</font> cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>;</font>
+
+    c<font color=#990000>.</font>op<font color=#990000>[</font>field<font color=#990000>]</font><font color=#990000>.</font>value <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>value<font color=#990000>)</font><font color=#990000>;</font>
+    c<font color=#990000>.</font>modified <font color=#990000>=</font> turn <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Copy the entire instruction at absolute address "src" to absolute address</font></i>
+<i><font color=#9A1900> * "dst". We keep track of which warrior modified the destination cell (for</font></i>
+<i><font color=#9A1900> * DEBUG purposes).</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>op_copy</font></b><font color=#990000>(</font><font color=#009900>int</font> dst<font color=#990000>,</font> <font color=#009900>int</font> src<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    cell_t <font color=#990000>&amp;</font>c <font color=#990000>=</font> cell<font color=#990000>[</font>dst<font color=#990000>]</font><font color=#990000>;</font>
+ 
+    c<font color=#990000>.</font>code <font color=#990000>=</font> cell<font color=#990000>[</font>src<font color=#990000>]</font><font color=#990000>.</font>code<font color=#990000>;</font>
+    c<font color=#990000>.</font>op<font color=#990000>[</font>A<font color=#990000>]</font> <font color=#990000>=</font> cell<font color=#990000>[</font>src<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>A<font color=#990000>]</font><font color=#990000>;</font>
+    c<font color=#990000>.</font>op<font color=#990000>[</font>B<font color=#990000>]</font> <font color=#990000>=</font> cell<font color=#990000>[</font>src<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>B<font color=#990000>]</font><font color=#990000>;</font>
+    c<font color=#990000>.</font>modified <font color=#990000>=</font> turn <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return true if the instructions at locations "addr1" and "addr2" are</font></i>
+<i><font color=#9A1900> * identical. One instruction is considered equal to another if they have the</font></i>
+<i><font color=#9A1900> * same opcode, same field values, and same operand addressing modes.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>op_equal</font></b><font color=#990000>(</font><font color=#009900>int</font> addr1<font color=#990000>,</font> <font color=#009900>int</font> addr2<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    cell_t <font color=#990000>&amp;</font>c1 <font color=#990000>=</font> cell<font color=#990000>[</font>addr1<font color=#990000>]</font><font color=#990000>;</font>
+    cell_t <font color=#990000>&amp;</font>c2 <font color=#990000>=</font> cell<font color=#990000>[</font>addr2<font color=#990000>]</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check if opcodes match */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c1<font color=#990000>.</font>code <font color=#990000>!</font><font color=#990000>=</font> c2<font color=#990000>.</font>code<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Check if operands match in value and addressing modes */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>2</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c1<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>value <font color=#990000>!</font><font color=#990000>=</font> c2<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>value <font color=#990000>|</font><font color=#990000>|</font> c1<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>mode <font color=#990000>!</font><font color=#990000>=</font> c2<font color=#990000>.</font>op<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>mode<font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>            
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * For the currently executing instruction, return the absolute address that</font></i>
+<i><font color=#9A1900> * it's operand "oper" is pointing to. This is only valid for direct or</font></i>
+<i><font color=#9A1900> * indirect operands; immediate operands contain a literal value and not an</font></i>
+<i><font color=#9A1900> * address. Address calculations involving direct addressing mode are done</font></i>
+<i><font color=#9A1900> * relative to the current instruction pointer. For indirect addressing,</font></i>
+<i><font color=#9A1900> * the calculations are done relative to the instruction address who's B</font></i>
+<i><font color=#9A1900> * field stores the indirect address.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> ip_t<font color=#990000>:</font><font color=#990000>:</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>field_t oper<font color=#990000>)</font> <b><font color=#0000FF>const</font></b>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> value<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Operand selected by "oper" argument */</font></i>
+    operand_t <font color=#990000>&amp;</font>o <font color=#990000>=</font> cell<font color=#990000>[</font>ip<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>oper<font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Check the operand's addressing mode */</font></i>
+    <b><font color=#0000FF>switch</font></b><font color=#990000>(</font>o<font color=#990000>.</font>mode<font color=#990000>)</font> <font color=#FF0000>{</font>
+
+        <i><font color=#9A1900>/* Cannot return address for an immediate operand */</font></i>
+        <b><font color=#0000FF>case</font></b> M_IMM<font color=#990000>:</font>
+            <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Illegal addressing mode"</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Direct addressing simply performs the address arithmetic */</font></i>
+        <b><font color=#0000FF>case</font></b> M_DIR<font color=#990000>:</font>
+            value <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>ip <font color=#990000>+</font> o<font color=#990000>.</font>value<font color=#990000>)</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Indirect requires a dereference to get the address */</font></i>
+        <b><font color=#0000FF>case</font></b> M_INDIR<font color=#990000>:</font>
+            <font color=#009900>int</font> indir <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>ip <font color=#990000>+</font> o<font color=#990000>.</font>value<font color=#990000>)</font><font color=#990000>;</font>
+            value <font color=#990000>=</font> cell<font color=#990000>[</font>indir<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>B<font color=#990000>]</font><font color=#990000>.</font>value<font color=#990000>;</font>
+            value <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>indir <font color=#990000>+</font> value<font color=#990000>)</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> value<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * For the currently executing instruction, return the value that it's operand</font></i>
+<i><font color=#9A1900> * "oper" is accessing. This function takes care of dereferencing the</font></i>
+<i><font color=#9A1900> * different addressing modes. If the operand uses direct/indirect addressing,</font></i>
+<i><font color=#9A1900> * then this returns the requested "field" value of the instruction pointed to</font></i>
+<i><font color=#9A1900> * by the operand.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> ip_t<font color=#990000>:</font><font color=#990000>:</font><b><font color=#000000>value</font></b><font color=#990000>(</font>field_t oper<font color=#990000>,</font> field_t field<font color=#990000>)</font> <b><font color=#0000FF>const</font></b>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> value<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Operand selected by "oper" argument */</font></i>
+    operand_t <font color=#990000>&amp;</font>o <font color=#990000>=</font> cell<font color=#990000>[</font>ip<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>oper<font color=#990000>]</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* For immediate addressing, simply return the literal value */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>o<font color=#990000>.</font>mode <font color=#990000>=</font><font color=#990000>=</font> M_IMM<font color=#990000>)</font> <font color=#FF0000>{</font>
+        value <font color=#990000>=</font> o<font color=#990000>.</font>value<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* For other modes, return requested "field" that's pointed to by "oper" */</font></i>
+    <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+        value <font color=#990000>=</font> cell<font color=#990000>[</font> <b><font color=#000000>addr</font></b><font color=#990000>(</font>oper<font color=#990000>)</font> <font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>field<font color=#990000>]</font><font color=#990000>.</font>value<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> value<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Return true if current instruction's "oper" operand is immediate */</font></i>
+<font color=#009900>bool</font> ip_t<font color=#990000>:</font><font color=#990000>:</font><b><font color=#000000>imm</font></b><font color=#990000>(</font>field_t oper<font color=#990000>)</font> <b><font color=#0000FF>const</font></b>
+<font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>cell<font color=#990000>[</font>ip<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>oper<font color=#990000>]</font><font color=#990000>.</font>mode <font color=#990000>=</font><font color=#990000>=</font> M_IMM<font color=#990000>)</font> <font color=#990000>?</font> <b><font color=#0000FF>true</font></b> <font color=#990000>:</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Execute a single instruction at given instruction pointer. This function</font></i>
+<i><font color=#9A1900> * actually decodes each opcode and carries out all its side effects. Returns</font></i>
+<i><font color=#9A1900> * true if a DAT instruction was executed; returns false otherwise. This</font></i>
+<i><font color=#9A1900> * function also updates the IP as needed.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>execute</font></b><font color=#990000>(</font>ip_t <font color=#990000>&amp;</font>ip<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Check the opcode of the currently executing instruction */</font></i>
+    <b><font color=#0000FF>switch</font></b><font color=#990000>(</font>cell<font color=#990000>[</font>ip<font color=#990000>]</font><font color=#990000>.</font>code<font color=#990000>)</font> <font color=#FF0000>{</font>
+
+        <i><font color=#9A1900>/* Executing DAT will immediately halt the simulation */</font></i>
+        <b><font color=#0000FF>case</font></b> O_DAT<font color=#990000>:</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Copy value/instruction at A to location B */</font></i>
+        <b><font color=#0000FF>case</font></b> O_MOV<font color=#990000>:</font>
+        
+            <i><font color=#9A1900>/* If A is immediate, copy the value to B field of location B */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>imm</font></b><font color=#990000>(</font>A<font color=#990000>)</font> <font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#000000>op_write</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font><font color=#990000>,</font> B<font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>A<font color=#990000>,</font> A<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Otherwise copy entire instruction at location A to location B */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                <b><font color=#000000>op_copy</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font><font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>A<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Add A and/or B fields and store results in location B */</font></i>
+        <b><font color=#0000FF>case</font></b> O_ADD<font color=#990000>:</font>
+        
+            <i><font color=#9A1900>/* If A is immediate, add and store to B field of location B */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>imm</font></b><font color=#990000>(</font>A<font color=#990000>)</font> <font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#000000>op_write</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font><font color=#990000>,</font> B<font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>A<font color=#990000>,</font> A<font color=#990000>)</font> <font color=#990000>+</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>B<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Otherwise add both fields of both locations and store in B */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                <b><font color=#000000>op_write</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font><font color=#990000>,</font> A<font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>A<font color=#990000>,</font> A<font color=#990000>)</font> <font color=#990000>+</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>B<font color=#990000>,</font> A<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+                <b><font color=#000000>op_write</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font><font color=#990000>,</font> B<font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>A<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>+</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>B<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Jump to address at A */</font></i>
+        <b><font color=#0000FF>case</font></b> O_JMP<font color=#990000>:</font>
+            ip <font color=#990000>=</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>A<font color=#990000>)</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Jump to address at A if B field of location B is zero */</font></i>
+        <b><font color=#0000FF>case</font></b> O_JMZ<font color=#990000>:</font>
+        
+            <i><font color=#9A1900>/* If B field of location B is zero then jump */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>B<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>)</font> <font color=#FF0000>{</font>                
+                ip <font color=#990000>=</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>A<font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Otherwise, continue execution with the next instruction */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Skip if value specified by A is less than B field of location B */</font></i>
+        <b><font color=#0000FF>case</font></b> O_SLT<font color=#990000>:</font>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>A<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>&lt;</font> ip<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font>B<font color=#990000>,</font> B<font color=#990000>)</font> <font color=#990000>)</font> <font color=#FF0000>{</font>
+                ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Skip if instructions at location A and B are identical */</font></i>
+        <b><font color=#0000FF>case</font></b> O_CMP<font color=#990000>:</font>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>op_equal</font></b><font color=#990000>(</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>A<font color=#990000>)</font><font color=#990000>,</font> ip<font color=#990000>.</font><b><font color=#000000>addr</font></b><font color=#990000>(</font>B<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            ip<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Return false if no DAT was executed */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Run core wars simulation by alternatively executing program instructions.</font></i>
+<i><font color=#9A1900> * Returns 1 or 2 depending on which warrior program is the winner (i.e</font></i>
+<i><font color=#9A1900> * the other program executed a DAT). Returns 0 in case of a tie (i.e. </font></i>
+<i><font color=#9A1900> * maximum number of instruction reached without executing any DAT).</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>simulate</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> inst_count<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Execution always starts with warrior number one */</font></i>
+    turn <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Keep running until max instruction count is reached or a DAT executes */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>inst_count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> inst_count <font color=#990000>&lt;</font> MAXINST<font color=#990000>;</font> inst_count<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+<b><font color=#000080>#ifdef</font></b> STEP
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Cycle #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> inst_count<font color=#990000>;</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" Program #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> turn <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" about to execute"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <b><font color=#000000>dump</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+
+        <i><font color=#9A1900>/* Execute one instruction; if DAT is executed, other program wins */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font> <b><font color=#000000>execute</font></b><font color=#990000>(</font>warrior<font color=#990000>[</font>turn<font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>turn <font color=#990000>?</font> <font color=#993399>0</font> <font color=#990000>:</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    
+        <i><font color=#9A1900>/* Alternate between warrior programs */</font></i>
+        turn <font color=#990000>=</font> <font color=#990000>(</font>turn <font color=#990000>?</font> <font color=#993399>0</font> <font color=#990000>:</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If max instruction count reached, then this match is a tie */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Search the given string "array" with "count" elements for matching "str".</font></i>
+<i><font color=#9A1900> * Returns the index into "array" which matches "str". Used to parse opcode</font></i>
+<i><font color=#9A1900> * mnemonics and operand addressing modes. Since string arrays passed contain</font></i>
+<i><font color=#9A1900> * strings in the same order as the corresponding enums, the return value of</font></i>
+<i><font color=#9A1900> * this function can be directly type cast to the appropriate enum value.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>parse_str</font></b><font color=#990000>(</font>string <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>str<font color=#990000>,</font> <font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font> <b><font color=#0000FF>const</font></b> array<font color=#990000>[</font><font color=#990000>]</font><font color=#990000>,</font> <font color=#009900>int</font> count<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Search the array for "str" and return matching index */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> count<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>str <font color=#990000>=</font><font color=#990000>=</font> array<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> i<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If we reached here, the the string wasn't found */</font></i>
+    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Unknown string on input"</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Read in a single operand and assign to "op" operand field */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_operand</font></b><font color=#990000>(</font>operand_t <font color=#990000>&amp;</font>op<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    string str<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Read in and parse addressing mode character */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> <b><font color=#000000>setw</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>&gt;</font><font color=#990000>&gt;</font> str<font color=#990000>;</font>
+    op<font color=#990000>.</font>mode <font color=#990000>=</font> <font color=#990000>(</font>admode_t<font color=#990000>)</font> <b><font color=#000000>parse_str</font></b><font color=#990000>(</font>str<font color=#990000>,</font> modes<font color=#990000>,</font> <b><font color=#000000>NUM</font></b><font color=#990000>(</font>modes<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Parse operand value and normalize since it could have been negative */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> op<font color=#990000>.</font>value<font color=#990000>;</font>
+    op<font color=#990000>.</font>value <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>op<font color=#990000>.</font>value<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Read in the starting address and instruction stream for a warrior, and load</font></i>
+<i><font color=#9A1900> * the instructions into the "cell" array. The "program" parameter is either</font></i>
+<i><font color=#9A1900> * 0 or 1 depending on which warrior program is being loaded. This number is</font></i>
+<i><font color=#9A1900> * used to keep track of which instructions belong to each warrior and to</font></i>
+<i><font color=#9A1900> * update the correct instruction pointer to the start of the loaded program.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_code</font></b><font color=#990000>(</font><font color=#009900>int</font> program<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> start<font color=#990000>,</font> addr<font color=#990000>,</font> inst_idx<font color=#990000>,</font> inst_count<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read the instruction count for the warrior program */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> inst_count<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Read in the address at which to start loading warrior program */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> addr<font color=#990000>;</font>
+    warrior<font color=#990000>[</font>program<font color=#990000>]</font> <font color=#990000>=</font> addr<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Parse one instruction at a time, loading it into memory */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>inst_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> inst_idx <font color=#990000>&lt;</font> inst_count<font color=#990000>;</font> inst_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string str<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Read and parse opcode mnemonic from input */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> str<font color=#990000>;</font>        
+        cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>.</font>code <font color=#990000>=</font> <font color=#990000>(</font>opcode_t<font color=#990000>)</font> <b><font color=#000000>parse_str</font></b><font color=#990000>(</font>str<font color=#990000>,</font> mnemonics<font color=#990000>,</font> <b><font color=#000000>NUM</font></b><font color=#990000>(</font>mnemonics<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Mark instructions as belonging to warrior (for DEBUG only) */</font></i>
+        cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>.</font>modified <font color=#990000>=</font> program <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Parse both operands */</font></i>
+        <b><font color=#000000>parse_operand</font></b><font color=#990000>(</font> cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>A<font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#000000>parse_operand</font></b><font color=#990000>(</font> cell<font color=#990000>[</font>addr<font color=#990000>]</font><font color=#990000>.</font>op<font color=#990000>[</font>B<font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>         * Increment instruction address modulo NUMCELLS. If the warrior is</font></i>
+<i><font color=#9A1900>         * loaded at the end of simulated memory, the instructions continue</font></i>
+<i><font color=#9A1900>         * loading back at the beginning of memory.</font></i>
+<i><font color=#9A1900>         */</font></i>
+        addr <font color=#990000>=</font> <b><font color=#000000>mod</font></b><font color=#990000>(</font>addr <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> game_num<font color=#990000>,</font> game_idx<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Read how many games are to be simulated */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> game_num<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Process each game separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>game_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> game_idx <font color=#990000>&lt;</font> game_num<font color=#990000>;</font> game_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>         * Clear all simulated memory. Filling the cell array with zeroes is</font></i>
+<i><font color=#9A1900>         * equivalent to filling all cells with "DAT #0 #0" instructions</font></i>
+<i><font color=#9A1900>         */</font></i>
+        <b><font color=#000000>memset</font></b><font color=#990000>(</font>cell<font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>,</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>cell<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Parse both warrior programs */</font></i>
+        <b><font color=#000000>parse_code</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#000000>parse_code</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Run core wards simulation to completion */</font></i>
+        <font color=#009900>int</font> status <font color=#990000>=</font> <b><font color=#000000>simulate</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Print the results */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>status <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Programs are tied."</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Program #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> status <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" is the winner."</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+<b><font color=#000080>#if</font></b> <b><font color=#000000>defined</font></b><font color=#990000>(</font>DEBUG<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> <b><font color=#000000>defined</font></b><font color=#990000>(</font>STEP<font color=#990000>)</font>
+        <b><font color=#000000>dump</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit <font color=#990000>|</font> ios<font color=#990000>:</font><font color=#990000>:</font>failbit<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unexpected EOF or data type mismatch on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/5.cpp.html">https://acm2006.scusa.lsu.edu/problems/5.cpp.html (2021-09-19 13:57)</a> (Wayback snapshot 2021-09-19 13:57; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919135716/https://acm2006.scusa.lsu.edu/problems/5.cpp.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/5.cpp.html">live</a></div>

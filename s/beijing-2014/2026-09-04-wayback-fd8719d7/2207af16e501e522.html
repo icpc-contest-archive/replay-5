@@ -1,0 +1,4464 @@
+<!DOCTYPE html>
+<!--[if IE 7]>
+<html class="ie ie7" lang="zh-CN">
+<![endif]-->
+<!--[if IE 8]>
+<html class="ie ie8" lang="zh-CN">
+<![endif]-->
+<!--[if !(IE 7) | !(IE 8)  ]><!-->
+<html lang="zh-CN">
+<!--<![endif]-->
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bnu.edu.cn/icpc/?author=2">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>bnuacm | The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University</title>
+<link rel="profile" href="https://web.archive.org/web/20150524195554/http://gmpg.org/xfn/11" />
+<link rel="pingback" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/xmlrpc.php" />
+<!--[if lt IE 9]>
+
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University &raquo; Feed" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?feed=rss2" />
+<link rel="alternate" type="application/rss+xml" title="The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University &raquo; 评论Feed" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?feed=comments-rss2" />
+<link rel="alternate" type="application/rss+xml" title="The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University &raquo; 由bnuacm发表的文章Feed" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?feed=rss2&amp;author=2" />
+<link rel='stylesheet' id='twentytwelve-fonts-css'  href="https://web.archive.org/web/20150524195554/http://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,400,700&amp;subset=latin,latin-ext" type='text/css' media='all' />
+<link rel='stylesheet' id='twentytwelve-style-css'  href="../../_assets/42/42ec88d27dd3e564915093f62c3e2723514bf57688b79956b560ea825eb1a3ea.css" type='text/css' media='all' />
+<!--[if lt IE 9]>
+<link rel='stylesheet' id='twentytwelve-ie-css'  href="../../_assets/0b/0bbc6c0432633b3a115512fe44626284c995f548e29be73f0979e5ec951736e7.css" type='text/css' media='all' />
+<![endif]-->
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 3.8.1" />
+</head>
+
+<body class="archive author author-bnuacm author-2 custom-font-enabled">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bnu.edu.cn/icpc/?author=2">http://acm.bnu.edu.cn/icpc/?author=2 (2015-05-24 19:55)</a> (Wayback snapshot 2015-05-24 19:55; website copy, 106 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2014.html">beijing-2014</a> &middot; <a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?author=2">wayback</a> &middot; <a href="http://acm.bnu.edu.cn/icpc/?author=2">live</a></div>
+
+<div id="page" class="hfeed site">
+	<header id="masthead" class="site-header" role="banner">
+		<hgroup>
+			<h1 class="site-title"><a href="cc68152e3a513f20.html" title="The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University" rel="home">The 39th ACM-ICPC Regional Contest hosted by Beijing Normal University</a></h1>
+			<h2 class="site-description">Information and announcements about this contest</h2>
+		</hgroup>
+
+		<nav id="site-navigation" class="main-navigation" role="navigation">
+			<h3 class="menu-toggle">菜单</h3>
+			<a class="assistive-text" href="#content" title="跳至内容">跳至内容</a>
+			<div class="menu-%e5%8f%8b%e6%83%85%e9%93%be%e6%8e%a5-container"><ul id="menu-%e5%8f%8b%e6%83%85%e9%93%be%e6%8e%a5" class="nav-menu"><li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="bfbc98c33c487e8d.html">BNUOJ</a></li>
+<li id="menu-item-113" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-113"><a href="https://web.archive.org/web/20150524195554/http://blog.sina.com.cn/cjhwang">Asia Director’s blog</a></li>
+<li id="menu-item-117" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-117"><a href="7057b33e8838d804.html">2014 Beijing Invitational Contest Report</a></li>
+<li id="menu-item-182" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-182"><a href="f663149d38046e34.html">日程</a></li>
+<li id="menu-item-185" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-185"><a href="b09bc48378d372ca.html">住宿</a></li>
+<li id="menu-item-188" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-188"><a href="0c8e44fe2763e328.html">交通</a></li>
+<li id="menu-item-192" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-192"><a href="5b38b9449ef562bc.html">赛场</a></li>
+<li id="menu-item-208" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-208"><a href="fb479f0a18148931.html">REPORT</a></li>
+</ul></div>		</nav><!-- #site-navigation -->
+
+			</header><!-- #masthead -->
+
+	<div id="main" class="wrapper">
+	<section id="primary" class="site-content">
+		<div id="content" role="main">
+
+		
+			
+			<header class="archive-header">
+				<h1 class="archive-title">作者归档：<span class="vcard"><a class="url fn n" href="2207af16e501e522.html" title="bnuacm" rel="me">bnuacm</a></span></h1>
+			</header><!-- .archive-header -->
+
+			
+					<nav id="nav-above" class="navigation" role="navigation">
+			<h3 class="assistive-text">文章导航</h3>
+			<div class="nav-previous"><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?author=2&amp;paged=2" ><span class="meta-nav">&larr;</span> 早期文章</a></div>
+			<div class="nav-next"></div>
+		</nav><!-- #nav-above .navigation -->
+	
+			
+										
+	<article id="post-219" class="post-219 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="afa753a6dbb2a90a.html" rel="bookmark">证书下载地址</a>
+			</h1>
+										<div class="comments-link">
+					<a href="afa753a6dbb2a90a.html#respond" title="《证书下载地址》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p>请需要的学校从 <a href="2c6f4776239720ae.html">cert</a> 下载（优胜奖）证书。</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="afa753a6dbb2a90a.html" title="17:03" rel="bookmark"><time class="entry-date" datetime="2014-12-16T17:03:49+00:00">2014年12月16日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-194" class="post-194 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="51512b77b15210a9.html" rel="bookmark">2014北京赛区现场赛日程安排(11月11日更新)</a>
+			</h1>
+										<div class="comments-link">
+					<a href="51512b77b15210a9.html#respond" title="《2014北京赛区现场赛日程安排(11月11日更新)》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/10/QQ图片20141111181543.png"><img class="alignnone size-full wp-image-202" alt="日程（新）" src="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/10/QQ图片20141111181543.png" width="642" height="711" /></a></p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="51512b77b15210a9.html" title="21:59" rel="bookmark"><time class="entry-date" datetime="2014-10-31T21:59:57+00:00">2014年10月31日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-177" class="post-177 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="50ca6bfcc5845fc9.html" rel="bookmark">2014北京赛区现场赛日程安排（暂定）</a>
+			</h1>
+										<div class="comments-link">
+					<a href="50ca6bfcc5845fc9.html#comments" title="《2014北京赛区现场赛日程安排（暂定）》上的评论">2条回复</a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p>2014<span style="font-family: 宋体;">北京赛区现场赛日程安排</span>（暂定）如下，请各参赛学校合理安排行程。</p>
+<table align="center">
+<tbody>
+<tr>
+<td valign="center" width="189">时间</td>
+<td valign="center" width="189">项目</td>
+<td valign="center" width="189">地点</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">14</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周五</span><span style="font-family: Cambria;">)</span><span style="font-family: 宋体;">下午</span></p>
+<p>15<span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周六</span><span style="font-family: Cambria;">)</span><span style="font-family: 宋体;">全天</span></td>
+<td valign="center" width="189">报到</td>
+<td valign="center" width="189">北师大电子楼</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">15</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周六</span><span style="font-family: Cambria;">)</span></p>
+<p>11:00-13:00</td>
+<td valign="center" width="189">午餐</td>
+<td valign="center" width="189">待定</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">15</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周六</span><span style="font-family: Cambria;">)</span></p>
+<p>13:30<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">14:00</span></td>
+<td valign="center" width="189">开幕式</td>
+<td valign="center" width="189">邱季端体育馆</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">15</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周六</span><span style="font-family: Cambria;">)</span></p>
+<p>14:00<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">17:00</span></td>
+<td valign="center" width="189">热身赛</td>
+<td valign="center" width="189">邱季端体育馆</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">15</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周六</span><span style="font-family: Cambria;">)</span></p>
+<p>17:00<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">18:00</span></td>
+<td valign="center" width="189">晚餐&amp;教练晚宴</td>
+<td valign="center" width="189">待定</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">16</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周日</span><span style="font-family: Cambria;">)</span></p>
+<p>8:30</td>
+<td valign="center" width="189">参赛队员入场</td>
+<td valign="center" width="189">——</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">16</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周日</span><span style="font-family: Cambria;">)</span></p>
+<p>9:00<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">14:00</span></td>
+<td valign="center" width="189">现场赛</td>
+<td valign="center" width="189">邱季端体育馆</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">16</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周日</span><span style="font-family: Cambria;">)</span></p>
+<p>11:00-13:00</td>
+<td valign="center" width="189">教练午餐</td>
+<td valign="center" width="189">待定</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">16</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周日</span><span style="font-family: Cambria;">)</span></p>
+<p>15:30<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">17:00</span></td>
+<td valign="center" width="189">竞赛点评及颁奖典礼</td>
+<td valign="center" width="189">邱季端体育馆</td>
+</tr>
+<tr>
+<td valign="center" width="189">11<span style="font-family: 宋体;">月</span><span style="font-family: Cambria;">16</span><span style="font-family: 宋体;">日</span><span style="font-family: Cambria;">(</span><span style="font-family: 宋体;">周日</span><span style="font-family: Cambria;">)</span></p>
+<p>17:00<span style="font-family: 宋体;">—</span><span style="font-family: Cambria;">18:00</span></td>
+<td valign="center" width="189">晚餐</td>
+<td valign="center" width="189">待定</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="50ca6bfcc5845fc9.html" title="13:28" rel="bookmark"><time class="entry-date" datetime="2014-10-21T13:28:56+00:00">2014年10月21日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-170" class="post-170 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="60f08fb66c7e76c6.html" rel="bookmark">2014ACM北京赛区住宿指南</a>
+			</h1>
+										<div class="comments-link">
+					<a href="60f08fb66c7e76c6.html#respond" title="《2014ACM北京赛区住宿指南》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p>目前报名与确认工作已进入尾声，请各参赛学校及时、合理安排行程。</p>
+<p>现提供交住宿参考信息。</p>
+<p>组委会不统一安排住宿，建议各参赛学校通过会员、第三方优惠等方式进行住宿预订，并提前与酒店确认好发票相关事宜。</p>
+<p><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/04/推荐住宿.pdf">推荐住宿</a> <a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/04/住宿酒店参考.pdf">住宿酒店参考</a></p>
+<p>*价格等信息或有偏差，请以实际最新情况为准。</p>
+<p>*部分信息来自<a href="https://web.archive.org/web/20150524195554/http://www.oiegg.com">北师蛋蛋网</a>，特此鸣谢。</p>
+<p>如有困难或其他问题，请尽快在此站或通过<a href="mailto:acm@mail.bnu.edu.cn">邮箱</a>联系我们。</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="60f08fb66c7e76c6.html" title="09:13" rel="bookmark"><time class="entry-date" datetime="2014-10-20T09:13:41+00:00">2014年10月20日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-165" class="post-165 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="6e2c6ca6ceecd7cb.html" rel="bookmark">2014ACM北京赛区邀请函</a>
+			</h1>
+										<div class="comments-link">
+					<a href="6e2c6ca6ceecd7cb.html#respond" title="《2014ACM北京赛区邀请函》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p>请各参赛学校下载邀请函并按照相关要求进行注册与参赛准备工作。</p>
+<p><a style="line-height: 1.714285714; font-size: 1rem;" href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/10/2014ACM北京赛区邀请函.pdf">2014ACM北京赛区邀请函</a></p>
+<p><span style="color: #ff0000;">*未及时汇款的学校，请尽快办理并发送凭证。</span></p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="6e2c6ca6ceecd7cb.html" title="12:20" rel="bookmark"><time class="entry-date" datetime="2014-10-15T12:20:51+00:00">2014年10月15日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-161" class="post-161 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="fe0432c9573e3d79.html" rel="bookmark">2014北京赛区现场赛名额分配</a>
+			</h1>
+										<div class="comments-link">
+					<a href="fe0432c9573e3d79.html#respond" title="《2014北京赛区现场赛名额分配》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<table width="1123">
+<colgroup>
+<col width="236" />
+<col width="88" />
+<col width="70" />
+<col width="70" />
+<col width="188" />
+<col width="93" />
+<col width="124" />
+<col width="76" />
+<col width="93" />
+<col width="85" /> </colgroup>
+<tbody>
+<tr>
+<td width="236" height="38">学校</td>
+<td width="88" height="38">网络赛前90</td>
+<td width="70" height="38">近三年晋级WF</td>
+<td width="70" height="38">近三年WF获奖</td>
+<td width="188" height="38">今年承办Regional及命题</td>
+<td width="93" height="38">邀请赛前10</td>
+<td width="124" height="38">邀请赛前30 保1</td>
+<td width="76" height="38">协会名额</td>
+<td width="93" height="38">承办方名额</td>
+<td width="85" height="38">现场赛名额</td>
+</tr>
+<tr>
+<td width="236" height="19">北京大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="188" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">北京工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京航空航天大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京化工大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京交通大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京信息科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京邮电大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">成都东软学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">成都信息工程学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">大连理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">电子科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">东北大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">东北林业大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">东北师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">东南大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建工程学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建农林大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福州大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">复旦大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">广东工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">广东外语外贸大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">国防科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工程大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工业大学（威海）</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">杭州电子科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">杭州电子科技大学信息工程学院</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">合肥工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">河南工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">黑龙江大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南城市学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华东理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华东师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">华南理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">华南农业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">华南师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华中科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">华中农业大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华中师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">吉林大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">吉首大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">江西财经大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">江西理工大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">空军工程大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">辽宁科技大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">闽南师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">牡丹江师范学院</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南京大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">南京理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">南京邮电大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南开大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南阳理工大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">2</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">宁波大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">清华大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="188" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">厦门大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">厦门理工学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东大学（威海）</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">汕头大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">上海大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">首都经贸大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">四川大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">苏州大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">天津大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">天津工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">同济大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">武汉大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">武汉科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">西安电子科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西安交通大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西北工业大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南交通大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南科技大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南民族大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湘潭大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">信息工程大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长安大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长春理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长沙理工大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长沙学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">肇庆学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江财经大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学城市学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学宁波理工学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江工业大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江理工大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江农林大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江师范大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江中医药大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州轻工业学院</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国地质大学（北京）</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">中国地质大学（武汉）</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国海洋大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国计量学院</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国科学技术大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19">1</td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">中国科学院大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国人民大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">中国石油大学（华东）</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中南大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中山大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="70" height="19">1</td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">重庆大学</td>
+<td width="88" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">通化师范学院</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京林业大学</td>
+<td width="88" height="19"></td>
+<td width="70" height="19"></td>
+<td width="70" height="19"></td>
+<td width="188" height="19"></td>
+<td width="93" height="19"></td>
+<td width="124" height="19"></td>
+<td width="76" height="19"></td>
+<td width="93" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19"> 总计</td>
+<td width="88" height="19">90</td>
+<td width="70" height="19">25</td>
+<td width="70" height="19">3</td>
+<td width="188" height="19">9</td>
+<td width="93" height="19">10</td>
+<td width="124" height="19">0</td>
+<td width="76" height="19">15</td>
+<td width="93" height="19">24</td>
+<td width="85" height="19">176</td>
+</tr>
+</tbody>
+</table>
+<p>注1: 原则上不再分配名额,但如果有学校放弃名额,将重新分配放弃的名额.</p>
+<p>注2: 需要放弃名额的学校请尽快和组委会联系.</p>
+<p>注3: 比赛服装计划为拉链卫衣,请各位填写服装号码时考虑比赛时期的气温情况.</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="fe0432c9573e3d79.html" title="20:40" rel="bookmark"><time class="entry-date" datetime="2014-10-07T20:40:30+00:00">2014年10月7日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-156" class="post-156 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="8284f9ec3e0bbd71.html" rel="bookmark">2014北京赛区第二批名额分配</a>
+			</h1>
+										<div class="comments-link">
+					<a href="8284f9ec3e0bbd71.html#respond" title="《2014北京赛区第二批名额分配》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<table width="898">
+<colgroup>
+<col width="236" />
+<col width="56" />
+<col width="62" />
+<col width="67" />
+<col width="121" />
+<col width="63" />
+<col width="70" />
+<col width="74" />
+<col width="64" />
+<col width="85" /> </colgroup>
+<tbody>
+<tr>
+<td width="236" height="52">学校</td>
+<td width="56" height="52">网络赛前90</td>
+<td width="62" height="52">近三年晋级WF</td>
+<td width="67" height="52">近三年WF获奖</td>
+<td width="121" height="52">今年承办<br />
+Regional及命题</td>
+<td width="63" height="52">邀请赛<br />
+前10</td>
+<td width="70" height="52">邀请赛<br />
+前30保1</td>
+<td width="74" height="52">协会名额</td>
+<td width="64" height="52">承办方<br />
+名额</td>
+<td width="85" height="52">现场赛名额</td>
+</tr>
+<tr>
+<td width="236" height="19">北京大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19">1</td>
+<td width="121" height="19">1</td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">北京工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京航空航天大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京化工大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京交通大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">北京信息科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">北京邮电大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">成都东软学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">成都信息工程学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">大连理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">电子科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">东北大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">东北林业大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">东北师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">东南大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建工程学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建农林大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福建师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">福州大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">复旦大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">广东工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">广东外语外贸大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">国防科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工程大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨工业大学（威海）</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">哈尔滨理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">杭州电子科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">杭州电子科技大学信息工程学院</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">合肥工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">河南工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">黑龙江大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南城市学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">湖南师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华东理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华东师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">华南理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">华南农业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">华南师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华中科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">华中农业大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">华中师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">吉林大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">吉首大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">江西财经大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">江西理工大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">空军工程大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">辽宁科技大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">闽南师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">牡丹江师范学院</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南京大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">南京理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">南京邮电大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南开大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">南阳理工大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">宁波大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">清华大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19">1</td>
+<td width="121" height="19">1</td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">厦门大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">厦门理工学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东大学（威海）</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">山东理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">汕头大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">上海大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">首都经贸大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">四川大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">苏州大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">天津大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">天津工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">同济大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">武汉大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">武汉科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西安电子科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西安交通大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西北工业大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南交通大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南科技大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">西南民族大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">湘潭大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">信息工程大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长安大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长春理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长沙理工大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">长沙学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">肇庆学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江财经大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19">1</td>
+<td width="63" height="19">1</td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">4</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学城市学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江大学宁波理工学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江工业大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江理工大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江农林大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江师范大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">浙江中医药大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">郑州轻工业学院</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国地质大学（北京）</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国地质大学（武汉）</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国海洋大学</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国计量学院</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国科学技术大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19">1</td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">中国科学院大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中国人民大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">2</td>
+</tr>
+<tr>
+<td width="236" height="19">中国石油大学（华东）</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中南大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">中山大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19">1</td>
+<td width="67" height="19">1</td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">3</td>
+</tr>
+<tr>
+<td width="236" height="19">重庆大学</td>
+<td width="56" height="19">1</td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19"></td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">通化师范学院</td>
+<td width="56" height="19"></td>
+<td width="62" height="19"></td>
+<td width="67" height="19"></td>
+<td width="121" height="19"></td>
+<td width="63" height="19"></td>
+<td width="70" height="19"></td>
+<td width="74" height="19"></td>
+<td width="64" height="19">1</td>
+<td width="85" height="19">1</td>
+</tr>
+<tr>
+<td width="236" height="19">总计</td>
+<td width="56" height="19">90</td>
+<td width="62" height="19">25</td>
+<td width="67" height="19">3</td>
+<td width="121" height="19">9</td>
+<td width="63" height="19">10</td>
+<td width="70" height="19">0</td>
+<td width="74" height="19">15</td>
+<td width="64" height="19">20</td>
+<td width="85" height="19">171</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="8284f9ec3e0bbd71.html" title="11:18" rel="bookmark"><time class="entry-date" datetime="2014-09-30T11:18:33+00:00">2014年9月30日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-151" class="post-151 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="cc1b3f7be957b2a7.html" rel="bookmark">2014北京赛区第一批名额分配</a>
+			</h1>
+										<div class="comments-link">
+					<a href="cc1b3f7be957b2a7.html#respond" title="《2014北京赛区第一批名额分配》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<table width="1039">
+<colgroup>
+<col width="177" />
+<col width="72" />
+<col width="72" />
+<col width="72" />
+<col width="193" />
+<col width="118" />
+<col width="72" />
+<col width="72" />
+<col width="97" />
+<col width="94" /> </colgroup>
+<tbody>
+<tr>
+<td width="177" height="38">Name</td>
+<td width="72" height="38">网络赛前90</td>
+<td width="72" height="38">近三年晋级WF</td>
+<td width="72" height="38">近三年WF获奖</td>
+<td width="193" height="38">今年承办Regional及命题</td>
+<td width="118" height="38">邀请赛前10</td>
+<td width="72" height="38">邀请赛前30 保1</td>
+<td width="72" height="38">协会名额</td>
+<td width="97" height="38">承办方名额</td>
+<td width="94" height="38">现场赛名额</td>
+</tr>
+<tr>
+<td width="177" height="19">清华大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="193" height="19">1</td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">4</td>
+</tr>
+<tr>
+<td width="177" height="19">北京大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="193" height="19">1</td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">4</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">4</td>
+</tr>
+<tr>
+<td width="177" height="19">电子科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">复旦大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">4</td>
+</tr>
+<tr>
+<td width="177" height="19">北京交通大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">北京航空航天大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">福州大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">国防科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">中山大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">中国人民大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">上海大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">大连理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">北京邮电大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">北京理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">天津大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">哈尔滨工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">武汉大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">华中师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">华南农业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">华南理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">西南科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">华中科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">中国科学技术大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">中国科学院大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">南京理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">同济大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">杭州电子科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">吉首大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">山东大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">东南大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">南京大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">西安电子科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江财经大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">合肥工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">东北大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">华东理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">北京信息科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">中国石油大学（华东）</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">南开大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">四川大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">中南大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">厦门大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">华南师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">江西财经大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">肇庆学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">福建师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">湖南城市学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">北京工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">西安交通大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">西南民族大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">南京邮电大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">空军工程大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">华东师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">长沙学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">吉林大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">3</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江大学宁波理工学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">重庆大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">成都东软学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">广东外语外贸大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">山东大学（威海）</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">西南交通大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">山东理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">闽南师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">哈尔滨理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">郑州轻工业学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">福建农林大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江大学城市学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">河南工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">湖南大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">长安大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">郑州大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">武汉科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">成都信息工程学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">长春理工大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">山东科技大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">广东工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">哈尔滨工程大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">厦门理工学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">东北师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">2</td>
+</tr>
+<tr>
+<td width="177" height="19">苏州大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">湖南师范大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江农林大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">天津工业大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">汕头大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">福建工程学院</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">浙江中医药大学</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">中国地质大学（北京）</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19"></td>
+<td width="118" height="19"></td>
+<td width="72" height="19">1</td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">西北工业大学</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">牡丹江师范学院</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">辽宁科技大学</td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="193" height="19">1</td>
+<td width="118" height="19"></td>
+<td width="72" height="19"></td>
+<td width="72" height="19"></td>
+<td width="97" height="19"></td>
+<td width="94" height="19">1</td>
+</tr>
+<tr>
+<td width="177" height="19">总计</td>
+<td width="72" height="19">90</td>
+<td width="72" height="19">25</td>
+<td width="72" height="19">3</td>
+<td width="193" height="19">9</td>
+<td width="118" height="19">10</td>
+<td width="72" height="19">1</td>
+<td width="72" height="19">0</td>
+<td width="97" height="19">0</td>
+<td width="94" height="19">135</td>
+</tr>
+<tr>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+<td height="19"></td>
+</tr>
+<tr>
+<td colspan="10" width="1122" height="19">注1：受协会规则限制，清华大学，北京大学和华南理工大学的邀请赛名额不计在内。</td>
+</tr>
+<tr>
+<td colspan="10" width="1122" height="19">注2：出题学校的相关名额以协会的规定为准。</td>
+</tr>
+<tr>
+<td colspan="10" width="1122" height="19">注3：如有疑问等，请与组委会联系。邮箱：acm@mail.bnu.edu.cn</td>
+</tr>
+</tbody>
+</table>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="cc1b3f7be957b2a7.html" title="23:00" rel="bookmark"><time class="entry-date" datetime="2014-09-24T23:00:06+00:00">2014年9月24日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-144" class="post-144 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="6e8a552657e66f83.html" rel="bookmark">北京赛区网络赛涉嫌作弊名单</a>
+			</h1>
+										<div class="comments-link">
+					<a href="6e8a552657e66f83.html#respond" title="《北京赛区网络赛涉嫌作弊名单》上的评论"><span class="leave-reply">发表回复</span></a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-content/uploads/2014/09/网络赛涉嫌作弊名单-北京.xls">网络赛涉嫌作弊名单-北京</a></p>
+<table width="775">
+<colgroup>
+<col width="72" />
+<col width="72" />
+<col width="201" />
+<col width="72" />
+<col width="72" />
+<col width="214" />
+<col width="72" /> </colgroup>
+<tbody>
+<tr>
+<td width="72" height="19">runid</td>
+<td width="72" height="19">题号</td>
+<td width="201" height="19">代码A</td>
+<td width="72" height="19">runid</td>
+<td width="72" height="19">题号</td>
+<td width="214" height="19">&lt;&gt;</td>
+<td width="72" height="19">相似度</td>
+</tr>
+<tr>
+<td width="72" height="21">10469</td>
+<td width="72" height="21">1007</td>
+<td width="201" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=10469&amp;userid=477">team0477 四川师范大学</a></td>
+<td width="72" height="21">3384</td>
+<td width="72" height="21">1007</td>
+<td width="214" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3384&amp;userid=478">team0478 四川师范大学</a></td>
+<td width="72" height="21">100.00%</td>
+</tr>
+<tr>
+<td width="72" height="21">1266</td>
+<td width="72" height="21">1007</td>
+<td width="201" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=1266&amp;userid=741">team0741 河海大学常州校区</a></td>
+<td width="72" height="21">4882</td>
+<td width="72" height="21">1007</td>
+<td width="214" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=4882&amp;userid=743">team0743 河海大学常州校区</a></td>
+<td width="72" height="21">100.00%</td>
+</tr>
+<tr>
+<td width="72" height="21">3446</td>
+<td width="72" height="21">1007</td>
+<td width="201" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3446&amp;userid=1145">team1145 湖州师范学院</a></td>
+<td width="72" height="21">3321</td>
+<td width="72" height="21">1007</td>
+<td width="214" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3321&amp;userid=1146">team1146 湖州师范学院</a></td>
+<td width="72" height="21">100.00%</td>
+</tr>
+<tr>
+<td width="72" height="21">3446</td>
+<td width="72" height="21">1007</td>
+<td width="201" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3446&amp;userid=1145">team1145 湖州师范学院</a></td>
+<td width="72" height="21">3479</td>
+<td width="72" height="21">1007</td>
+<td width="214" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3479&amp;userid=1147">team1147 湖州师范学院</a></td>
+<td width="72" height="21">100.00%</td>
+</tr>
+<tr>
+<td width="72" height="21">3321</td>
+<td width="72" height="21">1007</td>
+<td width="201" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3321&amp;userid=1146">team1146 湖州师范学院</a></td>
+<td width="72" height="21">3479</td>
+<td width="72" height="21">1007</td>
+<td width="214" height="21"><a title="" href="https://web.archive.org/web/20150524195554/http://acm.hdu.edu.cn/viewcode.php?cid=536&amp;rid=3479&amp;userid=1147">team1147 湖州师范学院</a></td>
+<td width="72" height="21">100.00%</td>
+</tr>
+</tbody>
+</table>
+<p>以上学校如有异议，需在本通告发出24小时之内（2014年9月23日12:00前）提出申诉或作出解释。</p>
+<p>联系邮箱： acm@mail.bnu.edu.cn</p>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="6e8a552657e66f83.html" title="10:30" rel="bookmark"><time class="entry-date" datetime="2014-09-22T10:30:52+00:00">2014年9月22日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+							
+	<article id="post-132" class="post-132 post type-post status-publish format-standard hentry category-uncategorized">
+				<header class="entry-header">
+									<h1 class="entry-title">
+				<a href="40ed7a8b3c008a73.html" rel="bookmark">2014年ACM/ICPC亚洲区域赛中国赛区  网络赛纪律条例</a>
+			</h1>
+										<div class="comments-link">
+					<a href="40ed7a8b3c008a73.html#comments" title="《2014年ACM/ICPC亚洲区域赛中国赛区  网络赛纪律条例》上的评论">1条回复</a>				</div><!-- .comments-link -->
+					</header><!-- .entry-header -->
+
+				<div class="entry-content">
+			<p>一、为严肃网络赛纪律，保证赛事的公平和公正，特制订本条例，并予以公布。</p>
+<p>二、成立网络赛纪律工作小组（名单另行公布），全权负责网络赛违纪查处工作。</p>
+<p>三、所有参赛高校的教练有义务呵护本校队员遵守比赛纪律，并对本校学生的参赛行为负责。</p>
+<p>四、违纪行为定义（包括但不限于）</p>
+<p>（一）校内合作行为（如同一所学校不同队伍之间提供<span style="font-family: 宋体;">/</span><span style="font-family: 宋体;">交换代码）；</span></p>
+<p>（二）校际协作行为（如不同学校的个人或团队之间提供<span style="font-family: 宋体;">/</span><span style="font-family: 宋体;">交换代码）；</span></p>
+<p>（三）雇佣枪手行为（如找退役队员或<span style="font-family: 宋体;">NOI</span><span style="font-family: 宋体;">选手代工）。</span></p>
+<p>五、违纪信息获取</p>
+<p>（一）举报制度；</p>
+<p>（二）代码查重。</p>
+<p>六、违纪行为界定</p>
+<p>（一）被举报者需要自证清白，做不到的界定为行为违纪；</p>
+<p>（二）代码查重未能通过技术检测指标的界定为行为违纪。</p>
+<p>七、举报与申诉期限</p>
+<p>（一）举报期限为每场网络赛结束<span style="font-family: 宋体;">5</span><span style="font-family: 宋体;">日之内，举报人可以是个人或学校，举报材料须包括以下内容，否则不予受理：举报人姓名</span><span style="font-family: 宋体;">/</span><span style="font-family: 宋体;">学校名称、邮箱、手机号，被举报方队伍名称和所在学校名称，被举报方违纪行为的证据（可以附截图、照片、视频等）；</span></p>
+<p>（二）接到有违纪行为通知书的队伍<span style="font-family: 宋体;">/</span><span style="font-family: 宋体;">学校可以提出申诉，申诉期限为接到违纪行为通知书</span><span style="font-family: 宋体;">48</span><span style="font-family: 宋体;">小时之内（以邮件发送时间为准）。</span></p>
+<p>八、违纪处罚措施（包括但不限于）</p>
+<p>（一）有校内合作行为，则将该校所有队伍的解题数减一；</p>
+<p>（二）有校际协作行为，则每有一个作弊题目，所有相关学校所有队伍的解题数均减二；</p>
+<p>（三）有雇佣枪手行为，则所有相关学校的所有队伍的解题数均减三；</p>
+<p>（四）多种情形作弊或者多个题目作弊，则累加处罚；</p>
+<p>（五）有作弊行为的学校不得申请本年度的特别名额<span style="font-family: 宋体;">(</span>包括本场以及其它尚未公布名额的赛区)；</p>
+<p>（六）所有确定的作弊行为均在协会官网予以公布。</p>
+<p>九、一旦有违纪行为，网络赛排名按处罚后的成绩计算。</p>
+<p>十、网络赛违纪举报信箱</p>
+<p>网络赛工作组组长： fengsu@bnu.edu.cn</p>
+<p>网络赛工作组赛站人员：acm@mail.bnu.edu.cn</p>
+<div></div>
+					</div><!-- .entry-content -->
+		
+		<footer class="entry-meta">
+			本条目发布于<a href="40ed7a8b3c008a73.html" title="21:47" rel="bookmark"><time class="entry-date" datetime="2014-09-01T21:47:53+00:00">2014年9月1日</time></a>。属于<a href="7fd500026fb4edc7.html" title="查看未分类中的全部文章" rel="category">未分类</a>分类。<span class="by-author">作者是<span class="author vcard"><a class="url fn n" href="2207af16e501e522.html" title="查看所有由bnuacm发布的文章" rel="author">bnuacm</a></span>。</span>								</footer><!-- .entry-meta -->
+	</article><!-- #post -->
+			
+					<nav id="nav-below" class="navigation" role="navigation">
+			<h3 class="assistive-text">文章导航</h3>
+			<div class="nav-previous"><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?author=2&amp;paged=2" ><span class="meta-nav">&larr;</span> 早期文章</a></div>
+			<div class="nav-next"></div>
+		</nav><!-- #nav-below .navigation -->
+	
+		
+		</div><!-- #content -->
+	</section><!-- #primary -->
+
+
+			<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-3" class="widget widget_text"><h3 class="widget-title">Links</h3>			<div class="textwidget"><a href="https://web.archive.org/web/20150524195554/http://icpc.baylor.edu" target="_blank"><img src="https://web.archive.org/web/20150524195554/http://icpc.baylor.edu/img/welcome/cm2-logo-panel_joel_wo_lang.png" style="width: 200px;"><br>
+<a href="https://web.archive.org/web/20150524195554/http://acmicpc.cn" target="_blank">ICPC@China</a><br>
+<a href="https://web.archive.org/web/20150524195554/http://acmmdj.sinaapp.com/" target="_blank">Mudanjiang Site</a><br>
+<a href="https://web.archive.org/web/20150524195554/http://acm.ustl.edu.cn" target="_blank">Anshan Site</a><br>
+<a href="https://web.archive.org/web/20150524195554/http://acm.nwpu.edu.cn/2014icpc/" target="_blank">Xi'an Site</a><br>
+<a href="https://web.archive.org/web/20150524195554/http://www.scut.edu.cn/acm/" target="_blank">Guangzhou Site</a><br>
+<a href="https://web.archive.org/web/20150524195554/http://acm.shu.edu.cn" target="_blank">Shanghai Site</a><br></div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">Event Sponsors</h3>			<div class="textwidget"><a href="https://web.archive.org/web/20150524195554/http://www.ibm.com" target="_blank"  ><img src="https://web.archive.org/web/20150524195554/http://www.acmicpc.cn/images/images/banners/ibmlogo.png" title="IBM" style="width:100px;box-shadow:none;"></a>
+<br>
+<a href="https://web.archive.org/web/20150524195554/http://acmicpc.cn/huawei.html" target="_blank" ><img src="https://web.archive.org/web/20150524195554/http://www.acmicpc.cn/images/images/banners/huaweilogo.png" title="Huawei" style="width:100px;box-shadow:none;"></a>
+<br>
+<a href="https://web.archive.org/web/20150524195554/http://acmicpc.cn/huanle.html" target="_blank" ><img src="https://web.archive.org/web/20150524195554/http://www.acmicpc.cn/images/images/banners/LOGO.png" title="Huanle" style="width:100px;box-shadow:none;"></a>
+<br>
+<a href="https://web.archive.org/web/20150524195554/http://zhaopin.iqiyi.com/" target="_blank" ><img src="https://web.archive.org/web/20150524195554/http://www.acmicpc.cn/images/images/banners/iQIYIlogo.png" title="Iqiyi" style="width:100px;box-shadow:none;"></a>
+<br><br>
+<a href="https://web.archive.org/web/20150524195554/http://www.lenovo.com.cn/" target="_blank" ><img src="../../_assets/97/9710c7eb00fba41313af5ccfa5a81dac59e1b3373cede8ed1fdf86b6dfb88ef7.png" title="Lianxiang" style="width:100px;box-shadow:none;"></a>
+</div>
+		</aside><aside id="search-2" class="widget widget_search"><form role="search" method="get" id="searchform" class="searchform" action="cc68152e3a513f20.html">
+				<div>
+					<label class="screen-reader-text" for="s">搜索：</label>
+					<input type="text" value="" name="s" id="s" />
+					<input type="submit" id="searchsubmit" value="搜索" />
+				</div>
+			</form></aside>		<aside id="recent-posts-2" class="widget widget_recent_entries">		<h3 class="widget-title">近期文章</h3>		<ul>
+					<li>
+				<a href="afa753a6dbb2a90a.html">证书下载地址</a>
+						</li>
+					<li>
+				<a href="51512b77b15210a9.html">2014北京赛区现场赛日程安排(11月11日更新)</a>
+						</li>
+					<li>
+				<a href="50ca6bfcc5845fc9.html">2014北京赛区现场赛日程安排（暂定）</a>
+						</li>
+					<li>
+				<a href="60f08fb66c7e76c6.html">2014ACM北京赛区住宿指南</a>
+						</li>
+					<li>
+				<a href="6e2c6ca6ceecd7cb.html">2014ACM北京赛区邀请函</a>
+						</li>
+				</ul>
+		</aside><aside id="meta-2" class="widget widget_meta"><h3 class="widget-title">功能</h3>			<ul>
+						<li><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/wp-login.php">登录</a></li>
+			<li><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?feed=rss2" title="使用RSS 2.0订阅本站点内容">文章<abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="https://web.archive.org/web/20150524195554/http://acm.bnu.edu.cn/icpc/?feed=comments-rss2" title="使用RSS订阅本站点的所有文章的近期评论">评论<abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="https://web.archive.org/web/20150524195554/http://cn.wordpress.org/" title="基于WordPress，一个优美、先进的个人信息发布平台。">WordPress.org</a></li>						</ul>
+</aside>		</div><!-- #secondary -->
+		</div><!-- #main .wrapper -->
+	<footer id="colophon" role="contentinfo">
+		<div class="site-info">
+						<a href="https://web.archive.org/web/20150524195554/http://cn.wordpress.org/" title="优雅的个人发布平台">自豪地采用WordPress</a>
+		</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/95/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1995 ACM Finals, Problem B - Tempus et mobilius</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/95/prob_b.html">http://karrels.org/Ed/ACM/95/prob_b.html (2023-10-02 12:36)</a> (Wayback snapshot 2023-10-02 12:36; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002123606/http://karrels.org/Ed/ACM/95/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/95/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="cef044f24bd62208.html">Problem C</a>
+ | <a href="eb3cb915b92f2a67.html">1995 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002123606/http://www.karrels.org/Ed/">my home page</a>]
+<br>
+<hr>
+
+<center>
+<em>
+<h2>1995 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by Microsoft &#174;</h4>
+</em>
+<p>
+
+<h2>
+Problem B
+<br>
+<em>Tempus et mobilius</em><br>
+Time and motion
+</h2>
+</center>
+
+<img src="https://web.archive.org/web/20231002123606/http://karrels.org/Ed/ACM/95/ballclck.jpg"><p>
+<blockquote>
+<em>Tempus est mensura motus rerum mobilium.</em><br>
+Time is the measure of movement.<br>
+--<em>Auctoritates Aristotelis</em>
+</blockquote>
+
+...and movement has long been used to measure time. For example, the
+ball clock is a simple device which keeps track of the passing minutes
+by moving ball-bearings. Each minute, a rotating arm removes a ball
+bearing from the queue at the bottom, raises it to the top of the
+clock and deposits it on a track leading to indicators displaying
+minutes, five-minutes and hours. These indicators display the time
+between 1:00 and 12:59, but without 'a.m.' or 'p.m.' indicators. Thus
+2 balls in the minute indicator, 6 balls in the five-minute indicator
+and 5 balls in the hour indicator displays the time 5:32.
+<p>
+
+Unfortunately, most commercially available ball clocks do not
+incorporate a date indication, although this would be simple to do
+with the addition of further carry and indicator tracks. However, all
+is not lost! As the balls migrate through the mechanism of the clock,
+they change their relative ordering in a predictable way. Careful
+study of these orderings will therefore yield the time elapsed since
+the clock had some specific ordering. The length of time which can be
+measured is limited because the orderings of the balls eventually
+begin to repeat.  Your program must compute the time before
+repetition, which varies according to the total number of balls
+present.
+<p>
+
+<h3>Operation of the Ball Clock</h3>
+Every minute, the least recently used ball is removed from the queue
+of balls at the bottom of the clock, elevated, then deposited on the
+minute indicator track, which is able to hold four balls. When a fifth
+ball rolls on to the minute indicator track, its weight causes the
+track to tilt. The four balls already on the track run back down to
+join the queue of balls waiting at the bottom in reverse order of
+their original addition to the minutes track. The fifth ball, which
+caused the tilt, rolls on down to the five-minute indicator
+track. This track holds eleven balls. The twelfth ball carried over
+from the minutes causes the five-minute track to tilt, returning the
+eleven balls to the queue, again in reverse order of their
+addition. The twelfth ball rolls down to the hour indicator. The hour
+indicator also holds eleven balls, but has one extra fixed ball which
+is always present so that counting the balls in the hour indicator
+will yield an hour in the range one to twelve. The twelfth ball
+carried over from the five-minute indicator causes the hour indicator
+to tilt, returning the eleven free balls to the queue, in reverse
+order, before the twelfth ball itself also returns to the queue.
+
+<h3>Input</h3>
+The input defines a succession of ball clocks. Each clock operates as
+described above. The clocks differ only in the number of balls present
+in the queue at one o'clock when all the clocks start. This number is
+given for each clock, one per line and does not include the fixed ball
+on the hours indicator. Valid numbers are in the range 27 to 127. A
+zero signifies the end of input.  Output For each clock described in
+the input, your program should report the number of balls given in the
+input and the number of days (24-hour periods) which elapse before the
+clock returns to its initial ordering.
+<p>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+30
+45
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+30 balls cycle after 15 days.
+45 balls cycle after 378 days.
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

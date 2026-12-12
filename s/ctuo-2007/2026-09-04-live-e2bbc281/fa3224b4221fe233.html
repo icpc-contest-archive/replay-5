@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/07prg/solved/s">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/07prg/solved/s">https://contest.felk.cvut.cz/07prg/solved/s</a> (live crawl 2026-09-03; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-2007.html">ctuo-2007</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/07prg/solved/s">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/07prg/solved/s">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:12;left:205"><span class="ft0">Czech ACM Student Chapter</span></div>
+<div style="position:absolute;top:27;left:170"><span class="ft1">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:45;left:199"><span class="ft1">Charles University in Prague</span></div>
+<div style="position:absolute;top:12;left:461"><span class="ft0"> Technical University of Ostrava</span></div>
+<div style="position:absolute;top:27;left:450"><span class="ft1">Slovak University of Technology</span></div>
+<div style="position:absolute;top:45;left:491"><span class="ft1">Masaryk University</span></div>
+<div style="position:absolute;top:22;left:712"><span class="ft2"> acm</span></div>
+<div style="position:absolute;top:38;left:720"><span class="ft2">cz</span></div>
+<div style="position:absolute;top:21;left:711"><span class="ft3">acm</span></div>
+<div style="position:absolute;top:37;left:720"><span class="ft3">cz</span></div>
+<div style="position:absolute;top:89;left:320"><span class="ft4">CTU Open Contest 2007</span></div>
+<div style="position:absolute;top:178;left:320"><span class="ft5">Soccer Tournament</span></div>
+<div style="position:absolute;top:224;left:262"><span class="ft1">soccer.c, soccer.C, soccer.p, soccer.java</span></div>
+<div style="position:absolute;top:268;left:100"><span class="ft1">ACM decided to run a big advertising campaign. Beside others, it will sponsor soccer tourna-</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft1">ments by providing them with a system for computing and displaying game results. You are to</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft1">write that system.</span></div>
+<div style="position:absolute;top:349;left:100"><span class="ft6">Input Specification</span></div>
+<div style="position:absolute;top:387;left:100"><span class="ft1">The input contains description of several tournaments. Each tournament begins with a line</span></div>
+<div style="position:absolute;top:406;left:100"><span class="ft1">containing single positive integer N: the number of participating teams, N . 80. Then there</span></div>
+<div style="position:absolute;top:425;left:100"><span class="ft1">are N lines, each containing a unique name of one team. The name is case-sensitive and may be</span></div>
+<div style="position:absolute;top:443;left:100"><span class="ft1">composed only from letters, digits, dots (".&quot;), and dashes ("-&quot;). No name will be longer than</span></div>
+<div style="position:absolute;top:462;left:100"><span class="ft1">100 characters.</span></div>
+<div style="position:absolute;top:489;left:100"><span class="ft1">After the team names, there will be a line with a single non-negative integer M:thenumberof</span></div>
+<div style="position:absolute;top:508;left:100"><span class="ft1">games that have already been played. Each of the next M lines describes one game and contains</span></div>
+<div style="position:absolute;top:527;left:100"><span class="ft1">the host team name, space, dash, space, guest team name, space, and the game result. The</span></div>
+<div style="position:absolute;top:546;left:100"><span class="ft1">result will always appear as a single digit (0-9), colon (":&quot;), and another single digit (0-9). The</span></div>
+<div style="position:absolute;top:565;left:100"><span class="ft1">digits specify the number of goals scored by the host and guest teams.</span></div>
+<div style="position:absolute;top:592;left:100"><span class="ft1">Then, the next tournament is described. The last tournament is followed by a zero on a separate</span></div>
+<div style="position:absolute;top:610;left:100"><span class="ft1">line. No output should be produced for this zero.</span></div>
+<div style="position:absolute;top:638;left:100"><span class="ft1">You may assume that all team names have been listed among the N teams. All games will have</span></div>
+<div style="position:absolute;top:656;left:100"><span class="ft1">distinct opponent pairs. This also means that any two teams may play at most two games with</span></div>
+<div style="position:absolute;top:675;left:100"><span class="ft1">each other - in such a case, each of the two teams will be a host in one game and a guest in</span></div>
+<div style="position:absolute;top:694;left:100"><span class="ft1">the other.</span></div>
+<div style="position:absolute;top:742;left:100"><span class="ft6">Output Specification</span></div>
+<div style="position:absolute;top:780;left:100"><span class="ft1">For each tournament, output a line containing the word "RESULTS&quot; and a colon (":&quot;), then</span></div>
+<div style="position:absolute;top:799;left:100"><span class="ft1">a result table, empty line, a line with the word "STANDINGS&quot; and a colon, a line with 10 dashes</span></div>
+<div style="position:absolute;top:817;left:100"><span class="ft1">("-&quot;), then current standings, and another empty line.</span></div>
+<div style="position:absolute;top:845;left:100"><span class="ft1">The result table is &quot;drawn&quot; using dashes ("-&quot;), pipes ("|&quot;), and plus signs ("+&quot;). The table</span></div>
+<div style="position:absolute;top:863;left:100"><span class="ft1">has N +1 rows andN + 1 columns. The upper left cell is always empty (filled with spaces).</span></div>
+<div style="position:absolute;top:882;left:100"><span class="ft1">Otherwise, the first column contains full team names, the width of the column must exactly fit</span></div>
+<div style="position:absolute;top:901;left:100"><span class="ft1">the longest name. The first row contains first three characters of team names (followed by one</span></div>
+<div style="position:absolute;top:920;left:100"><span class="ft1">or two spaces if the name was shorter than 3 characters). All teams must be given in the same</span></div>
+<div style="position:absolute;top:939;left:100"><span class="ft1">order as they appeared in the input list of teams.</span></div>
+<div style="position:absolute;top:966;left:100"><span class="ft1">Diagonal cells (except the first row and column) contain centered uppercase letter "X&quot;. All other</span></div>
+<div style="position:absolute;top:985;left:100"><span class="ft1">cells are either empty (three spaces) or contain game results for the games that have already</span></div>
+<div style="position:absolute;top:1003;left:100"><span class="ft1">been played. Hosting team is in the row, guest team in the column.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1126;left:100"><span class="ft1">The standings consist of N output lines, each of them representing one team. The lines form 8</span></div>
+<div style="position:absolute;top:1144;left:100"><span class="ft1">aligned columns separated with a single space character. The columns must be perfectly aligned,</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft1">which means that the column occupies the same number of characters in each row. The number</span></div>
+<div style="position:absolute;top:1182;left:100"><span class="ft1">of characters must be equal to the longest data in that column. Other rows will be padded with</span></div>
+<div style="position:absolute;top:1201;left:100"><span class="ft1">spaces on the left (columns are right-aligned). The only exception is the second column (team</span></div>
+<div style="position:absolute;top:1220;left:100"><span class="ft1">names), which is padded from right (left-aligned).</span></div>
+<div style="position:absolute;top:1247;left:100"><span class="ft1">The contents of individual columns are as follows:</span></div>
+<div style="position:absolute;top:1282;left:119"><span class="ft1">1. Rank of the team (number of the line, starting with one) and a dot (".&quot;).</span></div>
+<div style="position:absolute;top:1302;left:119"><span class="ft1">2. Team name.</span></div>
+<div style="position:absolute;top:1323;left:119"><span class="ft1">3. Number of games played by the team.</span></div>
+<div style="position:absolute;top:1343;left:119"><span class="ft1">4. Number of games won (the team scored more goals than the opponent).</span></div>
+<div style="position:absolute;top:1363;left:119"><span class="ft1">5. Number of tied games (both teams scored the same number of goals).</span></div>
+<div style="position:absolute;top:1383;left:119"><span class="ft1">6. Number of games lost (the other team scored more goals).</span></div>
+<div style="position:absolute;top:1403;left:119"><span class="ft1">7. Score consisting of three parts: number of goals scored by the team in all its games, colon</span></div>
+<div style="position:absolute;top:1422;left:138"><span class="ft1">(":&quot;), and number of goals scored by opponents in all games of the team.</span></div>
+<div style="position:absolute;top:1442;left:119"><span class="ft1">8. Number of points achieved. Each team gets one point for a tie and three points for</span></div>
+<div style="position:absolute;top:1461;left:138"><span class="ft1">a victory. There are no points for lost games.</span></div>
+<div style="position:absolute;top:1497;left:100"><span class="ft1">The standings must be sorted by the following criteria, in the given order:</span></div>
+<div style="position:absolute;top:1529;left:119"><span class="ft1">1. Points, the team with more points is listed first.</span></div>
+<div style="position:absolute;top:1550;left:119"><span class="ft1">2. Score di.erence (number of goals scored minus the number of goals scored by opponents),</span></div>
+<div style="position:absolute;top:1568;left:138"><span class="ft1">the team with a higher di.erence is given first.</span></div>
+<div style="position:absolute;top:1589;left:119"><span class="ft1">3. Number of goals scored by the team, the one that scored more is listed first.</span></div>
+<div style="position:absolute;top:1609;left:119"><span class="ft1">4. Number of games won. The team with more victories will be first.</span></div>
+<div style="position:absolute;top:1629;left:119"><span class="ft1">5. Reversed order in the input. The team that was given later in the input list will be ranked</span></div>
+<div style="position:absolute;top:1648;left:138"><span class="ft1">better.</span></div>
+<div style="position:absolute;top:1680;left:100"><span class="ft1">Refer to the sample output below whenever the format is ambiguous or unclear.</span></div>
+<div style="position:absolute;top:1735;left:100"><span class="ft6">Sample Input</span></div>
+<div style="position:absolute;top:1764;left:100"><span class="ft1">4</span></div>
+<div style="position:absolute;top:1783;left:100"><span class="ft1">Slavia</span></div>
+<div style="position:absolute;top:1802;left:100"><span class="ft1">Arsenal</span></div>
+<div style="position:absolute;top:1821;left:100"><span class="ft1">Steaua</span></div>
+<div style="position:absolute;top:1840;left:100"><span class="ft1">FCSevilla</span></div>
+<div style="position:absolute;top:1858;left:100"><span class="ft1">4</span></div>
+<div style="position:absolute;top:1877;left:100"><span class="ft1">Slavia - Arsenal 2:0</span></div>
+<div style="position:absolute;top:1896;left:100"><span class="ft1">FCSevilla - Steaua 1:1</span></div>
+<div style="position:absolute;top:1915;left:100"><span class="ft1">Steaua - Slavia 1:2</span></div>
+<div style="position:absolute;top:1934;left:100"><span class="ft1">Arsenal - Slavia 0:0</span></div>
+<div style="position:absolute;top:1953;left:100"><span class="ft1">0</span></div>
+<div style="position:absolute;top:1735;left:309"><span class="ft6"> Output for Sample Input</span></div>
+<div style="position:absolute;top:1764;left:309"><span class="ft1">RESULTS:</span></div>
+<div style="position:absolute;top:1783;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:1802;left:309"><span class="ft1">|</span></div>
+<div style="position:absolute;top:1802;left:388"><span class="ft1"> |Sla|Ars|Ste|FCS|</span></div>
+<div style="position:absolute;top:1821;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:1840;left:309"><span class="ft1">|Slavia | X |2:0| | |</span></div>
+<div style="position:absolute;top:1858;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:1877;left:309"><span class="ft1">|Arsenal |0:0| X | | |</span></div>
+<div style="position:absolute;top:1896;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:1915;left:309"><span class="ft1">|Steaua |1:2| | X | |</span></div>
+<div style="position:absolute;top:1934;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:1953;left:309"><span class="ft1">|FCSevilla| | |1:1| X |</span></div>
+<div style="position:absolute;top:1971;left:309"><span class="ft1">+---------+---+---+---+---+</span></div>
+<div style="position:absolute;top:2009;left:309"><span class="ft1">STANDINGS:</span></div>
+<div style="position:absolute;top:2028;left:309"><span class="ft1">----------</span></div>
+<div style="position:absolute;top:2047;left:309"><span class="ft1">1. Slavia 3 2 1 0 4:1 7</span></div>
+<div style="position:absolute;top:2065;left:309"><span class="ft1">2. FCSevilla 1 0 1 0 1:1 1</span></div>
+<div style="position:absolute;top:2084;left:309"><span class="ft1">3. Steaua 2 0 1 1 2:3 1</span></div>
+<div style="position:absolute;top:2103;left:309"><span class="ft1">4. Arsenal 2 0 1 1 0:2 1</span></div>
+</body>
+</html>

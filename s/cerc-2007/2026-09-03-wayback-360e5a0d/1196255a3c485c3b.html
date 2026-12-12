@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/train/c/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/train/c/">http://contest.felk.cvut.cz/07cerc/solved/train/c/ (2007-11-18 04:12)</a> (Wayback snapshot 2007-11-18 04:12; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041237/http://contest.felk.cvut.cz/07cerc/solved/train/c/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/train/c/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041237/http://contest.felk.cvut.cz:80/07cerc/solved/train/c/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:196"><span class="ft1">Central Europe Regional Contest 2007 - Practice Session</span></div>
+<div style="position:absolute;top:137;left:304"><span class="ft2">Character Recognition</span></div>
+<div style="position:absolute;top:183;left:256"><span class="ft0">chars.c | chars.C | chars.java | chars.p</span></div>
+<div style="position:absolute;top:221;left:100"><span class="ft0">The university bought a new program for Optical Character Recognition (OCR). The program is</span></div>
+<div style="position:absolute;top:239;left:100"><span class="ft0">used for transforming paper documentation to an electronic form. Obviously, the transformation</span></div>
+<div style="position:absolute;top:258;left:100"><span class="ft0">process is not 100% reliable and some characters are not recognized. Your task is to write</span></div>
+<div style="position:absolute;top:277;left:100"><span class="ft0">a program that determines the recognition process efficiency ratio. The ratio should be computed</span></div>
+<div style="position:absolute;top:296;left:100"><span class="ft0">as R/A where R is the number of recognized characters and A is the number of all characters.</span></div>
+<div style="position:absolute;top:315;left:100"><span class="ft0">End-of-line characters (newlines) do not count as characters.</span></div>
+<div style="position:absolute;top:358;left:100"><span class="ft4">Input Specification</span></div>
+<div style="position:absolute;top:396;left:100"><span class="ft0">The input consists of N test cases. The number of them (N) is given on the first line of the input</span></div>
+<div style="position:absolute;top:415;left:100"><span class="ft0">file. Each test case contains at least one line of processed text where unrecognized characters</span></div>
+<div style="position:absolute;top:434;left:100"><span class="ft0">are represented by &quot;#&quot;. There is one empty line after each test case, including the last one. No</span></div>
+<div style="position:absolute;top:452;left:100"><span class="ft0">other lines may be empty. No line will be longer than 100 characters.</span></div>
+<div style="position:absolute;top:500;left:100"><span class="ft4">Output Specification</span></div>
+<div style="position:absolute;top:538;left:100"><span class="ft0">Print exactly one line for each test case. The line should contain the sentence &quot;Efficiency</span></div>
+<div style="position:absolute;top:557;left:100"><span class="ft0">ratio is X%.&quot;whereX is the ratio in percent, rounded to the nearest number with exactly</span></div>
+<div style="position:absolute;top:575;left:100"><span class="ft0">one digit after the decimal point (0.05 rounds up to 0.1).</span></div>
+<div style="position:absolute;top:623;left:100"><span class="ft4">Sample Input</span></div>
+<div style="position:absolute;top:661;left:100"><span class="ft0">3</span></div>
+<div style="position:absolute;top:680;left:100"><span class="ft0">Pr#nt ex##tly one##ine for#eac# te#t c#se.</span></div>
+<div style="position:absolute;top:717;left:100"><span class="ft0">None.</span></div>
+<div style="position:absolute;top:755;left:100"><span class="ft0">The i#put consists of</span></div>
+<div style="position:absolute;top:774;left:100"><span class="ft0">N test ca#es. The number</span></div>
+<div style="position:absolute;top:793;left:100"><span class="ft0">of th#m (N) is given on</span></div>
+<div style="position:absolute;top:811;left:100"><span class="ft0">the first #ine</span></div>
+<div style="position:absolute;top:830;left:100"><span class="ft0">of the#input#file.</span></div>
+<div style="position:absolute;top:911;left:100"><span class="ft4">Output for Sample Input</span></div>
+<div style="position:absolute;top:949;left:100"><span class="ft0">Efficiency ratio is 78.6%.</span></div>
+<div style="position:absolute;top:968;left:100"><span class="ft0">Efficiency ratio is 100%.</span></div>
+<div style="position:absolute;top:987;left:100"><span class="ft0">Efficiency ratio is 94%.</span></div>
+</body>
+</html>

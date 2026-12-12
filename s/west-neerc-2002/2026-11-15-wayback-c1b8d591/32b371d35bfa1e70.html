@@ -1,0 +1,97 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://neerc.ifmo.ru/Archive/2002/problems/inlay.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<style type="text/css" xml:space="preserve">
+h1 { text-align: center; font-size: large; text-decoration: underline }  
+h2 { text-align: center; font-size: large; margin-bottom: 0 } 
+.sample {border:solid windowtext .5pt}
+</style>
+<title>Inlay Cutters</title>
+<meta name="Author" value="Elena Kruchkova"></meta>
+<meta name="Contact" value="Roman Elizarov &lt;elizarov@acm.org&gt;"></meta>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://neerc.ifmo.ru/Archive/2002/problems/inlay.htm">http://neerc.ifmo.ru/Archive/2002/problems/inlay.htm (2003-05-29 00:06)</a> (Wayback snapshot 2003-05-29 00:06; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/west-neerc-2002.html">west-neerc-2002</a> &middot; <a href="https://web.archive.org/web/20030529000643/http://neerc.ifmo.ru/Archive/2002/problems/inlay.htm">wayback</a> &middot; <a href="http://neerc.ifmo.ru/Archive/2002/problems/inlay.htm">live</a></div>
+
+
+<h1>2002-2003 ACM Northeastern European Regional Programming Contest</h1>
+<h2>Problem I<br></br>&quot;Inlay Cutters&quot;</h2>
+
+<table>
+<tr><td colspan="1" rowspan="1"><strong>Input file:</strong></td><td colspan="1" rowspan="1"><tt>inlay.in</tt></td></tr>
+<tr><td colspan="1" rowspan="1"><strong>Output file:</strong></td><td colspan="1" rowspan="1"><tt>inlay.out</tt></td></tr>
+</table>
+
+<img alt="Sample city plan picture" src="https://web.archive.org/web/20030529000643/http://neerc.ifmo.ru:80/Archive/2002/problems/inlay.png" style="float:right"></img>
+<p>The factory cuts rectangular M &times; N granite plates into pieces using a 
+special machine that is able to perform cuts in 4 different directions: 
+vertically, horizontally, and diagonally at the angle of 45 degrees to the 
+sides of the plate. Every cut is a straight line that starts and ends
+on the side of the plate.</p>
+
+<p>The factory has been ordered to produce tiles for the inlay, each tile
+of which is a 45 degrees right triangle. To reduce the time to deliver
+the tiles it was decided to take all triangles from the already cut plates.
+Information about all performed cuts is available and your task is to 
+compute the number of triangles of any size that were produced.</p>
+
+<h3>Input</h3>
+
+<p>The input file describes the cuts that were performed on a single 
+rectangular plate. The first line of the input file contains three
+integer numbers M, N, and K, separated by spaces. M and N 
+(1&nbsp;&le;&nbsp;M,&nbsp;N&nbsp;&le;&nbsp;50) are the dimensions 
+of the plate, and K (0&nbsp;&le;&nbsp;K&nbsp;&le;&nbsp;296) is 
+the number of cuts. Next K lines describe
+the cuts. i<sup>th</sup> cut is described by four integer numbers 
+X<sub>i,1</sub>, Y<sub>i,1</sub>, X<sub>i,2</sub>, and Y<sub>i,2</sub>, 
+separated by spaces, that represent the starting and ending point 
+of the cut. Both starting (X<sub>i,1</sub>,&nbsp;Y<sub>i,1</sub>) and
+ending (X<sub>i,2</sub>,&nbsp;Y<sub>i,2</sub>) points of the cut are
+situated on the plate's border. Both points of the cut are different
+and the cut goes through the plate. Here, the coordinates by the X axis 
+run from 0 to M, and the coordinates by the Y axis run from 0 to N.
+All cuts are different.</p>
+
+<h3>Output</h3>
+
+<p>Write to the output file a single integer number - 
+the number of triangles that were produced by the cuts.</p>
+
+<h3>Sample inputs and outputs</h3>
+
+<p>These are sample inputs and outputs that correspond to the cuts
+that are shown on the picture.</p>
+
+<table cellpadding="4" width="100%">
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><b>inlay.in</b></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><b>inlay.out</b></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>4 4 4
+1 4 1 0
+0 4 4 0
+0 0 4 4
+0 2 4 2</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>6</tt></pre></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>7 4 6
+6 0 7 1
+1 4 1 0
+0 4 4 0
+0 0 4 4
+0 2 7 2
+7 0 3 4</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>8</tt></pre></td>
+</tr>
+</table>
+
+</body>
+</html>

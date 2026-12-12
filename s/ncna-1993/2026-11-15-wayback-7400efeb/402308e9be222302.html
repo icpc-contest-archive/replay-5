@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/91/prob_g.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1991 ACM Finals, Problem G - Code Generation</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/91/prob_g.html">http://karrels.org/Ed/ACM/91/prob_g.html (2023-10-02 10:41)</a> (Wayback snapshot 2023-10-02 10:41; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002104112/http://karrels.org/Ed/ACM/91/prob_g.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/91/prob_g.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="55756a54c4082c1d.html">1991 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002104112/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1991 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T Computer Systems</h4>
+</em>
+<p>
+
+<h2>
+Problem G<br>
+Code Generation
+</h2>
+</center>
+
+Your employer needs a backend for a translator for a very SIC machine
+(Simplified Instructional Computer, apologies to Leland Beck). Input
+to the translator will be arithmetic expressions in postfix form and
+the output will be assembly language code.
+<p>
+
+The target machine has a single register and the following
+instructions, where the operand is either an identifier or a storage
+location.
+
+<blockquote>
+<samp>L   -- </samp>load the operand into the register<br>
+<samp>A   -- </samp>add the operand to the contents of the register<br>
+<samp>S   -- </samp>subtract the operand from the contents of the register<br>
+<samp>M   -- </samp>multiply the contents of the register by the operand<br>
+<samp>D   -- </samp>divide the contents of the register by the operand<br>
+<samp>N   -- </samp>negate the contents of the register<br>
+<samp>ST  -- </samp>store the contents of the register in the operand location<br>
+</blockquote>
+ 
+An arithmetic operation replaces the contents of the register with the
+expression result.  Temporary storage locations are allocated by the
+assembler for an operand of the form "$n" where n is a single digit.
+
+
+<h3>Input and Output</h3>
+
+The input file consists of several legitimate postfix expressions,
+each on a separate line.  Expression operands are single letters and
+operators are the normal arithmetic operators (+, -, *, /) and unary
+negation (@).  Output must be assembly language code that meets the
+following requirements:
+
+<ol>
+<li>One instruction per line with the instruction mnemonic separated
+from the operand (if any) by one blank.
+<li>One blank line must separate the assembly code for successive
+expressions.
+<li>The original order of the operands must be preserved in the
+assembly code. 
+<li>Assembly code must be generated for each operator as soon as
+it is encountered. 
+<li>As few temporaries as possible should be used (given the
+above restrictions).
+<li>For each operator in the expression, the minimum number of
+instructions must be generated (given the above restrictions).
+</ol>
+
+
+<h3>
+<a href="https://web.archive.org/web/20231002104112/http://karrels.org/Ed/ACM/91/acm91g.c">Sample Solution</a><p>
+Sample Input
+</h3>
+<pre>
+AB+CD+EF++GH+++
+AB+CD+-
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+L A
+A B
+ST $1
+L C
+A D
+ST $2
+L E
+A F
+A $2
+ST $2
+L G
+A H
+A $2
+A $1
+
+L A
+A B
+ST $1
+L C
+A D
+N
+A $1
+
+</pre>
+
+<h4><em>Here's some more sample input/output I thought
+is interesting</em><p>
+Input</h4>
+<pre>
+AB+C/
+AB*C@+
+AB*CD*/
+</pre>
+<h4>More Sample Output</h4>
+<pre>
+L A
+A B
+D C
+
+L A
+M B
+ST $1
+L C
+N
+A $1
+
+L A
+M B
+ST $1
+L C
+M D
+ST $2
+L $1
+D $2
+
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob2.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #2: &quot;Spatial Relationships&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob2.html">http://mcpc.cs.rockhurst.edu/potw/prob2.html (2006-09-12 04:47)</a> (Wayback snapshot 2006-09-12 04:47; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044755/http://mcpc.cs.rockhurst.edu/potw/prob2.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob2.html">live</a></div>
+
+<H1>Programming Problem #2<BR>
+&quot;Spatial Relationships&quot;</H1>
+
+A planning commission recently completed a population survey of several
+small counties.  The population for each county is a unique positive integer
+(less than 2000), and all of the populations are stored in a two-dimensional
+matrix.  The planning commission wants to use the matrix to divide the
+counties into two regions subject to the following constraints: 
+
+<OL>
+<LI>Each county must be assigned to exactly one region.
+<LI>The total populations of the two regions must be equal.
+However, the number of counties does not have to be the same in each region.
+<LI>At least one path must exist from every county in a region to every
+other county in the same region, such that:
+    <OL>
+    <LI>The path consists only of counties in the same region.
+    <LI>The path only passes through counties that are horizontally
+    or vertically adjacent in the matrix.
+    </OL>
+</OL>
+
+Your job is to find all the possible ways that this subdivision can be performed. <P>
+
+The input consists of one or more matrices.  Each matrix is represented
+by a line containing the number of rows <VAR>m</VAR> and columns <VAR>n</VAR>
+in the matrix, followed by <VAR>m</VAR> lines each containing <VAR>n</VAR>
+population values separated by spaces.  A zero value for <VAR>m</VAR> or <VAR>n</VAR>
+signals the end of input.  A matrix will have at most 16 elements.
+
+For each nonempty matrix, output a line of the form
+<CODE>Matrix #i: s solution(s)</CODE>,
+where <CODE>i</CODE> is 1 for the first matrix, 2 for the second, <I>etc</I>, and
+<CODE>s</CODE> is the number of ways that the matrix can be subdivided.
+If <CODE>s &gt; 0</CODE>,  output each solution on a line by itself exactly as shown in
+the example below; list the populations in one region surrounded by parentheses, then the
+populations in the other region surrounded by parentheses.
+It doesn't matter in what order the regions or populations are listed. <P>
+
+Input must be read from the file &quot;<CODE>prob2.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob2.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+4 4
+50 85 9 33
+301 46 40 19
+105 29 11 12
+20 13 23 16
+2 3
+3 5 12
+4 1 30
+3 4
+16 11 91 14
+77 55 82 23
+31 10 18 72
+0 3
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+Matrix #1: 1 solution(s)
+(301 105) (50 85 9 33 46 40 19 29 11 12 20 13 23 16)
+Matrix #2: 0 solution(s)
+Matrix #3: 2 solution(s)
+(16 11 91 77 55) (14 82 23 31 10 18 72)
+(82 23 18 72 55) (16 11 91 14 77 31 10)
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1991 ACM Finals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,150 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob4/prob4.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB4: ISBN</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob4/prob4.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob4/prob4.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob4/prob4.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob4/prob4.html">live</a></div>
+
+<h4>PROB4: <font color="blue">ISBN</font>
+</h4>
+<ul>
+        
+<p>Compute the checksum digit for ISBN codes.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+
+<p>Practically every book that has been published during the past thirty years can be uniquely identified by its International Standard Book
+Number (ISBN). An example of an ISBN is 
+<ul>
+
+<br>
+<tt>963-10-0604-2</tt>.
+<br>
+
+<br>
+
+</ul>
+
+</p>
+
+<ul>
+    
+<li>An ISBN has 13 characters.</li>
+    
+<li>Exactly three of the 13 characters are hyphens.</li>
+    
+<ul>
+        
+<li>The first (leftmost) character of the ISBN is not a hyphen.</li>
+        
+<li>The next-to-last character of the ISBN is a hyphen.</li>
+        
+<li>No two hyphens occupy adjacent positions.</li>
+    
+</ul>
+    
+<li>The last (rightmost) character is either a decimal digit (<tt>0</tt>..<tt>9</tt>) or an upper case <tt>X</tt>.</li>
+    
+<li>The nine characters which are not in the rightmost position and are not hyphens are decimal digits.</li>
+
+</ul>
+
+<p>The rightmost character is known as the <em>check digit</em>. It can actually be calculated from the other digits, according to the following steps (as each step is stated, it will be illustrated using the example <tt>963-10-0604-2</tt>).
+</p>
+
+<ul>
+
+<br>1. Assign numbers 10,9,8,... as the respective "weights" to the first, second, third, ... digit:
+<ul>
+
+<table border="2">
+
+<tr>
+<td>Digit</td><td>9</td><td>6</td><td>3</td><td>1</td><td>0</td><td>0</td><td>6</td><td>0</td><td>4</td>
+</tr>
+
+<tr>
+<td>Weight</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td>
+</tr>
+
+</table>
+
+</ul>
+
+<br>2. Calculate the <em>weighted sum</em> by adding the products obtained by multiplying each of the first nine digits by its weight:
+<ul>
+10*9 + 9*6 + 8*3 + 7*1 + 6*0 + 5*0 + 4*6 + 3*0 + 2*4 = 207.
+</ul>
+
+<br>3. The check digit is the smallest non-negative number that can be added to the weighted sum in order to get a number that is divisible by 11. The check digit is always in the range 0..10. If it is equal to 10, we denote it by an upper case <tt>X</tt>. In the given example, the check digit is 2, because 207 + 2 = 209, which is divisible by 11.
+</ul>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob4.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain one or more lines.  Each line will contain the first 11 characters of an ISBN, starting in column 1.
+The input will not contain any white spaces, except for the end-of-line characters.</p>
+
+<p>An example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   11111111112</font>
+<font color="red">       12345678901234567890</font>
+<font color="red">line 1:</font>0-07-109219<font color="red">[EOL]</font>
+<font color="red">     2:</font>0-534-95054<font color="red">[EOL]</font>
+<font color="red">     3:</font>963-10-0604<font color="red">[EOL]</font>
+<font color="red">     4:</font>3-462-01666<font color="red">[EOL]</font>
+<font color="red">     5:</font>1-890880-01<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob4.out</tt></font>
+
+</h4>
+<ul>
+
+<p> In the output, each incomplete ISBN from the input will be completed: the third hyphen and the check digit will have been added. The output will contain one ISBN per line, starting at column 1.</p>
+
+<p>The correct output corresponding to the example input file would be
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 4 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>0-07-109219-6<font color="red">[EOL]</font>
+<font color="red">     3:</font>0-534-95054-X<font color="red">[EOL]</font>
+<font color="red">     4:</font>963-10-0604-2<font color="red">[EOL]</font>
+<font color="red">     5:</font>3-462-01666-0<font color="red">[EOL]</font>
+<font color="red">     6:</font>1-890880-01-9<font color="red">[EOL]</font>
+<font color="red">     7:</font>End of program 4 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

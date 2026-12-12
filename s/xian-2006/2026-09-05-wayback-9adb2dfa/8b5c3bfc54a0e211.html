@@ -1,0 +1,114 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1063">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Chemistry Problem</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/submitpage.php?id=1063">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1063">http://acm.xidian.edu.cn/problem.php?id=1063 (2019-07-22 08:35)</a> (Wayback snapshot 2019-07-22 08:35; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/problem.php?id=1063">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1063">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1063. -- Chemistry Problem</title><center><h2>1063: Chemistry Problem</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>107&nbsp;&nbsp;<span class=green>解决: </span>45<br>[<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/submitpage.php?id=1063">提交</a>][<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/problemstatus.php?id=1063">状态</a>][<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1063">讨论版</a>]</center><h2>题目描述</h2><div class=content><p><span style="font-size: medium;">lw最近正在学习立体化学。立体化学中常用Fischer投影式表示分子的立体构型，例如，对于酒石酸HOOC(CHOH)<sub>2</sub>COOH，如果用一根横线表示羟基，略去氢原子，它有2<sup>2</sup>=4种可能的Fischer投影式，如图所示。<br />
+<img width="270" height="96" alt="" src="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/upload/201506/1.png" /><br />
+然而，酒石酸的立体异构体数目并不是4，因为Fischer投影式具有一个奇怪的性质：将其在纸面上旋转180度后，仍然表示一个<strong>相同</strong>的立体异构体。例如，上图中第0和第3个（从左往右数，编号从0开始）Fischer投影式其实表示同一种立体异构体。<br />
+</span></p>
+<p><span style="font-size: medium;">那么问题来了：对于糖酸HOOC(CHOH)<sub>n</sub>COOH，它有多少<strong>不同的立体异构体</strong>呢？</span></p>
+<hr />
+<p><span style="font-size: medium;">更形式化地，本题就是：用2种颜色对排成一排的n个方块染色，将所有方块的<strong>顺序</strong>和<strong>颜色</strong>都反转，得到的染色方案与原染色方式视为等价的，那么有多少种不同的染色方案？<br />
+</span></p>
+<p><span style="font-size: medium;">由于答案很大，而且lw很讨厌高精度，你只要输出答案对1000000007的模即可。<br />
+</span></p></div><h2>输入</h2><div class=content><p><span style="font-size: medium;">多组数据（最多1000组）。每组数据1行，包含整数n。<br />
+</span></p>
+<p><span style="font-size: medium;">输入保证：1&lt;=n&lt;=10<sup>9</sup>。</span></p></div><h2>输出</h2><div class=content><p><span style="font-size: medium;">对于每组数据，输出1行，包含1个整数，即答案模1000000007。</span></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+3</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>3
+4</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/problemset.php?search=XDU%202015.6月赛">XDU 2015.6月赛</a></p></div><center>[<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/submitpage.php?id=1063">提交</a>][<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/problemstatus.php?id=1063">状态</a>][<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1063">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722083536/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722083536/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

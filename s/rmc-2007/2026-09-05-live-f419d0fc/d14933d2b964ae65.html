@@ -1,0 +1,304 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2007/FAQ.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <title>FAQ - 2005 Rocky Mountain Regional ACM</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="../../_assets/e2/e28ba0bc54a429cdca21e8b580ce3e4a358464ae51551c08b3f6323190f9009d.css" type="text/css" />
+    <meta http-equiv="Keywords" content="RMRC, ACM, 2005, FAQ"/>
+  </head>
+<body class="blue">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2007/FAQ.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2007/FAQ.html</a> (live crawl 2026-09-05; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2007.html">rmc-2007</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2007/FAQ.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2007/FAQ.html">live</a></div>
+
+  <h3 class="blue">FAQ - 2005 Rocky Mountain Regional ACM</h3>
+<p class="red">Q. <i>How many teams can be from one institution?</i></p>
+<ul>
+A maximum of four teams from any one institution is allowed.
+</ul>
+
+<p class="red">Q. <i>How many people can be on a team?</i></p>
+<ul>
+Exactly three.
+</ul>
+
+<p class="red">Q. <i>What languages & platforms will be used for the contest?</i></p>
+<ul>
+<p>C/C++ and Java.  The contest will be judged using pentium-architecture SuSE linux servers.  See <a href="1283189c6601a95b.html">Portability Issues</a> to consider if you are working from some other systems.
+</ul>
+<p class="red">Q. <i>What can we bring?</i></p>
+<ul>
+<p>Books, printouts, scratch paper.  Basically, nothing electronic, or
+electronically readable media.  <i>This includes pocket calculators
+and PDA's</i> 
+</ul>
+<p class="red">Q. <i>What do you provide?</i></p>
+<ul>
+<p>Site specific, but your team will have a single workstation, be
+fed, and have access to a classroom (or part of one) or similar place
+to work in relative privacy. 
+</ul>
+<p class="red">Q. <i>What problems should we do first?</i></p>
+<ul>
+<p>Since the time penalty for each correct problem is from the start
+of the contest, you should get the easiest problems done first.  Note
+that determining which problems are easy is part of the contest!
+Seeing how other teams are progressing on the problems can help your
+team determine this.
+</ul>
+
+<p class="red">Q. <i>What do we submit?</i></p>
+<ul>
+<p>A <i>single</i> source file which (if correct) solves the problem.
+
+The source file name has very specific constraints:
+<ul>
+<li>The base name will be specified in the problem statement, for example, it may be <tt>count</tt>.
+
+<li>The extension should be <b>.cpp</b> for C++ programs, <b>.c</b> for
+C programs and <b>.java</b> for Java programs.  If your site supports
+other languages, ask about the expected extension for those languages.
+</ul>
+Thus a C++ submission for the <tt>count</tt> problem should be named <b>count.cpp</b>.
+
+<p>C and C++ programs must be console applications where execution
+begins from the <tt>main</tt> function with the prototype
+<ul>
+<br><tt>int main(int argc, char *argv[])</tt>
+</ul>
+<br>Here are <a href="c0d91d86b9d520b0.html">count.c</a> and <a href="45512fadddb6378e.html">count.cpp</a> example files and <a href="1283189c6601a95b.html">portability tips</a> which count the number of lines in the input file (count.in) and report that number in the output file (count.out).
+
+<p>Java programs must be console applictations where execution begins
+from the <tt>main</tt> method in the public <i><tt>basename</tt></i> class.
+Thus the source file which solves the <tt>count</tt> problem should be named <tt>count.java</tt> and declare a single public class named <tt>count</tt>:
+<pre>
+public class count {
+  public static void main(String[] args) throws Exception
+  {
+    // TODO: solve problem
+  }
+}
+</pre>
+The class should be defined in the default package. i.e. with <i>no</i> package declaration.
+
+<br>Here is the <a href="17d02e271b0ff700.html">count.java</a> example file which count the number of lines in the input file (count.in) and reports that number in the output file (count.out).
+</ul>
+
+<p class="red">Q. <i>How do we edit/compile/run our code?</i></p>
+<ul>
+<p>Again site specific.  Assuming you are using a unix-like operating
+system the least-common-denominator editor is probably <b>pico</b>,
+which you can run by typing
+<ul>
+<br>pico <i>source file name</i>
+</ul>
+<br>
+at the command prompt.
+<b>emacs</b> and <b>vi</b> have (many) more features, but a harder learning
+curve. <b>xemacs</b>, if available, is pretty easy to use and has a lot of
+features.  Eclipse, KDevelop, or Visual Studio may also be available and have many features.  Ask your site director.
+
+<p>To compile a C program using gcc:
+<ul>
+<br><b>gcc</b> -g -lm -o <i>basename</i> <i>basename</i>.c
+</ul>
+<br>
+<p>To run a C program in the current working directory:
+<ul>
+<br><b>./</b><i>basename</i>
+</ul>
+<br>
+<p>To compile a C++ program:
+<ul>
+<br><b>g++</b> -g -lm -o <i>basename</i> <i>basename</i>.cpp
+</ul>
+<br>
+<p>To run a C++ program in the current working directory:
+<ul>
+<br><b>./</b><i>basename</i>
+</ul>
+<br>
+<p>To compile a Java program:
+<ul>
+<br><b>javac</b> -classpath . <i>basename</i>.java
+</ul>
+<br>
+<p>To run a Java program in the current working directory:
+<ul>
+<br><b>java</b> -classpath . <i>basename</i>
+</ul>
+<br>
+</ul>
+
+<p class="red">Q. <i>How do we test our code?</i></p>
+<ul>
+<p>Here's a test checklist:
+<br>
+<br>
+<li>Does it work correctly agains the sample data?  Use diff (unix)
+<ul>
+<tt>diff myoutputfile.out exampleoutputfile.out</tt>
+</ul>
+or windiff (windows) to make a detailed comparison.  Case and spacing
+matters!
+
+<p>Note that some problems are <i>nondeterministic</i>, in that they
+allow for more than one correct answer for a given input.  
+<b>diff</b> is inadequate for determining the correctness of such
+programs.  The judges, of course, will not use diff to determine the
+correctness of such problems.
+
+<li>Does it work correctly against additional test cases?
+The data set used to judge your problem will almost certainly be more
+complex than the data provided as an example.  The judge data will
+conform to the specifications of the problem, however.  Create other
+data sets to test the correctness of your solution before submitting a
+problem. 
+<li>Does it generate any additional output? Turn off any debugging
+statements before submitting the problem.
+
+<li>Does it use the correct file names?  The specific file names are
+given in the problem.  <i>Do not specify any absolute path names</i>. 
+
+<p>Unix is <i>case sensitive</i> and our convention is to only use
+lower case for the names of input and output files.     Here are three
+language-specific ways to open the input and output files: 
+<br>
+<br>
+<table border=2>
+<tr><td><b>Language</b><td><b>File</b?><td>I/O<td>Code</tr>
+<tr><td>Java
+    <td><tt>count.in</tt>
+    <td>Input
+    <td>BufferedReader in=new BufferedReader(new FileReader("count.in"));
+    </td>
+</tr>
+<tr><td>Java
+    <td><tt>count.out</tt>
+    <td>Output
+    <td>PrintWriter out=new PrintWriter(new BufferedWriter(new FileWriter("count.out")));
+    </td>
+</tr>
+<tr><td>C
+    <td><tt>count.in</tt>
+    <td>Input
+    <td>FILE *in=fopen("count.in","r");
+    </td>
+</tr>
+<tr><td>C
+    <td><tt>count.out</tt>
+    <td>Output
+    <td>FILE *out=fopen("count.out","w");
+    </td>
+</tr>
+<tr><td>C++
+    <td><tt>count.in</tt>
+    <td>Input
+    <td>ifstream in("count.in");
+    </td>
+<tr><td>C++
+    <td><tt>count.out</tt>
+    <td>Output
+    <td>ofstream out("count.out");
+    </td>
+</tr>
+</table>
+</ul>
+
+<p class="red">Q. <i>How do we debug our code?</i></p>
+<ul>
+<p>More site specific.  <b>gdb</b> is the command line debugger for C and
+C++ programs, and you might have <b>ddd</b>, which is a gui-interface
+for this.  Read the banners and <b>h</b> is for help.  The Java IDE should support debugging, otherwise think about print statements.
+</ul>
+
+<p class="red">Q. <i>How do we submit a problem?</i></p>
+<ul>
+<p>Point a web browser to <a 
+      href="https://acm.mesastate.edu/contest/team/index.php">https://acm.mesastate.edu/contest/team/index.php</a>.  Login with the the 7-digit phone
+      number-like code.  You cannot change this password for the
+      duration of the contest.  Choose "submit a solution".
+</ul>
+<p class="red">Q. <i>When we submit a problem, what should we expect back?</i></p>
+<ul>
+The time it takes to judge a problem depends on how busy the judges are and how hard it is to judge your specific submission.  Once your submission is judged, your team should receive one of the following responses (through the status page)
+<br>
+<br>
+<li><b>CORRECT!</b> Be happy!
+
+<li><b>Compile Time Error</b> Submitted program will not compile.
+
+<p>The judges will only compile using non-optimized and debugging options, and only link against the standard libraries, along with the math libraries (-lm).  Don't expect more than that when your program is built to run against the judge data.  Warnings generated by the compiler are ignored.
+<p>Note that, by ignoring warnings, what might be flagged as a
+compile-time error may produce a run-time error instead.
+<ul>
+<li><b>C/C++</b>The judges will only link against the math libraries
+(-lm) and use debugging code generation (-g).
+<li><b>Java</b>
+<ul>
+<li>The judges will use the site-published JDK.  Type <b>javac -version</b>
+to discover which version of the compiler you are using.
+<li>The main method <i>must</i> be declared from the public class <i>basename</i>.
+<li>To prevent consistency errors between the file name and the
+classes which it contains, use only the default package (no
+<b>package</b> declaration), and make no <b>public</b> classes.
+</ul>
+<li>Contact your site administrator about site-specific language
+support and conventions.
+</ul>
+</ul>
+<p>If the submission compile, the judges will first attempt to run the submitted program on the sample input data provided in the problem statements,
+then on additional input data. Along with any error verdict consequent to running the program, the judges will indicate whether the verdict is based on a run using sample input data or additional
+input data. In the latter case, it can be assumed that the run on
+sample input data was successful.
+<ul>
+<li><b>Run-Time System Error</b>  Running the program resulted in a
+system error message or malfunction.
+
+<p><ul>This could be caused by exceeding a run-time memory limit or output
+limit which is specified for each problem.
+</ul>
+<br>
+
+<li><b>Time-Limit Exceeded</b>  The program took too long to run. The
+       time limits imposed will depend on the specific problem and on
+       computer processor speed. 
+
+<li><b>Presentation Error</b> The output was <i>almost</i> correct, but differed from the required output by differences in white space and/or case.  <i>Check the formatting requirements!</i>
+
+<li><b>Incorrect Output</b> This is the most likely (and frustrating) possible outcome of an incorrect submission.  This could be caused by a format error, a logic error, or a rounding error.  If the error was generated against the example data, then you should carefully check that the output is exactly correct when your program is run against the example data.  You should also make sure that the input and output file names exactly match the names specified in the problem statement.
+</ul>
+<p class="red">Q. <i>How do we clarify a problem?</i></p>
+<ul>
+<p>Choose "submit a clarification" from the team login page.
+<p>All substantial clarifications (i.e., not "please reread the problem") are posted to all teams.  Check for clarifications on the problems!
+</ul>
+<p class="red">Q. <i>How are teams ranked?</i></p>
+<ul>
+<p>Teams are first ranked by number of correct solutions: the more problems which are finished by a team, the higher the rank.
+
+<p>Teams that have finished the same number of problems are then ranked by fewest penalty points: the fewer points, the higher the rank.  The penalty points accrued for your team is the sum of:
+<ul>
+<li>20 points for each incorrect submission of a problem <i>that was eventually submitted correctly by your team</i>.
+<li>The number of minutes from the start of the contest to the submission time of the correct solution to a problem.
+</ul>
+
+<p>Example: The contest starts at 10:00 am; Team Zorbo, turns in problem 1 correctly at 10:43, makes two incorrect submissions of problem 2 before submitting a correct solution at 12:35, and makes 3 incorrect submissions for problem 3 without ever turning in a correct solution.  The Zorbos would have 225 penalty points, broken down in the following table:
+<br>
+<br>
+<table border=2>
+<tr><td><b>Problem</b> <td>Submission Penalty<td>Time Penalty<td>Total</tr>
+<tr><td>      1        <td>0*20 = 0          <td>0:43 = 43   <td align=right>43</tr>
+<tr><td>      2        <td>2*20 = 40          <td>2:25 = 145   <td align=right>185</tr>
+<tr><td><b>total</b>   <td>2*20 = 40         <td>3:08 = 188    <td align=right><b>225</b></tr>
+</table>
+
+<p>Note that there is no penalty accrued for problem 3, since it was never submitted correctly
+</ul>
+
+<p class="red"><b><i>Enjoy the contest!</i></b></p>
+</body>
+</html>

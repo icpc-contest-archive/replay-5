@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem E: Sabotage</TITLE>
+<META NAME="description" CONTENT="Problem E: Sabotage">
+<META NAME="keywords" CONTENT="sabotage">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.css">
+</HEAD>
+<BODY LANG="EN">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.html">https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.html (2019-12-08 16:52)</a> (Wayback snapshot 2019-12-08 16:52; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1997.html">sweden-1997</a> &middot; <a href="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c97/sabotage/sabotage.html">live</a></div>
+
+ <A NAME="tex2html1" HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/node1.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/next_motif.gif"></A> <IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/up_motif_gr.gif"> <IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/previous_motif_gr.gif">   <BR>
+<B> Next:</B> <A NAME="tex2html2" HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/node1.html">  About this document </A>
+<BR> <P>
+<H1 ALIGN=CENTER>Problem E: Sabotage</H1>
+<P ALIGN=CENTER><STRONG></STRONG></P><P>
+<P ALIGN=CENTER><STRONG></STRONG></P><P>
+<P>
+The regime of a small but wealthy dictatorship has been
+abruptly overthrown by an unexpected rebellion. Because of the
+enormous disturbances this is causing in world economy, an imperialist
+military super power has decided to invade the country and reinstall
+the old regime.
+<P>
+For this operation to be successful, communication between the capital
+and the largest city must be completely cut. This is a difficult task,
+since all cities in the country are connected by a computer network
+using the Internet Protocol, which allows messages to take any path
+through the network. Because of this, the network must be completely
+split in two parts, with the capital in one part and the largest city
+in the other, and with no connections between the parts.
+<P>
+There are large differences in the costs of sabotaging different
+connections, since some are much more easy to get to than others.
+<P>
+Write a program that, given a network specification and the costs of
+sabotaging each connection, determines which connections to cut in
+order to separate the capital and the largest city to the lowest
+possible cost.
+<P>
+<H2><A NAME="SECTION00001000000000000000">Input Specification</A></H2>
+<P>
+The first line of the input has two parts, separated by a space: First
+the number of cities, <I>n</I> in the network, which is at most 50. Then
+the total number of connections, <I>m</I>, at most 500.
+<P>
+The following <I>m</I> lines specify the connections. Each line has three
+parts separated by spaces: The first two are the cities tied together
+by that connection (numbers in the range 1-<I>n</I>). Then follows the
+cost of cutting the connection (an integer in the range
+1-40000000). Each pair of cites can appear at most once in this
+list.
+<P>
+The capital is city number 1, and the largest city is number 2.
+<P>
+<H2><A NAME="SECTION00002000000000000000">Output Specification</A></H2>
+<P>
+The output should be the pairs of cities (i.e.&nbsp;numbers) between which
+the connection should be cut (in any order), each pair on one line
+with the numbers separated by a space.
+<P>
+<H2><A NAME="SECTION00003000000000000000">Example Input</A></H2>
+<P>
+<PRE>5 8
+1 4 30
+1 3 70
+5 3 20
+4 3 5
+4 5 15
+5 2 10
+3 2 25
+2 4 50</PRE>
+<P>
+<H2><A NAME="SECTION00004000000000000000">Example Output</A></H2>
+<P>
+<PRE>4 1
+3 4
+3 5
+3 2</PRE>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME="tex2html3" HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/node1.html#SECTION00010000000000000000">  About this document ... </A>
+</UL>
+<HR><A NAME="tex2html1" HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/node1.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/next_motif.gif"></A> <IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/up_motif_gr.gif"> <IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="https://web.archive.org/web/20191208165220/http://www.dna.lth.se/latex2html.icons/previous_motif_gr.gif">   <BR>
+<B> Next:</B> <A NAME="tex2html2" HREF="https://web.archive.org/web/20191208165220/https://fileadmin.cs.lth.se/contest/c97/sabotage/node1.html">  About this document </A>
+<P><ADDRESS>
+<I>Jesper Larsson <BR>
+Sun Sep 28 17:29:05 MET DST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

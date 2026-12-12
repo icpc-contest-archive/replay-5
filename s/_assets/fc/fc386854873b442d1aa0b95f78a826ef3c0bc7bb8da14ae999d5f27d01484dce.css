@@ -1,0 +1,84 @@
+A:hover { color=#b00b24 }
+
+A {
+   color: #005177;
+   font-weight: bold;
+}
+
+P,UL,LI,input,OL {
+   font-size: 12px;
+   
+   font-family: "Verdana";
+   color: black;
+   text-align: justify;
+}
+
+TD,TH {
+   font-size: 12px;
+   font-family: "Verdana";
+   color: black;
+}
+
+TD.print {
+   font-size: 10px;
+   font-family: "Verdana";
+   color: black;
+}
+
+
+P.center {
+   text-align: center;
+}
+
+P.right {
+   text-align: right;
+}
+
+P.small {
+   text-align: right;	
+   font-size: 11px;
+}
+
+INPUT.center {
+   text-align: center;
+}
+
+H1 {
+   font-size: 18px;
+   font-weight: bold;
+   font-family: "Arial", "Helvetica", sans-serif;
+   color: #b00b24;
+}
+
+H2 {
+   font-size: 18px;
+   font-family: "Arial", "Helvetica", sans-serif;
+   font-weight: bold;
+   color: black;
+}
+
+H2.justify {text-align: justify;}
+
+H3 {
+   font-size: 14px;
+   font-family: "Arial", "Helvetica", sans-serif;
+   font-weight: bold;
+   color: black;
+}
+
+/* Misc Colors */
+.bg           { background-color: #f5f5f5; }
+.bordercolor  { background-color: #3e6b91; }
+.windowbg     { background-color: #F8F8F8; font-size: 11px; font-family: Verdana; color: #000000; }
+.titlebg      { background-color: #afc6db; font-size: 13px; font-family: Verdana; color: #005177; }
+.bottombg     { background-color: #afc6db; font-size: 11px; font-family: Verdana; color: black; text-align: center;}
+.selectedbg   { background-color: #F8F8F8; font-size: 13px; font-family: Verdana; color: #005177; }
+.menu         { background-color: #eeeeee; font-size: 12px; font-family: Verdana; color: black; text-align: left;}
+.menutitle    { background-color: #eeeeee; font-size: 16px; font-family: Verdana; color: #b00b24; text-align: center; font-weight: bold;}
+.subtitle     { background-color: #eeeeee; font-size: 16px; font-family: Verdana; color: black; text-align: center; font-weight: bold;}
+.catbg        { background-color: #dee7ef; color: #000000; font-weight: bold; font-size: 12px; }
+.footer       { background-color: #f5f5f5; font-size: 11px; font-family: Verdana; color: #005177;}
+
+
+
+

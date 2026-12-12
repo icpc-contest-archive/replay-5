@@ -1,0 +1,385 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/6.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;utility&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;vector&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Maximum vertex coordinate value. Used for error checking */</font></i>
+<b><font color=#000080>#define</font></b> MAXPOS <font color=#993399>100</font>
+
+<i><font color=#9A1900>/* A 2D point (or 2D vector) is represented as a pair of doubles */</font></i>
+<b><font color=#0000FF>typedef</font></b> pair<font color=#990000>&lt;</font><font color=#009900>double</font><font color=#990000>,</font> <font color=#009900>double</font><font color=#990000>&gt;</font> point<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A line/ray/segment is uniquely defined by two points */</font></i>
+<b><font color=#0000FF>typedef</font></b> pair<font color=#990000>&lt;</font>point<font color=#990000>,</font> point<font color=#990000>&gt;</font> line<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Polygons are represented as a list of vertex points */</font></i>
+<b><font color=#0000FF>typedef</font></b> vector<font color=#FF0000>&lt;point&gt;</font> polygon<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A dataset consists of a polygon list */</font></i>
+<b><font color=#0000FF>typedef</font></b> vector<font color=#FF0000>&lt;polygon&gt;</font> dataset<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A pair of integers used to keep track of intersecting polygon numbers */</font></i>
+<b><font color=#0000FF>typedef</font></b> pair<font color=#990000>&lt;</font><font color=#009900>int</font><font color=#990000>,</font> <font color=#009900>int</font><font color=#990000>&gt;</font> intpair<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* List of integer pairs keeps track of all intersecting polygon numbers */</font></i>
+<b><font color=#0000FF>typedef</font></b> vector<font color=#FF0000>&lt;intpair&gt;</font> resultset<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Adding/Subtracting 2D points/vectors together adds/subtracts dimensions */</font></i>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>operator</font></b><font color=#990000>+</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>a<font color=#990000>.</font>first <font color=#990000>+</font> b<font color=#990000>.</font>first<font color=#990000>,</font> a<font color=#990000>.</font>second <font color=#990000>+</font> b<font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>operator</font></b><font color=#990000>-</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>a<font color=#990000>.</font>first <font color=#990000>-</font> b<font color=#990000>.</font>first<font color=#990000>,</font> a<font color=#990000>.</font>second <font color=#990000>-</font> b<font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Multiplying by a scalar, simply scales length of the vector */</font></i>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>const</font></b> <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font><font color=#009900>double</font> i<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>o<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>i <font color=#990000>*</font> o<font color=#990000>.</font>first<font color=#990000>,</font> i <font color=#990000>*</font> o<font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Multiplying 2D vectors together computes dot product */</font></i>
+<b><font color=#0000FF>inline</font></b> <font color=#009900>double</font> <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>a<font color=#990000>.</font>first <font color=#990000>*</font> b<font color=#990000>.</font>first<font color=#990000>)</font> <font color=#990000>+</font> <font color=#990000>(</font>a<font color=#990000>.</font>second <font color=#990000>*</font> b<font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* The ~ is a "perp operator". Rotates vector 90 degrees to the left */</font></i>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>operator</font></b><font color=#990000>~</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font><font color=#990000>-</font>a<font color=#990000>.</font>second<font color=#990000>,</font> a<font color=#990000>.</font>first<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Extraction operator for a 2D point reads coordinates of the form "x,y" */</font></i>
+istream <font color=#990000>&amp;</font><b><font color=#0000FF>operator</font></b><font color=#990000>&gt;</font><font color=#990000>&gt;</font><font color=#990000>(</font>istream <font color=#990000>&amp;</font>in<font color=#990000>,</font> point <font color=#990000>&amp;</font>p<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>char</font> c<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Parse the coordinate points */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> p<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c <font color=#990000>&gt;</font><font color=#990000>&gt;</font> p<font color=#990000>.</font>second<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check for invalid coordinate points */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>p<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>first <font color=#990000>&gt;</font> MAXPOS <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>second <font color=#990000>&gt;</font> MAXPOS <font color=#990000>|</font><font color=#990000>|</font>
+      c <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>','</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid coordinate"</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> in<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Generic extraction operator to read a list of arbitrary items. First we read</font></i>
+<i><font color=#9A1900> * an integer item count from input. Then we read that many items of type T</font></i>
+<i><font color=#9A1900> * from the input. Finally, we store all of the items in a STL vector. Each</font></i>
+<i><font color=#9A1900> * item is read by using it's own &gt;&gt; operator..</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#0000FF>template</font></b><font color=#990000>&lt;</font><b><font color=#0000FF>class</font></b> T<font color=#990000>&gt;</font> istream <font color=#990000>&amp;</font><b><font color=#0000FF>operator</font></b><font color=#990000>&gt;</font><font color=#990000>&gt;</font><font color=#990000>(</font>istream <font color=#990000>&amp;</font>in<font color=#990000>,</font> vector<font color=#FF0000>&lt;T&gt;</font> <font color=#990000>&amp;</font>list<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> item_idx<font color=#990000>,</font> item_num<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read in the item count */</font></i>
+    in <font color=#990000>&gt;</font><font color=#990000>&gt;</font> item_num<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read in each individual item and append to list */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>item_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> item_idx <font color=#990000>&lt;</font> item_num<font color=#990000>;</font> item_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        T item<font color=#990000>;</font>        
+        in <font color=#990000>&gt;</font><font color=#990000>&gt;</font> item<font color=#990000>;</font>
+        list<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font>item<font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> in<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Computes the intersection between two lines segments and returns the</font></i>
+<i><font color=#9A1900> * parametric values for the two vector equations at the intersection</font></i>
+<i><font color=#9A1900> * point. If both values are between 0 and 1, then the intersection</font></i>
+<i><font color=#9A1900> * occurs within the line segment ( otherwise the lines intersect but</font></i>
+<i><font color=#9A1900> * not the segments). If the line are parallel we get a division by 0</font></i>
+<i><font color=#9A1900> * and infinities are returned. If the segments are collinear, we get 0</font></i>
+<i><font color=#9A1900> * divided by 0 and NotANumbers are returned.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * For reference see:</font></i>
+<i><font color=#9A1900> * http://www.geometryalgorithms.com/Archive/algorithm_0104/algorithm_0104B.htm</font></i>
+<i><font color=#9A1900> * http://local.wasp.uwa.edu.au/~pbourke/geometry/lineline2d/</font></i>
+<i><font color=#9A1900> */</font></i>
+point <b><font color=#000000>intersect</font></b><font color=#990000>(</font>line <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>,</font> line <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>q<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    point param<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Compute the w, u, and v vectors and common denominator */</font></i>
+    point w <font color=#990000>=</font> p<font color=#990000>.</font>first <font color=#990000>-</font> q<font color=#990000>.</font>first<font color=#990000>;</font>
+    point u <font color=#990000>=</font> p<font color=#990000>.</font>second <font color=#990000>-</font> p<font color=#990000>.</font>first<font color=#990000>;</font>
+    point v <font color=#990000>=</font> q<font color=#990000>.</font>second <font color=#990000>-</font> q<font color=#990000>.</font>first<font color=#990000>;</font>
+    <font color=#009900>double</font> denom <font color=#990000>=</font> <font color=#990000>~</font>v <font color=#990000>*</font> u<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Compute the parametric value for each line at point of intersection */</font></i>
+    param<font color=#990000>.</font>first <font color=#990000>=</font> <font color=#990000>(</font><font color=#990000>~</font>w <font color=#990000>*</font> v<font color=#990000>)</font> <font color=#990000>/</font> denom<font color=#990000>;</font>
+    param<font color=#990000>.</font>second <font color=#990000>=</font> <font color=#990000>(</font><font color=#990000>~</font>u <font color=#990000>*</font> w<font color=#990000>)</font> <font color=#990000>/</font> <font color=#990000>-</font>denom<font color=#990000>;</font>
+    
+    <b><font color=#0000FF>return</font></b> param<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return true if point pt in inside or on the edge of polygon poly.</font></i>
+<i><font color=#9A1900> * For debug purposes, we return a -1 if the point is on edge and a</font></i>
+<i><font color=#9A1900> * 1 if it's strickly inside the poly.</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * This algorithm casts a ray in the right direction from point pt and</font></i>
+<i><font color=#9A1900> * counts how many line segments the ray intersects. Since the polygon</font></i>
+<i><font color=#9A1900> * is a closed curve, a point outside the polygon will intersect an</font></i>
+<i><font color=#9A1900> * even number of line segments. There are a few special cases to</font></i>
+<i><font color=#9A1900> * handle:</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Rules #1 and #4 check if the point is on a line segment. Without</font></i>
+<i><font color=#9A1900> * these, a point of the left edge of a poly would be counted as</font></i>
+<i><font color=#9A1900> * inside and a point on the right side as being outside.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Rules #2 and #3 check if the ray passes through the end/start</font></i>
+<i><font color=#9A1900> * of a line segment. Without these rules, both line segments</font></i>
+<i><font color=#9A1900> * would be incorrectly counted.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * For reference see:</font></i>
+<i><font color=#9A1900> * http://www.geometryalgorithms.com/Archive/algorithm_0103/algorithm_0103.htm</font></i>
+<i><font color=#9A1900> * http://local.wasp.uwa.edu.au/~pbourke/geometry/insidepoly/</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>check_point</font></b><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>pt<font color=#990000>,</font> polygon <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>poly<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> counter <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Create a ray originating at "pt" and going to the right (+1, 0) */</font></i>
+    line <b><font color=#000000>r1</font></b><font color=#990000>(</font> pt<font color=#990000>,</font> <b><font color=#000000>point</font></b><font color=#990000>(</font>pt<font color=#990000>.</font>first <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> pt<font color=#990000>.</font>second<font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Check intersection of ray with each line segment in poly */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> poly<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+        <i><font color=#9A1900>/* Current line segment from polygon being checked */</font></i>
+        line <b><font color=#000000>l2</font></b><font color=#990000>(</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> poly<font color=#990000>[</font> <font color=#990000>(</font>i <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>%</font> poly<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Get parametric values at point of intersection */</font></i>
+        point v <font color=#990000>=</font> <b><font color=#000000>intersect</font></b><font color=#990000>(</font>r1<font color=#990000>,</font> l2<font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Count number of intersections between ray and inside of segment */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> v<font color=#990000>.</font>second <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> v<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+            <i><font color=#9A1900>/* Rule #1: A point on edge */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0.001</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+
+            <i><font color=#9A1900>/* Rule #2: Upward edge excludes end point */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>v<font color=#990000>.</font>second <font color=#990000>&gt;</font> <font color=#993399>0.999</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>second <font color=#990000>&gt;</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>second<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        
+            <i><font color=#9A1900>/* Rule #3: Downward edge excludes start point */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>v<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0.001</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>second <font color=#990000>&lt;</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>second<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+                
+            counter<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Rule #4: Ray collinear with horizontal edge; v.first == NaN */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font> <font color=#990000>!</font><font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> <font color=#990000>!</font><font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#990000>)</font> <font color=#FF0000>{</font>
+
+            <i><font color=#9A1900>/* Check if the point is actually within the horizontal edge */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>pt<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>first <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>=</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>first<font color=#990000>)</font> <font color=#FF0000>{</font>            
+                <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Same check but for edge with start/end reversed */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>pt<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>first <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>=</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>first<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If ray intersects odd number of segments, then pt must be inside */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>counter <font color=#990000>%</font> <font color=#993399>2</font><font color=#990000>)</font> <font color=#990000>?</font> <font color=#993399>1</font> <font color=#990000>:</font> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Check if line segment l1 intersects any of the line sefments from</font></i>
+<i><font color=#9A1900> * poly. The num1 and num2 arguments are only for printing of debug</font></i>
+<i><font color=#9A1900> * output.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>check_line</font></b><font color=#990000>(</font>line <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>l1<font color=#990000>,</font> polygon <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>poly<font color=#990000>,</font> <font color=#009900>int</font> num1<font color=#990000>,</font> <font color=#009900>int</font> num2<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Assume no intersections until proven otherwise */</font></i>
+    <font color=#009900>bool</font> result <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check intersection of line segment l1 with each line segment in poly */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> poly<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+        <i><font color=#9A1900>/* Current line segment from polygon being checked */</font></i>
+        line <b><font color=#000000>l2</font></b><font color=#990000>(</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> poly<font color=#990000>[</font> <font color=#990000>(</font>i <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>%</font> poly<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Get parametric values at point of intersection */</font></i>
+        point v <font color=#990000>=</font> <b><font color=#000000>intersect</font></b><font color=#990000>(</font>l1<font color=#990000>,</font> l2<font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Check if intersection is within line segments (but not on edge)*/</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>&gt;</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> v<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>1</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> v<font color=#990000>.</font>second <font color=#990000>&gt;</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> v<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+            <i><font color=#9A1900>/* Print coordinates of segments being intersected */</font></i>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l1<font color=#990000>.</font>first<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l1<font color=#990000>.</font>first<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"),"</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l1<font color=#990000>.</font>second<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l1<font color=#990000>.</font>second<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>") x "</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l2<font color=#990000>.</font>first<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"),"</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> l2<font color=#990000>.</font>second<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>") @ "</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Print coordinates of intersection point */</font></i>
+            point pi <font color=#990000>=</font> l1<font color=#990000>.</font>first <font color=#990000>+</font> <font color=#990000>(</font>v<font color=#990000>.</font>first <font color=#990000>*</font> <font color=#990000>(</font>l1<font color=#990000>.</font>second <font color=#990000>-</font> l1<font color=#990000>.</font>first<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> pi<font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> pi<font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>") "</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"from poly #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> num1 <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" and #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> num2 <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+            result <font color=#990000>|</font><font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> result<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return true if polygons num1 and num2 from the dataset intersect</font></i>
+<i><font color=#9A1900> * with each other. This does both a line segment intersection test</font></i>
+<i><font color=#9A1900> * and a point in polygon test.</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * Both tests are necessary. The line segment intersection will not</font></i>
+<i><font color=#9A1900> * catch the case of one polygon completely enclosed in another and</font></i>
+<i><font color=#9A1900> * the point in polygon test will not catch the case of two rectangles</font></i>
+<i><font color=#9A1900> * intersecting each other.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>check</font></b><font color=#990000>(</font>dataset <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>dataset<font color=#990000>,</font> <font color=#009900>int</font> num1<font color=#990000>,</font> <font color=#009900>int</font> num2<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Assume polygons don't overlap until proven otherwise */</font></i>
+    <font color=#009900>bool</font> result <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* The polygons to check for intersection */</font></i>
+    polygon <b><font color=#0000FF>const</font></b> p1 <font color=#990000>=</font> dataset<font color=#990000>[</font>num1<font color=#990000>]</font><font color=#990000>;</font>
+    polygon <b><font color=#0000FF>const</font></b> p2 <font color=#990000>=</font> dataset<font color=#990000>[</font>num2<font color=#990000>]</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Intersect each segment of poly1 against all segments of poly2 */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> p1<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+        <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>         * Each line segment is defined by two polygon vertices. Using</font></i>
+<i><font color=#9A1900>         * "(index + 1) % size", ensures that we consider the implied</font></i>
+<i><font color=#9A1900>         * segment between the first and last vertex of a polygon.</font></i>
+<i><font color=#9A1900>         */</font></i>
+        line <b><font color=#000000>l1</font></b><font color=#990000>(</font> p1<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> p1<font color=#990000>[</font> <font color=#990000>(</font>i <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>%</font> p1<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Check if line segment l1 intersects any segments in polygon p2 */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>check_line</font></b><font color=#990000>(</font>l1<font color=#990000>,</font> p2<font color=#990000>,</font> num1<font color=#990000>,</font> num2<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            result <font color=#990000>|</font><font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Check if any vertex of poly1 lies inside the area of poly2 */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> p1<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#009900>int</font> rc <font color=#990000>=</font> <b><font color=#000000>check_point</font></b><font color=#990000>(</font>p1<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> p2<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"("</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> p1<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>","</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> p1<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>") "</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"from poly #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> num1 <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font>rc <font color=#990000>&gt;</font> <font color=#993399>0</font> <font color=#990000>?</font> <font color=#FF0000>"inside #"</font> <font color=#990000>:</font> <font color=#FF0000>"on edge of #"</font><font color=#990000>)</font><font color=#990000>;</font>
+            cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> num2 <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+            result <font color=#990000>|</font><font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> result<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> data_num<font color=#990000>,</font> data_idx<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Read how many data sets to process */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> data_num<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Process each data set separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>data_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> data_idx <font color=#990000>&lt;</font> data_num<font color=#990000>;</font> data_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        resultset output<font color=#990000>;</font>
+        dataset input<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Read in the list of polygons */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> input<font color=#990000>;</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Data Set #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> data_idx <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Check all polygons for intersection with each other */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> input<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> j <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> j <font color=#990000>&lt;</font> input<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/* Do not check polygon for intersection with itself */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>i <font color=#990000>!</font><font color=#990000>=</font> j<font color=#990000>)</font> <font color=#FF0000>{</font>
+                
+                    <i><font color=#9A1900>/* If polys interst, store their (1 based) numbers */</font></i>                
+                    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>check</font></b><font color=#990000>(</font>input<font color=#990000>,</font> i<font color=#990000>,</font> j<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>i <font color=#990000>&lt;</font> j<font color=#990000>)</font> <font color=#FF0000>{</font>
+                            output<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font><b><font color=#000000>intpair</font></b><font color=#990000>(</font>i <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> j <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+                        <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                            output<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font><b><font color=#000000>intpair</font></b><font color=#990000>(</font>j <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> i <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+                        <font color=#FF0000>}</font>
+                    <font color=#FF0000>}</font>
+                <font color=#FF0000>}</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+       
+        <i><font color=#9A1900>/* Vector must be sorted for unique() to work correctly */</font></i>
+        <b><font color=#000000>sort</font></b><font color=#990000>(</font>output<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>,</font> output<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+       
+        <i><font color=#9A1900>/* Print the collision list without any duplicates */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>output<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            resultset<font color=#990000>:</font><font color=#990000>:</font>iterator end <font color=#990000>=</font> <b><font color=#000000>unique</font></b><font color=#990000>(</font>output<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>,</font> output<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+            
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font>resultset<font color=#990000>:</font><font color=#990000>:</font>iterator i <font color=#990000>=</font> output<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i <font color=#990000>!</font><font color=#990000>=</font> end<font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>i<font color=#990000>)</font> <font color=#FF0000>{</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>first <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>second <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Or print a message if data set has no collisions */</font></i>
+        <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"no collisions"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit <font color=#990000>|</font> ios<font color=#990000>:</font><font color=#990000>:</font>failbit<font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* For debug only when printing intersection points */</font></i>
+    cerr<font color=#990000>.</font><b><font color=#000000>precision</font></b><font color=#990000>(</font><font color=#993399>3</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unexpected EOF or data type mismatch on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/6.cpp.html">https://acm2006.scusa.lsu.edu/problems/6.cpp.html (2021-09-19 14:43)</a> (Wayback snapshot 2021-09-19 14:43; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919144306/https://acm2006.scusa.lsu.edu/problems/6.cpp.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/6.cpp.html">live</a></div>

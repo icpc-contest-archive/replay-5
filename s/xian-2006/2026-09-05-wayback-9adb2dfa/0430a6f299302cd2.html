@@ -1,0 +1,126 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1116">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Dominator Orz Pandas</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/submitpage.php?id=1116">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1116">http://acm.xidian.edu.cn/problem.php?id=1116 (2019-11-15 01:43)</a> (Wayback snapshot 2019-11-15 01:43; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/problem.php?id=1116">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1116">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>1<span class=red>&nbsp;竞赛&作业</span></a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1116. -- Dominator Orz Pandas</title><center><h2>1116: Dominator Orz Pandas</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>26&nbsp;&nbsp;<span class=green>解决: </span>11<br>[<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/submitpage.php?id=1116">提交</a>][<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/problemstatus.php?id=1116">状态</a>][<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1116">讨论版</a>]</center><h2>题目描述</h2><div class=content><p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">Master&nbsp;Jie&nbsp;has&nbsp;a&nbsp;country&nbsp;with&nbsp;N&nbsp;cities&nbsp;and&nbsp;N-1&nbsp;roads&nbsp;which&nbsp;form&nbsp;a&nbsp;tree&nbsp;and&nbsp;the&nbsp;capital&nbsp;city&nbsp;1&nbsp;is&nbsp;considered&nbsp;as&nbsp;the&nbsp;root&nbsp;of&nbsp;the&nbsp;tree.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">As&nbsp;the&nbsp;king&nbsp;of&nbsp;the&nbsp;country,Master&nbsp;Jie&nbsp;wants to&nbsp;</span><span style="font-size: 10.5pt;">dominate&nbsp;this&nbsp;country&nbsp;.Since&nbsp;he&nbsp;likes&nbsp;Orz&nbsp;pandas&nbsp;well&nbsp;much,so&nbsp;he&nbsp;decides&nbsp;</span><span style="font-size: 10.5pt;">to&nbsp;sen</span><span style="font-size: 10.5pt;">d</span><span style="font-size: 10.5pt;">&nbsp;</span><span style="font-size: 10.5pt;">N&nbsp;Orz&nbsp;panda</span><span style="font-size: 10.5pt;">s&nbsp;to&nbsp;those&nbsp;cities&nbsp;and&nbsp;each&nbsp;city&nbsp;will&nbsp;have&nbsp;one&nbsp;and&nbsp;only&nbsp;one&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">Now&nbsp;Master&nbsp;Jie&nbsp;has&nbsp;N&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">s&nbsp;numbered&nbsp;1&nbsp;to&nbsp;N,and&nbsp;the&nbsp;ith&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">s&nbsp;has&nbsp;an&nbsp;ability&nbsp;value&nbsp;i.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">In&nbsp;his&nbsp;country,&nbsp;there&nbsp;are&nbsp;M&nbsp;cities&nbsp;is&nbsp;considered&nbsp;&quot;important&quot;,and&nbsp;the&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">&nbsp;of&nbsp;an&nbsp;important&nbsp;city&nbsp;must&nbsp;be&nbsp;a&nbsp;&quot;</span><span style="font-size: 10.5pt;">dominator</span><span style="font-size: 10.5pt;">&quot;.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">We&nbsp;think&nbsp;a</span><span style="font-size: 10.5pt;">n</span><span style="font-size: 10.5pt;">&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">&nbsp;is&nbsp;a&nbsp;</span><span style="font-size: 10.5pt;">dominator</span><span style="font-size: 10.5pt;">&nbsp;if&nbsp;and&nbsp;only&nbsp;if&nbsp;he&nbsp;has&nbsp;the&nbsp;maximum&nbsp;ability&nbsp;value&nbsp;in&nbsp;his&nbsp;subcities.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">His&nbsp;subcities&nbsp;means&nbsp;the&nbsp;cities&nbsp;in&nbsp;the&nbsp;subtree&nbsp;of&nbsp;his&nbsp;city.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">Now&nbsp;Master&nbsp;Jie&nbsp;wants&nbsp;to&nbsp;know&nbsp;how&nbsp;many&nbsp;different&nbsp;ways&nbsp;he&nbsp;has&nbsp;to&nbsp;send&nbsp;the&nbsp;</span><span style="font-size: 10.5pt;">Orz&nbsp;panda</span><span style="font-size: 10.5pt;">s&nbsp;so&nbsp;that&nbsp;each&nbsp;important&nbsp;city&nbsp;has&nbsp;a&nbsp;</span><span style="font-size: 10.5pt;">dominator</span><span style="font-size: 10.5pt;">.</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-family: Arial;"><span style="font-size: 10.5pt;">But&nbsp;he&nbsp;is&nbsp;too&nbsp;busy&nbsp;to&nbsp;manage&nbsp;his&nbsp;country,&nbsp;can&nbsp;you&nbsp;help&nbsp;him&nbsp;?</span></span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p></p></div><h2>输入</h2><div class=content><p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">There&nbsp;are&nbsp;multiple&nbsp;test&nbsp;cases&nbsp;(no&nbsp;more&nbsp;than&nbsp;20),please&nbsp;process&nbsp;to&nbsp;EOF.</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">In&nbsp;each&nbsp;test&nbsp;case,there&nbsp;are&nbsp;two&nbsp;numbers&nbsp;N&nbsp;and&nbsp;M&nbsp;at&nbsp;the&nbsp;first&nbsp;line.&nbsp;(0&lt;=m&lt;=n&lt;=100000)</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">Then&nbsp;N-1&nbsp;lines,each&nbsp;line&nbsp;has&nbsp;two&nbsp;numbers&nbsp;u&nbsp;and&nbsp;v,indicates&nbsp;there&nbsp;is&nbsp;an&nbsp;undirected&nbsp;road&nbsp;between&nbsp;city&nbsp;u&nbsp;and&nbsp;city&nbsp;v.</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">And&nbsp;then&nbsp;M&nbsp;lines,each&nbsp;line&nbsp;has&nbsp;one&nbsp;number&nbsp;x,indicates&nbsp;the&nbsp;city&nbsp;x&nbsp;is&nbsp;important.</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">(notice&nbsp;that&nbsp;a&nbsp;same&nbsp;x&nbsp;may&nbsp;appear&nbsp;many&nbsp;times)</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; "><o:p></o:p></span></p>
+<p></p></div><h2>输出</h2><div class=content><p class="MsoNormal"><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">One&nbsp;number&nbsp;which&nbsp;is&nbsp;the&nbsp;answer&nbsp;of&nbsp;the&nbsp;question&nbsp;(mod&nbsp;by&nbsp;</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">1e9+7</span><span style="mso-spacerun:'yes'; font-family:宋体; font-size:10.5000pt; mso-font-kerning:1.0000pt; ">)</span></p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>3 3
+1 2
+1 3
+1
+2
+3
+3 2
+1 2
+1 3
+2
+3</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>2
+6</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/problemset.php?search="></a></p></div><center>[<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/submitpage.php?id=1116">提交</a>][<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/problemstatus.php?id=1116">状态</a>][<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1116">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20191115014308/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20191115014308/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

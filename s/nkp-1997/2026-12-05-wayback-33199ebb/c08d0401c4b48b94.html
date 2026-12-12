@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/inlunix.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE></TITLE>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+   <META NAME="GENERATOR" CONTENT="Som Generator">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20050215104543/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/inlunix.html">http://www.wing.rug.nl/~nkp/inlunix.html (2005-02-15 10:45)</a> (Wayback snapshot 2005-02-15 10:45; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20050215104543/http://www.wing.rug.nl/~nkp/inlunix.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/inlunix.html">live</a></div>
+
+
+<P ALIGN=CENTER><FONT SIZE=+1>Een kleine inleiding in Unix voor MSDos/MSWindows gebruikers</FONT></P>
+
+<A HREF="JavaScript:window.history.back();" onmouseover="overback();" onmouseout="outback()"><Img NAME="back" SRC="../../_assets/cf/cf9f88cfb755d9faa9b8b202e5500bc6832e711cb9480afb54fa5e1e9aabd54d.gif" BORDER=0></A>
+
+Voordat iemand aan de slag kan op de UNIX-terminals moet er ingelogd
+worden. Aan het begin van de wedstrijd zal elk team dan ook een
+username en een password krijgen, waarmee het team op een v/d
+terminals kan inloggen. Na het inloggen verschijnt in iedergeval &eacute;&eacute;n
+window; een shell-window. In dit window wordt een op tekst
+gebaseerde terminal geemuleerd, hetzelfde principe wordt toegepast
+bij een DOS-box in MSWindows. In het shell-window kunnen commando's
+gegeven worden/programma's opgestart worden. Overigens worden
+meeste commando's die in DOS ingebakken zitten, bij UNIX uitgevoerd
+door (kleine) losse programma's, maar omdat deze in een directory
+zitten die standaard in het zoekpad zitten merkt de gebruiker geen
+verschil. In de shell moet dus de filenaam van een uitvoerbaar bestand
+worden ingetypt, daar achteraan eventueel de parameters, en dan wordt het programma
+uitgevoerd. Uitvoerbare bestanden hoeven niet een bepaalde extensie
+te hebben (zoals .com of .exe).
+<P>
+De commando's die de gebruiker in moet typen om iets gedaan te krijgen
+verschillen wel enigszins van de MSDOS-commando's, hier zijn er een paar :
+<BR><BR>
+<TABLE border>
+  <TR>
+    <TD><tt>ls</tt></TD>
+    <TD>zet directory inhoud op het scherm</TD>
+  </TR>
+  <TR>
+    <TD><tt>cp name1 name2</tt></TD>
+    <TD>copieer de file name1 naar directory/file name2</TD>
+  </TR>
+  <TR>
+    <TD><tt>mv name1 name2</tt></TD>
+    <TD>verplaats de file name1 naar directory/file name2</TD>
+  </TR>
+  <TR>
+    <TD><tt>rm file</tt></TD>
+    <TD>verwijder file</TD>
+  </TR>
+  <TR>
+    <TD><tt>mkdir dirname</tt></TD>
+    <TD>maak directory dirname aan</TD>
+  </TR>
+  <TR>
+    <TD><tt>rm -r dirname</tt></TD>
+    <TD>verwijder directory met subdirectory's en files,<BR>
+        pas op, rm vraagt standaard niet om bevestiging!</TD>
+  </TR>
+  <TR>
+    <TD><tt>pwd</tt></TD>
+    <TD>laat het huidige absolute pad zien</TD>
+  </TR>
+  <TR>
+    <TD><tt>cd dirname</tt></TD>
+    <TD>verander huidige directory in dirname</TD>
+  </TR>
+  <TR>
+    <TD><tt>cd ..</tt></TD>
+    <TD>ga een directory terug</TD>
+  </TR>
+  <TR>
+    <TD><tt>cd</tt></TD>
+    <TD>verander huidige directory in home-directory</TD>
+  </TR>
+</TABLE>
+<BR>
+Bij een shell keert de prompt normaal gesproken pas weer
+terug als het ingevoerde programma uitgevoerd is. Voor een programma
+dat zijn uitvoer naar het zelfde tekstwindow stuurt (bijvoorbeeld ls)
+is dit gewenst, maar voor een programma dat een eigen window opent en
+zich daar alleen mee bezig houdt (bijvoorbeeld een tekenprogramma) is
+dit niet gewenst. Als achter de programmanaam en eventuele parameters
+een <b>&</b> geplaats wordt, wordt dat programma op de achtergrond gedraaid.
+De opdracht <b>emacs &</b> zorgt ervoor dat emacs opgestart wordt (dit
+gebeurd in een eigen window) en de shell is meteen weer gereed om nieuwe
+commando's uit te voeren.
+<P>
+De directory- en filestructuur van UNIX verschilt wel van het MSDOS-filesyteem.
+Om te beginnen zijn er geen drive-names zoals <b>A:</b>. Elke absolute
+filenaam begint met <b>/</b>, dit is ook het scheidingsteken tussen
+directory- en filenames, gebruik dus geen <b>\</b> zoals in MSDOS.
+Voor de mensen die zich nu afvragen of er maar een (hard-)diskdrive
+gebruikt kan worden; dit is natuurlijk niet zo. De systeembeheerder
+kan drives in de directory-structuur plakken (dat heet mounten).<BR>
+UNIX heeft ook een andere vorm van bestandsbeveiliging. Gebruikers kunnen
+per bestand/directory instellen of andere gebruikers die wel of niet kunnen
+lezen en/of beschrijven. Zo kunnen bijvoorbeeld gewone gebruikers
+nooit, al of niet per ongeluk, belangrijke syteembestanden
+overschrijven.<BR>
+Ieder team krijgt een home-directory, dit is de enige plek waar
+deelnemers bestanden hoeven/mogen schrijven. Teams kunnen standaard
+natuurlijk niet bij de home-directory's van andere teams komen.<BR>
+
+
+
+<BR><BR><BR><BR>
+<BR><BR><BR><BR>
+
+</BODY>
+</HTML>
+
+
+
+

@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.karrels.org/Ed/ACM/ec96/prob_4.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Problem 4 - Word-Search Wonder</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.karrels.org/Ed/ACM/ec96/prob_4.html">http://www.karrels.org/Ed/ACM/ec96/prob_4.html</a> (live crawl 2026-09-07; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1996.html">ecna-1996</a> &middot; <a href="https://web.archive.org/web/*/http://www.karrels.org/Ed/ACM/ec96/prob_4.html">wayback</a> &middot; <a href="http://www.karrels.org/Ed/ACM/ec96/prob_4.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="c407f3907a38ba07.html">Problem 5</a>
+ | <a href="6a3cf9764a3a44d4.html">1996 East-Central problem set</a>
+ | <a href="http://www.karrels.org/Ed/ACM/index.html">My ACM problem archive</a>
+ | <a href="http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h2> ACM East Central Region<br>
+1996 Regional Programming Contest</h2>
+</center>
+
+<h3> Problem 4 - Word-Search Wonder </h3>
+
+The Pyrates Restaurant was starting to fill up as Valentine McKee walked in. She scanned the 
+crowd for her sister, brother-in-law, and nephew. Seeing her sister waving from the far end of 
+the restaurant, she made her way back to their booth.  "Hi, Valentine," her sister and brother-in-law,
+Niki and Dennis Chapman, greeted her. 
+<p>
+
+"Hi, guys," she replied.  "What are you doing, Wade?"  she asked her nephew. He was busy 
+working on one of the restaurant's activity sheets with a crayon. 
+<p>
+
+"I'm doing a word search game," Wade explained.  "I have to find all of these words in this 
+big mess of letters.  This is really hard."  Wade looked intently at the paper in front of him. 
+<p>
+
+"Can I help?"  asked Valentine, looking across the table at the activity sheet. 
+<p>
+
+"Sure. These are the words we're looking for. They're the names of different kinds of Planes, 
+Trains, and Automobiles."
+<p>
+
+<h3>Input</h3>
+The first line of input will specify the length (in characters) of the sides of the letter matrix (the 
+matrix of letters will be square). The length, <em>l</em>, will be in the range 1 &lt;= <em>l</em> &lt;= 100. The next <em>l</em> lines 
+of input will be the matrix itself, each line will contain <em>l</em> uppercase letters. 
+<p>
+
+A list of words will follow. Each word will be on a line by itself; there will be 100 or fewer 
+words. Each word will be 100 or fewer characters long, and will only contain uppercase letters. 
+<p>
+
+The final line of input will contain a single zero character. 
+<p>
+
+<h3>Output</h3>
+Your program should attempt to find each word from the word list in the puzzle. A word is 
+"found'' if all the characters in the word can be traced in a single (unidirectional) horizontal, 
+vertical, or diagonal line in the letter matrix. Words may not "wrap around" rows or columns, 
+but horizontal and diagonal words may proceed from right to left ("backwards"). For each 
+word that is found, your program should print the coordinates of its first and last letters in the 
+matrix on a single line, separated by a single space. Coordinates are pairs of comma-separated 
+integers (indexed from 1), where the first integer specifies the row number and the second 
+integer specifies the column number. 
+<p>
+
+If a word is not found, the string "<code>Not found</code>" should be output instead of a pair of coordinates.
+<p>
+
+Each word from the input can be ``found'' at most once in the puzzle. 
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+5 
+EDEEE 
+DISKE 
+ESEEE 
+ECEEE 
+EEEEE 
+DISC 
+DISK 
+DISP 
+0 
+</pre>
+
+
+<h3>Output for the Sample Input</h3>
+<pre>
+1,2 4,2 
+2,1 2,4 
+Not found 
+</pre>
+
+<h3>Judge's Data</h3>
+Set 1 <a href="http://www.karrels.org/Ed/ACM/ec96/4in1">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/4out1">output</a><br>
+Set 2 <a href="http://www.karrels.org/Ed/ACM/ec96/4in2">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/4out2">output</a><br>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 25, 1997
+</body>
+</html>

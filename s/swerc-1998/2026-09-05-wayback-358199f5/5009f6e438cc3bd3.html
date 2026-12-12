@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+  <head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.informatik.uni-ulm.de/acm/Locals/1999/conversion.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <title>Problem H: HTML</title>
+  </head>
+
+  <body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.informatik.uni-ulm.de/acm/Locals/1999/conversion.html">http://www.informatik.uni-ulm.de/acm/Locals/1999/conversion.html (2021-06-18 08:31)</a> (Wayback snapshot 2021-06-18 08:31; website copy, 77 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-1998.html">swerc-1998</a> &middot; <a href="https://web.archive.org/web/20210618083157/http://www.informatik.uni-ulm.de/acm/Locals/1999/conversion.html">wayback</a> &middot; <a href="http://www.informatik.uni-ulm.de/acm/Locals/1999/conversion.html">live</a></div>
+
+    <center>
+    1999/2000 ACM International Collegiate Programming Contest<BR>
+    University of Ulm Local Contest   
+
+    <h1>Problem H: HTML</h1>
+    <br>
+    Source file: html.(c|C|pas|java)<BR>
+    Input file: html.in
+    </CENTER>
+    <P>
+    <BR>
+
+      If you ever tried to read a html document on a Macintosh, you know how hard it is if no Netscape is installed.
+      <br>
+      Now, who can forget to install a HTML browser?
+      This is very easy because most of the times you don't need one on a MAC because there is a Acrobate Reader which is native to MAC.
+      But if you ever need one, what do you do?
+      <br>
+      Your task is to write a small html-browser. 
+      It should only display the content of the input-file and knows only the html commands (tags) <code>&lt;br&gt;</code> which is a linebreak and <code>&lt;hr&gt;</code> which is a horizontal ruler.
+      Then you should treat all tabulators, spaces and newlines as one space and display the resulting text with no more than 80 characters on a line.
+      
+    <H3>Input Specification</H3>
+    
+    The input consists of a text you should display. 
+    This text consists of words and HTML tags separated by one or more spaces, tabulators or newlines. 
+    <br>
+    A word is a sequence of letters, numbers and punctuation. For example, "<code>abc,123</code>" is one
+    word, but "<code>abc, 123</code>" are two words, namely "<code>abc,</code>" and "<code>123</code>".
+    A word is always shorter than 81 characters and does not
+    contain any '&lt;' or '&gt;'. All HTML tags are either <code>&lt;br&gt;</code> or <code>&lt;hr&gt;</code>.
+    <br>
+
+
+    <H3>Output Specification</H3>
+   
+    You should display the the resulting text using this rules:
+    <ul>
+      <li>If you read a word in the input and the resulting line does not get longer than 80 chars, print it,
+	else print it on a new line.
+      <li>If you read a <code>&lt;br&gt;</code> in the input, start a new line.
+      <li>If you read a <code>&lt;hr&gt;</code> in the input, start a new line unless you already are at the beginning
+          of a line, display 80 characters of '-' and start a new line (again).
+    </ul>
+    The last line is ended by a newline character. 
+
+    <H3>Sample Input</H3>
+
+<PRE>
+Hallo, dies ist eine 
+ziemlich lange Zeile, die in Html
+aber nicht umgebrochen wird.
+&lt;br&gt;
+Zwei &lt;br&gt; &lt;br&gt; produzieren zwei Newlines. 
+Es gibt auch noch das tag &lt;hr&gt; was einen Trenner darstellt.
+Zwei &lt;hr&gt; &lt;hr&gt; produzieren zwei Horizontal Rulers.
+Achtung       mehrere Leerzeichen irritieren
+
+Html genauso wenig wie
+
+
+mehrere Leerzeilen.
+</PRE>
+
+    <H3>Sample Output</H3>
+
+<PRE>
+Hallo, dies ist eine ziemlich lange Zeile, die in Html aber nicht umgebrochen
+wird.
+Zwei
+
+produzieren zwei Newlines. Es gibt auch noch das tag
+--------------------------------------------------------------------------------
+was einen Trenner darstellt. Zwei
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+produzieren zwei Horizontal Rulers. Achtung mehrere Leerzeichen irritieren Html
+genauso wenig wie mehrere Leerzeilen.
+</PRE>
+
+  </body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+  <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ser.cs.fit.edu/ser2011/environment.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <title>Contest Environment</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" type="images/gif" href="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/graphics/icon-icpc.gif">
+
+  </head>
+
+  <!--  style elements -->
+  <!-- top, right, bottom, left -->
+  <!-- clip only words with absolute positioning!? -->
+  <style type="text/css">
+      body      {font-family: sans-serif; margin-top:0; margin-left:5%; margin-right:5% }
+      pre       {font-family: monospace }  /* some browsers forget */
+      .new     {color: darkblue; font-weight: bold; font-style: italic }
+      .hilite  {background-color: yellow}
+      .float   {float:right}
+      block.insert {float:left; text-align:center; width:160px}
+      p.item       {clear:left}
+      .flowing {       float:  right;  margin-left:10px}
+      .alt { 
+         float:  right;
+         margin: 0px 0px -40px 0px;
+         position: relative;
+        clip:   rect(auto 10px 10px auto);
+      }
+  </style>
+
+
+  
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ser.cs.fit.edu/ser2011/environment.html">http://ser.cs.fit.edu/ser2011/environment.html (2012-01-13 11:24)</a> (Wayback snapshot 2012-01-13 11:24; website copy, 6 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/seusa-2011.html">seusa-2011</a> &middot; <a href="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/ser2011/environment.html">wayback</a> &middot; <a href="http://ser.cs.fit.edu/ser2011/environment.html">live</a></div>
+
+
+
+
+
+
+<div id="dump">
+<img width="50%" class="flowing" src="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/ser2011/env2011.png">
+
+<p>
+<em>Warning: Booting the contest image may "wipe" out your PC.
+Be sure you know what you are doing.</em>
+
+<p>
+We have created an image with the contest environment on it.
+The image is derived from Ubuntu and is meant to be installed
+on a USB flash drive.
+</p>
+
+</div>
+
+
+<h2>GNU/Linux</h2>
+
+The contest will be run on a GNU/Linux operating system.
+This ensures all programming teams
+will have the same environment.  The world finals will also be
+conducted using a GNU/Linux operating system.
+
+<p>
+You may download a
+<a href="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/iso/">DVD ISO image</a>,
+burn the image to a DVD, boot from it, write the image to
+a USB flash drive, and boot from that.
+
+<p>
+The
+<a href="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/ser2011/2011%20SER%20Programming%20Contest%20Environment.pdf">
+instructions</a> in another document explain the use of the image.
+<br>
+
+<h2>Software on the Contest Environment</h2>
+
+<h3>Compiler Versions</h3>
+
+The following screen shot shows the versions of each of the compilers installed
+on the contest image.
+<p>
+<center>
+<img src="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/ser2011/versions.png">
+</center>
+
+
+<p>
+Some languages have significant differences according to version and platform,
+in particular, library support sometimes change.
+The implementations listed above are the only implementations used in the contest.
+
+<p>
+
+More details about compiling and running can be found
+at the <a href="https://web.archive.org/web/20120113112457/http://ser.cs.fit.edu/sample_contest">Sample Contest</a> WWW page.
+Included there is a script which can be downloaded and used to test
+if the contest environment has all the compilers properly installed.
+
+<h3>Development Software</h3>
+<ul>
+    <li><a href="https://web.archive.org/web/20120113112457/http://www.eclipse.org/">Eclipse</a> (with the C++ and Python plug-ins)
+    <li><a href="https://web.archive.org/web/20120113112457/http://www.gnu.org/software/emacs/emacs.html">Emacs</a>
+    <li>gedit
+    <li>vim
+</ul>
+
+<!--
+<ul>
+  <li>Ada, <a href="https://web.archive.org/web/20120113112457/http://www.gnat.com/">GNAT</a>
+      <p>
+      <pre>
+      /usr/bin/gnat
+      GNAT 3.15p (2002023) Copyright 1996-2002 Free Software Foundation, Inc.
+      </pre>
+      </p>
+
+  <li>C, <a href="https://web.archive.org/web/20120113112457/http://gcc.gnu.org/">GNU gcc</a>
+      <p>
+      <pre>
+      /usr/bin/gcc --version
+      gcc (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      
+      </p>
+
+  <li>C++, <a href="https://web.archive.org/web/20120113112457/http://gcc.gnu.org/">GNU g++</a>
+      <p>
+      <pre>
+      /usr/bin/g++ --version
+      g++ (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+
+      <p>
+      API documentation (<a href="file:///usr/doc/stl-manual/html/index.html">Local CD</a>,
+      <a href="https://web.archive.org/web/20120113112457/http://www.sgi.com/tech/stl/index.html">Extern WWW</a>)
+
+  <li>C#, <a href="https://web.archive.org/web/20120113112457/http://www.mono-project.com/about/index.html">Mono</a>
+      <p>
+      <pre>/usr/bin/mcs --version
+      Mono C# compiler version 1.1.8.0
+      </pre>
+      </p>
+
+  <li><a href="https://web.archive.org/web/20120113112457/http://www.haskell.org">Haskell</a>, <a href="https://web.archive.org/web/20120113112457/http://www.haskell.org/ghc/">Glasgow Haskell Compiler</a>
+      <p>
+      <pre>
+      /usr/bin/ghc --version
+      The Glorious Glasgow Haskell Compilation System, version 6.2.2
+      </pre>
+      </p>
+
+
+  <li>Java, Sun Microsystem's <a href="https://web.archive.org/web/20120113112457/http://java.sun.com/j2se/1.5.0/">Java 2 Standard Development Kit (SDK)</a> version 1.5
+
+      <p>
+      <pre>
+      /usr/java/bin/java -version
+      java version "1.5.0_02"
+      </pre>
+      </p>
+
+      <p>
+      API documentation (<a href="file:///usr/doc/j2/api/index.html">Local CD</a>,
+      <a href="https://web.archive.org/web/20120113112457/http://java.sun.com/j2se/1.4.2/docs/api/index.html">Extern WWW</a>)
+
+  <li>Java, Free Software Foundation <a href="https://web.archive.org/web/20120113112457/http://gcc.gnu.org/java/">GCJ</a>
+      <p>
+      <pre>
+      /usr/bin/gcj --version
+      gcj (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+      
+      <p>
+      <a href="https://web.archive.org/web/20120113112457/http://gcc.gnu.org/onlinedocs/gcj/">Guide to GNU gcj</a>
+      
+  <li>Pascal
+
+      <p>
+      <pre>
+      /usr/bin/gpc --version
+      gpc 20040516, based on gcc-3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+
+  <li>Python, <a href="https://web.archive.org/web/20120113112457/http://www.python.org">Python</a>
+
+      <p>
+      <pre>
+      /usr/bin/python -V
+      Python 2.3.5
+      </pre>
+      </p>
+</ul>
+
+<h2>Development Tools</h2>
+<ul>
+  <li><a href="https://web.archive.org/web/20120113112457/http://www.eclipse.org/">Eclipse</a>
+  <li><a href="https://web.archive.org/web/20120113112457/http://www.kdevelop.org/">KDevelop</a>
+  <li><a href="https://web.archive.org/web/20120113112457/http://www.gnu.org/software/emacs/emacs.html">Emacs</a>
+</ul>
+
+-->
+
+<h2>Contest Administration</h2>
+
+The contest administration software is DomJudge.
+
+
+<h2>Printing</h2>
+
+The printing of program listings will be supported at the programming contest.
+Listings will be delivered to the teams (contestants may <em>not</em> pick-up their own output).
+It is not possible to guarantee that receiving printouts will always be fast.
+Please plan accordingly.
+
+<p>
+To print a file (to the default printer or class of printers), invoke the command:
+<pre>
+pcpr filename
+</pre>
+at the command line.
+Only files printed this way, will be delivered to the team.
+
+<p>
+By the way, printing is administered by CUPS.
+<ul>
+  <li><a href="https://web.archive.org/web/20120113112457/http://localhost:631">CUPS administration (<tt>http://localhost:631</tt>)</a>
+</ul>
+
+<p>
+<pre>
+lpstat -a     # a list of all printers
+lpstat -d     # the name of the default printer
+lpstat -c     # a list of printer classes
+lpstat -o     # list all active print jobs
+lpstat -t     # all printer information
+lprm &lt;job-id&gt;
+
+lpadmin -p hplj1 -v socket://192.168.0.6:9100/ -E  # add & enable a network printer
+lpadmin -p hlplj -L "FIT: in the backroom" -D "The first of two printers for the contest"
+lpadmin -p hplj2 -v socket://192.168.0.17:9100/ -E  # add & enable a network printer
+lpadmin -p hplj1 -c contest      # create class 'contest' and add printer to it
+lpadmin -p hplj2 -c contest      # add printer to class 'contest'
+</pre>
+
+</pre>
+
+<h2>Data</h2>
+
+At the end of the contest on the program data will be preserved
+on the flash drives and hence available to you after the contest.
+
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1004">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Mg的B12二十面体</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/submitpage.php?id=1004">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1004">http://acm.xidian.edu.cn/problem.php?id=1004 (2019-08-18 14:08)</a> (Wayback snapshot 2019-08-18 14:08; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/problem.php?id=1004">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1004">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1004. -- Mg的B12二十面体</title><center><h2>1004: Mg的B12二十面体</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>117&nbsp;&nbsp;<span class=green>解决: </span>22<br>[<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/submitpage.php?id=1004">提交</a>][<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/problemstatus.php?id=1004">状态</a>][<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1004">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>硼是一种很有用的元素。例如，苹果树的生长就需要硼。在硼的晶体中，12个硼原子组成一个B<sub>12</sub>二十面体。已知硼有B-11和B-10两种同位素，现在，来自北京大学化学与分子工程学院的IChO2013金牌得主Mg（他在化学竞赛的地位像WJMZBMR在ICPC的地位一样。。。颤抖吧人类）想测量某B<sub>12</sub>二十面体中的各个原子的质量。为了保证结果可靠，他重复测量了两次。但是Mg马上就傻眼了：即使两次测量结果完全相同，也很难看出来。这是因为在仪器的屏幕上，两个二十面体的摆放方式可能不同。于是，Mg想写一个程序判断两个B<sub>12</sub>二十面体是否完全相同。完全相同的判断标准为：经有限次旋转操作后，两个二十面体可以完全重合。（注意：不得实施镜像操作！）<br />
+<br />
+作为化学竞赛生，Mg不懂算法，只好找他的高中同学xry111帮忙。xry111准备用暴力法解决这个问题，结果被*****骂了一顿：无脑暴搜流什么的最讨厌了，很容易导致思维僵化的！xry111对*****的崇拜之情瞬间如滔滔江水连绵不绝，他激动地大喊：&ldquo;Bellman、Cooley、Tukey在这一刻灵魂附体！这一刻，*****不是一个人在战斗，他不是一个人在战斗！&rdquo;由于xry111过于激动，他暂时进入了眩晕状态，不能写程序了。因此，你需要帮助xry111解决这个问题。<br />
+<br />
+注释：Bellman是DP的发明者，而Cooley和Tukey把Fourier变换的时间复杂度降到了O(nlogn)。</p></div><h2>输入</h2><div class=content><p>输入文件：<br />
+输入文件的第一行是数据组数T，之后是T组数据。<br />
+每组数据包含2行，每行12个整数a<sub>1</sub>~a<sub>12</sub>，每个整数都是0或1，a<sub>i</sub>表示位置i（位置编号如图所示）的硼原子的质量数减去10后的值。<br />
+<img width="207" height="254" alt="" src="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/upload/201504/b12(1).png" /></p>
+<p>输入文件满足T&lt;=1000。</p></div><h2>输出</h2><div class=content><p>对于每组输入数据，输出1行。若输入的两个二十面体完全相同，输出&quot;Identical&quot;，否则输出&quot;Different&quot;（不含引号）。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>3
+0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+1 0 0 0 0 0 0 0 0 0 0 1
+0 1 0 1 0 0 0 0 0 0 0 0
+0 1 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 1 0</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>Identical
+Different
+Identical</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/problemset.php?search=XDUACM%202014暑期集训第7场">XDUACM 2014暑期集训第7场</a></p></div><center>[<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/submitpage.php?id=1004">提交</a>][<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/problemstatus.php?id=1004">状态</a>][<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1004">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190818140805/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190818140805/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

@@ -1,0 +1,168 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/s/?S=A">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:12px;font-family:Arial;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/s/?S=A">http://contest.felk.cvut.cz/07cerc/solved/s/?S=A (2007-11-22 00:24)</a> (Wayback snapshot 2007-11-22 00:24; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071122002426/http://contest.felk.cvut.cz/07cerc/solved/s/?S=A">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/s/?S=A">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071122002426/http://contest.felk.cvut.cz:80/07cerc/solved/s/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:352"><span class="ft2">Robotic Sort</span></div>
+<div style="position:absolute;top:183;left:272"><span class="ft0">sort.c | sort.C | sort.java | sort.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">Somewhere deep in the Czech Technical University buildings, there are laboratories for examin-</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">ing mechanical and electrical properties of various materials. In one of yesterday's presentations,</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">you have seen how was one of the laboratories changed into a new multimedia lab. But there</span></div>
+<div style="position:absolute;top:279;left:100"><span class="ft0">are still others, serving to their original purposes.</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft0">In this task, you are to write software for a robot that handles samples in such a laboratory.</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft0">Imagine there are material samples lined up on a running belt. The samples have different</span></div>
+<div style="position:absolute;top:344;left:100"><span class="ft0">heights, which may cause troubles to the next processing unit. To eliminate such troubles, we</span></div>
+<div style="position:absolute;top:363;left:100"><span class="ft0">need to sort the samples by their height into the ascending order.</span></div>
+<div style="position:absolute;top:390;left:100"><span class="ft0">Reordering is done by a mechanical robot arm, which is able to pick up any number of consecutive</span></div>
+<div style="position:absolute;top:408;left:100"><span class="ft0">samples and turn them round, such that their mutual order is reversed. In other words, one</span></div>
+<div style="position:absolute;top:427;left:100"><span class="ft0">robot operation can reverse the order of samples on positions between A and B.</span></div>
+<div style="position:absolute;top:454;left:100"><span class="ft0">A possible way to sort the samples is to find the position of the smallest one (P</span></div>
+<div style="position:absolute;top:461;left:636"><span class="ft4">1</span></div>
+<div style="position:absolute;top:454;left:643"><span class="ft0"> ) and reverse</span></div>
+<div style="position:absolute;top:473;left:100"><span class="ft0">the order between positions 1 and P</span></div>
+<div style="position:absolute;top:480;left:342"><span class="ft4">1</span></div>
+<div style="position:absolute;top:473;left:348"><span class="ft0">, which causes the smallest sample to become first. Then</span></div>
+<div style="position:absolute;top:492;left:100"><span class="ft0">we find the second one on position P</span></div>
+<div style="position:absolute;top:498;left:345"><span class="ft4">2</span></div>
+<div style="position:absolute;top:492;left:356"><span class="ft0"> and reverse the order between 2 and P</span></div>
+<div style="position:absolute;top:498;left:613"><span class="ft4">2</span></div>
+<div style="position:absolute;top:492;left:620"><span class="ft0"> . Then the third</span></div>
+<div style="position:absolute;top:511;left:100"><span class="ft0">sample is located etc.</span></div>
+<div style="position:absolute;top:619;left:159"><span class="ft5">3</span></div>
+<div style="position:absolute;top:619;left:181"><span class="ft5"> 4</span></div>
+<div style="position:absolute;top:619;left:203"><span class="ft5"> 5</span></div>
+<div style="position:absolute;top:619;left:225"><span class="ft5"> 1</span></div>
+<div style="position:absolute;top:619;left:248"><span class="ft5"> 6</span></div>
+<div style="position:absolute;top:619;left:270"><span class="ft5"> 2</span></div>
+<div style="position:absolute;top:619;left:445"><span class="ft5"> 6</span></div>
+<div style="position:absolute;top:619;left:467"><span class="ft5"> 2</span></div>
+<div style="position:absolute;top:619;left:355"><span class="ft5">1</span></div>
+<div style="position:absolute;top:619;left:422"><span class="ft5"> 3</span></div>
+<div style="position:absolute;top:619;left:400"><span class="ft5">4</span></div>
+<div style="position:absolute;top:619;left:378"><span class="ft5">5</span></div>
+<div style="position:absolute;top:619;left:552"><span class="ft5"> 1</span></div>
+<div style="position:absolute;top:619;left:664"><span class="ft5"> 5</span></div>
+<div style="position:absolute;top:619;left:574"><span class="ft5">2</span></div>
+<div style="position:absolute;top:619;left:641"><span class="ft5"> 4</span></div>
+<div style="position:absolute;top:619;left:597"><span class="ft5">6</span></div>
+<div style="position:absolute;top:619;left:619"><span class="ft5"> 3</span></div>
+<div style="position:absolute;top:681;left:100"><span class="ft0">The picture shows a simple example of 6 samples. The smallest one is on the 4th position,</span></div>
+<div style="position:absolute;top:699;left:100"><span class="ft0">therefore, the robot arm reverses the first 4 samples. The second smallest sample is the last one,</span></div>
+<div style="position:absolute;top:718;left:100"><span class="ft0">so the next robot operation will reverse the order of five samples on positions 2-6. The third</span></div>
+<div style="position:absolute;top:737;left:100"><span class="ft0">step will be to reverse the samples 3-4, etc.</span></div>
+<div style="position:absolute;top:764;left:100"><span class="ft0">Your task is to find the correct sequence of reversal operations that will sort the samples using</span></div>
+<div style="position:absolute;top:783;left:100"><span class="ft0">the above algorithm. If there are more samples with the same height, their mutual order must</span></div>
+<div style="position:absolute;top:802;left:100"><span class="ft0">be preserved: the one that was given first in the initial order must be placed before the others</span></div>
+<div style="position:absolute;top:821;left:100"><span class="ft0">in the final order too.</span></div>
+<div style="position:absolute;top:868;left:100"><span class="ft6">Input Specification</span></div>
+<div style="position:absolute;top:906;left:100"><span class="ft0">The input consists of several scenarios. Each scenario is described by two lines. The first line</span></div>
+<div style="position:absolute;top:925;left:100"><span class="ft0">contains one integer number N, the number of samples, 1 &lt;= N &lt;= 100 000. The second line lists</span></div>
+<div style="position:absolute;top:944;left:100"><span class="ft0">exactly N space-separated positive integers, they specify the heights of individual samples and</span></div>
+<div style="position:absolute;top:963;left:100"><span class="ft0">their initial order.</span></div>
+<div style="position:absolute;top:990;left:100"><span class="ft0">The last scenario is followed by a line containing zero.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:12px;font-family:Arial;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071122002426/http://contest.felk.cvut.cz:80/07cerc/solved/s/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft6">Output Specification</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">For each scenario, output one line with exactly N integers P</span></div>
+<div style="position:absolute;top:1169;left:501"><span class="ft4">1</span></div>
+<div style="position:absolute;top:1163;left:508"><span class="ft3"> ,P</span></div>
+<div style="position:absolute;top:1169;left:524"><span class="ft4">2</span></div>
+<div style="position:absolute;top:1163;left:531"><span class="ft3"> ,...P</span></div>
+<div style="position:absolute;top:1169;left:568"><span class="ft7">N</span></div>
+<div style="position:absolute;top:1163;left:579"><span class="ft0"> , separated by a space.</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft0">Each P</span></div>
+<div style="position:absolute;top:1188;left:147"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1181;left:157"><span class="ft0"> must be an integer (1 &lt;= P</span></div>
+<div style="position:absolute;top:1188;left:330"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1181;left:340"><span class="ft3"> &lt;= N) giving the position of the i-th sample just before the</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft3">i-th reversal operation.</span></div>
+<div style="position:absolute;top:1227;left:100"><span class="ft0">Note that if a sample is already on its correct position P</span></div>
+<div style="position:absolute;top:1234;left:487"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1227;left:492"><span class="ft0">, you should output the number P</span></div>
+<div style="position:absolute;top:1234;left:725"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1246;left:100"><span class="ft0">anyway, indicating that the &quot;interval between P</span></div>
+<div style="position:absolute;top:1253;left:417"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1246;left:427"><span class="ft0"> and P</span></div>
+<div style="position:absolute;top:1253;left:466"><span class="ft7">i</span></div>
+<div style="position:absolute;top:1246;left:471"><span class="ft0">&quot; (a single sample) should be reversed.</span></div>
+<div style="position:absolute;top:1294;left:100"><span class="ft6">Sample Input</span></div>
+<div style="position:absolute;top:1332;left:100"><span class="ft0">6</span></div>
+<div style="position:absolute;top:1351;left:100"><span class="ft0">345162</span></div>
+<div style="position:absolute;top:1370;left:100"><span class="ft0">4</span></div>
+<div style="position:absolute;top:1388;left:100"><span class="ft0">3321</span></div>
+<div style="position:absolute;top:1407;left:100"><span class="ft0">0</span></div>
+<div style="position:absolute;top:1472;left:100"><span class="ft6">Output for Sample Input</span></div>
+<div style="position:absolute;top:1510;left:100"><span class="ft0">464566</span></div>
+<div style="position:absolute;top:1528;left:100"><span class="ft0">4244</span></div>
+</body>
+</html>

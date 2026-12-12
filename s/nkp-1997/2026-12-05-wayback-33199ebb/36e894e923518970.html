@@ -1,0 +1,122 @@
+<HTML>
+
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgc.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1991/Opgave C</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041111011718/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgc.html">http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgc.html (2004-11-11 01:17)</a> (Wayback snapshot 2004-11-11 01:17; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041111011718/http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgc.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgc.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1991</CENTER></H1>
+
+<H2>Opgave C - Dr. Fygo</H2>
+
+In de strijd tegen computer-virussen is een nieuwe ontwikkeling gaande.
+Dr.Fygo, binnen zijn vakgebied een befaamde professor, heeft na lang
+onderzoek een middel gevonden dat op een ander niveau ingrijpt dan tot nu
+toe gebruikelijk was. <P>
+
+De methode van Dr.Fygo werkt op het niveau van bits. Hij ziet programma's
+als lange strengen met op elke positie een 0 of een 1. Zo'n streng wordt
+een <B>programma-streng</B> genoemd. Over deze strengen mogen geen
+aannames gemaakt worden. Zo is de lengte bijv. niet noodzakelijk een
+veelvoud van 8.  Zo ook bij een virus. Een virus wordt gezien als een
+streng bits, de <B>virus-streng</B>. Deze streng is de code die ervoor
+zorgt dat het virus zich vermenigvuldigt. Een programma-streng is
+<B>besmet</B> indien er een gedeelte van de streng is, dat exact
+overeenkomt met de virus-streng. Dit gedeelte is dan ook deel van het
+<B>besmette gebied</B> van de programma-streng.  De Fygo-methode vindt bij
+een virus-streng een <B>blokkeer-streng</B>. Deze blokkeer-streng is het
+exacte complement van een gedeelte van het virus-streng (soms zelfs het
+complement van de gehele virus- streng). Zo ontstaat er een bibliotheek
+van blokkeer-strengen, behorend bij bekende virus-strengen.  In de
+apparatuur wordt een mechanisme ingebouwd, dat een blokkeer-streng
+vergelijkt met de programma- streng in het geheugen. Deze vergelijking is
+erg eenvoudig. Als het complement van de blokkeer-streng in de
+programma-streng gevonden wordt, wordt de blokkeer-streng erbij opgeteld.
+Dit resulteert dan in een sub-streng met enen, met als lengte tenminste de
+lengte van de blokkeer-streng. Dit gebeurt totdat er geen overeenkomst
+meer gevonden wordt. Er wordt alleen gezocht naar voorkomens van een
+complement van de blokkeer-streng in de <B>oorspronkelijke</B>
+programma-streng. Complementen die zijn gevormd door een optelling van een
+blokkeer-streng met een aantal bits van de programma-streng worden dus
+buiten beschouwing gelaten. <P>
+
+Het zoeken naar een complement van een blokkeer-streng in een
+programma-streng gebeurt in een willekeurige volgorde, hetgeen betekent
+dat het proces enigszins non-deterministisch is geworden. In het voorbeeld
+komt dit goed naar voren. Uitgaande van de gegeven programma-, virus- en
+blokkeer-streng zijn twee situaties mogelijk. <P>
+
+<TABLE>
+<TR>
+<TD></TD><TD> 0</TD><TD> 1</TD><TD> 2</TD><TD> 3</TD><TD> 4</TD><TD> 5</TD><TD> 6</TD><TD> 7</TD><TD> 8</TD><TD> 9</TD><TD>10</TD><TD>11</TD><TD>12</TD><TD>13</TD><TD>14</TD><TD>15</TD>
+</TR><TR>
+<TD>Programma-streng</TD><TD> 0</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD>
+</TR><TR>
+<TD>Virus-streng    </TD><TD> 0</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD>
+</TR><TR>
+<TD>Blokkeer-streng </TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 0</TD>
+</TR><TR>
+<TD>Mogelijkheid 1  </TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 0</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD>
+</TR><TR>
+<TD>Mogelijkheid 2  </TD><TD> 0</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 1</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD><TD> 0</TD>
+</TR>
+</TABLE>
+
+<BR>
+<FONT SIZE=+1>Wat is nu het probleem?</FONT> <BR> Dr.Fygo heeft bewezen dat hij voor elk virus
+een blokkeer-streng kan vinden die werkt. Wat hij nog niet weet, is hoe
+groot het gevaar is op het veranderen van een bit dat niet in het besmette
+gebied zit. Bij het voorbeeld zou 10 nog een <B>selectieve</B>
+blokkeerstreng zijn (d.w.z. er worden geen "onschuldige" bits gewijzigd),
+maar 1 niet. <P>
+
+Om dit gevaar in te kunnen schatten heeft Dr.Fygo een test-file gemaakt.
+Deze test-file bevat op de eerste regel een getal dat aangeeft hoeveel
+test-cases (runs) er volgen. Elke test-case beslaat drie regels. De eerste
+daarvan bevat een programma-streng, de tweede regel bevat een virus-streng
+en de derde regel bevat een blokkeer-streng. Elke streng bevat maximaal
+2000 bits. Er komen geen spaties en geen lege regels voor in de invoer.
+Dit betekent dat elke voorkomende streng minstens ‚‚n bit bevat. Ook de
+laatste streng wordt afgesloten met een EOLN-teken. <P>
+
+De uitvoer die uw programma produceert bestaat uit ‚‚n regel voor iedere
+case. Op die regel staat een van de volgende boodschappen: <P>
+
+<B>Niet selectief</B><BR>
+<B>Besmet</B><BR>
+<B>Niet besmet</B> <P>
+
+"Niet selectief" wanneer een bit gewijzigd wordt dat niet in het besmet
+gebied staat. <BR>
+"Besmet" als er uitsluitend bits gewijzigd worden uit
+besmet gebied. <BR>
+"Niet besmet" als de programma-streng geen virussen
+bevat. <P>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+2
+010101110101000
+0101
+1010
+000000000000010
+00
+1
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+Besmet
+Niet selectief
+</PRE>
+<BR><BR><BR><BR>
+</BODY>
+</HTML>

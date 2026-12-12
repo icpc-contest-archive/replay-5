@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/l/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:normal;font-size:12px;font-family:Arial;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/l/">http://contest.felk.cvut.cz/07cerc/solved/l/ (2007-11-18 04:10)</a> (Wayback snapshot 2007-11-18 04:10; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041041/http://contest.felk.cvut.cz/07cerc/solved/l/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/l/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041041/http://contest.felk.cvut.cz:80/07cerc/solved/l/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:344"><span class="ft2">Gates of Logic</span></div>
+<div style="position:absolute;top:183;left:256"><span class="ft0">logic.c | logic.C | logic.java | logic.p</span></div>
+<div style="position:absolute;top:217;left:100"><span class="ft0">The Department of Computer Science and Engineering runs courses dealing not only with algo-</span></div>
+<div style="position:absolute;top:236;left:100"><span class="ft0">rithms but also with computer hardware. One such introductory course explains basic principles</span></div>
+<div style="position:absolute;top:255;left:100"><span class="ft0">of integrated circuits (&quot;chips&quot;), binary logic, boolean algebra, etc. As you may know, the very</span></div>
+<div style="position:absolute;top:273;left:100"><span class="ft0">basic units of logical circuits are called gates. A gate is an element performing one simple logical</span></div>
+<div style="position:absolute;top:292;left:100"><span class="ft0">operation. It can be connected to other gates using lines.</span></div>
+<div style="position:absolute;top:338;left:268"><span class="ft4">1</span></div>
+<div style="position:absolute;top:369;left:340"><span class="ft4"> 1</span></div>
+<div style="position:absolute;top:353;left:553"><span class="ft4"> X</span></div>
+<div style="position:absolute;top:386;left:553"><span class="ft4">Y</span></div>
+<div style="position:absolute;top:359;left:300"><span class="ft4">1</span></div>
+<div style="position:absolute;top:318;left:282"><span class="ft4">0</span></div>
+<div style="position:absolute;top:342;left:450"><span class="ft4"> =</span></div>
+<div style="position:absolute;top:327;left:332"><span class="ft4">&amp;</span></div>
+<div style="position:absolute;top:347;left:506"><span class="ft4"> 1</span></div>
+<div style="position:absolute;top:400;left:100"><span class="ft0">Logical circuits may be drawn as pictures with the gates represented as squares with inputs on</span></div>
+<div style="position:absolute;top:419;left:100"><span class="ft0">the left and outputs on the right. In each square, there is a symbol that determines the gate</span></div>
+<div style="position:absolute;top:438;left:100"><span class="ft0">type: Number 1 denotes an OR gate (its outputs are 0 if and only if there is no input with the</span></div>
+<div style="position:absolute;top:456;left:100"><span class="ft0">value of 1), &amp; is an AND gate (outputs are 1 if and only if there is no 0 input), and = is a XOR</span></div>
+<div style="position:absolute;top:475;left:100"><span class="ft0">gate (outputs are 1 if and only if there is an odd number inputs that have the value of 1).</span></div>
+<div style="position:absolute;top:502;left:100"><span class="ft0">Your task is to scan such a &quot;picture&quot; and compute values of all named circuit outputs. The</span></div>
+<div style="position:absolute;top:521;left:100"><span class="ft0">lines may split and join again but you may assume that each &quot;value consumer&quot; (input port of</span></div>
+<div style="position:absolute;top:540;left:100"><span class="ft0">a gate or a named output) will be connected to exactly one &quot;value source&quot; (output port of a gate</span></div>
+<div style="position:absolute;top:559;left:100"><span class="ft0">or an input value). There will be no feedback loops, i.e., there exists no cycle that would lead</span></div>
+<div style="position:absolute;top:578;left:100"><span class="ft0">through the same gate twice.</span></div>
+<div style="position:absolute;top:620;left:100"><span class="ft5">Input Specification</span></div>
+<div style="position:absolute;top:654;left:100"><span class="ft0">The input contains several pictures. Each picture consists of at least one and at most 200 rows</span></div>
+<div style="position:absolute;top:673;left:100"><span class="ft0">composed of the following characters:</span></div>
+<div style="position:absolute;top:702;left:123"><span class="ft3">* Space (&quot; &quot;). Empty space in the picture. Spaces are used to indent other characters to</span></div>
+<div style="position:absolute;top:721;left:138"><span class="ft0">appropriate locations, because the exact position of characters is often important. Trailing</span></div>
+<div style="position:absolute;top:739;left:138"><span class="ft0">spaces at the end of input rows may be present but may also be left out.</span></div>
+<div style="position:absolute;top:763;left:123"><span class="ft3">* Dash (&quot;-&quot;). Horizontal line. It connects characters on its left and right together, those</span></div>
+<div style="position:absolute;top:782;left:138"><span class="ft0">characters will always exist and be able to &quot;accept&quot; the connection.</span></div>
+<div style="position:absolute;top:806;left:123"><span class="ft3">* Pipe (&quot;|&quot;). Vertical line, connects characters that are directly above and below. Like</span></div>
+<div style="position:absolute;top:825;left:138"><span class="ft0">with the horizontal line, those characters will always accept the connection.</span></div>
+<div style="position:absolute;top:849;left:123"><span class="ft3">* Plus sign (&quot;+&quot;). Line connection or a bend. Connects characters on all four sides. All</span></div>
+<div style="position:absolute;top:868;left:138"><span class="ft0">characters that are able to accept the connection are considered connected (there will</span></div>
+<div style="position:absolute;top:886;left:138"><span class="ft0">always be at least two). However, there may be sides that contain a non-empty character</span></div>
+<div style="position:absolute;top:905;left:138"><span class="ft0">that is not connected. For example, if a dash is present on a position directly below the</span></div>
+<div style="position:absolute;top:924;left:138"><span class="ft0">plus sign, they are not considered connected.</span></div>
+<div style="position:absolute;top:948;left:123"><span class="ft3">* Lowercase letter x (&quot;x&quot;). Crossing of two lines without a connection. All four neigh-</span></div>
+<div style="position:absolute;top:967;left:138"><span class="ft0">boring characters will accept the connection. The character above is connected to the</span></div>
+<div style="position:absolute;top:986;left:138"><span class="ft0">one below and the character to the left with the one on the right, but there is no mutual</span></div>
+<div style="position:absolute;top:1004;left:138"><span class="ft0">connection between these two pairs.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:normal;font-size:12px;font-family:Arial;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041041/http://contest.felk.cvut.cz:80/07cerc/solved/l/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1126;left:123"><span class="ft3">* Equal sign (&quot;=&quot;). Represents an input or output port. It always connects characters on</span></div>
+<div style="position:absolute;top:1145;left:138"><span class="ft0">its left and right, at least one of these characters is the port. If there is a port on the</span></div>
+<div style="position:absolute;top:1163;left:138"><span class="ft0">left, it may only be a value source. If there is a port on the right, it may only be a value</span></div>
+<div style="position:absolute;top:1182;left:138"><span class="ft0">consumer.</span></div>
+<div style="position:absolute;top:1207;left:123"><span class="ft3">* Lowercase letter o (&quot;o&quot;). Negation. There will always be a gate on the left and a port</span></div>
+<div style="position:absolute;top:1226;left:138"><span class="ft0">on the right of this character. It makes the particular gate output negated.</span></div>
+<div style="position:absolute;top:1251;left:123"><span class="ft3">* Hash mark (&quot;#&quot;). Gate, which has always a rectangular shape with two vertical and two</span></div>
+<div style="position:absolute;top:1270;left:138"><span class="ft0">horizontal sides. The left vertical side may be connected to input ports, the right side to</span></div>
+<div style="position:absolute;top:1289;left:138"><span class="ft0">output ports (possibly negated). No two gates will touch each other's side, which means</span></div>
+<div style="position:absolute;top:1308;left:138"><span class="ft0">that any two vertically or horizontally neighboring hash marks are always parts of the</span></div>
+<div style="position:absolute;top:1326;left:138"><span class="ft0">same gate.</span></div>
+<div style="position:absolute;top:1351;left:138"><span class="ft0">The rectangle size will always be at least 3 characters in both directions, which means there</span></div>
+<div style="position:absolute;top:1370;left:138"><span class="ft0">is at least one character inside. All inner characters are empty (spaces), with exactly one</span></div>
+<div style="position:absolute;top:1389;left:138"><span class="ft0">exception. That single non-empty character denotes the gate type (note that it may have</span></div>
+<div style="position:absolute;top:1408;left:138"><span class="ft0">different meaning than outside the gate area) and will be a digit &quot;one&quot; (&quot;1&quot;), ampersand</span></div>
+<div style="position:absolute;top:1427;left:138"><span class="ft0">(&quot;&amp;&quot;), or an equal sign (&quot;=&quot;).</span></div>
+<div style="position:absolute;top:1452;left:123"><span class="ft3">* Binary digit (&quot;0&quot;and&quot;1&quot;). Input value of the circuit. It is connected to the character</span></div>
+<div style="position:absolute;top:1471;left:138"><span class="ft0">on its right, which is always an equal sign.</span></div>
+<div style="position:absolute;top:1496;left:123"><span class="ft3">* Uppercase letter (&quot;A&quot; through &quot;Z&quot;). Named output of the circuit. It accepts connection</span></div>
+<div style="position:absolute;top:1514;left:138"><span class="ft0">from its left, which is always an equal sign. Each letter will appear at most once, which</span></div>
+<div style="position:absolute;top:1533;left:138"><span class="ft0">means the number of circuit outputs is between 0 and 26, inclusive.</span></div>
+<div style="position:absolute;top:1569;left:100"><span class="ft0">Each picture will be terminated by a row consisting solely of asterisk (&quot;*&quot;) characters (at least</span></div>
+<div style="position:absolute;top:1587;left:100"><span class="ft0">one). The last picture will be followed by two such rows. No row in the input will be longer</span></div>
+<div style="position:absolute;top:1606;left:100"><span class="ft0">than 200 characters.</span></div>
+<div style="position:absolute;top:1650;left:100"><span class="ft5">Output Specification</span></div>
+<div style="position:absolute;top:1684;left:100"><span class="ft0">For each picture, print the values of all named outputs, sorted alphabetically. Each output row</span></div>
+<div style="position:absolute;top:1703;left:100"><span class="ft0">should contain three characters: output name (one uppercase letter), equals sign, and a binary</span></div>
+<div style="position:absolute;top:1721;left:100"><span class="ft0">value (zero or one). Print one empty line after each test case.</span></div>
+<div style="position:absolute;top:1772;left:100"><span class="ft5">Sample Input</span></div>
+<div style="position:absolute;top:1801;left:140"><span class="ft0">0=+</span></div>
+<div style="position:absolute;top:1820;left:156"><span class="ft0">|</span></div>
+<div style="position:absolute;top:1839;left:156"><span class="ft0">| #######</span></div>
+<div style="position:absolute;top:1858;left:156"><span class="ft0">+=# #</span></div>
+<div style="position:absolute;top:1876;left:172"><span class="ft0"># &amp; #o=--+</span></div>
+<div style="position:absolute;top:1895;left:100"><span class="ft0">1=------=# # |</span></div>
+<div style="position:absolute;top:1914;left:172"><span class="ft0">##|</span></div>
+<div style="position:absolute;top:1933;left:172"><span class="ft0">####### +--=### ###</span></div>
+<div style="position:absolute;top:1952;left:259"><span class="ft0">| #=#=#1#o==X</span></div>
+<div style="position:absolute;top:1970;left:156"><span class="ft0">1=-----------x--=# # ###</span></div>
+<div style="position:absolute;top:1989;left:219"><span class="ft0">1=---x--=###</span></div>
+<div style="position:absolute;top:2008;left:259"><span class="ft0">+------------=Y</span></div>
+<div style="position:absolute;top:2027;left:100"><span class="ft0">***********************************</span></div>
+<div style="position:absolute;top:2046;left:100"><span class="ft0">1=A</span></div>
+<div style="position:absolute;top:2065;left:100"><span class="ft0">***</span></div>
+<div style="position:absolute;top:2083;left:100"><span class="ft0">*</span></div>
+<div style="position:absolute;top:1772;left:466"><span class="ft5"> Output for Sample Input</span></div>
+<div style="position:absolute;top:1801;left:466"><span class="ft0">X=0</span></div>
+<div style="position:absolute;top:1820;left:466"><span class="ft0">Y=1</span></div>
+<div style="position:absolute;top:1858;left:466"><span class="ft0">A=1</span></div>
+</body>
+</html>

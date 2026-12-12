@@ -1,0 +1,309 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/F_ja.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>Problem F</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/F_ja.html">http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/F_ja.html</a> (live crawl 2026-09-03; website copy, 52 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2012.html">japan-2012</a> &middot; <a href="https://web.archive.org/web/*/http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/F_ja.html">wayback</a> &middot; <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/F_ja.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2012/7/6 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href="2fa179f6e5ca7bf5.html">A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href="b25755f45bcbe07b.html">E</a>
+<a href=#section_F>F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+<a name=section_F><h2>Problem F</h2>
+
+<!-- begin ja only -->
+<h3><U>一般化ポーカー</U></h3>
+<!-- end ja only -->
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+1から<i>M</i>のランクを持つ<i>N</i> &times; <i>M</i> 枚のカードのデッキがある．
+それぞれのランクごとに<i>N</i>枚のカードが含まれている．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+ランク<i>m</i>のカードのことを以下では<i>m</i>と記述する．
+</p>
+<!-- end ja only -->
+
+
+
+<!-- begin ja only -->
+<p>
+デッキから<i>L</i>枚の手札をランダムに引くことができる．その手札
+が与えられたパターンにマッチしているとボーナスが与えられる．パターンは，
+以下のように記述される．
+</p>
+<!-- end ja only -->
+<pre>
+hand_pattern = card_pattern<sub>1</sub> ' ' card_pattern<sub>2</sub> ' ' ... ' ' card_pattern<sub><i>L</i></sub>
+card_pattern = '*' | var_plus
+var_plus = variable | var_plus '+'
+variable = 'a' | 'b' | 'c'
+</pre>
+<p>
+<dl>
+<dt> hand_pattern
+<dd> 
+<!-- begin ja only -->
+hand_pattern中の各card_patternがそれぞれ手札中の異なるカードにマッチすれば，
+その手札はhand_patternにマッチする．
+<!-- end ja only -->
+<dt> card_pattern
+<dd> 
+<!-- begin ja only -->
+card_patternがアステリスク('*')の時はどのカードにもマッチする．
+文字'a', 'b', 'c'は変数を表し，同じ変数は同じランクのカードとマッチする．
+変数の後に1個以上のプラス('+')を続けたパターンは，変数に対応するランクに'+'の個数を足して得られるラ
+ンクのカードにマッチする．
+変数の後に'+'をいくつか続けたパターンがhand_patternに含まれる時は，
+同じ変数の後に'+'をより少ない数(ゼロを含む)続けたパターンがすべてhand_patternに含まれると
+仮定してよい．たとえば，'a+++'がhand_patternに現れる時は，'a', 'a+', 'a++' が
+hand_patternに現れる．
+<!-- end ja only -->
+</dl>
+</p>
+
+<!-- begin ja only -->
+<p>
+異なる変数の間には，表すランクについての制約はない．
+たとえば，'a'に対応するランクと'b'に対応するランクは同じでもよいし，異なっていてもよい．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+hand_patternの例を示す．パターン
+<pre>
+a * b a b 
+</pre>
+は，'a'が3を, 'b'が10 を(または'a'が10を, 'b'が3を)表すとすると
+<pre>
+3 3 10 10 9
+</pre>
+とマッチする．
+同じパターンは手札
+<pre>
+3 3 3 3 9
+</pre>
+ともマッチする．この時は，'a'も'b'も3を表す．パターン
+<pre>
+a a+ a++ a+++ a++++
+</pre>
+は手札
+<pre>
+4 5 6 7 8
+</pre>
+とマッチする．この場合，'a'は4になる．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+デッキからランダムに取り出した手札が与えられたhand_patternにマッチする確率を求めるプログラムを作成しなさい．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなる．それぞれのデータセットは以下の形式からなる．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>N</i> <i>M</i> <i>L</i><br>
+<i>card_pattern<sub>1</sub></i> <i>card_pattern<sub>2</sub></i> ... <i>card_pattern<sub>L</sub></i>
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+最初の行は空白で区切られた三つの正の整数<i>N</i>, <i>M</i>, <i>L</i>を含んでいる．<i>N</i>は同ランクのカードの数, <i>M</i>はランクの数，<i>L</i>は手札の枚数を示す．<i>N</i>, <i>M</i>, <i>L</i>は以下の制約を満たす．
+</p>
+<!-- end ja only -->
+<blockquote>
+1 &le; <i>N</i> &le; 7<br>
+1 &le; <i>M</i> &le; 60<br>
+1 &le; <i>L</i> &le; 7<br>
+<i>L</i> &le; <i>N</i> &times; <i>M</i><br>
+</blockquote>
+
+<!-- begin ja only -->
+<p>
+2行目はhand_patternを記述している．
+</p>
+<!-- end ja only -->
+
+
+
+<!-- begin ja only -->
+<p>
+入力の終わりは空白一つで区切られたゼロ3個からなる行によって示される．
+</p>
+<!-- end ja only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットについて，そのhand_patternに手札がマッチする確率を小数として出力せよ．
+</p>
+<p>
+出力には10<sup>&minus;8</sup>を超える誤差があってはならない．
+</p>
+<p>
+それ以外の文字を含んでいてはならない．
+</p>
+<!-- end ja only -->
+</div>
+<h3>Sample Input</h3>
+<div>
+<pre>
+1 1 1
+a
+3 3 4
+a+ * a *
+2 2 3
+a a b
+2 2 3
+* * *
+2 2 3
+* b b
+2 2 2
+a a
+2 3 3
+a a+ a++
+2 6 6
+a a+ a++ b b+ b++
+4 13 5
+a a * * *
+4 13 5
+a a b b *
+4 13 5
+a a a * *
+4 13 5
+a a+ a++ a+++ a++++
+4 13 5
+* * * * *
+4 13 5
+a a a b b
+4 13 5
+a a a a *
+7 60 7
+a b a b c c *
+7 60 7
+* * * * * * *
+7 60 7
+a a+ a++ a+++ a++++ a+++++ a++++++
+1 14 4
+b a+ a a
+0 0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+1.0000000000
+0.8809523810
+1.0000000000
+1.0000000000
+1.0000000000
+0.3333333333
+0.4000000000
+0.1212121212
+0.4929171669
+0.0492196879
+0.0228091236
+0.0035460338
+1.0000000000
+0.0014405762
+0.0002400960
+0.0002967709
+1.0000000000
+0.0000001022
+0.0000000000
+</pre>
+</div>
+
+<div align=right>(End of Problem F) <a href="2fa179f6e5ca7bf5.html">A</a>
+<a href="c3088ad34b63981f.html">B</a>
+<a href="fd04d67be45440c3.html">C</a>
+<a href="2ec2a218aa2e3f52.html">D</a>
+<a href="b25755f45bcbe07b.html">E</a>
+<a href=#section_F>F</a>
+<a href="a02ab4eaa93c3da2.html">G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/christmas/kommentarer.shtml">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>NM i programmering 2001: Oppgave B</title>
+  <link rev=made href="mailto:dag@ifi.uio.no">
+</head>
+
+
+
+<body bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/christmas/kommentarer.shtml">http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/christmas/kommentarer.shtml (2007-07-07 10:45)</a> (Wayback snapshot 2007-07-07 10:45; website copy, 11 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/norway-2001.html">norway-2001</a> &middot; <a href="https://web.archive.org/web/20070707104526/http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/christmas/kommentarer.shtml">wayback</a> &middot; <a href="http://heim.ifi.uio.no/~db/nm-i-programmering/nm2001/christmas/kommentarer.shtml">live</a></div>
+
+
+
+<h1>Norgesmesterskapet i programmering 2001</h1>
+
+<h2>Oppgave B: «Christmas presents»</h2> 
+Hovedproblemet med denne oppgaver er tiden. I utgangspunktet er dette
+et problem med 2<sup>n</sup> mulige utplukk som må sjekkes, men med n=758
+i test-data nytter det ikke å generere alle muligheter.
+
+<p>
+Løsningen er <em>dynamisk programmering</em>. Definer en vektor med
+P+1 elementer (der P er Julenissens penger). Hvert element er enten
+udefinert eller inneholder hvilke barn (blant de vi har sett på
+hittil) som har fått gave, og hvilken samlet glede dette har gitt. For
+hvert barn tar vi for oss alle prisene og lager en ny vektor med
+dobbelt så mange definerte elementer basert på om det aktuelle barnet
+har fått gave eller ikke. Om flere utvalg gir oss samme pris, beholder
+vi det beste.
+
+<p>
+Denne løsningen gir et program der kjøretiden er proporsjonal med n*P.
+
+<h3>Test-data</h3>
+Test-data gir flere ulike løsningen med samme gledesverdi. Alle disse
+ble godkjent.
+
+
+<hr>
+<address>
+  Sist oppdatert 17.10.2001 av
+  <a href="https://web.archive.org/web/20070707104526/http://heim.ifi.uio.no/~dag/">Dag Langmyhr</a>.
+</address>
+</body>
+</html>

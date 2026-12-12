@@ -1,0 +1,248 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/5.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># NPC Town</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># Something useful for this program is a set of deltas for the directions.</font></i>
+<font color="#009900">DIR_DELTAS</font> <font color="#990000">=</font> <font color="#990000">{</font>
+<font color="#FF0000">"NORTH"</font><font color="#990000">:</font>  <font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font>
+<font color="#FF0000">"SOUTH"</font><font color="#990000">:</font>  <font color="#990000">(</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">),</font>
+<font color="#FF0000">"WEST"</font><font color="#990000">:</font>  <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font>
+<font color="#FF0000">"EAST"</font><font color="#990000">:</font>  <font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">)}</font>
+
+<i><font color="#9A1900"># As usual, we use classes as structures.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">###</font></i>
+<i><font color="#9A1900"># printMap prints a map of the town given the current locations of NPCs.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printMap</font></b><font color="#990000">(</font>town<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Get all NPC locations and store them in a dictionary.</font></i>
+   npc<font color="#009900">_</font>location<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+   <b><font color="#0000FF">for</font></b> npc<font color="#009900">_</font>letter <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">:</font>
+      location <font color="#990000">=</font> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#009900">_</font>letter<font color="#990000">].</font>location
+      npc<font color="#009900">_</font>location<font color="#009900">_</font>dict<font color="#990000">[</font>location<font color="#990000">]</font> <font color="#990000">=</font> npc<font color="#009900">_</font>letter
+
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>town<font color="#990000">.</font>map<font color="#990000">)):</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>town<font color="#990000">.</font>map<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])):</font>
+         <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>i<font color="#990000">,</font> j<font color="#990000">)</font> <b><font color="#0000FF">in</font></b> npc<font color="#009900">_</font>location<font color="#009900">_</font>dict<font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># An NPC.</font></i>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> npc<font color="#009900">_</font>location<font color="#009900">_</font>dict<font color="#990000">[(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font>
+         <b><font color="#0000FF">elif</font></b> town<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">][</font>j<font color="#990000">].</font>open<font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"."</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"#"</font>
+      <b><font color="#0000FF">print</font></b> to<font color="#009900">_</font><b><font color="#0000FF">print</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># processNPCScripts goes through the NPC scripts and fixes them up to be</font></i>
+<i><font color="#9A1900"># valid.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">processNPCScripts</font></b><font color="#990000">(</font>town<font color="#990000">):</font>
+
+   <b><font color="#0000FF">for</font></b> npc <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Let's get the starting location and script out first.</font></i>
+      start <font color="#990000">=</font> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#990000">].</font>location
+      script <font color="#990000">=</font> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#990000">].</font>script
+
+      current<font color="#009900">_</font>location <font color="#990000">=</font> start
+      <i><font color="#9A1900"># We're going to build a revised script that breaks all steps down</font></i>
+      <i><font color="#9A1900"># into single units: move one square, pause one unit.</font></i>
+      new<font color="#009900">_</font>script <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> script<font color="#009900">_</font>step <b><font color="#0000FF">in</font></b> script<font color="#990000">:</font>
+         command<font color="#990000">,</font> count <font color="#990000">=</font> script<font color="#009900">_</font>step<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">()</font>
+         count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>count<font color="#990000">)</font>
+         <b><font color="#0000FF">for</font></b> count<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>count<font color="#990000">):</font>
+            <b><font color="#0000FF">if</font></b> command <b><font color="#0000FF">in</font></b> <font color="#009900">DIR_DELTAS</font><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># It's a direction.  Let's see if this puts us out of bounds.</font></i>
+               move<font color="#009900">_</font>i <font color="#990000">=</font> current<font color="#009900">_</font>location<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#009900">DIR_DELTAS</font><font color="#990000">[</font>command<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font>
+               move<font color="#009900">_</font>j <font color="#990000">=</font> current<font color="#009900">_</font>location<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#009900">DIR_DELTAS</font><font color="#990000">[</font>command<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]</font>
+
+               <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>move<font color="#009900">_</font>i <font color="#990000">&gt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> move<font color="#009900">_</font>i <font color="#990000">&lt;</font> town<font color="#990000">.</font>height <b><font color="#0000FF">and</font></b> move<font color="#009900">_</font>j <font color="#990000">&gt;=</font> <font color="#993399">0</font>
+                <b><font color="#0000FF">and</font></b> move<font color="#009900">_</font>j <font color="#990000">&lt;</font> town<font color="#990000">.</font>width <b><font color="#0000FF">and</font></b> town<font color="#990000">.</font>map<font color="#990000">[</font>move<font color="#009900">_</font>i<font color="#990000">][</font>move<font color="#009900">_</font>j<font color="#990000">].</font>open<font color="#990000">):</font>
+                  
+                  <i><font color="#9A1900"># This is a valid move; it doesn't go off the map or into</font></i>
+                  <i><font color="#9A1900"># a non-open space.  Add it to the new script.</font></i>
+                  new<font color="#009900">_</font>script<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>command<font color="#990000">)</font>
+
+                  <i><font color="#9A1900"># Move to that location.</font></i>
+                  current<font color="#009900">_</font>location <font color="#990000">=</font> <font color="#990000">(</font>move<font color="#009900">_</font>i<font color="#990000">,</font> move<font color="#009900">_</font>j<font color="#990000">)</font>
+
+               <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+                  <i><font color="#9A1900"># Invalid move.  Make it a pause.</font></i>
+                  new<font color="#009900">_</font>script<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><font color="#FF0000">"PAUSE"</font><font color="#990000">)</font>
+            <b><font color="#0000FF">elif</font></b> command <font color="#990000">==</font> <font color="#FF0000">"PAUSE"</font><font color="#990000">:</font>
+               new<font color="#009900">_</font>script<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><font color="#FF0000">"PAUSE"</font><font color="#990000">)</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Unknown command type in script!"</font><font color="#990000">)</font>
+               sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#993399">4</font><font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Now that we have a broken-down script, let's see if we ended back</font></i>
+      <i><font color="#9A1900"># where we started.  If so, we're done.  If not, we have to append</font></i>
+      <i><font color="#9A1900"># a reversed copy of the script.</font></i>
+      <b><font color="#0000FF">if</font></b> current<font color="#009900">_</font>location <font color="#990000">!=</font> start<font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Drat.  Time to add a reversed copy.</font></i>
+         reversed <font color="#990000">=</font> new<font color="#009900">_</font>script<font color="#990000">[:]</font>
+         reversed<font color="#990000">.</font><b><font color="#000000">reverse</font></b><font color="#990000">()</font>
+         <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>reversed<font color="#990000">)):</font>
+            <b><font color="#0000FF">if</font></b> reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"NORTH"</font><font color="#990000">:</font>
+               reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">"SOUTH"</font>
+            <b><font color="#0000FF">elif</font></b> reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"SOUTH"</font><font color="#990000">:</font>
+               reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">"NORTH"</font>
+            <b><font color="#0000FF">elif</font></b> reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"WEST"</font><font color="#990000">:</font>
+               reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">"EAST"</font>
+            <b><font color="#0000FF">elif</font></b> reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"EAST"</font><font color="#990000">:</font>
+               reversed<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">"WEST"</font>
+
+         new<font color="#009900">_</font>script<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>reversed<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Lastly, replace the old script with the fixed one.</font></i>
+      town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#990000">].</font>script <font color="#990000">=</font> new<font color="#009900">_</font>script
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"NPC %s's script:"</font> <font color="#990000">%</font> <font color="#990000">(</font>npc<font color="#990000">))</font>
+         <b><font color="#0000FF">for</font></b> command <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#990000">].</font>script<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font>command<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># simulate "simulates" an amount of time passing in the town.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">simulate</font></b><font color="#990000">(</font>town<font color="#990000">,</font> step<font color="#009900">_</font>count<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># We are utterly cheating cheaters.  Simulating 1,000,000 steps is way</font></i>
+   <i><font color="#9A1900"># too much like work.  Instead, we use the fact that all scripts are,</font></i>
+   <i><font color="#9A1900"># in the end, repetitive; we can use modulus arithmetic to know which</font></i>
+   <i><font color="#9A1900"># step in the repetitive loop each NPC will be in.</font></i>
+
+   <b><font color="#0000FF">for</font></b> npc<font color="#009900">_</font>letter <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">:</font>
+
+      npc <font color="#990000">=</font> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#009900">_</font>letter<font color="#990000">]</font>
+      start <font color="#990000">=</font> npc<font color="#990000">.</font>location
+      script<font color="#009900">_</font>length <font color="#990000">=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>npc<font color="#990000">.</font>script<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Okay.  So, what's the modulus?</font></i>
+      steps<font color="#009900">_</font>to<font color="#009900">_</font>simulate <font color="#990000">=</font> step<font color="#009900">_</font>count <font color="#990000">%</font> script<font color="#009900">_</font>length
+
+      <i><font color="#9A1900"># Now, simulate that many steps.</font></i>
+      curr<font color="#009900">_</font>loc <font color="#990000">=</font> start
+      <b><font color="#0000FF">for</font></b> step <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>steps<font color="#009900">_</font>to<font color="#009900">_</font>simulate<font color="#990000">):</font>
+         <b><font color="#0000FF">if</font></b> npc<font color="#990000">.</font>script<font color="#990000">[</font>step<font color="#990000">]</font> <b><font color="#0000FF">in</font></b> <font color="#009900">DIR_DELTAS</font><font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># We actually need to move for this step.</font></i>
+            delta <font color="#990000">=</font> <font color="#009900">DIR_DELTAS</font><font color="#990000">[</font>npc<font color="#990000">.</font>script<font color="#990000">[</font>step<font color="#990000">]]</font>
+            curr<font color="#009900">_</font>loc <font color="#990000">=</font> <font color="#990000">(</font>curr<font color="#009900">_</font>loc<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font> curr<font color="#009900">_</font>loc<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> delta<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">])</font>
+
+         <i><font color="#9A1900"># Else it's a PAUSE, in which case we do nothing.</font></i>
+
+      <i><font color="#9A1900"># All right, we're at our destination!  That was easy.</font></i>
+      npc<font color="#990000">.</font>location <font color="#990000">=</font> curr<font color="#009900">_</font>loc
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900">#</font></i>
+<i><font color="#9A1900">#</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+
+      <i><font color="#9A1900"># A new town, a new beginning.</font></i>
+      town <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+      town<font color="#990000">.</font>npc<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      town<font color="#990000">.</font>height<font color="#990000">,</font> town<font color="#990000">.</font>width <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+       sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+      <i><font color="#9A1900"># Read in the town; when we come across NPCs, log 'em too.</font></i>
+      town<font color="#990000">.</font>npc<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+      town<font color="#990000">.</font>map <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>town<font color="#990000">.</font>height<font color="#990000">):</font>
+         town<font color="#009900">_</font>row <font color="#990000">=</font> <font color="#990000">[]</font>
+         town<font color="#009900">_</font>line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>town<font color="#990000">.</font>width<font color="#990000">):</font>
+
+            loc <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+            <b><font color="#0000FF">if</font></b> town<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"."</font><font color="#990000">:</font>
+               loc<font color="#990000">.</font>open <font color="#990000">=</font> <font color="#009900">True</font>
+            <b><font color="#0000FF">elif</font></b> town<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"#"</font><font color="#990000">:</font>
+               loc<font color="#990000">.</font>open <font color="#990000">=</font> <font color="#009900">False</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># NPC.</font></i>
+               loc<font color="#990000">.</font>open <font color="#990000">=</font> <font color="#009900">True</font>
+               <b><font color="#0000FF">if</font></b> town<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]</font> <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Duplicate NPC in this town!"</font><font color="#990000">)</font>
+                  sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#993399">1</font><font color="#990000">)</font>
+               <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+                  npc <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+                  npc<font color="#990000">.</font>location <font color="#990000">=</font> <font color="#990000">(</font>i<font color="#990000">,</font> j<font color="#990000">)</font>
+                  npc<font color="#990000">.</font>script <font color="#990000">=</font> <font color="#009900">None</font>
+
+                  town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>town<font color="#009900">_</font>line<font color="#990000">[</font>j<font color="#990000">]]</font> <font color="#990000">=</font> npc
+
+            town<font color="#009900">_</font>row<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>loc<font color="#990000">)</font>
+         town<font color="#990000">.</font>map<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>town<font color="#009900">_</font>row<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">printMap</font></b><font color="#990000">(</font>town<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Read in the scripts ...</font></i>
+      <b><font color="#0000FF">for</font></b> script<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>town<font color="#990000">.</font>npc<font color="#009900">_</font>count<font color="#990000">):</font>
+         npc<font color="#009900">_</font>letter<font color="#990000">,</font> script<font color="#009900">_</font>length <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+          sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+         script<font color="#009900">_</font>length <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>script<font color="#009900">_</font>length<font color="#990000">)</font>
+
+         <b><font color="#0000FF">if</font></b> npc<font color="#009900">_</font>letter <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Mismatched NPC letter in script!"</font><font color="#990000">)</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#993399">2</font><font color="#990000">)</font>
+
+         <b><font color="#0000FF">elif</font></b> town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#009900">_</font>letter<font color="#990000">].</font>script<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Duplicate NPC script!"</font><font color="#990000">)</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#993399">3</font><font color="#990000">)</font>
+
+         npc<font color="#009900">_</font>script <font color="#990000">=</font> <font color="#990000">[]</font>
+         <b><font color="#0000FF">for</font></b> steps<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>script<font color="#009900">_</font>length<font color="#990000">):</font>
+            npc<font color="#009900">_</font>script<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">())</font>
+
+         town<font color="#990000">.</font>npc<font color="#009900">_</font>dict<font color="#990000">[</font>npc<font color="#009900">_</font>letter<font color="#990000">].</font>script <font color="#990000">=</font> npc<font color="#009900">_</font>script
+
+      <i><font color="#9A1900"># Now we need to process the NPC scripts.</font></i>
+      <b><font color="#000000">processNPCScripts</font></b><font color="#990000">(</font>town<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Read the step count ...</font></i>
+      step<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># And "simulate."</font></i>
+      <b><font color="#000000">simulate</font></b><font color="#990000">(</font>town<font color="#990000">,</font> step<font color="#009900">_</font>count<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Finally, print out what the town looks like after that</font></i>
+      <i><font color="#9A1900"># many steps.</font></i>
+      <b><font color="#000000">printMap</font></b><font color="#990000">(</font>town<font color="#990000">)</font>
+
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/5.python.html">https://acm2008.scusa.lsu.edu/results/problems/5.python.html (2024-06-20 11:50)</a> (Wayback snapshot 2024-06-20 11:50; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620115045/https://acm2008.scusa.lsu.edu/results/problems/5.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/5.python.html">live</a></div>

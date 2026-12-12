@@ -1,0 +1,89 @@
+<HTML>
+
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgf.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1991/Opgave F</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041111051202/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgf.html">http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgf.html (2004-11-11 05:12)</a> (Wayback snapshot 2004-11-11 05:12; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041111051202/http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgf.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgf.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1991</CENTER></H1>
+
+<H2>Opgave F - Signatuur</H2>
+
+Om het opzoeken van documenten te versnellen wordt gebruik gemaakt van
+keywords. Ieder document heeft ‚‚n of meerdere keywords. Van ieder van
+deze keywords kan een signatuur worden berekend. Vervolgens kunnen we deze
+combineren om de signatuur van het document te berekenen. Wanneer nu een
+gebruiker met een vraag aankomt, kunnen we ook daar de signatuur van
+berekenen, en deze vergelijken met die van het document. Dit kan worden
+gebruikt om na te gaan of het document in aanmerking komt om aan de
+gebruiker te laten zien. <P>
+
+De signatuur van een woord is de som van <P>
+
+ord( c[i] ) * exp( i ), <P>
+
+waarbij c[i] het i-de karakter van het woord is, en exp( i ) gelijk is aan
+128 tot de macht i. Alleen de eerste 16 (of minder, als het woord minder
+dan 16 karakters bevat) karakters van een woord worden in de signatuur
+betrokken. Een woord kan spaties bevatten. Leading spaces worden niet
+meegeteld. <P>
+
+De signatuur van het document is gelijk aan de logische OR van de
+signaturen van de keywords (de signaturen in binaire vorm). <P>
+
+De signatuur van de vraag wordt op dezelfde manier berekend. <P>
+
+De vraag matcht met het document als de signatuur van de vraag die van het
+document logisch impliceert, dat wil zeggen als het i-de bit in de vraag 1
+is, dan is ook het i-de bit in het document 1. <P>
+
+<H2>Beschrijving van de invoer</H2>
+
+De eerste regel van de invoer bevat het aantal runs. Elke run bestaat uit
+twee delen. In het eerste deel staan de keywords van het document, een
+woord per regel. Het document heeft altijd minstens 1 keyword. Dit deel
+wordt afgesloten met een lege regel. <P>
+
+Het tweede deel bestaat uit een aantal vragen, een vraag per regel
+(maximaal 255 karakters). De vraag heeft de vorm van een aantal (minstens
+‚‚n) woorden, gescheiden door komma's. Ook voor het tweede deel geldt dat
+het wordt afgesloten met een witregel. <P>
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit evenveel regels als er vragen zijn. Op elke regel
+staat een "j" als het document met de corresponderende vraag matcht,
+anders een "n". De uitvoer van verschillende runs wordt gescheiden door
+een witregel. <P>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+1
+paddestoel
+kabouter
+zwam
+herfstbos
+
+wasmachine, centrifuge
+paddestoel
+beukenbos, limburgse heidelandschappen
+
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+n
+j
+n
+</PRE>
+
+</BODY>
+</HTML>

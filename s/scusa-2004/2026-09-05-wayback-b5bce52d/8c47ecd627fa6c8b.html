@@ -1,0 +1,188 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2004.scusa.lsu.edu/pc2/faq.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<HTML>
+
+<TITLE>PC^2 - Version 8.5 FAQ and Troubleshooting Guide</TITLE>
+
+<BODY background="https://web.archive.org/web/20220809221239/https://acm2004.scusa.lsu.edu/images/marb18.jpg"
+bgColor=#c0c0c0 link=#0000ff text=#400000 vLink=#408080>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2004.scusa.lsu.edu/pc2/faq.htm">https://acm2004.scusa.lsu.edu/pc2/faq.htm (2022-08-09 22:12)</a> (Wayback snapshot 2022-08-09 22:12; website copy, 20 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2004.html">scusa-2004</a> &middot; <a href="https://web.archive.org/web/20220809221239/https://acm2004.scusa.lsu.edu/pc2/faq.htm">wayback</a> &middot; <a href="https://acm2004.scusa.lsu.edu/pc2/faq.htm">live</a></div>
+<B><FONT face=Arial
+size=4>
+<P>
+
+PC<SUP>2</SUP>  Version 8.5 FAQ and Troubleshooting Guide</B></FONT><FONT
+face=Arial size=2>
+<P align=justify>This page lists some of the common problems which users
+have reported encountering while trying to set up and use PC<SUP>2</SUP>.
+<BR>
+It explains some reasons why the problems might occur, and provides
+suggestions for trying to eliminate them.
+
+<P>
+<P>
+
+<HR>
+
+<FONT face=Arial size=3>
+<UL>
+  <P align=justify>
+  <LI>
+	<B>Question:</b> 
+	What version of Java should I be using to run PC<sup>2</sup>?
+
+<p>
+
+  <LI> 
+	<B>Answer:</b> 
+	We currently recommend JDK 1.4.2_02.  This is the version we
+	have tested most extensively, including running multiple Regional
+	Contests.  Other versions may work, but we have not done extensive
+	testing on them.  
+
+<P>
+
+</UL>
+
+<HR>
+
+<UL>
+  <P align=justify>
+  <LI>
+	<B>Question:</b>
+	 When configuring a problem to read the data input from 
+	stdin, sometimes the results are incorrect or the program hangs.  
+	What might be causing this?
+<p>
+
+  <LI> 
+	<B>Answer:</b> 
+	This is a known Java bug in versions prior to 1.4.1_05. 
+	The fix for this bug is to use <B>Java version 1.4.1_05</B> or
+	later.  For
+	more details see Bug 4843136 at the Sun developer site.  
+
+<! A href="https://web.archive.org/web/20220809221239/http://developer.java.sun.com/developer/bugParade/bugs/4843136.html">
+
+<P>
+<P>
+
+</UL>
+
+<HR>
+
+<P>
+<UL>
+  <P align=justify>
+  <FONT face=Arial size=3>
+  <LI>
+	<B>Question:</b>
+	What can we do if we get the message 'OutOfMemoryError' 
+	while running the PC<sup>2</sup> Server?
+<p>
+
+  <LI> 
+	<B>Answer:</b>
+	This is because the Java Virtual Machine is
+	running out of "heap space".  The default values for
+	initial heap size and maximum heap size vary among 
+	different JVM implementations.  However, there are two 
+	Java VM switches which can be used to control the heap 
+	size:  -Xms, which
+	sets the initial heap size, and -Xmx, which sets the maximum
+	heap size.  These switches can be added to the command line 
+	in the script which is used to start the PC<sup>2</sup>
+	Server (the 
+	script name is either "pc2server" or "pc2server.bat", 
+	depending on your environment).  
+	<P>
+	For example, to start the Java VM with 64M of initial
+	heap space and a maximum of 256M of heap space, add the 
+	following in front of the "-D" option in the "java" 
+	command in the script:
+	<pre>
+java -Xms64M -Xmx256M -Djava.security.policy=all.policy ...
+	</pre>
+
+	You will have to determine which sizes will
+	work best for your configuration.  
+
+<P>
+</UL>
+
+<hr>
+
+<UL>
+  <P align=justify>
+  <FONT face=Arial size=3>
+
+<A NAME="zipfile"></A>
+  <LI> 
+	<B>Question:</b>  
+	What if my problem is not covered in the above list?
+	Can you still help me? <BR>
+	(Creating a .zip file for support)
+
+	<P>
+
+  <LI> 
+	<B>Answer:</B>
+	Well, we'll be happy to try (please keep in mind that this is
+a totally volunteer project on our part).  The first thing we ask is that
+you make the effort to read the Administrator's Guide and see if you can
+find out from there what is going on.  The Admin Guide is available on
+our web page, and it comes packaged with the system when you download it.
+If that doesn't do it....
+<P>
+    <UL>
+      <LI>
+Each of the PC<sup>2</SUP> modules generates entries in a "log" file.
+The log file names correspond to the module -- team.log, judge.log, etc.
+Look through the log files and see if there are any obvious error
+messages -- this will frequently give you a clue as to what is
+happening.
+<P>
+     <LI>
+If you still can't figure out what is happening, send us an email
+message (
+<A href="mailto:pc2@ecs.csus.edu"><B><FONT face=Arial size=2>pc2@ecs.csus.edu </B></A>
+)</font>
+ describing the problem and we'll see
+what we can do to help.  Please include a zip file containing a complete
+copy of your PC<sup>2</sup> installation as an attachment to the email.
+To generate such a file, go to the PC<sup>2</sup> installation directory
+and type the command 
+<font size=3> <code>"java pc2.ZipPC2"</code> </font>
+; this will create a .zip file of the system. (If the problem relates to
+multiple modules on multiple machines, please send a zip for each module).
+
+    </UL>
+<P>
+
+</UL></FONT>
+
+
+
+<DIR>
+<CENTER></FONT><FONT size=2>
+<P>
+
+</FONT>
+<P>
+<A HREf="https://web.archive.org/web/20220809221239/http://www.ecs.csus.edu/pc2"> PC<SUP>2</SUP> Home Page </A>
+<P>
+<HR>
+
+
+Revised:
+Wed Nov 19 16:52:02 PST 2003
+
+
+<P>
+
+<HR>
+
+

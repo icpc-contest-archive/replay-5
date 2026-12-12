@@ -1,0 +1,207 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob6/prob6.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB6: TRIOMINOS</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob6/prob6.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob6/prob6.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob6/prob6.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob6/prob6.html">live</a></div>
+
+<h4>PROB6: <font color="blue">TRIOMINOS</font>
+</h4>
+<ul>
+        
+<p>Determine the validity of a sequence of triominos plays.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+
+
+<p>
+
+<table colums="1" rows="2">
+
+<tr>
+
+<td align="center">
+<img src="../../_assets/45/45066f78a97294f3a732255432ec951f23baefede0e043f5e1bc2537a9198283.gif" align="center">
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center">
+Fig. 1: Triominos board layout. N1 is the location for the first play.  Grey triangles are considered "upward" and white triangles are considered "downward".
+</td>
+
+</tr>
+
+</table>
+
+</p>
+
+
+<p>
+
+<table colums="1" rows="2">
+
+<tr>
+
+<td align="center">
+<img src="../../_assets/df/df4c7a16222b75c95aa89af96e41b0cb2392ff7e6a7ad0d6c18db4c7869c31e7.gif" align="center">
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center">
+Fig. 2: Board after seven legal plays.  Note that all pieces have adjacent edges and matching values on vertices.  The turn of the play is written as 'a', 'b', 'c', ..., 'g' on the center of the piece.
+</td>
+
+</tr>
+
+</table>
+
+</p>
+
+
+<p>The game of triominos is played on a board of infinite extent which follows the pattern shown in figure 1.  There are 76 triangular play pieces with a digit on each vertex.  The digits are in the range 0 through 5 with possible repetition on a given game piece.  The 76 pieces represent all possible vertex labels up to a rotation of the piece.</p>
+
+
+<p>Some example pieces, reading the vertex values clockwise would be "000", "010" and "025".  Note, however, that "250" and "502" are simply rotations of the single piece "025".  This means that "250" and "502" cannot both be played in the same game: they are the same piece.</p>
+
+
+<p>Play proceeds as follows:  The first piece is drawn at random and placed on the board at location "N1."  After this, play proceeds in turns.  Each player places a piece so that:
+<ul>
+
+<br>(1) The piece has at least one edge adjacent to the edge of another piece already on the board.</br>
+
+<br>(2) The piece matches all vertex values of adjacent vertices.</br>
+
+<br>
+
+<br>
+
+</ul>
+We can ignore the particulars of the remaining rules of the game.
+</p>
+
+
+<p>The point of this problem is, given a sequence of plays, you are to
+determine if they represent valid plays of the game in three respects: 
+<ul>
+
+<br>(1) The placement of pieces follows the above rules.</br>
+
+<br>(2) No piece is used more than once</br>
+
+<br>(3) No space is occupied more than once.</br>
+
+</ul>
+
+</p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob6.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain one or more sequences of plays.  Each
+sequence of plays will be separated by a single blank line.  Each
+particular play is written in the form:
+<ul>
+
+<br>
+<tt>LOCATION PIECE</tt>
+
+<br>
+
+<br>
+
+</ul>
+
+<tt>LOCATION</tt> is the label for the location where the piece is
+played.  For example, the first play should always be "N1" (without
+the quotes).  The offset values in the location name will never exceed 100.  For example, neither <tt>S1E107</tt> nor <tt>N223W33</tt> will appear in the input file.</p>
+
+
+<p>
+<tt>PIECE</tt> is the listing of the digits of the
+vertices of the piece written in clockwise order.  The first vertex
+written is the top-most vertex for an "upward" triangle, and the
+bottom-most vertex for a "downward" triangle.</p>
+
+
+<p>For example, an input file representing the plays given in
+figure 2, followed by the same pieces with plays 'c' and 'd'
+transposed is:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   1</font>
+<font color="red">       1234567890</font>
+<font color="red">line 1:</font>N1 403<font color="red">[EOL]</font>
+<font color="red">     2:</font>S1 230<font color="red">[EOL]</font>
+<font color="red">     3:</font>N1E1 044<font color="red">[EOL]</font>
+<font color="red">     4:</font>N1E2 430<font color="red">[EOL]</font>
+<font color="red">     5:</font>N1E3 341<font color="red">[EOL]</font>
+<font color="red">     6:</font>S1E2 203<font color="red">[EOL]</font>
+<font color="red">     7:</font>S1E1 022<font color="red">[EOL]</font>
+<font color="red">     8:</font><font color="red">[EOL]</font>
+<font color="red">     9:</font>N1 403<font color="red">[EOL]</font>
+<font color="red">    10:</font>S1 230<font color="red">[EOL]</font>
+<font color="red">    11:</font>N1E2 430<font color="red">[EOL]</font>
+<font color="red">    12:</font>N1E1 044<font color="red">[EOL]</font>
+<font color="red">    13:</font>N1E3 341<font color="red">[EOL]</font>
+<font color="red">    14:</font>S1E2 203<font color="red">[EOL]</font>
+<font color="red">    15:</font>S1E1 022<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+Note that the first sequence of plays represents a legal sequence of
+plays, while the second one does not.  This is because the third move in 
+the second sequence is not edge-adjacent to any previous play.
+</p>
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob6.out</tt></font>
+
+</h4>
+<ul>
+
+<p>Other than the standard leader and trailer, the output file simply
+has the word "valid" or "invalid" on separate lines for each play sequence in the input file.</p>
+
+
+<p>The correct output corresponding to the example input file would be:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 6 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font>valid<font color="red">[EOL]</font>
+<font color="red">     3:</font>invalid<font color="red">[EOL]</font>
+<font color="red">     4:</font>End of program 6 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

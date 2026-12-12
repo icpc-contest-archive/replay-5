@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem B - Bullet Hole</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_b.html">http://karrels.org/Ed/ACM/99/prob_b.html (2023-10-03 11:23)</a> (Wayback snapshot 2023-10-03 11:23; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003112310/http://karrels.org/Ed/ACM/99/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="2817187d968b6c0e.html"> Problem C </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003112310/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003112310/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem B <br>
+Bullet Hole
+</h2>
+</center>
+<br>
+
+<center>
+<img src="https://web.archive.org/web/20231003112310/http://karrels.org/Ed/ACM/99/bullet.gif" alt="Cube and gun diagram" width=613 height=332>
+</center>
+<p>
+
+A cube is suspended in space. A Cartesian coordinate system is defined
+with its origin at one of the bottom corners of the cube, as shown in
+the figure. The cube has side dimension <em>d</em>, so its opposite
+corners are at coordinates (0, 0, 0) and (<em>d</em>, <em>d</em>,
+<em>d</em>). The positive <em>z</em>-direction of the coordinate
+system is "up" with respect to gravity.
+<p>
+
+The interior of the cube contains partitions with uniform spacing in
+each dimension, so that the cube is partitioned into
+<em>n</em><sup>3</sup> mini-cubes of equal size. The partitions are
+thin and watertight, and each mini-cube is filled with water. The
+total volume of water in all the minicubes is <em>d</em><sup>3</sup>.
+<p>
+
+A gun fires a bullet which may hit the cube. The muzzle of the gun is
+at the point (<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>,
+<em>z</em><sub>1</sub>). The point (<em>x</em><sub>2</sub>,
+<em>y</em><sub>2</sub>, <em>z</em><sub>2</sub>) is a point on the
+bullet's path that defines the direction of the bullet. The bullet
+does not shatter the cube, but wherever the bullet touches a side or
+interior partition of the cube, it makes a small hole. Bullet holes
+may be made in the sides, edges, or corners of the interior
+mini-cubes. Water, influenced by gravity, may leak through these small
+holes. All the water that leaks out of the large cube is collected and
+measured.
+<p>
+
+<h3>Input</h3>
+
+The input data set consists of several trials. Each trial is described
+by eight integers. The first integer is <em>n</em> (<em>n</em> &lt;=
+50), as described above. The second integer is <em>d</em> (<em>d</em>
+&lt;= 100). The remaining six integers-<em>x</em><sub>1</sub>,
+<em>y</em><sub>1</sub>, <em>z</em><sub>1</sub>,
+<em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>,
+<em>z</em><sub>2</sub>-represent the origin and a point on the path of
+the bullet (-100 &lt;= <em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>,
+<em>z</em><sub>1</sub>, <em>x</em><sub>2</sub>,
+<em>y</em><sub>2</sub>, <em>z</em><sub>2</sub> &lt;= 100). The origin
+and the point on the path of the bullet are not the same. After the
+last trial, the integer 0 terminates the data set.
+<p>
+
+<h3>Output</h3>
+
+Your program must compute the total volume of water that leaks out of
+the large cube. For each trial, print the trial number, the notation
+<code>Volume&nbsp;=</code>, and the total volume of water accurate to
+two digits to the right of the decimal point. Print a blank line
+between trials.
+<p>
+
+<h3>Note</h3>
+
+In this problem, two real numbers are considered equal if they are
+less than 10<sup>-6</sup> apart.
+
+<h3>Sample Input</h3>
+<pre>
+ 5   25     5  15   0     5  15 100
+ 3   30     0 -35   0     3 -25   3
+10   16     8  17  11    12  19   6
+ 0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Trial 1, Volume = 2500.00
+
+Trial 2, Volume = 1950.00
+
+Trial 3, Volume = 0.00
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

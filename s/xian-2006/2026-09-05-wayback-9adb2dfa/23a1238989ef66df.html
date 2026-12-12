@@ -1,0 +1,119 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1057">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>卡尔的技能</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/submitpage.php?id=1057">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1057">http://acm.xidian.edu.cn/problem.php?id=1057 (2019-08-20 13:05)</a> (Wayback snapshot 2019-08-20 13:05; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/problem.php?id=1057">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1057">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1057. -- 卡尔的技能</title><center><h2>1057: 卡尔的技能</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>159&nbsp;&nbsp;<span class=green>解决: </span>69<br>[<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/submitpage.php?id=1057">提交</a>][<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/problemstatus.php?id=1057">状态</a>][<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1057">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>dota中的英雄卡尔的技能说明如下，他拥有3种不同的元素（冰，雷，火），每次他需要释放技能的时候，他要先选择3次元素来决定释放技能的类型（比如，他可以选择火+火+火或冰+雷+火等等），生成技能的类型由选择的元素中各个元素的比例决定，比如选择冰+冰+雷和选择冰+雷+冰会生成同样的技能，这种机制下，卡尔一共拥有10个技能。<br />
+冰+冰+冰：急速冷却<br />
+冰+冰+雷：幽灵漫步<br />
+冰+冰+火：寒冰之墙<br />
+雷+雷+冰：强袭飓风<br />
+雷+雷+雷：电磁脉冲<br />
+雷+雷+火：灵动迅捷<br />
+火+火+火：炎阳冲击<br />
+火+火+雷：混沌陨石<br />
+冰+雷+火：超震声波<br />
+火+火+冰：熔炉精灵<br />
+现在，为了加强卡尔，使可供选择的元素达到n个(3&lt;=n&lt;=10^12)，选择的次数达到m次(3&lt;=m&lt;=10^12)，那么卡尔头疼了，他到底能拥有多少种不同的技能呢？</p>
+<p></p></div><h2>输入</h2><div class=content><div><span>多组数据</span></div>
+<div>每组数据包含两个整数，n和m</div>
+<p></p></div><h2>输出</h2><div class=content><p>对于每组数据输出一行，即对应的结果（答案对10007取模）</p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>3 3
+3 4</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>10
+15
+</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/problemset.php?search=2015西电ACM校赛">2015西电ACM校赛</a></p></div><center>[<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/submitpage.php?id=1057">提交</a>][<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/problemstatus.php?id=1057">状态</a>][<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1057">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190820130532/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190820130532/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

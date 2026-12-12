@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=5">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Barcode of Judgment</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="../../_assets/6b/6b59eb2acd89ae4d45676d7fc12db2f64313d31ec58fc30801ee556d3e4c0e04.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=5">http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=5 (2022-11-28 15:33)</a> (Wayback snapshot 2022-11-28 15:33; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20221128153319/http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=5">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=5">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20221128153319/http://acm2009.cct.lsu.edu/"><img class="left" src="../../_assets/db/dbb529c3c98809c9d057530ea6386735e117b1d8af31f0c7e55f21272d7dbebe.gif" width=95 height=76 border=0 alt="SCUSA Region"></a>
+<a href="https://web.archive.org/web/20221128153319/http://icpc.baylor.edu/icpc/"><img class="right" src="../../_assets/1f/1f695863a9a9c4e3244a23d2835553216085b713ed299aaf85fa1e9a676149af.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20221128153319/http://acm2009.cct.lsu.edu/"><img src="../../_assets/f3/f3b7ef1cbe080edbb6dbc5473088cf59a64e9aeb15cd05b928da2e5eecc59750.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+2009 ACM ICPC South Central USA Regional Programming Contest</div>
+
+
+
+<div class=""><!-- <h2>Title of page</h2> --><h2 align="center">Barcode of Judgment</h2><style type="text/css">
+   table.barcode   { border-collapse: collapse; page-break-before: always; }
+   .barcode .c1    { border-right: 1px solid black; }
+   .barcode td     { padding-left: 6pt; padding-right: 6pt; }
+   .barcode th     { padding-left: 6pt; padding-right: 6pt;
+                     border-bottom: 3pt double black; text-align: left; }                     
+   .barcode #col1  { border-right: 1pt solid black; }
+</style> 
+
+<p>
+<b>Introduction:</b>
+<p>
+
+As I continue to sit in traffic on I-35, I grow bored with calculating the
+substrings of car manufacturers and notice an ad for a particularly intriguing
+restaurant on a nearby cab. Noticing that the ad has an embedded 2-D barcode, I
+take out my cell phone, snap a picture, and my phone gives me a web address
+where I find a map to the nearest franchise location.<sup><a
+href="#paper"><small>1</small></a></sup><p>
+
+Unfortunately I'm still stuck in traffic.  So instead of the delicious shrimp
+dish featured in the ad, I search my floorboards for a spare ketchup
+packet...<p>
+
+Given an "image" of a 2-D barcode, determine the text string that it encodes.
+2-D barcodes have both fixed and variable parts.  In the following diagram, the
+fixed parts are shown as "<tt>0</tt>" or "<tt>1</tt>", while variable parts are
+represented as "<tt>-</tt>":<p>
+
+<pre>
+   1010---01
+   1000---00
+   10-------
+   10-------
+   10-------
+   1000---00
+   101000001
+</pre>
+
+Note that the variable areas contain the data, and are decoded left-to-right,
+top-to-bottom when the barcode is oriented as shown.
+For example, given the actual barcode:<p>
+
+<pre>
+   101000101
+   100011000
+   100100010
+   101101011
+   100111011
+   100011000
+   101000001
+</pre>
+
+The data bits would be:<p>
+
+<pre>
+   001110010001011010110111011110
+</pre>
+
+To translate them into characters, we break them up into 5 bit chunks.<p>
+
+<pre>
+   00111 00100 01011 01011 01110 11110
+</pre>
+
+Then translate them into decimal.<p>
+
+<pre>
+   7 8 11 11 14 30
+</pre>
+
+Finally, decode them according to the following table:<p>
+
+<table class="barcode">
+  <tr> <th class="c1">Bit Value</th> <th>Decoded Character</th>
+  <tr> <td class="c1">0&ndash;25</td> <td>Lowercase letters "<tt>a</tt>" through "<tt>z</tt>"</td> </tr>
+  <tr> <td class="c1">26</td> <td>"<tt>_</tt>" (underscore)</td> </tr>
+  <tr> <td class="c1">27</td> <td>"<tt>/</tt>" (forward slash)</td> </tr>
+  <tr> <td class="c1">28</td> <td>"<tt>:</tt>" (colon)</td> </tr>
+  <tr> <td class="c1">29</td> <td>"<tt>.</tt>" (period)</td> </tr>
+  <tr> <td class="c1">30</td> <td>"<tt>!</tt>" (exclamation point)</td> </tr>
+  <tr> <td class="c1">31</td> <td>"<tt>?</tt>" (question mark)</td> </tr>
+</table>
+<p>
+
+So the example barcode says:<p>
+
+<pre>
+   hello!
+</pre>
+
+<p>
+<b>Input:</b>
+<p>
+
+The input will begin with a line containing a single integer <i>N</i> (1 &le;
+<i>N</i> &le; 100) indicating the number of data sets. Each data set will begin
+with a line of the form "<i>H</i> <i>W</i>" where H (7 &le; H &le; 80) and W (9
+&le; H &le; 80) are respectively the height and width of the image in this data
+set. This is followed by <i>H</i> lines of input, each of which contains
+<i>W</i> binary digits (i.e., "<tt>0</tt>" or "<tt>1</tt>").  These bits
+represent the black & white images taken by your camera. To simplify further,
+you can assume that any valid barcode photographed will be squarely
+photographed, though it may have been rotated any multiple of 90 degrees.
+
+<p>
+<b>Output:</b>
+<p>
+
+Each data set may contain a single, valid 2-D barcode, in which case you should
+decode it and display its value. It may contain no valid barcodes, in which case
+you should print "<tt>NOCODE</tt>".  Finally, it may appear that there are
+multiple valid barcodes.  In this case, other data in the image is obscuring
+your ability to identify the true barcode, so you should simply print
+"<tt>INTERFERENCE</tt>".
+
+<p>
+<b>Sample Input:</b>
+<p>
+
+<pre>
+3
+10 10
+0000000000
+0101000101
+0100011000
+0100100010
+0101101011
+0100111011
+0100011000
+0101000001
+0000000000
+0000000000
+10 10
+0000000000
+1010001010
+1000110000
+1001000100
+1011010100
+1001110100
+1000110000
+1010000010
+0000000000
+0011111111
+10 10
+0000000000
+0101000101
+0100011000
+0100100010
+0001101011
+0100111011
+0100011000
+0101000001
+0000000000
+0000000000
+</pre>
+
+<p>
+<b>Sample Output:</b>
+<p>
+
+<pre>
+hello!
+INTERFERENCE
+NOCODE
+</pre>
+
+<p>
+<b>References:</b>
+<p>
+
+<a name="paper">
+   [1] Rekimoto, Jun and Ayatsuka, Yuji. 2000.
+   <a href="https://web.archive.org/web/20221128153319/http://www.sonycsl.co.jp/person/rekimoto/papers/dare2000.pdf">
+      CyberCode: Designing Augmented Reality Environments with Visual Tags</a>.  
+   Sony Computer Science Laboratories, Inc.
+</a>
+</div>
+<!-- Content goes here. --></div><div class="footer">The statements and opinions included in these pages are those of the Hosts of the ACM ICPC South Central USA Regional Programming Contest only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009 ACM ICPC South Central USA Regional Programming Contest</div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,301 @@
+/******************************English Page text *********************************/
+
+.en-normalText {
+	COLOR: #333333;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	BORDER: medium none;
+	width: 670px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	padding-left: 8px;
+	padding-right: 7px;
+	padding-bottom: 5px;
+}
+
+A.en-normalText:link {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #000000; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+}
+
+A.en-normalText:visited {
+	 
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #000080;
+	WORD-SPACING: normal; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: none
+}
+
+A.en-normalText:hover {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #000080; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: none
+}
+
+A.en-normalText:active {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #000000; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: none
+}
+
+.en-normalText ul li {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif;
+	COLOR: #666666;
+	TEXT-ALIGN: left;
+	LIST-STYLE-POSITION: outside; 
+	LIST-STYLE-TYPE: disc;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/right-arrow.png);
+	margin-top: 2px;
+	margin-bottom: 2px;
+	
+}
+
+/******************************* text titles ********************************/
+
+.en-normalTitle {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #CC3300;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform:uppercase;
+	text-align: left;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+	top: 10px;
+}
+
+/**************************************************/
+.float_right {
+	float: right;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+	padding-top: 5px;
+	padding-right: 10px;
+	padding-bottom: 5px;
+	padding-left: 20px;
+}
+
+.float_left {
+	float: left;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+	padding-top: 5px;
+	padding-right: 10px;
+	padding-bottom: 5px;
+	padding-left: 20px;
+}
+
+/******************** Page Titles ***************************/
+
+.en-news-title{
+	FONT-WEIGHT:normal;
+	FONT-SIZE: 14px;
+	COLOR: #6BB4CB;
+	FONT-STYLE: normal;
+	FONT-FAMILY: Arial, Helvetica, sans-serif;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+A.en-news-title: link{
+	FONT-WEIGHT: normal;
+	FONT-SIZE: 14px;
+	COLOR: #9CCCDC;
+	FONT-STYLE: normal;
+	FONT-FAMILY: Arial, Helvetica, sans-serif;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+A.en-news-title: visited{
+	FONT-WEIGHT: normal;
+	FONT-SIZE: 14px;
+	COLOR: #6BB4CB;
+	FONT-STYLE: normal;
+	FONT-FAMILY: Arial, Helvetica, sans-serif;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+	
+
+/****************************** Arabic Page text *********************************/
+
+.ar-normalText {
+	COLOR: #666666;
+	TEXT-ALIGN: justify;
+	TEXT-DECORATION: none;
+	width: 650px;
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	padding-left: 10px;
+	padding-right: 10px;
+	padding-bottom: 5px;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+}
+
+A.ar-normalText:link {
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	COLOR: #666666; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+}
+
+A.ar-normalText:visited {
+	 
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	COLOR: #666666;
+	WORD-SPACING: normal; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: right; 
+	TEXT-DECORATION: none
+}
+
+A.ar-normalText:hover {
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	COLOR: #666666; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: right; 
+	TEXT-DECORATION: none
+}
+
+A.ar-normalText:active {
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	COLOR: #666666; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: right; 
+	TEXT-DECORATION: none
+}
+
+.ar-normalText ul li {
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 13px;
+	COLOR: #666666;
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+	BORDER-RIGHT: medium none;
+	BORDER-TOP: medium none;
+	BORDER-LEFT: medium none;
+	BORDER-BOTTOM: medium none;
+	line-spacing: normal;
+	LIST-STYLE-POSITION: inside; 
+	LIST-STYLE-TYPE: disc;
+	clear: both;
+	list-style-position: outside;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/right-arrow.png);
+
+}
+
+/******************************* text titles ********************************/
+
+.ar-normalTitle {
+	font-family: Tahoma, Arial, sans-serif;
+	font-size: 16px;
+	color: #CC3300;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-align: right;
+	top: 10px;
+}
+
+/******************** Page Titles ***************************/
+
+.ar-news-title{
+	FONT-WEIGHT: bold;
+	FONT-SIZE: 13px;
+	COLOR: #6BB4CB;
+	FONT-STYLE: normal;
+	font-family: Tahoma, Arial, sans-serif;
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+A.ar-news-title: link{
+	FONT-WEIGHT: normal;
+	FONT-SIZE: 13px;
+	COLOR: #0033CC;
+	FONT-STYLE: normal;
+	font-family: Tahoma, Arial, sans-serif;
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+A.ar-news-title: visited{
+	FONT-WEIGHT: normal;
+	FONT-SIZE: 13px;
+	COLOR: #3366FF;
+	FONT-STYLE: normal;
+	font-family: Tahoma, Arial, sans-serif;
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+	border: none;
+	
+}
+
+A.ar-normalText:hover {
+	font-family: Tahoma, Arial, sans-serif;
+	FONT-SIZE: 13px;
+	COLOR: #990033; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: right; 
+	TEXT-DECORATION: none
+}
+
+
+
+
+
+/***********************************************/
+.more
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #0066CC;
+	text-decoration: none;
+}
+
+A.more: link
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #0066CC;
+	text-decoration: none;
+}

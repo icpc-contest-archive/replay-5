@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=6">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Frenemies</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="../../_assets/6b/6b59eb2acd89ae4d45676d7fc12db2f64313d31ec58fc30801ee556d3e4c0e04.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=6">http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=6 (2022-11-28 15:36)</a> (Wayback snapshot 2022-11-28 15:36; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20221128153618/http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=6">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=6">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20221128153618/http://acm2009.cct.lsu.edu/"><img class="left" src="../../_assets/db/dbb529c3c98809c9d057530ea6386735e117b1d8af31f0c7e55f21272d7dbebe.gif" width=95 height=76 border=0 alt="SCUSA Region"></a>
+<a href="https://web.archive.org/web/20221128153618/http://icpc.baylor.edu/icpc/"><img class="right" src="../../_assets/1f/1f695863a9a9c4e3244a23d2835553216085b713ed299aaf85fa1e9a676149af.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20221128153618/http://acm2009.cct.lsu.edu/"><img src="../../_assets/f3/f3b7ef1cbe080edbb6dbc5473088cf59a64e9aeb15cd05b928da2e5eecc59750.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+2009 ACM ICPC South Central USA Regional Programming Contest</div>
+
+
+
+<div class=""><!-- <h2>Title of page</h2> --><h2 align="center">Frenemies</h2><style type="text/css">
+   .input li { margin-top: 1em; }
+   .formula td { text-align: center; }
+   .formula .denom { border-top: solid 0.5pt black; }
+</style>
+
+<p>
+<b>Introduction:</b>
+<p>
+
+You may have heard the expression "the enemy of my enemy is my friend".  By
+extension, then, "the enemy of my enemy of my enemy is my enemy", and so on. 
+Given a set of relationships, you wish to determine how much of a friend or
+enemy people are, represented by a "total relationship score".
+
+<p>
+<b>Input:</b>
+<p>
+
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 &le; <i>N</i> &le; 100) indicating the number of data sets. Each
+data set will consist of a series of lines.<p>
+
+<ol class="input">
+
+<li> The first line will contain a single integer <i>P</i> (1 &le; <i>P</i> &le;
+9) specifying the number of people in this data set.</li>
+
+<li> The next <i>P</i> lines will contain a relationship matrix that describes
+<i>direct</i> relationships between each person in the format "<i>Name</i>
+<i>R<sub><small>1</small></sub></i> <i>R<sub><small>2</small></sub></i> ...
+<i>R<sub><small>X</small></sub></i> ... <i>R<sub><small>P</small></sub></i>",
+with <i>Name</i> being a unique name for a person consisting of up to twenty
+contiguous alphanumeric characters and <i>R<sub><small>X</small></sub></i>
+indicating the relationship that exists between this person and person <i>X</i>,
+with "<tt>F</tt>" representing a friend, an "<tt>E</tt>" representing an enemy,
+and "<tt>N</tt>" representing a neutral relationship. For example, if a line
+contained "<tt>Bob F E N</tt>", this would indicate that Bob is friends with the
+person on the first line of the relationship matrix, enemies with the person on
+the second line of the relationship matrix, and has a neutral relationship with
+the person on the third line of the relationship matrix. Note that a person will
+always have a neutral relationship with themselves and that relationships are
+bi-directional (e.g., if Bob is a friend with George, then George is a friend
+with Bob).</li>
+
+<li>The last line in the data set will contain a single name for which the total
+relationship scores between that person and every other person are to be
+computed. </li>
+
+</ol>
+
+<p>
+<b>Output:</b>
+<p>
+
+For each data set, print a single line containing the total relationship scores
+between the name given in the final line of the data set and every other person
+in the data set, with each score separated by a single space and in the same
+order that the names appear in the input. The total relationship score between
+two people is the sum total of <i>all</i> the relationship scores of direct
+<i>and</i> indirect relationships between them. Direct relationships are
+determined by the input described above. Indirect relationships are those in
+which a cycle-free path of two or more relationships can be traced between two
+people, with none of those relationships being of the neutral variety (e.g., an
+"enemy of an enemy" or an "enemy of a friend of an enemy").  The formula for
+determining a direct or indirect relationship score is as follows:<p>
+
+<blockquote>
+
+<table class="formula" cellspacing="0"> <tr> <td rowspan="2">Score =&nbsp;</td>
+<td>128 &times; (&minus;1)<sup><small><i>x</i></small></sup></td> </tr> <tr> <td
+class="denom">2<sup><small>(<i>y</i>-1)</small></sup> </td> </tr> </table>
+</blockquote>
+
+where <i>x</i> is the number of enemy relationships in the path and <i>y</i> is the
+total number of relationships in the path.  Some examples follow:
+
+<blockquote>
+
+Friend Score = 128 &times; (&minus;1)<sup><small>0</small></sup> &divide;
+2<sup><small>(1-1)</small></sup> = 128<br>
+
+Enemy Score = 128 &times; (&minus;1)<sup><small>1</small></sup> &divide;
+2<sup><small>(1-1)</small></sup> = &minus;128<br>
+
+Friend of a Friend Score = 128 &times; (&minus;1)<sup><small>0</small></sup> &divide;
+2<sup><small>(2-1)</small></sup> = 64<br>
+
+Enemy of an Enemy Score = 128 &times; (&minus;1)<sup><small>2</small></sup> &divide;
+2<sup><small>(2-1)</small></sup> = 64<br>
+
+Enemy of an Enemy of an Enemy Score = 128 &times; (&minus;1)<sup><small>3</small></sup> &divide;
+2<sup><small>(3-1)</small></sup> = &minus;32<br>
+
+</blockquote>
+
+Also note that the total relationship score of a person with themselves is 0.
+
+<p>
+<b>Sample Input:</b>
+<p>
+
+<pre>
+3
+5
+Bob N F E N N
+Friend F N N N N
+Enemy E N N F E
+FriendOfEnemy N N F N N
+EnemyOfEnemy N N E N N
+Bob
+4
+Bob N F F F
+Tom F N E E
+Tim F E N F
+Joe F E F N
+Bob
+4
+Spy1 N E F N
+Spy2 E N E N
+Spy3 F E N N
+Spy4 N N N N
+Spy3
+</pre>
+
+<p>
+<b>Sample Output:</b>
+<p>
+
+<pre>
+0 128 -128 -64 64
+0 0 256 256
+192 -192 0 0
+</pre>
+<!-- Content goes here. --></div><div class="footer">The statements and opinions included in these pages are those of the Hosts of the ACM ICPC South Central USA Regional Programming Contest only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009 ACM ICPC South Central USA Regional Programming Contest</div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,113 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1083">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>锘爷与括号</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/submitpage.php?id=1083">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1083">http://acm.xidian.edu.cn/problem.php?id=1083 (2019-07-23 01:53)</a> (Wayback snapshot 2019-07-23 01:53; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/problem.php?id=1083">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1083">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1083. -- 锘爷与括号</title><center><h2>1083: 锘爷与括号</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>183&nbsp;&nbsp;<span class=green>解决: </span>69<br>[<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/submitpage.php?id=1083">提交</a>][<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/problemstatus.php?id=1083">状态</a>][<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1083">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>数据结构老师给了锘爷一个长度为n的字符串，该串仅由（ 和 ） 组成，比如（（（）））（（（， <br />
+老师想让锘爷求所有括号都匹配的最长的子序列的长度。&nbsp; 输出最长子序列的长度即可。 <br />
+这个问题显然难不倒锘爷，不幸的是锘爷又与妹子一块出去玩了（不要问锘爷去干什么了）， 所以想让你帮忙解决这个问题。</p>
+<p>匹配的定义为：<br />
+（1）空串是匹配的。<br />
+（2）若A是匹配的，则(A)是匹配的。<br />
+（3）若A、B是匹配的，则AB是匹配的。<br />
+例如() ()() (())()都是匹配的。<br />
+子序列的定义为：某个序列的子序列是从最初序列通过去除某些元素但不破坏余下元素的相对位置（在前或在后）而形成的新序列。</p></div><h2>输入</h2><div class=content><p>第一行整数T，代表数据组数（T不超过100） <br />
+接下来T行，每行一个字符串S， 长度不超过201508</p></div><h2>输出</h2><div class=content><p>如果不存在匹配的子序列输出0， 否则输出满足条件的最长子序列的长度，每组输出占一行。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+())(())(())(
+)(</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>10
+0</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/problemset.php?search=暑期集训-2015A">暑期集训-2015A</a></p></div><center>[<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/submitpage.php?id=1083">提交</a>][<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/problemstatus.php?id=1083">状态</a>][<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1083">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190723015325/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190723015325/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

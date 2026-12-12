@@ -1,0 +1,79 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob4.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #4: &quot;Water Measuring&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob4.html">http://mcpc.cs.rockhurst.edu/potw/prob4.html (2006-09-12 04:48)</a> (Wayback snapshot 2006-09-12 04:48; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044857/http://mcpc.cs.rockhurst.edu/potw/prob4.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob4.html">live</a></div>
+
+<H1>Programming Problem #4<BR>
+&quot;Water Measuring&quot;</H1>
+
+You are given two plain glass jars A and B with capacities of <I>a</I> and
+<I>b</I> liters, respectively, and your job is to use A and B to measure
+exactly <I>c</I> liters of water.  The quantities <I>a</I>, <I>b</I> and
+<I>c</I> are all positive integers.
+The only operations you are allowed to perform are:
+
+<PRE>
+fill A                 fill B
+empty A                empty B
+pour A into B          pour B into A
+</PRE>
+
+Assuming that A and B are initially empty and that you have an unlimited
+supply of water, compute a sequence of operations that will leave <I>c</I> liters
+of water in either A or B.  Note that the operation <CODE>pour A into B</CODE> only
+pours water from A into B until A is empty or B is full, whichever
+comes first; no water is wasted.  The operation <CODE>pour B into A</CODE>
+works similarly. <P>
+
+The input consists of one or more lines, each containing three positive
+integers <I>a</I>, <I>b</I> and <I>c</I>, separated by spaces.  All numbers will be
+less than 1000.  For each line of input, output a sequence of operations that
+solves the problem as shown in the examples below, or output the word
+&quot;<CODE>impossible</CODE>&quot; if no solution exists.  Note that spelling and punctuation
+must be exactly as shown.  The problems are numbered consecutively
+beginning with #1. <P>
+
+Input must be read from the file &quot;<CODE>prob4.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob4.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+7 4 1
+2 8 5
+3 1 3
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+PROBLEM #1
+fill B
+pour B into A
+fill B
+pour B into A
+B contains 1 liter of water
+PROBLEM #2
+impossible
+PROBLEM #3
+fill A
+A contains 3 liters of water
+</PRE>
+<HR>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

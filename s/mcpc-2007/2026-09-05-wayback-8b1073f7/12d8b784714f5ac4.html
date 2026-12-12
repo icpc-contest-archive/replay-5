@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cigas.net/archives/2007/mcpc2007/eds/eds.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <meta name="generator" content="HTML Tidy for Windows (vers 12 April 2005), see www.w3.org">
+   <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+
+   <title>Electronic Document Security</title>
+   <meta name="Author" content="Eric Shade">
+   <meta name="author" content="Eric Shade">
+</head>
+
+<body style="background-color: white;" lang="EN-US">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/eds/eds.html">http://mcpc.cigas.net/archives/2007/mcpc2007/eds/eds.html (2008-07-04 07:36)</a> (Wayback snapshot 2008-07-04 07:36; website copy, 93 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2007.html">mcpc-2007</a> &middot; <a href="https://web.archive.org/web/20080704073640/http://mcpc.cigas.net/archives/2007/mcpc2007/eds/eds.html">wayback</a> &middot; <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/eds/eds.html">live</a></div>
+
+   <h1 style="text-align: center;" align="center">Problem F: Electronic Document Security</h1>
+
+   <center>
+      <table>
+         <tbody>
+            <tr>
+               <td>Source file:</td>
+
+               <td><tt>eds.</tt>{<tt>c</tt>, <tt>cpp</tt>, <tt>java</tt>}</td>
+            </tr>
+
+            <tr>
+               <td>Input file:</td>
+
+               <td><tt>eds.in</tt></td>
+            </tr>
+         </tbody>
+      </table>
+   </center>
+
+   <p>The Tyrell corporation uses a state-of-the-art electronic document system
+   that controls all aspects of document creation, viewing, editing, and
+   distribution. Document security is handled via <dfn>access control
+   lists</dfn> (ACLs). An ACL defines a set of entities that have access to the
+   document, and for each entity defines the set of rights that it has.
+   Entities are denoted by uppercase letters; an entity might be a single
+   individual or an entire division. Rights are denoted by lowercase letters;
+   examples of rights are <i>a</i> for <i>append</i>, <i>d</i> for
+   <i>delete</i>, <i>e</i> for <i>edit</i>, and <i>r</i> for <i>read</i>.</p>
+
+   <p>The ACL for a document is stored along with that document, but there is
+   also a separate ACL <dfn>log</dfn> stored on a separate log server. All
+   documents start with an empty ACL, which grants no rights to anyone. Every
+   time the ACL for a document is changed, a new entry is written to the log.
+   An entry is of the form <i>ExR</i>, where <i>E</i> is a nonempty set of
+   entities, <i>R</i> is a nonempty set of rights, an

@@ -1,0 +1,135 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1025">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>梦想庄园</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/submitpage.php?id=1025">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1025">http://acm.xidian.edu.cn/problem.php?id=1025 (2019-07-22 08:34)</a> (Wayback snapshot 2019-07-22 08:34; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/problem.php?id=1025">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1025">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1025. -- 梦想庄园</title><center><h2>1025: 梦想庄园</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>409&nbsp;&nbsp;<span class=green>解决: </span>117<br>[<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/submitpage.php?id=1025">提交</a>][<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/problemstatus.php?id=1025">状态</a>][<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1025">讨论版</a>]</center><h2>题目描述</h2><div class=content><div>&nbsp; &nbsp; &nbsp; &nbsp; 亮亮最近在玩一款叫做&ldquo;梦想庄园&rdquo;的经营游戏。在游戏中，你可以耕种，养羊甚至建造纺织厂。</div>
+<div>如果你需要制造衣服，你首先得有布匹和毛线。布匹由棉花纺织而成；毛线由羊毛制成，而羊需要饲料才能长出羊毛，最终饲料由小麦和胡萝卜制成。</div>
+<div></div>
+<div>&nbsp; &nbsp; &nbsp; &nbsp; 假设游戏中共有N种物品，第i种物品由其他Ci个物品制成。亮亮需要你帮他制作M个任务物品来完成销售订单。</div>
+<div>&nbsp; &nbsp; &nbsp; &nbsp; <strike>一开始，亮亮会给你K个物品作为原材料，你可以使用这些物品来制作需要的M个任务物品。</strike></div>
+<div>&nbsp; &nbsp; &nbsp; &nbsp; 游戏中的每个物品都有一个价格Vi，当原材料不足以制作出所有的物品时，你需要花尽量少的钱买一些物品来完成任务。你可以选择直接购买所需的任务物品，也可以购买其他物品来制作任务物品，但是每制作一次需要W的代价。</div>
+<div></div>
+<div><img width="800" height="543" src="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/upload/201505/image/%E6%A2%A6%E6%83%B3%E5%BA%84%E5%9B%AD.png" alt="" /></div>
+<div></div>
+<div></div>
+<div><img width="0" height="0" src="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/upload/201505/image/%E6%A2%A6%E6%83%B3%E5%BA%84%E5%9B%AD.png" alt="" /></div>
+<p></p></div><h2>输入</h2><div class=content><div>第一行，一个整数T代表测试数据组数。</div>
+<div>接下来一行，三个整数代表N，M，W。</div>
+<div><span>&nbsp;</span>其中0&lt;= N &lt;= 10000, 0 &lt;= M &lt;= N。</div>
+<div>接下来N行，第i行(从0开始计数)开始两个整数分别为Vi(0&lt;= Vi &lt;= 10000), Ci(0 &lt;= Ci &lt;= N)。接下来Ci个整数，代表第i个物品由哪些物品来制成。（<strong>数据保证没有环，即不存在某一物品经过一系列依赖关系依赖自己</strong>）</div>
+<div>接下来一行M个整数，代表M个任务物品。</div>
+<div><strong>输入保证答案不超过int的表示范围。</strong></div>
+<p></p></div><h2>输出</h2><div class=content><p>T行，每行一个整数，代表所需要花的最少的钱数。</p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+5 2 2
+13 2 1 2
+2 0
+8 0
+5 1 4
+4 0
+0 3
+5 2 0
+13 2 1 2
+2 0
+8 0
+5 1 4
+4 0
+0 3</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>17
+14
+</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/problemset.php?search=Dogsaur">Dogsaur</a></p></div><center>[<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/submitpage.php?id=1025">提交</a>][<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/problemstatus.php?id=1025">状态</a>][<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1025">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722083456/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722083456/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

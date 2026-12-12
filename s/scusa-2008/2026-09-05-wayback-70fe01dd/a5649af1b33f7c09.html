@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday/6.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><title>Rout 66</title>
+
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20240714040902/https://acm2008.scusa.lsu.edu/localdoc/friday/6_files/main-style.css">
+
+</head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/6.html">https://acm2008.scusa.lsu.edu/localdoc/friday/6.html (2024-07-14 04:09)</a> (Wayback snapshot 2024-07-14 04:09; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240714040902/https://acm2008.scusa.lsu.edu/localdoc/friday/6.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/6.html">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20240714040902/http://acmtst.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20240714040902/https://acm2008.scusa.lsu.edu/localdoc/friday/6_files/scusa.gif" alt="SCUSA Region" border="0" height="76" width="95"></a>
+<a href="https://web.archive.org/web/20240714040902/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20240714040902/https://acm2008.scusa.lsu.edu/localdoc/friday/6_files/acm-contest-logo.gif" alt="ACM Balloon Logo" border="0" height="70" width="115"></a>
+<a href="https://web.archive.org/web/20240714040902/http://acm2008.cct.lsu.edu/"><img src="https://web.archive.org/web/20240714040902/https://acm2008.scusa.lsu.edu/localdoc/friday/6_files/aaa.gif" alt="ICPC Masthead" border="0" height="28" width="351"></a>
+<br>
+2008 South Central USA Regional Programming Contest</div>
+
+
+
+<div class="contentPaper"><!-- <h2>Title of page</h2> --><h2 align="center">Rout 66</h2><p>
+<b>Introduction:</b>
+</p><p>
+While the Romans may have had a fancy number system, the Visigoths (led by
+Alareiks, known now as Alaric I) managed to take Rome on August 24, 410.
+This was the first time that Rome had been taken by foreign troops in eight
+hundred years.
+</p><p>
+You will simulate a considerably less bloody (and less realistic) rout of
+soldiers by a potentially overwhelming force.
+</p><p>
+Consider a group of invaders of strength <i>I</i>, and an opposing force of
+strength <i>J</i>, with distance <i>D</i> between them and a defensive
+stronghold of strength <i>S</i>.  The Routing Force <i>F</i> of the invaders
+can be calculated as their strength times the distance:
+</p><p>
+   <i>F</i> = <i>ID</i>
+</p><p>
+and the Blocking Force <i>B</i> of the defenders can be calculated as their
+strength times the <b>square</b> of their defenses:
+</p><p>
+   <i>B</i> = <i>JS</i><sup>2</sup>
+</p><p>
+If <i>F</i> is less than or equal to <i>B</i>, the invaders' rout fails, and
+they are driven off. If <i>F</i> is greater than <i>B</i>, the rout is
+successful, all defenders of the stronghold are driven off, and the invaders
+can continue.  However, their strength is reduced by removing a fraction equal
+to the ratio of the defenders' Blocking Force to their Routing Force for that
+attack.  The resulting number should be rounded <b>up</b> to the nearest
+integer, to ensure that a successful rout leaves at least one soldier:
+</p><p>
+   <i>I<sub>new</sub></i> = ⌈<i>I</i>(1 − <i>B</i>/<i>F</i>)⌉
+</p><p>
+If the invaders make it through a stronghold, its location is considered the
+starting point for calculations regarding the next group of defenders, and so
+on, until either the invading force makes it all the way through the defenders
+or is completely routed.
+</p><p>
+Your goal is to determine whether or not a given invading force can make it
+through a particular gauntlet of defenders.
+</p><p>
+For the purposes of simplification, all defending strongholds
+in this simulation are considered to be in a straight line from the starting
+position of the invaders, and must be encountered in order from nearest to
+furthest away.  No strongholds will be in the same location in a given set
+of data.
+</p><p>
+<b>Input:</b>
+</p><p>
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 ≤ <i>N</i> ≤ 100) indicating the number of data sets.
+Each data set consists of the following components:
+</p><ul>
+<li>A line containing a single integer <i>E</i> (1 ≤ <i>E</i> ≤ 20)
+indicating the number of defensive strongholds in the data set;</li>
+<li>A series of <i>E</i> lines, each with three integers <i>D</i>, <i>J</i>,
+<i>S</i> (1 ≤ <i>D, J</i> ≤ 10000; 1 ≤ <i>S</i> ≤ 50) separated
+by spaces representing the strongholds.  <i>D</i> is the distance of the
+stronghold <i>from the invaders' starting position</i>; remember that <b>all
+strongholds are considered to be in a straight line from the invaders' starting
+position, and must be encountered in order from nearest to furthest away.</b>
+<i>J</i> and <i>S</i> represent the strength of the defenders and the
+stronghold, respectively, as in the above equation; and</li>
+<li>A line containing a single integer <i>I</i> (1 ≤ <i>I</i> ≤ 30000)
+representing the strength of the invading force.
+</li>
+</ul>
+<p>
+<b>Output:</b>
+</p><p>
+For each data set, print "<tt>ROUT!</tt>" if the invaders make it through
+all of the strongholds, or "<tt>RETREAT!</tt>" if the invaders cannot make
+it through all of the strongholds.
+</p><p>
+<b>Sample Input:</b>
+</p><pre>2
+1
+10 10 5
+100
+2
+75 100 5
+10 10 5
+50
+</pre>
+<p>
+<b>Sample Output:</b>
+</p><pre>ROUT!
+RETREAT!
+</pre>
+<p>
+<!-- Content goes here. --></p></div><div class="footer">The statements
+and opinions included in these pages are those of the Hosts of the
+South Central USA Regional Programming Contest only. Any statements and
+opinions included in these pages are not those of Louisiana State
+University or the LSU Board of Supervisors.
+<br>© 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 South Central USA Regional Programming Contest</div>
+</div>
+
+</body></html>

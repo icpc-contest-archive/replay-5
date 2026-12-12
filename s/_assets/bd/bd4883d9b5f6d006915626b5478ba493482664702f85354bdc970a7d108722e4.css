@@ -1,0 +1,30 @@
+a:active 
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-style: normal;
+	color: #000000;
+	text-decoration: none
+}
+
+a:hover
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-style: normal;
+	color: #000000;
+	text-decoration: none
+}
+
+a:link
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-style: normal;
+	color: #FFFFFF;
+	text-decoration: none
+}
+
+a:visited
+{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-style: normal;
+	text-decoration: none
+}

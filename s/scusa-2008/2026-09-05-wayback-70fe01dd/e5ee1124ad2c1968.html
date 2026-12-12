@@ -1,0 +1,299 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/3.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># DSP</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># &lt;rant&gt;</font></i>
+<i><font color="#9A1900"># Note that this solution is not the 'main' solution, and as such does dirty</font></i>
+<i><font color="#9A1900"># dirty scripting language tricks (namely the use of exec()) to get around</font></i>
+<i><font color="#9A1900"># having to write a parser for the functions.  This is NOT A VALID PRACTICE</font></i>
+<i><font color="#9A1900"># for actual contest solutions.  Of course, Python isn't a valid practice in</font></i>
+<i><font color="#9A1900"># the first place, so I suppose this is really just once again showing why a</font></i>
+<i><font color="#9A1900"># well-organised Python team could probably stomp all over teams forced to</font></i>
+<i><font color="#9A1900"># use C/C++/Java.  Yeah.</font></i>
+<i><font color="#9A1900"># &lt;/rant&gt;</font></i>
+
+<i><font color="#9A1900"># Structs?  In my Python?  It's more likely than you think.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printFilterRepresentation prints a representation of a given filter.</font></i>
+<i><font color="#9A1900"># It's for debugging purposes.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printFilterRepresentation</font></b><font color="#990000">(</font>filter<font color="#990000">):</font>
+
+   to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">"%s: "</font> <font color="#990000">%</font> <font color="#990000">(</font>filter<font color="#990000">.</font>name<font color="#990000">)</font>
+   <b><font color="#0000FF">for</font></b> bit <b><font color="#0000FF">in</font></b> filter<font color="#990000">.</font>equation<font color="#990000">:</font>
+      <b><font color="#0000FF">if</font></b> bit<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#FF0000">"n"</font><font color="#990000">:</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> bit<font color="#990000">.</font>string
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"%s[%d]"</font> <font color="#990000">%</font> <font color="#990000">(</font>bit<font color="#990000">.</font>input<font color="#990000">,</font> bit<font color="#990000">.</font>offset<font color="#990000">)</font>
+
+   <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># addElementToNetwork adds a new element, be it a raw stream or a filter,</font></i>
+<i><font color="#9A1900"># to the network.  It does the requisite parsing and breakdown into a</font></i>
+<i><font color="#9A1900"># filter object.  Internally, even raw streams are turned into filters</font></i>
+<i><font color="#9A1900"># with predetermined outputs for simplicity.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">addElementToNetwork</font></b><font color="#990000">(</font>network<font color="#990000">,</font> element<font color="#009900">_</font>repr<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># New filter object.</font></i>
+   filter <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+   filter<font color="#990000">.</font>name <font color="#990000">=</font> element<font color="#009900">_</font>repr<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+
+   <i><font color="#9A1900"># See if this is a raw stream or a real filter.</font></i>
+   <b><font color="#0000FF">if</font></b> element<font color="#009900">_</font>repr<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"%"</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Raw stream.  Easy!  Set the output and note the lack of inputs.</font></i>
+      values <font color="#990000">=</font> element<font color="#009900">_</font>repr<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">(</font><font color="#FF0000">"%"</font><font color="#990000">)[</font><font color="#993399">1</font><font color="#990000">].</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+      filter<font color="#990000">.</font>output <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> values<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">)]</font>
+      filter<font color="#990000">.</font>equation <font color="#990000">=</font> <font color="#990000">[]</font>
+      filter<font color="#990000">.</font>inputs <font color="#990000">=</font> <font color="#009900">None</font>
+   
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Guh, this is a real filter.  For now, there is no output from this.</font></i>
+      filter<font color="#990000">.</font>output <font color="#990000">=</font> <font color="#009900">None</font>
+      filter<font color="#990000">.</font>equation <font color="#990000">=</font> <font color="#990000">[]</font>
+      filter<font color="#990000">.</font>inputs <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <i><font color="#9A1900"># Now we need to break down the equation.  The way we do this is simple;</font></i>
+      <i><font color="#9A1900"># as concerns our use of Python's eval() function, the only thing we</font></i>
+      <i><font color="#9A1900"># care about breaking out of the function are the "variables."  So we'll</font></i>
+      <i><font color="#9A1900"># build a list of elements in the equation, using a two-state FSM to</font></i>
+      <i><font color="#9A1900"># manage what we're building.</font></i>
+      equation <font color="#990000">=</font> element<font color="#009900">_</font>repr<font color="#990000">[</font><font color="#993399">4</font><font color="#990000">:]</font>
+
+      <i><font color="#9A1900"># We append a space at the end so that we force a flush of a terminal</font></i>
+      <i><font color="#9A1900"># variable.</font></i>
+      equation <font color="#990000">+=</font> <font color="#FF0000">" "</font>
+
+      bit<font color="#009900">_</font>string <font color="#990000">=</font> <font color="#FF0000">""</font>
+      in<font color="#009900">_</font>variable <font color="#990000">=</font> <font color="#009900">False</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>equation<font color="#990000">)):</font>
+         curr<font color="#009900">_</font>char <font color="#990000">=</font> equation<font color="#990000">[</font>i<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> in<font color="#009900">_</font>variable<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Variables end with whitespace.  If we're not there yet ...</font></i>
+            <b><font color="#0000FF">if</font></b> curr<font color="#009900">_</font>char <font color="#990000">!=</font> <font color="#FF0000">" "</font><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Just keep building the variable string.</font></i>
+               bit<font color="#009900">_</font>string <font color="#990000">+=</font> curr<font color="#009900">_</font>char
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Okay.  We need to convert this variable to something more</font></i>
+               <i><font color="#9A1900"># useful.  Variables are of the form C[N] where C is a letter</font></i>
+               <i><font color="#9A1900"># representing an input and N as some integer representing the</font></i>
+               <i><font color="#9A1900"># offset.</font></i>
+               bit <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+               bit<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#FF0000">"v"</font>
+               bit<font color="#990000">.</font>input <font color="#990000">=</font> bit<font color="#009900">_</font>string<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+               bit<font color="#990000">.</font>offset <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>bit<font color="#009900">_</font>string<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">:-</font><font color="#993399">1</font><font color="#990000">])</font>
+               bit<font color="#990000">.</font>string <font color="#990000">=</font> bit<font color="#009900">_</font>string
+
+               <i><font color="#9A1900"># Add to the equation list.  Also note the input.</font></i>
+               filter<font color="#990000">.</font>equation<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>bit<font color="#990000">)</font>
+               <b><font color="#0000FF">if</font></b> bit<font color="#990000">.</font>input <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> filter<font color="#990000">.</font>inputs<font color="#990000">:</font>
+                  filter<font color="#990000">.</font>inputs<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>bit<font color="#990000">.</font>input<font color="#990000">)</font>
+
+               <i><font color="#9A1900"># Switch states and store that space.</font></i>
+               in<font color="#009900">_</font>variable <font color="#990000">=</font> <font color="#009900">False</font>
+               bit<font color="#009900">_</font>string <font color="#990000">=</font> curr<font color="#009900">_</font>char
+
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> curr<font color="#009900">_</font>char<font color="#990000">.</font><b><font color="#000000">isalpha</font></b><font color="#990000">():</font>
+               bit<font color="#009900">_</font>string <font color="#990000">+=</font> curr<font color="#009900">_</font>char
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Start of a variable.  Save off this text into a struct and make</font></i>
+               <i><font color="#9A1900"># it part of the equation list.</font></i>
+               bit <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+               bit<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#FF0000">"n"</font>
+               bit<font color="#990000">.</font>string <font color="#990000">=</font> bit<font color="#009900">_</font>string
+
+               filter<font color="#990000">.</font>equation<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>bit<font color="#990000">)</font>
+
+               <i><font color="#9A1900"># Now, switch state to the 'variable' state.</font></i>
+               in<font color="#009900">_</font>variable <font color="#990000">=</font> <font color="#009900">True</font>
+               bit<font color="#009900">_</font>string <font color="#990000">=</font> curr<font color="#009900">_</font>char
+
+      <i><font color="#9A1900"># We need to add the very last non-variable bit; we're guaranteed that the</font></i>
+      <i><font color="#9A1900"># end of it /is/ non-variable thanks to our extra space at the end.</font></i>
+      bit <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+      bit<font color="#990000">.</font>type <font color="#990000">=</font> <font color="#FF0000">"n"</font>
+      bit<font color="#990000">.</font>string <font color="#990000">=</font> bit<font color="#009900">_</font>string
+
+      filter<font color="#990000">.</font>equation<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>bit<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Phew.</font></i>
+   
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#000000">printFilterRepresentation</font></b><font color="#990000">(</font>filter<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Add this filter to the network.</font></i>
+   network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">.</font>name<font color="#990000">]</font> <font color="#990000">=</font> filter
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># calculate calculates the output of a given filter.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">calculate</font></b><font color="#990000">(</font>network<font color="#990000">,</font> filter<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Get the actual filter.</font></i>
+   actual<font color="#009900">_</font>filter <font color="#990000">=</font> network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">]</font>
+
+   output <font color="#990000">=</font> <font color="#990000">[]</font>
+   <i><font color="#9A1900"># We want to loop through every sample number.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>network<font color="#990000">.</font>sample<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># All right.  We need to build the string that we're going to eval().</font></i>
+      <i><font color="#9A1900"># This is done by combining together the bits of the equation; if it's</font></i>
+      <i><font color="#9A1900"># a non-variable, we just add it to the string.  If it's a variable,</font></i>
+      <i><font color="#9A1900"># we need to actually get the requisite value.</font></i>
+      string<font color="#009900">_</font>bits <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> bit <b><font color="#0000FF">in</font></b> actual<font color="#009900">_</font>filter<font color="#990000">.</font>equation<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> bit<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#FF0000">"n"</font><font color="#990000">:</font>
+            string<font color="#009900">_</font>bits<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>bit<font color="#990000">.</font>string<font color="#990000">)</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Okay.  We need to get the value required.</font></i>
+            input <font color="#990000">=</font> network<font color="#990000">.</font>filters<font color="#990000">[</font>bit<font color="#990000">.</font>input<font color="#990000">]</font>
+            offset <font color="#990000">=</font> bit<font color="#990000">.</font>offset
+
+            source<font color="#009900">_</font>loc <font color="#990000">=</font> i <font color="#990000">+</font> offset
+
+            <i><font color="#9A1900"># If the source is out of range (before 0 or after the sample</font></i>
+            <i><font color="#9A1900"># total), it's gonna be zero.</font></i>
+            <b><font color="#0000FF">if</font></b> source<font color="#009900">_</font>loc <font color="#990000">&lt;</font> <font color="#993399">0</font> <b><font color="#0000FF">or</font></b> source<font color="#009900">_</font>loc <font color="#990000">&gt;=</font> network<font color="#990000">.</font>sample<font color="#009900">_</font>count<font color="#990000">:</font>
+               value <font color="#990000">=</font> <font color="#993399">0</font>
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Retrieve the value.</font></i>
+               value <font color="#990000">=</font> input<font color="#990000">.</font>output<font color="#990000">[</font>source<font color="#009900">_</font>loc<font color="#990000">]</font>
+
+            <i><font color="#9A1900"># Now that we have the value, we want to add it to the equation.</font></i>
+            string<font color="#009900">_</font>bits<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">repr</font></b><font color="#990000">(</font>value<font color="#990000">))</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Filter %s: Evaluating %s"</font> <font color="#990000">%</font> <font color="#990000">(</font>filter<font color="#990000">,</font> <font color="#FF0000">" "</font><font color="#990000">.</font><b><font color="#000000">join</font></b><font color="#990000">(</font>string<font color="#009900">_</font>bits<font color="#990000">)))</font>
+
+      <i><font color="#9A1900"># Evaluate!  (This is sleazy.</font></i>
+      result <font color="#990000">=</font> <b><font color="#000000">eval</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">.</font><b><font color="#000000">join</font></b><font color="#990000">(</font>string<font color="#009900">_</font>bits<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Okay.  If this is below zero or above 255, normalize.</font></i>
+      <b><font color="#0000FF">if</font></b> result <font color="#990000">&lt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+         result <font color="#990000">=</font> <font color="#993399">0</font>
+      <b><font color="#0000FF">elif</font></b> result <font color="#990000">&gt;</font> <font color="#993399">255</font><font color="#990000">:</font>
+         result <font color="#990000">=</font> <font color="#993399">255</font>
+
+      <i><font color="#9A1900"># Lastly, round down to the nearest integer.</font></i>
+      result <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>result<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Add it to the output stream.</font></i>
+      output<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>result<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Now that all of that's done, set the filter's output to the output.</font></i>
+   actual<font color="#009900">_</font>filter<font color="#990000">.</font>output <font color="#990000">=</font> output
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># simulate does the actual network simulation work.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">simulate</font></b><font color="#990000">(</font>network<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Okay.  We're going to loop until nothing happens, and we're going to set</font></i>
+   <i><font color="#9A1900"># every filter that doesn't start with input to 'unhandled'.  Each 'pass',</font></i>
+   <i><font color="#9A1900"># we're guaranteed that one unhandled filter will suddenly have all of its</font></i>
+   <i><font color="#9A1900"># inputs ready, otherwise we have a feedback loop which is Not Allowed.</font></i>
+   <i><font color="#9A1900"># So then we calculate!</font></i>
+
+   unhandled<font color="#009900">_</font>filters <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> filter <b><font color="#0000FF">in</font></b> network<font color="#990000">.</font>filters<font color="#990000">:</font>
+      <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">].</font>output<font color="#990000">:</font>
+         unhandled<font color="#009900">_</font>filters<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>filter<font color="#990000">)</font>
+
+   <b><font color="#0000FF">while</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>unhandled<font color="#009900">_</font>filters<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      <b><font color="#0000FF">for</font></b> filter <b><font color="#0000FF">in</font></b> unhandled<font color="#009900">_</font>filters<font color="#990000">:</font>
+         real<font color="#009900">_</font>filter <font color="#990000">=</font> network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">]</font>
+
+         <i><font color="#9A1900"># Let's see if all of its inputs are ready.</font></i>
+         ready<font color="#009900">_</font>to<font color="#009900">_</font>run <font color="#990000">=</font> <font color="#009900">True</font>
+         <b><font color="#0000FF">for</font></b> input <b><font color="#0000FF">in</font></b> real<font color="#009900">_</font>filter<font color="#990000">.</font>inputs<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> input <b><font color="#0000FF">in</font></b> unhandled<font color="#009900">_</font>filters<font color="#990000">:</font>
+               ready<font color="#009900">_</font>to<font color="#009900">_</font>run <font color="#990000">=</font> <font color="#009900">False</font>
+
+         <b><font color="#0000FF">if</font></b> ready<font color="#009900">_</font>to<font color="#009900">_</font>run<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Woo!  Time to calculate.</font></i>
+            <b><font color="#000000">calculate</font></b><font color="#990000">(</font>network<font color="#990000">,</font> filter<font color="#990000">)</font>
+
+            <i><font color="#9A1900"># We can axe this filter from the unhandled list.</font></i>
+            unhandled<font color="#009900">_</font>filters<font color="#990000">.</font><b><font color="#000000">remove</font></b><font color="#990000">(</font>filter<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printOutputs prints the outputs of each element in the network.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printOutputs</font></b><font color="#990000">(</font>network<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Get the list of actual filters in the network and sort them.</font></i>
+   filter<font color="#009900">_</font>names <font color="#990000">=</font> network<font color="#990000">.</font>filters<font color="#990000">.</font><b><font color="#000000">keys</font></b><font color="#990000">()</font>
+   filter<font color="#009900">_</font>names<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+   <i><font color="#9A1900"># Loop through them, printing.</font></i>
+   <b><font color="#0000FF">for</font></b> filter <b><font color="#0000FF">in</font></b> filter<font color="#009900">_</font>names<font color="#990000">:</font>
+      
+      <i><font color="#9A1900"># We only print actual filters.</font></i>
+      <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">].</font>equation<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">"%s %% "</font> <font color="#990000">%</font> filter
+         output <font color="#990000">=</font> network<font color="#990000">.</font>filters<font color="#990000">[</font>filter<font color="#990000">].</font>output
+         <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> output<font color="#990000">:</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"NO OUTPUT"</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            output<font color="#009900">_</font>strings <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">repr</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> output<font color="#990000">]</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">" "</font><font color="#990000">.</font><b><font color="#000000">join</font></b><font color="#990000">(</font>output<font color="#009900">_</font>strings<font color="#990000">)</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+
+      <i><font color="#9A1900"># A new network.</font></i>
+      network <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+      network<font color="#990000">.</font>filters <font color="#990000">=</font> <font color="#990000">{}</font>
+
+      <i><font color="#9A1900"># Get the number of elements and how many samples the streams have.</font></i>
+      network<font color="#990000">.</font>size <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      network<font color="#990000">.</font>sample<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Read in the elements ...</font></i>
+      <b><font color="#0000FF">for</font></b> element<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>network<font color="#990000">.</font>size<font color="#990000">):</font>
+         element<font color="#009900">_</font>repr <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+         <b><font color="#000000">addElementToNetwork</font></b><font color="#990000">(</font>network<font color="#990000">,</font> element<font color="#009900">_</font>repr<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># ... and simulate.</font></i>
+      <b><font color="#000000">simulate</font></b><font color="#990000">(</font>network<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Lastly, print out the outputs.</font></i>
+      <b><font color="#000000">printOutputs</font></b><font color="#990000">(</font>network<font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/3.python.html">https://acm2008.scusa.lsu.edu/results/problems/3.python.html (2024-06-20 13:15)</a> (Wayback snapshot 2024-06-20 13:15; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620131525/https://acm2008.scusa.lsu.edu/results/problems/3.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/3.python.html">live</a></div>

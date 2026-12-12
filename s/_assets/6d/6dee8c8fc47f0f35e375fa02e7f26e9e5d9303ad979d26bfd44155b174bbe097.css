@@ -1,0 +1,1078 @@
+﻿body{
+	background-color: #747d7f;
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+	}
+#content{
+
+	
+	}
+/******************************* Png transparent in IE ********************************/
+#content .img {
+	float: left;
+	margin:5px;
+	border: #CCCCCC;
+	border: 1px;
+	padding: 6px;
+}
+
+/***************************  Page Title  **********************************************/
+/*#content h3 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-size: 17px;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: uppercase;
+	color: #AA0000;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 20px;
+	padding-bottom: 0px;
+	TEXT-ALIGN: left;
+	PADDING-LEFT: 20px; /* to shift the text to include the img bullet*/
+	text-transform:capitalize; /* to capitalize each word*/
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/construction/images/a3.gif); /* to iclude the bullet at the start of the text*/
+	background-repeat: no-repeat; /* so the img won't repeat in the background*/
+	background-position: 7px 10px;
+	height: auto;
+	padding-top: 2px;
+	
+}
+*/
+/*************************** h4 Subtitles  **********************************************/
+
+#content h4 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #4370B3;
+	font-size: 15px;
+	padding-left: 10px;
+	
+}
+
+#content h4 a:link{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4370B3;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	text-decoration: none;
+}
+
+#content h4 a:hover{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4E8EBE;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	text-decoration: underline;
+}
+
+#content h4 a:visited{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4291B7;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+}
+
+
+#content h4 ul li {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4370B3;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: upper-roman;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	margin-left: -20px;
+	font-weight: bold;
+}
+
+#content h4 ul li a:link{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4370B3;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	text-decoration: none;
+	font-weight: bold;
+}
+
+#content h4 ul li a:hover{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4E8EBE;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	text-decoration: none;
+	font-weight: bold;
+}
+
+#content h4 ul li a:visited{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	color: #4291B7;
+	text-align: left;
+	font-size: 15px;
+	list-style-position: outside;
+	list-style-type: circle;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar_grey.png);
+	text-decoration: none;
+	font-weight: bold;
+}
+
+/*************************** h5 Subtitles  **********************************************/
+	
+#content h5 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #0B5980;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+}
+
+
+#content h5 a:link {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #0B5980;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+}
+
+#content h5 a:hover {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #1084BC;
+	text-decoration: underline;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+}
+
+#content h5 ul li{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #217E38;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+	
+}
+
+
+#content h5 ul li a:link {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #217E38;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+	
+}
+
+#content h5 ul li a:hover {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #38A770;
+	text-decoration: underline;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+	
+}
+
+#content h5 ul li a:visited {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #2BA449;
+	text-decoration: underline;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 14px;
+	
+}
+/*************************** h6 Subtitles  **********************************************/
+
+#content h6 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #930;
+	text-decoration: none;
+	text-align: center;
+	font-size: 13px;
+	margin: 0px;
+	padding: 2px;
+}
+
+#content h6  a:link {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #702C65;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6  a:hover {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #B63D79;
+	text-decoration: underline;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6  a:visited {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #993366;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6 ul li{
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #993366;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6 ul li a:link {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #702C65;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6 ul li a:hover {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #B54075;
+	text-decoration: underline;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+
+#content h6 ul li a:visited {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #993366;
+	text-decoration: none;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 5px;
+	padding-bottom: 0px;
+	font-size: 13px;	
+}
+/*************************** Paragraph  **********************************************/
+
+#content  p {
+	COLOR: #333333;
+	TEXT-ALIGN: justify;
+	TEXT-DECORATION: none;
+	line-spacing: normal;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	padding-left: 5px;
+	padding-right: 0px;
+	line-height: 18px;
+	padding-bottom: 5px;
+
+}
+
+#content  P a:link {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #0066CC;
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: underline;
+}
+
+#content P a:visited {
+	 
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #0066CC;
+	WORD-SPACING: normal; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: none;
+}
+
+#content P a:hover {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #333333; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: underline;
+}
+
+#content P a:active {
+	FONT: 12px Verdana, Arial, Helvetica, sans-serif; 
+	COLOR: #333333; 
+	LIST-STYLE-TYPE: circle; 
+	TEXT-ALIGN: left; 
+	TEXT-DECORATION: underline;
+}
+
+/******************************* general list ********************************/
+
+#content ul li
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #333333;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+#content ul li a:link
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #0099CC;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	text-decoration: underline;
+	}
+
+#content ul li a:hover
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #666666;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+#content ul li a:visited
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #00789F;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+/******************************* Ordered list ********************************/
+
+#content ol li
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #333333;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+#content ol li a:link
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #0099CC;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	text-decoration: underline;
+	}
+
+#content ol li a:hover
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #666666;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+#content ol li a:visited
+	{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color: #00789F;
+	font-weight: normal;
+	text-align: left;
+	list-style-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/ar.png);
+	list-style-position: outside;
+	list-style-type: circle;
+	line-height: 16px;
+	padding-bottom: 5px;
+	padding-top: 2px;
+	}
+
+
+/******************************* Page Footer ********************************/
+
+.footer{
+	height:27px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #FFFFFF;
+	text-align: center;
+	padding-top: 5px;
+
+}
+
+/******************************* Floating ********************************/
+
+#content .floatright
+{
+	float: right;
+	border: #CCCCCC;
+	border: 1px solid #CCCCCC;
+	padding: 8px;
+	margin-top: 0px;
+	margin-right: 15px;
+	margin-bottom: 10px;
+	margin-left: 15px;
+}
+
+#content .floatleft
+{
+	float: left;
+	border: #CCCCCC;
+	border: 1px solid #CCCCCC;
+	padding: 8px;
+	margin-top: 0px;
+	margin-right: 25px;
+	margin-bottom: 10px;
+	margin-left: 15px;
+
+}
+
+/********************* Table using TR and TD*****************************/
+
+#content Table.MainTable		/*Table default properties*/
+	 {
+	font-family:arial;
+	border-collapse:collapse; /*merge borders of adjoining cells*/
+	font-size:10pt;
+	border-style:solid;
+	border-color:#E8E8E8;
+	border-width:1px;
+	background-color: #EEEEEE;
+	
+	
+	}
+
+#content table.MainTable Caption   /*Table caption properties*/
+  	{
+	font-family:arial;
+	font-size:11pt;
+	font-weight:bold;
+	color:#CC3300;
+     border-style:solid;
+     border-width:0px;
+     border-color:white;
+	text-align: center;
+  	}
+
+
+#content table.MainTable th		/*Table Header properties**/
+  	{
+     font-size:10pt;
+     color:#FFFFFF;
+	 text-align:center;
+	 background-color:#3F99B4;
+  	}
+
+#content table.MainTable tr	/*Table Row properties*/
+	{
+	height:25px;
+	background-color:#ECF1F4;
+	margin: 2px;
+	border-style:solid;
+    border-width:1px;
+    border-color:white;
+	}
+
+
+#content table.MainTable td	/*Table cell properties*/
+	{
+	height:25px;
+	width:auto;
+	text-align:left;
+	background-color: #ECF1F4;
+	color:#3F3F3F;
+	border-style:solid;
+    border-width:3px;
+    border-color:white;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	}
+
+#content table.MainTable td a:link	/*Table cell properties*/
+	{
+	height:25px;
+	width:auto;
+	text-align:left;
+	color:#3F3F3F;
+	border-width:3px;
+    padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	}
+	
+	#content table.MainTable td a:hover	/*Table cell properties*/
+	{
+	height:25px;
+	width:auto;
+	text-align:left;
+	color:#409199;
+	border-width:3px;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	text-decoration: underline;
+	}
+
+#content table.MainTable td.d1 tr {
+	background-color: #FEFEF2;
+	color:#3F3F3F;
+}
+
+/*********************Control & English Table for mona*****************************/
+
+#content table.Alt-form {
+	border: 0px solid #D2D2D2;
+	border-collapse:collapse;
+	
+}
+
+#content table.Alt-form caption {
+	border: 0px solid #D2D2D2;
+	font-family:arial;
+    font-size:11pt;
+	font-weight:bold;
+	background-color:#c6dce3;
+    color:#666666;
+	
+  
+}
+
+#content table.Alt-form th {
+	
+	border: 0px solid #D2D2D2;
+	border-top:hidden;
+	font-family:arial;
+    font-size:11pt;
+	font-weight:bold;
+	background-color:#b7c8de;
+    color:#666666;
+  
+}
+
+#content table.Alt-form td {
+	border: 0px solid #D2D2D2;
+	color: white;
+	width:auto;
+	font-family:arial;
+    font-size:10pt;
+	background-color:#f2f7f9;
+    color:#333333;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+}
+
+#content table.Alt-form tr {
+	border: 0px solid #D2D2D2;
+	color: white;
+	width:auto;
+	font-family:arial;
+    font-size:10pt;
+	background-color:#f2f7f9;
+    color:#333333;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+}
+
+#content table.Alt-form tr.d1 td {
+	background-color: #F2EDD7;
+	color:#666666;
+}
+
+/**************************************/
+
+#content table.term {
+	font-family:arial;
+	font-size:10pt;
+	font-weight:bold;
+	color:#333333;
+ 
+}
+
+#content table.term th {
+	border: 1px solid #FFFFFF;
+	font-family:arial;
+	font-size:10pt;
+	font-weight:bold;
+	background-color:#C7D7DC;
+	color:#336;
+  
+}
+
+#content table.term th  a:link {
+	
+	font-family:arial;
+    font-size:10pt;
+	font-weight:bold;
+    color:#333333;
+}
+
+#content table.term th  a:hover {
+	font-family:arial;
+	font-size:10pt;
+	font-weight:bold;
+	color:#358197;
+	text-decoration: underline;  
+}
+
+#content table.term td {
+	color: white;
+	font-family:arial;
+    font-size:10pt;
+	background-color:#EAF1F4;
+    color:#333333;
+	border: 1px solid #FFFFFF;  
+}
+
+#content table.term tr {
+	color: white;
+	font-family:arial;
+    font-size:10pt;
+	background-color:#f2f7f9;
+    color:#333333;
+	border: 2px solid #FFFFFF;  
+}
+
+
+
+/*******************************************/
+
+
+#content table.staff {
+	width:98%;
+
+	
+	 }
+
+#content table.staff th {
+	border: 1px solid #FFFFFF;
+	background-color:#C7D7DC;
+	color:#333333;
+	height:25px;
+	font-family: Arial, Verdana, sans-serif;
+	font-size:11pt;
+	font-weight:bold;
+	text-transform:capitalize;
+	text-align: center;
+	padding-top:3px;
+	padding-bottom:2px;
+	  }
+
+#content table.staff th  a:link {
+	font-family:arial;
+	font-size:11pt;
+	font-weight:bold;
+	color:#666;
+	text-decoration:none;
+	}
+
+#content table.staff th  a:visited {
+	font-family:arial;
+	font-size:11pt;
+	font-weight:bold;
+	color:#666;
+	text-decoration:none;
+	}
+
+#content table.staff th  a:hover {
+	font-family:arial;
+	font-size:11pt;
+	font-weight:bold;
+	color:#358197;
+	text-decoration: underline;  
+}
+
+#content table.staff td {
+	font-family:arial;
+	font-size:10pt;
+	font-weight:bold;
+	background-color:#EAF1F4;
+	color:#606060;
+	border: 1px solid #FFFFFF;
+	height:22px;
+	margin:4px;
+	padding-left:8px;
+}
+
+#content table.staff tr {
+	
+	font-family:arial;
+    font-size:10pt;
+	font-weight:normal;
+	background-color:#f2f7f9;
+    color:#606060;
+	border: 2px solid #FFFFFF;  
+}
+
+
+/******************** text Blocks **************************/
+
+#content #blockRight {
+	COLOR: #666666;
+	TEXT-ALIGN: justify;
+	TEXT-DECORATION: none;
+	line-spacing: normal;
+	LIST-STYLE-POSITION: inside;
+	LIST-STYLE-TYPE: circle;/* to float the text next to other contents (wrapping)*/
+	height: auto;
+	width: 40%;
+	padding-right: 10px;
+	padding-bottom: 10px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 14px;
+	padding-top: 0px;
+	float: right;
+	padding-left: 0px;
+	border: 1px solid #cccccc;
+	margin-top: 0px;
+	margin-right: 20px;
+	margin-bottom: 0px;
+	margin-left: 10px;
+}
+
+#content A.blockRight :link
+{
+	FONT: 11px Verdana, Arial, Helvetica, sans-serif;
+	COLOR: #333333;
+	TEXT-ALIGN: justify;
+	TEXT-DECORATION: none;
+	line-spacing: normal;
+	LIST-STYLE-POSITION: inside; 
+	LIST-STYLE-TYPE: circle;
+	background-color: #F9F9EE;
+	margin: 5px;
+	float: right;/* to float the text next to other contents (wrapping)*/
+	height: auto;
+	width: 150px;
+	border: 1px solid #CCCCCC;
+	padding-top: 2px;
+	padding-right: 5px;
+	padding-bottom: 5px;
+	padding-left: 5px;
+}
+
+#content A.blockRight :visited
+{
+	FONT: 11px Verdana, Arial, Helvetica, sans-serif;
+	COLOR: #333333;
+	TEXT-ALIGN: justify;
+	TEXT-DECORATION: none;
+	line-spacing: normal;
+	LIST-STYLE-POSITION: inside; 
+	LIST-STYLE-TYPE: circle;
+	background-color: #F9F9EE;
+	margin: 5px;
+	float: right;/* to float the text next to other contents (wrapping)*/
+	height: auto;
+	width: 150px;
+	border: 1px solid #CCCCCC;
+	padding-top: 2px;
+	padding-right: 5px;
+	padding-bottom: 5px;
+	padding-left: 5px;
+}
+
+
+#content #blockLeft {
+	COLOR: #333333;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	line-spacing: normal;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	width: 45%;
+	line-height: normal;
+	float: left;
+	background-color:transparent;
+	padding-right: 5px;
+	padding-bottom: 5px;
+	padding-left: 5px;
+	margin-top: 0px;
+	margin-right: 5px;
+	margin-bottom: 0px;
+	margin-left: 10px;
+}
+
+#content .blockLeft a:link {
+	COLOR: #666666;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	BORDER-RIGHT: medium none;
+	BORDER-TOP: medium none;
+	BORDER-LEFT: medium none;
+	BORDER-BOTTOM: medium none;
+	line-spacing: normal;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	width: 45%;
+	padding-left: 10px;
+	padding-bottom: 10px;
+	padding-right: 10px;
+	line-height: 16px;
+	float: left;
+}
+
+
+#content .blockLeft a:visited {
+	COLOR: #666666;
+	TEXT-ALIGN: left;
+	TEXT-DECORATION: none;
+	BORDER-RIGHT: medium none;
+	BORDER-TOP: medium none;
+	BORDER-LEFT: medium none;
+	BORDER-BOTTOM: medium none;
+	line-spacing: normal;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	width: 45%;
+	padding-left: 10px;
+	padding-bottom: 10px;
+	padding-right: 10px;
+	line-height: 16px;
+	float: left;
+}
+
+/* Contacts page CSS Document */
+
+#sidebar {
+	float:left;
+	overflow:visible;
+	position:relative;
+	width:410px;
+	margin-left:30px;
+	margin-top: 10px;
+	margin-right: 10px;
+	margin-bottom: 10px;
+}
+
+ /** determine the box borders and bkgr **/
+ 
+#sidebar .sidebar-box {
+	-moz-background-clip:border;
+	-moz-background-inline-policy:continuous;
+	-moz-background-origin:padding;
+	background:#F8F8F8 none repeat scroll 0 0;
+	border:7px solid #EAEAEA;
+	position:relative;
+	margin-top: 0;
+	margin-right: 0;
+	margin-bottom: 20px;
+	margin-left: 0;
+	padding-top: 10px;
+	padding-right: 0px;
+	padding-bottom: 10px;
+	padding-left: 0px;
+}
+
+#sidebar ul li{
+	list-style-image:none;
+	list-style-position:outside;
+	list-style-type:none;
+	font-size:11px;
+	font-family:Verdana, Geneva, sans-serif;
+	text-transform:none;
+	color:#666;
+	line-height:23px;
+	width: 90%;
+	border-bottom-width: 1px;
+	border-bottom-style: dotted;
+	border-bottom-color: #999;
+
+}
+
+#sidebar h3 {
+	font-size:14px;
+	letter-spacing:3px;
+	text-align:center;
+	text-transform:uppercase;
+	margin-top: 0;
+	margin-right: 20pt;
+	margin-bottom: 4px;
+	margin-left: 20px;
+	padding-top: 0;
+	padding-right: 10px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #D4D4D4;
+	font-weight: bold;
+}
+
+.boxshadow {
+-moz-box-shadow:0 0 4px #CCCCCC;
+}
+.boxshadow:hover {
+-moz-box-shadow:0 0 8px #555555;
+}
+
+.h5 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-weight: bold;
+	font-style:normal;
+	text-transform: capitalize;
+	color: #4370B3;
+	font-size: 14px;
+	padding-left: 10px;
+	
+}
+
+.ar-field-title 
+{
+	FONT-FAMILY: tahoma, "Times New Roman (Arabic)";
+	FONT-WEIGHT: normal;
+	FONT-SIZE: 13px;
+	COLOR: #333;
+	FONT-STYLE: normal;
+	TEXT-ALIGN: right;
+	TEXT-DECORATION: none;
+}

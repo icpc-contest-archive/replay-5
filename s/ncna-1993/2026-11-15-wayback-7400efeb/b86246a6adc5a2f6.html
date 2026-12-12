@@ -1,0 +1,206 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/97/prob_a.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1997 ACM Finals, Problem A - System Dependencies</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/97/prob_a.html">http://karrels.org/Ed/ACM/97/prob_a.html (2023-10-02 11:21)</a> (Wayback snapshot 2023-10-02 11:21; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002112103/http://karrels.org/Ed/ACM/97/prob_a.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/97/prob_a.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="25055a0561992f92.html">Problem B</a>
+ | <a href="89d00c4c2488ab9a.html">1997 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002112103/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h3>The Twenty-first Annual ACM International Collegiate</h3>
+<h1>Programming Contest Finals</h1>
+<h4>sponsored by</h4>
+<img src="https://web.archive.org/web/20231002112103/http://karrels.org/Ed/ACM/97/microsoft.gif">
+<p>
+<font face="Arial,Helvetica" size=+3>Problem A<br>
+<font size=+2>
+System Dependencies</font></font></h2>
+</center>
+
+Components of computer systems often have dependencies--other
+components that must be installed before they will function
+properly. These dependencies are frequently shared by multiple
+components. For example, both the TELNET client program and the FTP
+client program require that the TCP/IP networking software be
+installed before they can operate. If you install TCP/IP and the
+TELNET client program, and later decide to add the FTP client program,
+you do not need to reinstall TCP/IP.
+<p>
+
+For some components it would not be a problem if the components on
+which they depended were reinstalled; it would just waste some
+resources. But for others, like TCP/IP, some component configuration
+may be destroyed if the component was reinstalled.
+<p>
+
+It is useful to be able to remove components that are no longer
+needed. When this is done, components that only support the removed
+component may also be removed, freeing up disk space, memory, and
+other resources. But a supporting component, not explicitly installed,
+may be removed only if all components which depend on it are also
+removed. For example, removing the FTP client program and TCP/IP would
+mean the TELNET client program, which was not removed, would no longer
+operate. Likewise, removing TCP/IP by itself would cause the failure
+of both the TELNET and the FTP client programs. Also if we installed
+TCP/IP to support our own development, then installed the TELNET
+client (which depends on TCP/IP) and then still later removed the
+TELNET client, we would not want TCP/IP to be removed.
+<p>
+
+We want a program to automate the process of adding and removing
+components. To do this we will maintain a record of installed
+components and component dependencies. A component can be installed
+explicitly in response to a command (unless it is already installed),
+or implicitly if it is needed for some other component being
+installed.  Likewise, a component, not explicitly installed, can be
+explicitly removed in response to a command (if it is not needed to
+support other components) or implicitly removed if it is no longer
+needed to support another component.
+<p>
+
+<h3>Input</h3>
+The input will contain a sequence of commands (as described below),
+each on a separate line containing no more than eighty
+characters. Item names are case sensitive, and each is no longer than
+ten characters. The command names (<strong>DEPEND</strong>,
+<strong>INSTALL</strong>, <strong>REMOVE</strong> and
+<strong>LIST</strong>) always appear in uppercase starting in column
+one, and item names are separated from the command name and each other
+by one or more spaces.  All appropriate <strong>DEPEND</strong>
+commands will appear before the occurrence of any
+<strong>INSTALL</strong> dependencies. The end of the input is marked
+by a line containing only the word <strong>END</strong>.
+<p>
+
+<table border=2 cellpadding=2>
+<th align=center><em>Command Syntax</em>
+<th align=center><em>Interpretation/Response</em>
+<tr>
+<td><strong><code>DEPEND item1 item2 [item3 ...]</strong></code>
+<td><strong>item1</strong> depends on <strong>item2</strong> (and <strong>item3</strong> ...)
+
+<tr>
+<td><strong><code>INSTALL item1</strong></code>
+<td>install <strong>item1</strong> and those on which it depends
+
+<tr>
+<td><strong><code>REMOVE item1</strong></code>
+<td>remove <strong>item1</strong>, and those on whch it depends, if possible
+
+<tr>
+<td><strong><code>LIST</strong></code>
+<td>list the names of all currently-installed components
+</table>
+
+<h3>Output</h3>
+Echo each line of input. Follow each echoed <strong>INSTALL</strong>
+or <strong>REMOVE</strong> line with the actions taken in response,
+making certain that the actions are given in the proper order. Also
+identify exceptional conditions (see <em>Expected Output</em>, below,
+for examples of all cases). For the <strong>LIST</strong>
+ command, display the names of the currently installed components. No
+output, except the echo, is produced for a <strong>DEPEND</strong>
+command or the line containing <strong>END</strong>. There will be at
+most one dependency list per item.
+
+<h3>Sample Input</h3>
+<pre>
+DEPEND   TELNET TCPIP NETCARD
+DEPEND TCPIP NETCARD
+DEPEND DNS TCPIP NETCARD
+DEPEND  BROWSER   TCPIP  HTML
+INSTALL NETCARD
+INSTALL TELNET
+INSTALL foo
+REMOVE NETCARD
+INSTALL BROWSER
+INSTALL DNS
+LIST
+REMOVE TELNET
+REMOVE NETCARD
+REMOVE DNS
+REMOVE NETCARD
+INSTALL NETCARD
+REMOVE TCPIP
+REMOVE BROWSER
+REMOVE TCPIP
+LIST
+END
+</pre>
+
+<h3>Output for the Sample Output</h3>
+<pre>
+DEPEND   TELNET TCPIP NETCARD
+DEPEND TCPIP NETCARD
+DEPEND DNS TCPIP NETCARD
+DEPEND  BROWSER   TCPIP  HTML
+INSTALL NETCARD
+   Installing NETCARD
+INSTALL TELNET
+   Installing TCPIP
+   Installing TELNET
+INSTALL foo
+   Installing foo
+REMOVE NETCARD
+   NETCARD is still needed.
+INSTALL BROWSER
+   Installing HTML
+   Installing BROWSER
+INSTALL DNS
+   Installing DNS
+LIST
+   HTML
+   BROWSER
+   DNS
+   NETCARD
+   foo
+   TCPIP
+   TELNET
+REMOVE TELNET
+   Removing TELNET
+REMOVE NETCARD
+   NETCARD is still needed.
+REMOVE DNS
+   Removing DNS
+REMOVE NETCARD
+   NETCARD is still needed.
+INSTALL NETCARD
+   NETCARD is already installed.
+REMOVE TCPIP
+   TCPIP is still needed.
+REMOVE BROWSER
+   Removing BROWSER
+   Removing HTML
+   Removing TCPIP
+REMOVE TCPIP
+   TCPIP is not installed.
+LIST
+   NETCARD
+   foo
+END
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 6, 1997
+</body>
+</html>

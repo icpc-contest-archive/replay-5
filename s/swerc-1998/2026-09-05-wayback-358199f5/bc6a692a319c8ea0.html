@@ -1,0 +1,86 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.informatik.uni-ulm.de/acm/Locals/1996/eenymeeny.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <TITLE>Problem E: Eeny Meeny Moo</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://www.informatik.uni-ulm.de/acm/Locals/1996/eenymeeny.html">https://www.informatik.uni-ulm.de/acm/Locals/1996/eenymeeny.html (2021-01-20 10:22)</a> (Wayback snapshot 2021-01-20 10:22; website copy, 77 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-1998.html">swerc-1998</a> &middot; <a href="https://web.archive.org/web/20210120102257/https://www.informatik.uni-ulm.de/acm/Locals/1996/eenymeeny.html">wayback</a> &middot; <a href="https://www.informatik.uni-ulm.de/acm/Locals/1996/eenymeeny.html">live</a></div>
+
+<CENTER>
+1996/97 ACM International Collegiate Programming Contest<BR>
+University of Ulm Internal Contest
+<H1>Problem E</H1>
+<H1>Eeny Meeny Moo</H1>
+Source file: eenymeeny.c<BR>
+Input file:  eenymeeny.in
+</CENTER>
+<P>
+Surely you have made the experience that when too many people use the Internet 
+simultaneously, the net becomes very, very slow.<BR>
+To put an end to this problem, the University of Ulm has developed a contingency scheme for
+times of peak load to cut off net access for some cities of the country in a systematic, totally
+fair manner. Germany's cities were enumerated randomly from 1 to <I>n</I>.
+Freiburg was number 1, Ulm was number 2, Karlsruhe was number 3, and so on in a purely random
+order.<BR>
+Then a number <I>m</I> would be picked at random, and Internet access would first be cut off in
+city 1 (clearly the fairest starting point) and then in every <I>m</I>th city after that,
+wrapping around to 1 after <I>n</I>, and ignoring cities already cut off.
+For example, if <I>n</I>=17 and <I>m</I>=5, net access would be cut off to the cities in the
+order [1,6,11,16,5,12,2,9,17,10,4,15,14,3,8,13,7].
+The problem is that it is clearly fairest to cut off Ulm last (after all, this is where the
+best programmers come from), so for a given <I>n</I>, the random number <I>m</I> needs
+to be carefully chosen so that city 2 is the last city selected.
+<P>
+Your job is to write a program that will read in a number of cities <I>n</I> and then determine
+the smallest integer <I>m</I> that will ensure that Ulm can surf the net while the rest
+of the country is cut off.
+
+<H3>Input Specification</H3>
+The input file will contain one or more lines, each line containing one integer <I>n</I> with
+3 <= <I>n</I> < 150, representing the number of cities in the country.<BR>
+Input is terminated by a value of zero (0) for <I>n</I>.
+
+<H3>Output Specification</H3>
+
+For each line of the input, print one line containing the integer <I>m</I> fulfilling the
+requirement specified above.
+
+<H3>Sample Input</H3>
+
+<PRE>
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0
+</PRE>
+
+<H3>Sample Output</H3>
+
+<PRE>
+2
+5
+2
+4
+3
+11
+2
+3
+8
+16
+</PRE>
+
+</BODY>
+</HTML>

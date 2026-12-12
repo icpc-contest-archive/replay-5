@@ -1,0 +1,995 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.2//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/ascii/99prg/problemsE.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE>Problems Statement of CTU Open 1999 Contest</TITLE>
+   <META NAME="Description" CONTENT="ACM International Collegiate
+         CTU Open 1999 Contest, english version of problem set statement.">
+   <META NAME="Keywords" CONTENT="ACM, Programming Contest, CERC, CTU Open">
+   <META NAME="Author" CONTENT="Jarca Blahova, Martin Kacer, Michal Sevcenko">
+   <META NAME="Generator" CONTENT="hand made (using Emacs)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/ascii/99prg/problemsE.html">http://contest.felk.cvut.cz/ascii/99prg/problemsE.html (2000-12-17 08:02)</a> (Wayback snapshot 2000-12-17 08:02; website copy, 67 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2000.html">cerc-2000</a> &middot; <a href="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/99prg/problemsE.html">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/ascii/99prg/problemsE.html">live</a></div>
+
+
+<!-- ***** klikaci mapy ***** -->
+
+<!-- linka s mailem -->
+<MAP NAME="map-mail">
+   <AREA SHAPE="Circle" COORDS="471,15,16" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   <AREA SHAPE="Rect" COORDS="471,20, 510,31" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   
+   <AREA SHAPE="Circle" COORDS="535,15,16" ALT="how to use these pages?"
+   HREF="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/help.html">
+   <AREA SHAPE="Rect" COORDS="535,20, 578,31" ALT="how to use these pages?"
+   HREF="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/help.html">
+   
+   <AREA SHAPE="Circle" COORDS="67,15,16" ALT="Czech Version"
+   HREF="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/99prg/problems.html">
+   <AREA SHAPE="Rect" COORDS="14,19,67,31" ALT="Czech Version"
+   HREF="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/99prg/problems.html">
+</MAP>
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="../../_assets/af/afd77512326ca7a52fd9f12111caccabab2494a79fc037e6f111f2a63403ddde.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="../../_assets/9b/9b5214eb1393624ea8354f338590deee5f02b574568a4e07aa08b69c45250156.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/img/line-mail-2.gif" WIDTH=592 HEIGHT=32 ALT="e-mail"
+BORDER=0 USEMAP="#map-mail">
+
+
+<P><TABLE WIDTH=600 BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD>
+
+<P ALIGN="Center">Department of Computer Science, CTU FEE
+&amp; Czech ACM Chapter
+
+<P ALIGN="Center">CTU Open Contest 1999
+
+<P><I><SMALL>This is an unofficial translation only. We have only several
+hours to do it so the language is not very good. But you should be able to
+understand all the problems.</SMALL></I>
+
+
+<P>Dear Contestants:
+
+<P>As every year, we have prepared a set of real life problems. This time it
+is the composing of excelent <B>Collection of favourite scientific, desk and
+card games</B> (<I>Kolekce oblibenych kolektivnich odbornych, deskovych a
+karetnich her</I>), with the acronyme KOKODaKH. It should contain many
+traditional and even only little known games. We expect a big comercial
+success after releasing it. We would be glad if you could help us with that
+interesting topic. We decided that one half of all the profit should be
+divided among the contestants with the respect to number of solved problems.
+So you have one more motivation to do your best and start to solve the
+problems.
+
+<P>The GUI was given to another firm, so we are interested in the efficient
+algorithms only. All the programs you have to create should read the data
+from the standard input and write the result to the standard output. You must
+follow the given format exactly in order to allow integration with the GUI.
+When there are more values on the same line, they are divided using exactly
+one space, if not specified otherwise. Neither input nor output may contain
+unneeded spaces and lines.
+
+<P>Because some situations require batch processing of more input cases, your
+programs must be able to solve more instances of the problem at once. Usually
+there is the total number of problems specified on the first line. Then the
+particular cases follow. The exact format is specified for each of the
+problems. If the input contains any integer numbers, they are only so big to
+fit into standard integer type (if not specified otherwise). Also the result
+should fit into it (if not specified otherwise).
+
+<P>Well, all we need to do now is to wish you Good Luck.
+
+<P ALIGN="Right">Your Organization Team
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="jack"></A><H2 ALIGN="Center">Jack</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>jack.c, jack.p, jack.C</TT>)
+
+<P>We need to have at least one computer game in our collection, of course. The
+typical one could be described as "chase in the town". The smiling face
+called Jack in our case is walking through the town divided into small
+fields. Some of the fields are covered with the wall and it is not possible
+to go through them. Jack collects the points and tries to avoid contact with
+the monsters who chase him. Once the Jack eats the special point (or
+asterisk), the situation turns upside-down and Jack can eat monsters. And so
+on, still again and again. I am sure everyone of you have ever seen such
+game.
+
+<P>The town is randomly generated in our case. Jack always starts in the top
+left corner and the "bonus asterisk" is in the bottom right corner. At the
+most difficult level, the bonus is set to disappear after exactly as much
+steps that are sufficient to get from one corner to another, providing Jack
+only makes steps to the left and to the bottom. Should he made one single
+step into the wrong direction and he never could be there in time. But it is
+still important to prevent being catched by monsters. So the player has to
+choose the best possible way to the bottom right corner. You are to determine
+how many different ways exist in the town.
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first
+line of input.
+Each assignment begins with the line containing two possitive numbers
+<VAR>R</VAR> and <VAR>S</VAR> (<VAR>1 &lt;= R,S &lt;= 1000</VAR>). The
+numbers determine
+the number of town rows and columns. Then there are <VAR>R</VAR> lines each
+containing exactly <VAR>S</VAR> characters. Each character may be either hash
+(<CODE>#</CODE>) or period (<CODE>.</CODE>). Hash mark means the wall and the
+period is free space. The top left and bottom right corners are always free.
+
+
+<H3>Output Specification</H3>
+
+<P>Print exactly one line for each of the input cases. The line must contain
+the statement "<CODE>Existuje <VAR>X</VAR> ruznych cest.</CODE>",
+(<I>There are <VAR>X</VAR> different paths</I>). Replace <VAR>X</VAR> with the
+number of all existing different paths between the top left and the bottom
+right corner. Each path must consist of <VAR>R+S-2</VAR> steps, each leading
+to the left or to the right. No path can cross any field with the wall.
+
+
+<H3>Sample Input</H3>
+<PRE>
+2
+3 3
+...
+.#.
+...
+1 6
+...#..
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+Existuje 2 ruznych cest.
+Existuje 0 ruznych cest.
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="kaleidoskop"></A><H2 ALIGN="CENTER">Kaleidoskop (Caleidoscope)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>kaleidoskop.c, kaleidoskop.p, kaleidoskop.C</TT>)
+
+<P>We suppose even the very little children will play with KOKODaKH. So
+beside all the games and riddles, we need to have at least one toy in it.
+It is very favourite one and no special knowledge or ability is required to
+play with it. Yes, it is the Caleidoscope. I guess all of you know the magic
+thing. You can watch into it for long hours and still find new and new
+images that never repeat. But there is a problem with the little children.
+They break everything they have, all the things are falling from their hands
+down to the ground. The mechanics of caleidoscope is very fine and so it is
+very sensitive to proper handling. So our variant of this toy is not
+mechanical but fully electronic one. The main advantage is that it is
+water-resistant, fire-resistant, cold-resistant, it cannot break and does
+not catch fire. Besides, it contains a special teeth detector that prevents
+the children to bite it. Every tooth contact is detected and reacts with the
+electric shock (@@@) immediately.
+
+<P>The main problem with our electric caleidoscope is the picture
+generating. To reach the quality of the mechanical caleidoscope, the picture
+must consist of many similar pieces that are resized, mirrored and rotated.
+As many of you probably know, we use matrices in computer graphics to
+manipulate pictures. The so called transformation matrix specifies the
+action that should be done with the picture. The picture manipulation is
+then done by matrix multiplication. We can also preform many transformations
+sequentially, by multiplying with more matrices. The picture manipulation is
+very difficult in the caleidoscope, so the matrices can be very large. Your
+task is to write a computer program that would be able to multiple the given
+matrix with the sequence of other matrices.
+
+<P>
+When we multiple the matrix
+<VAR>A</VAR> (dimensions <VAR>m&nbsp;x&nbsp;p</VAR>)
+with the matrix
+<VAR>B</VAR> (dimensions <VAR>p&nbsp;x&nbsp;n</VAR>)
+we get the matrix
+<VAR>C</VAR> with the dimensions <VAR>m&nbsp;x&nbsp;n</VAR>.
+Every item with the indices <VAR>i</VAR> and <VAR>j</VAR> in the resulting
+matrix is the scalar product of the <VAR>i</VAR>-th row of maxtrix
+<VAR>A</VAR> and <VAR>j</VAR>-th column of matrix <VAR>B</VAR>:
+
+<P ALIGN="Center">
+<IMG WIDTH="118" HEIGHT="55" SRC="https://web.archive.org/web/20001217080200/http://contest.felk.cvut.cz/ascii/99prg/prob_sum.gif">
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first
+line of input.
+Each assignment begins with the line containing the single number
+<VAR>X</VAR> (<VAR>1 &lt;= X &lt;= 10000</VAR>) stating for the number of
+matrices. Then there are exactly <VAR>X</VAR> matrix descriptions. Each
+description begins with the line containing two integers
+<VAR>M</VAR> and <VAR>N</VAR> (<VAR>1 &lt;= M,N &lt;= 100</VAR>).
+<VAR>M</VAR> is the number of rows, <VAR>N</VAR> the number of columns.
+After these numbers there are exactly <VAR>M</VAR> lines each of them
+containing <VAR>N</VAR> integers seperated by space. These numbers are the
+matrix items. You can assume that the matrices really can be multipled. That
+means <VAR>M</VAR> of every matrix (except the first one) is the same as
+<VAR>N</VAR> of the previous one. The numbers are only as high that the
+items of resulting matrix should fit into integer. Also the items of every
+"partial result matrix" should fit there, when you will multiple them
+sequentially.
+
+
+<H3>Output Specification</H3>
+
+<P>The program should print out the resulting matrix for each assignment,
+with the dimensions <VAR>m&nbsp;x&nbsp;n</VAR>.
+The output should consist of <VAR>m</VAR> lines, each containing
+<VAR>n</VAR> numbers separated by exactly one space. Print one empty line
+after each assignment including the last one. Empty line contains one the
+special character <I>newline</I>.
+
+
+<H3>Sample Input</H3>
+<PRE>
+2
+2
+3 1
+1
+2
+3
+1 3
+3 2 1
+2
+2 2
+-1 1
+-1 1
+2 2
+1 2
+3 4
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+3 2 1
+6 4 2
+9 6 3
+
+2 2
+2 2
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="logik"></A><H2 ALIGN="CENTER">Logik (Logic)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>logik.c, logik.p, logik.C</TT>)
+
+<P>There is also the logical game "Of Liars and Honest Men" in our KOKODaKH
+collection. Almost any number of players can participate in the same game
+and no special items are needed. The rules are simple: every player tosses
+a coin to decide if he is Liar or Honest. All the other players know
+what he is. After all of the roles are determined, the play begins. Honest
+men must tell the truth under any circumstances, liars must always lie.
+Whoever should violate this simple rule, he (or she) loses that game. You
+would not believe how interesting this game can be! Good players can
+assemble (@@) even very complicated statement and it is very difficult to
+determine its meaning. Excellent players can play this game for several days
+without making a mistake. Their children and wives search them all over the
+town without any success.
+
+<P>The players consider for the best situation, when some other person
+enters the room and listens to them. Of course the players won't stop! They
+want to impress the new person and the statements become even more
+complicated. The witness (@@@) has the only possibility. He must to listen
+very carefully and determine who is who. The best for him is to prove
+someone's mistake because it should ended the game. Unfortunately, this is
+not easy. You are to write a computer program that will be able to listen
+the conversation and tries to determine who is liar.
+
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first
+line of input.
+
+<P>Each assignment begins with one empty line that separates it from the
+previous text. Then there is the single number <VAR>P</VAR>
+(<VAR>1 &lt;= P &lt;= 10</VAR>) stating the number of players. Then exactly 
+<VAR>P</VAR> lines follow, each containg name of one player. The name
+consists of letters only, the first one is capital, all the others are
+lowercase. In the remaining input, the names are always given in the exactly
+same form as the first time. Every name has at least one and at most ten
+characters. No name can be "<CODE>Lharu</CODE>" or "<CODE>Poctivcu</CODE>".
+
+<P>Then there is a single number <VAR>M</VAR> (<VAR>0 &lt;= M &lt;= 500</VAR>)
+on the separate line. This is the number of formulas to follow. Then there
+are exactly <VAR>M</VAR> lines, each of them has the exact format: name of
+the player, colon, one space, the formula and period. No line can be longer
+than 1000 characters. The formula has one of the forms
+(<VAR>X</VAR>,<VAR>Y</VAR>,<VAR>Z</VAR> are non-negative integers;
+<VAR>H</VAR>,<VAR>F</VAR> are player names;
+<VAR>V</VAR>,<VAR>W</VAR> are formulas). Note that the formula of type
+<A HREF="#says">4</A> ends with a period, any other formula does not.
+
+<P>
+<DL COMPACT>
+<DT>1.
+<DD><CODE><VAR>X</VAR> + <VAR>Y</VAR> = <VAR>Z</VAR></CODE>
+<DT>2.
+<DD><CODE><VAR>H</VAR> je poctivec</CODE>
+&nbsp;&nbsp;&nbsp;(<I><VAR>H</VAR> is Honest</I>)
+<DT>3.
+<DD><CODE><VAR>H</VAR> je lhar</CODE>
+&nbsp;&nbsp;&nbsp;(<I><VAR>H</VAR> is Liar</I>)
+<DT>4.
+<DD><CODE><A NAME="says"></A><VAR>H</VAR> rika "<VAR>V</VAR>".</CODE>
+&nbsp;&nbsp;&nbsp;(<I><VAR>H</VAR> says <VAR>V</VAR></I>)
+<DT>5.
+<DD><CODE><A NAME="sayst"></A><VAR>H</VAR> rika "<VAR>V</VAR>" a je to opravdu tak</CODE>
+&nbsp;&nbsp;&nbsp;(<I><VAR>H</VAR> says <VAR>V</VAR> and it's really true</I>)
+<DT>6.
+<DD><CODE><A NAME="saysf"></A><VAR>H</VAR> rika "<VAR>V</VAR>", ale neni to pravda</CODE>
+&nbsp;&nbsp;&nbsp;(<I><VAR>H</VAR> says <VAR>V</VAR> but is lying</I>)
+<DT>7.
+<DD><CODE><A NAME="cntfst"></A>Poctivcu je mene nez <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are less than <VAR>X</VAR> Honests</I>)
+<DT>8.
+<DD><CODE>Poctivcu je vice nez <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are more than <VAR>X</VAR> Honests</I>)
+<DT>9.
+<DD><CODE>Poctivcu je alespon <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are ate least <VAR>X</VAR> Honests</I>)
+<DT>10.
+<DD><CODE>Lharu je mene nez <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are less than <VAR>X</VAR> Liars</I>)
+<DT>11.
+<DD><CODE>Lharu je vice nez <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are more than <VAR>X</VAR> Liars</I>)
+<DT>12.
+<DD><CODE><A NAME="cntlst"></A>Lharu je alespon <VAR>X</VAR></CODE>
+&nbsp;&nbsp;&nbsp;(<I>There are ate least <VAR>X</VAR> Liars</I>)
+<DT>13.
+<DD><CODE><A NAME="and"></A>(<VAR>V</VAR>) a zaroven (<VAR>W</VAR>)</CODE>
+&nbsp;&nbsp;&nbsp;(<I>(<VAR>V</VAR>) and (<VAR>W</VAR>)</I>)
+<DT>14.
+<DD><CODE><A NAME="or"></A>(<VAR>V</VAR>) nebo (<VAR>W</VAR>)</CODE>
+&nbsp;&nbsp;&nbsp;(<I>(<VAR>V</VAR>) or (<VAR>W</VAR>)</I>)
+</DL>
+
+<P>The formula of type <A HREF="#says">4</A> is true if and only if the
+player <VAR>H</VAR> could say the formula <VAR>V</VAR> without breaking the
+rules (that means if <VAR>V</VAR> is not true and <VAR>H</VAR> is liar,
+or if <VAR>V</VAR> is true and <VAR>H</VAR> is honest).
+Formulas <A HREF="#sayst">5</A> a <A HREF="#saysf">6</A> consist of two
+independent formulas ("<VAR>H</VAR> says <VAR>V</VAR>" and
+"<VAR>V</VAR> is [not] true"). If the author of the formula is liar, both of
+these parts must be false. If he is honest, both parts must hold.
+The formula consisting of one true part and one false part is called
+<I>non-satisfiable</I> (@@@) and noone can say it without breaking the
+rules. The formulas <A HREF="#cntfst">7</A> through <A HREF="#cntlst">12</A>
+mean the total number of liars (or honests) so the author of the formula
+also counts. Formula <A HREF="#and">13</A> is true if the both parts are
+true, and false, if any of them is not true. The formula
+<A HREF="#or">14</A> is true if any of its parts is true.
+If any of the parts of the formula of type <A HREF="#and">13</A> or
+<A HREF="#or">14</A> is non-satisfiable, it is counted as if it was false.
+Even two non-satisfiable formulas connected with the <I>and</I>
+or <I>or</I> give false result (<I>not</I> non-satisfiable result).
+That means that liar can say such formula.
+
+
+<H3>Output Specification</H3>
+
+<P>Print the line "<CODE>Hra cislo <VAR>X</VAR>:</CODE>" (<I>The game number
+<VAR>X</VAR></I>) for each assignment. Replace <VAR>X</VAR> with the number
+of the assignment, starting with one.
+
+<P>As the first step, assume that no player violated the rules, that means
+liars say false formulas and honests say the truth. If there exists such
+arrangement of players that all the formulas could be said, the set of
+formulas is called <I>satisfiable</I>. If the input contains a satisfiable
+set, the program has to print all the roles that can be certainly determined.
+Every such role must be reported on the separate line of the form:
+"<CODE><VAR>H</VAR> je lhar.</CODE>" (<I><VAR>H</VAR> is liar</I>) or
+"<CODE><VAR>H</VAR> je poctivec.</CODE>" (<I><VAR>H</VAR> is honest</I>).
+If there are more roles to be reported, they should be printed in the same
+order as the player names on the beginning of input file. If it is not
+possible to determine any player's role, the program should print the
+line "<CODE>Neda se nic zjistit.</CODE>" (<I>Nothing could be deducted</I>).
+
+<P>If the set of formulas is not satisfiable, it is obvious that someone has
+violated the rules and has lost the game. So we should try to determine who
+was that. Assume that only one player did the mistake. If the player
+<VAR>F</VAR> has violated the rules, we must not take all of his formulas
+into consideration. It means only the "main" formulas said by that player.
+All the "included" formulas of type "<VAR>F</VAR> says <VAR>V</VAR>" are
+still valid because their semantics are "<VAR>F</VAR> could say <VAR>V</VAR>
+following all the rules".
+
+<P>If there is exactly one player after removing whose "main" formulas we
+get the satisfiable set, the program should print the line
+"<CODE><VAR>F</VAR> prohral.</CODE>" (<I><VAR>F</VAR> has lost</I>).
+If there are more such players, the output should be:
+"<CODE>Prohral nektery z techto hracu:
+<VAR>F1</VAR>, <VAR>F2</VAR>, <VAR>F3</VAR>.</CODE>"
+(<I>Some of the following players has lost:
+<VAR>F1</VAR>, <VAR>F2</VAR>, <VAR>F3</VAR></I>).
+
+<P>If there is no such player whose formulas we could remove to get the
+satisfiable set, the program is to print the line:
+"<CODE>Pravidla porusilo vice hracu.</CODE>"
+(<I>The rules were violated by more players</I>).
+
+<P>Print one empty line after each assignment including the last one. Empty
+line contains one the special character <I>newline</I>.
+
+
+<H3>Sample Input</H3>
+<PRE>
+2
+
+3
+Petr
+Josef
+Marie
+1
+Petr: Petr je lhar.
+
+3
+Petr
+Josef
+Marie
+1
+Josef: Marie rika "Marie je lhar" a je to opravdu tak.
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+Hra cislo 1:
+Petr prohral.
+
+Hra cislo 2:
+Josef je lhar.
+Marie je poctivec.
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="mocneni"></A><H2 ALIGN="CENTER">Mocneni (Raising Modulo Numbers)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>mocneni.c, mocneni.p, mocneni.C</TT>)
+
+<P>People are different. Some secretly read magazines full of interesting
+girls' pictures, others create an A-bomb in their cellar, others like using
+Windows, and some like difficult mathematical games. Latest marketing
+research shows, that this market segment was so far underestimated and that
+there is lack of such games. This kind of game was thus included into the
+KOKODaKH. The rules follow:
+
+<P>Each player chooses two numbers <VAR>A<SUB>i</SUB></VAR> and
+<VAR>B<SUB>i</SUB></VAR> and writes them on a slip of paper. Others cannot
+see the numbers. In a given moment all players show their numbers to the
+others. The goal is to determine the sum of all expressions
+<VAR>A<SUB>i</SUB><SUP>B<SUB>i</SUB></SUP></VAR> from all players including
+oneself and determine the remainder after division by a given number
+<VAR>M</VAR>. The winner is the one who first determines the correct
+result. According to the players' experience it is possible to increase the
+difficulty by choosing higher numbers.
+
+<P>You should write a program that calculates the result and is able to find
+out who won the game.
+
+
+<H3>Input specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first line
+of input. Then the assignements follow. Each assignement begins with line
+containing an integer <VAR>M</VAR> (<VAR>1 &lt;= M &lt;= 45000</VAR>). The
+sum will be divided by this number. Next line contains number of players
+<VAR>H</VAR> (<VAR>1 &lt;= H &lt;= 45000</VAR>). Next exactly <VAR>H</VAR>
+lines follow. On each line, there are exactly two numbers
+<VAR>A<SUB>i</SUB></VAR> and <VAR>B<SUB>i</SUB></VAR> separated by
+space. Both numbers cannot be equal zero at the same time.
+
+<H3>Output specification</H3>
+
+For each assingnement there is the only one line of output. On this line,
+there is a number, the result of expression
+
+<P ALIGN="CENTER"><VAR>
+(A<SUB>1</SUB><SUP>B<SUB>1</SUB></SUP>
++
+A<SUB>2</SUB><SUP>B<SUB>2</SUB></SUP>
++ ... +
+A<SUB>H</SUB><SUP>B<SUB>H</SUB></SUP>)
+mod M</VAR>.
+
+
+<H3>Sample Input</H3>
+<PRE>
+3
+16
+4
+2 3
+3 4
+4 5
+5 6
+36123
+1
+2374859 3029382
+17
+1
+3 18132
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+2
+13195
+13
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="nejvyssi"></A><H2 ALIGN="CENTER">Nejvyssi zisky (The Highest Profits)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>nejvyssi.c, nejvyssi.p, nejvyssi.C</TT>)
+
+<P>This program will not be part of the KOKODaKH collection, but it may be more
+important than the games themselves. It will serve to the marketing staff to
+find suitable procedures for promoting and selling the collection. So try to
+do your best.
+
+<P>Extensive marketing case study tried to prove that the total income from
+selling a product is polynomial function of number of satisfied
+customers. Experiments showed that the real results are not exactly the same
+which you can obtain using the function. However, this method is widely
+used. The reason is probably nonexistence of better solution. Let's denote
+the number of satisfied customers <VAR>y</VAR>, than we can express profits
+(denoted <VAR>x</VAR>) as
+
+<P ALIGN="CENTER">
+<VAR>x = P(y) =
+a<SUB>0</SUB> +
+a<SUB>1</SUB>.y +
+a<SUB>2</SUB>.y<SUP>2</SUP> + ... +
+a<SUB>m</SUB>.y<SUP>m</SUP></VAR>
+
+<P>The number of satisfied customers depends on the price of a product.
+Again, there is hypothese that this dependence is polynomial. If we
+denote the price <VAR>z</VAR>, we can write
+
+<P ALIGN="CENTER">
+<VAR>y = Q(x) =
+b<SUB>0</SUB> +
+b<SUB>1</SUB>.z +
+b<SUB>2</SUB>.z<SUP>2</SUP> + ... +
+b<SUB>n</SUB>.z<SUP>n</SUP></VAR>
+
+<P>Coeficients <VAR>a<SUB>i</SUB></VAR> and <VAR>b<SUB>i</SUB></VAR> strongly
+depend on the season of the year, the moon phase, the purchasing power of
+customers, inflation rate and hunderds of other parameters. Besides on the
+kind of product and its quality, of course. In the past there was lot of
+effort put into the reserarch of these parameters. For various combinations
+of input parameters, the coeficients are stated in Pyshwejc's marketing
+tables. It is not thus difficult to find out their values. But the degree of
+polynoms is usualy very high. It is very difficult to substitute one
+polynom into the other and to compute the dependency of the profit on the
+price. This dependency is usually crucial for us to set the right price.
+
+<P>Your goal is to write the program which can substitute the polynom
+<VAR>Q</VAR> into the polynom <VAR>P</VAR> and determine the restulting
+polynom <VAR>R</VAR> indicating dependency of the profit on the price:
+
+<P ALIGN="CENTER">
+<VAR>x = R(z) =
+c<SUB>0</SUB> +
+c<SUB>1</SUB>.z +
+c<SUB>2</SUB>.z<SUP>2</SUP> + ... +
+c<SUB>p</SUB>.z<SUP>p</SUP></VAR>
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first line
+of input. Each assingement constist of three lines. On the first line there
+are two integers <VAR>m</VAR> and <VAR>n</VAR> (<VAR>0 &lt;= n,m &lt;=
+100</VAR>) separated by space. These numbers give the degree of polynoms
+<VAR>Q</VAR> and <VAR>P</VAR>. On the second line there are <VAR>m+1</VAR>
+integers <VAR>a<SUB>0</SUB></VAR> ... <VAR>a<SUB>m</SUB></VAR>. These numbers
+are coeficients of polynom <VAR>P</VAR>. On the third line there are
+<VAR>n+1</VAR> integers <VAR>b<SUB>0</SUB></VAR>
+... <VAR>b<SUB>n</SUB></VAR>. Always <VAR>a<SUB>m</SUB> &lt;&gt; 0</VAR> and
+<VAR>b<SUB>n</SUB> &lt;&gt; 0</VAR>. Coeficients <VAR>a<SUB>i</SUB></VAR> and
+<VAR>b<SUB>i</SUB></VAR> are separated by space and they are chosen in order
+to each resulting coeficient could fit into the standard type
+<I>integer</I>.
+
+
+<H3>Output Specification</H3>
+
+<P>The program prints exactly one line for each assignement. On this line,
+there will be <VAR>p+1</VAR> numbers. These numbers are coeficients
+<VAR>c<SUB>0</SUB></VAR> ... <VAR>c<SUB>p</SUB></VAR> of resulting
+polynom. The coeficients are separated by space and the line does not consist
+any redundant spaces. The coeficient in the highest degree should not be
+zero.
+
+
+<H3>Sample Input</H3>
+<PRE>
+3
+0 0
+7
+-2
+1 1
+6 6
+9 -6
+3 3
+-3 6 -5 1
+0 3 -3 1
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+7
+60 -36
+-3 18 -63 123 -156 138 -86 36 -9 1
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="osmismerka"></A><H2 ALIGN="CENTER">Osmismerka (Word Puzzle)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>osmismerka.c, osmismerka.p, osmismerka.C</TT>)
+
+<P>What a game collection it would be without famous and well known word
+puzzle. Also KOKODaKH contains this game. Typical word puzzle is a
+rectangular array filled with letters, and the list of words. The goal is to
+find the words form the list in the array and to score out all their
+letters. After scoring out the letter can still be part of any other word
+(words can cross and overlap). When all words from list are found and scored
+out there are several remaining letters. These letters, read in rows, create
+the secret word. The words can be found in all eight directions, including
+diagonal directions.
+
+<P>It is clear that KOKODaKH has to bring some innovation into this game. The
+new rule says that the word can "jump over" the array boundary and continue
+on the opposite side. Upper row is thus next to the bottom row and the left
+collum is next to the right one. If we number the rows with numbers 0 till
+<VAR>R-1</VAR> and collums with numbers 0 till <VAR>S-1</VAR>, we can
+describe each field in the array by the coordinates. For example (0,0) is the
+upper left corner. Word beginning on the position (<VAR>x</VAR>,<VAR>y</VAR>)
+can be created by succesion of characters with coordinates (<VAR>x</VAR>,<VAR>y</VAR>),
+(<VAR>(x+i+R) mod R</VAR>, <VAR>(y+j+S) mod S</VAR>),
+(<VAR>(x+2i+R) mod R</VAR>, <VAR>(y+2j+S) mod S</VAR>) and so on. The
+<VAR>i</VAR> and <VAR>j</VAR> can be substitued by numbers -1, 0 and +1, but
+they cannot be both zero at the same time.
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first line
+of input. The assignements follow. Each assignement consists of array filled
+with letters, and the list of words which should be found in the array. The
+description of the array begins with the line containing two integers
+<VAR>R</VAR> and <VAR>S</VAR> separated by space <VAR>1 &lt;= R,S &lt;=
+200</VAR>. <VAR>R</VAR> is the number of rows in the array, <VAR>S</VAR> is
+the number of collumns. The <VAR>R</VAR> lines follows, each line constist of
+exactly <VAR>S</VAR> lowercase letters (<TT>a</TT> trough <TT>z</TT>). The next
+line is the integer <VAR>K</VAR> (<VAR>0 &lt;= K &lt;= 1000</VAR>)
+determining the number of words to be found out in the puzzle. The
+<VAR>K</VAR> lines follow. On each line, there is one word. The maximum
+length of the word is 20 characters. The word may not appear in the
+array and it can appear there several times. In this case all appearences are
+scored out. Words in the list can repeat.
+
+
+<H3>Output Specification</H3>
+
+<P>The program prints one line for each assignement. On this line there will be
+all letters from word puzzle which remained in the array after scoring out
+all the words that appeared on the list. The letters are not separated and
+they are lined up in order in which they appeared in the array in row major
+order. At the end of the string, there is the newline character. If there are
+no remaining letters after scoring out all words, the program prints out empty
+line.
+
+
+<H3>Sample Input</H3>
+<PRE>
+1
+3 7
+kroksun
+pranyra
+cmakrom
+7
+syr
+kra
+kroksunkrok
+pranyr
+rak
+mak
+makro
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+acm
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="patnactka"></A><H2 ALIGN="CENTER">Patnactka (Lloyd Fifteen Puzzle)</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>patnactka.c, patnactka.p, patnactka.C</TT>)
+
+<P>Nearly everybody knows the popular game called <EM>Lloyd fifteen
+puzzle</EM>. The puzzle consists of fifteen numbered tiles placed in the
+square box. The dimensions of the box are 4 x 4, one place is free. The goal
+is to sort the tiles by moving the neighbouring ones to the free
+position. In the end the tiles should be orderd by their numbers. The tile
+with number 1 will be in the left upper corner and next tiles are ordered in
+row major order. The last position (the right bottom corner) will be free. 
+
+<P>Also KOKODaKH contains the modification of this game. The game is
+destinated for the advanced players so the fifteen tiles would be too little.
+Our game can have arbitrary dimension of the array. Your goal is to write the
+program which will simulate the working of this game. For a given starting
+situation it has to replay the succession of valid moves and to display
+the final state of the puzzle. The valid move is moving the tile to the
+neighbouring free position up, down, right or left. Any other move is not
+valid.
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first line
+of input. The assignements follow. Each assignement consists of the
+description of the starting state of the puzzle and the list of the moves
+that should be done.
+
+<P>At the first line of the description of the game initialposition, there are
+two integers <VAR>R</VAR> and <VAR>S</VAR> (<VAR>2 &lt;= R,S &lt;=
+1000</VAR>) separated by space. <VAR>R</VAR> is a number of rows,
+<VAR>S</VAR> is number of columns. The <VAR>R</VAR> lines of input
+describing the rows of the puzzle follow. On each line there is <VAR>S</VAR>
+integers separated by at least one and at most ten spaces. At the begining of the
+line can be up to ten spaces which should be ignored. There are no spaces at
+the end of the line. Each number is the number of the tile in the given
+line. First number in the first line corresponds to the upper left corner of
+the puzzle. All numbers are between 0 to <VAR>R.S-1</VAR> (inclusive) and each
+number appeares only once. Zero appear also only once and gives the position
+of the empty field.
+
+<P>The list of moves follows. The list can be empty. Each move is on the
+separate line and consists of one number <VAR>T</VAR> (<VAR>0 &lt; T &lt;=
+R.S-1</VAR>), which is the number of the tile which should be moved. At the
+end of the list there is the line containing number 0. Zero indicates the end
+of input and is not the part of the list of moves.
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignement the program prints out one line "<CODE>Skladacka
+cislo <VAR>C</VAR>:</CODE>" (<I>Puzzle number <VAR>C</VAR></I>) where
+<VAR>C</VAR> is substitued by the number of the assignement. The numbering of
+assingement is ascending and begining with 1.
+
+<P>For each move in the list the program finds out if the move is valid. The
+move is valid if there is an empty field neighbouring. For each valid move the
+program prints out the following sentence at the separate line: "<CODE>Kamen
+<VAR>T</VAR> presunut <VAR>KAM</VAR>.</CODE>" <I>The tail number <VAR>T</VAR>
+moved <VAR>KAM</VAR>)</I>, where <VAR>T</VAR> is the number of the tile and
+<VAR>KAM</VAR> is one of the strings "<TT>doprava</TT>", "<TT>doleva</TT>",
+"<TT>nahoru</TT>" nebo "<TT>dolu</TT>" <I>(right, left, up, down)</I>. If
+the move is not valid the sentence "<CODE>Neplatny tah kamenem
+<VAR>T</VAR>.</CODE>" <I>(Invalid move with tile <VAR>T</VAR>)</I> is printed
+out.
+
+<P>When the list of moves ends, the program prints out the final state of
+the puzzle in the similar format that was used in the input. The output has
+to consist of <VAR>R</VAR> lines, each containing <VAR>S</VAR>
+numbers. The only difference from the input format is separating number by
+exactly one space. After each assignement (including the last one) the program
+prints out the empty line. Empty line consists only of the newline
+character. 
+
+
+<H3>Sample Input</H3>
+<PRE>
+2
+4 4
+ 1  2  3  4
+ 5  6  7  8 
+ 9 10 11 12
+13 14 15  0
+15
+11
+7
+0
+4 4
+ 1  2  3  4
+ 5  6  7  8
+ 9 10 11 12
+13 14  0 15
+1
+0
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+Skladacka cislo 1:
+Kamen 15 presunut doprava.
+Kamen 11 presunut dolu.
+Kamen 7 presunut dolu.
+1 2 3 4
+5 6 0 8
+9 10 7 12
+13 14 11 15
+
+Skladacka cislo 2:
+Neplatny tah kamenem 1.
+1 2 3 4
+5 6 7 8
+9 10 11 12
+13 14 0 15
+</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+<!---------------------------------------------------------------------------------->
+
+
+<A NAME="quorf"></A><H2 ALIGN="CENTER">Quorf</H2>
+<P ALIGN="Center">(<B>file name:</B>
+<TT>quorf.c, quorf.p, quorf.C</TT>)
+
+<P>To keep the word "card" in its name, KOKODaKH also contains one less known
+card game called <B>Quorf</B>. You need three idetical card packets. The kind
+of card is not important you can use for example only numbered cards. Each
+card can appeare only once in each packet. During the game, two players
+prepare the task for the third player and he tries to solve it. The game,
+under some conditions, can be played also as a solitaire, i.e. the game for
+one player. KOKODaKH contains this modification of the game. The program you
+are to write will be at the place of the two players preparing the task.
+
+<P>The principle of the game is very easy. Each of two preparing players
+chooses for one packet arbitrary cards and shuffle them in the order which
+cannot be changed later. The "main" player can then look at both packets and
+orders his third pakcet in arbitrary order. Of course he tries to choose the
+order in the way which enables him to win in the following game.
+
+<P>During the game both players (in our case represented by the program) turn
+the upper card from their packets and put it at the table. Main player then
+turns the cards from his packet and puts them at the table. If he turns a
+card that already appears on the table by one of the other players, that
+player's card is put out of game. If both players has the same card and the
+main player turns it, both their cards are put out of game. Games continues
+until the main player has cards in his packet. Then, if any of two players
+has any card, the main player losts. If neither of the two players has any
+card, third player won.
+
+<P>The program plays the role of the two players. Generating the contents of
+both packets is not difficult problem. More difficult is to find out whether
+the third player can win. Your task is to write program that will be able to
+determine this.
+
+
+<H3>Input Specification</H3>
+
+<P>The input consists of <VAR>Z</VAR> assignments. The number of them is
+given by the single positive integer <VAR>Z</VAR> appearing on the first line
+of input. The assignements follow. Each assignement begins with line
+containing two numbers <VAR>N</VAR> and <VAR>M</VAR>
+(<VAR>1 &lt;= M,N &lt;= 100000</VAR>) separated by space. Two lines follow. At
+the first line, there are <VAR>N</VAR> numbers <VAR>a<SUB>i</SUB></VAR>
+separated by space. At the second line there are <VAR>M</VAR> numbers
+<VAR>b<SUB>i</SUB></VAR>. These numbers give the order of the cards in the
+packets of both preparing players. No number can appear twice in the same
+succession. Thus, for each <VAR>i</VAR>,<VAR>j</VAR> if <VAR>a<SUB>i</SUB> =
+a<SUB>j</SUB></VAR> or
+<VAR>b<SUB>i</SUB> = b<SUB>j</SUB></VAR> then <VAR>i = j</VAR>.
+
+
+<H3>Output Specification</H3>
+
+<P>The goal of the program is to determine for each assignment whether
+there is a succession <VAR>c<SUB>1</SUB></VAR>, <VAR>c<SUB>2</SUB></VAR>,
+..., <VAR>c<SUB>x</SUB></VAR> such that no number appeares twice in this
+succession and the order of the cards leads to the victory. If such
+succession exists, the program prints out the only line containing the
+sentence "<TT>Hrac ma sanci vyhrat.</TT>" <I>(The player can win)</I>. If
+there is no such succession, the input is the sentece "<TT>Spatne
+usporadani.</TT>" <I>(Wrong order)</I>.
+
+
+<H3>Sample Input</H3>
+<PRE>
+2
+4 4
+1 2 3 4
+4 3 2 1
+4 4
+1 3 5 7
+2 4 6 8
+</PRE>
+
+
+<H3>Output for the Sample Input</H3>
+<PRE>
+Spatne usporadani.
+Hrac ma sanci vyhrat.
+</PRE>
+
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<P><TABLE BORDER=0>
+<TR><TD>You are visitor number
+<TD><IMG SRC="https://web.archive.org/web/20001217080200/http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?99prgE"
+WIDTH=128 HEIGHT=48>
+<TD>since November 9th, 1999.
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+</HTML>

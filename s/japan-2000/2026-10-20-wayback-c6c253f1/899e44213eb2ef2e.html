@@ -1,0 +1,184 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <meta name="description" content="C">
+   <meta name="keywords" content="problems">
+   <meta name="resource-type" content="document">
+   <meta name="distribution" content="global">
+   <title>Problem Push!!</title>
+</head>
+<body bgcolor="#73d3d3">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/c.html">http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/c.html (2007-08-11 07:51)</a> (Wayback snapshot 2007-08-11 07:51; website copy, 82 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2000.html">japan-2000</a> &middot; <a href="https://web.archive.org/web/20070811075105/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/c.html">wayback</a> &middot; <a href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/c.html">live</a></div>
+
+
+<img src="../../_assets/26/263a3cd71fe7d60a36eeb8c16c6534f35ef07f5ac447e6eb43ed2f497fcd6cd7.gif">
+
+<br>
+<hr WIDTH="100%"></div>
+<center>
+<h2>
+Problem C<br>
+Push!!<br>
+Input: push.txt
+</h2></center>
+<p>
+
+Mr. Schwarz was a famous powerful pro wrestler. He starts a part time
+job as a warehouseman. His task is to move a cargo to a goal by
+repeatedly pushing the cargo in the warehouse, of course, without
+breaking the walls and the pillars of the warehouse.
+
+<p>
+
+There may be some pillars in the warehouse. Except for the locations
+of the pillars, the floor of the warehouse is paved with square tiles
+whose size fits with the cargo. Each pillar occupies the same area as
+a tile.
+
+
+<blockquote>
+<IMG SRC="https://web.archive.org/web/20070811075105/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/map.gif"> <br>
+<IMG SRC="https://web.archive.org/web/20070811075105/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/track.gif">
+</blockquote>
+
+
+Initially, the cargo is on the center of a tile.  With one push, he
+can move the cargo onto the center of an adjacent tile if he is in
+proper position. The tile onto which he will move the cargo must be
+one of (at most) four tiles (i.e., east, west, north or south)
+adjacent to the tile where the cargo is present.
+
+<p>
+
+To push, he must also be on the tile adjacent to the present tile. He
+can only push the cargo in the same direction as he faces to it and he
+cannot pull it. So, when the cargo is on the tile next to a wall (or a
+pillar), he can only move it along the wall (or the pillar).
+Furthermore, once he places it on a corner tile, he cannot move it
+anymore.
+
+<p>
+
+He can change his position, if there is a path to the position without
+obstacles (such as the cargo and pillars) in the way. The goal is not
+an obstacle.  In addition, he can move only in the four directions
+(i.e., east, west, north or south) and change his direction only at
+the center of a tile.
+
+<p>
+
+As he is not so young, he wants to save his energy 
+by keeping the number of required pushes 
+as small as possible.
+But he does not mind the count of his pedometer,
+because walking is very light exercise for him.
+
+<p>
+
+Your job is to write a program that outputs
+the minimum number of pushes required 
+to move the cargo to the goal, if ever possible.
+
+<h2>Input</h2>
+
+
+The input consists of multiple maps, each representing the
+size and the arrangement of the warehouse.
+A map is given in the following format.
+
+<blockquote>
+
+<TABLE>
+<TR><TD><I>w</I></TD><TD><I>h</I></TD></TR>
+<TR><TD><I>d<SUB>11</SUB></I></TD><TD><I>d<SUB>12</SUB></I></TD><TD><I>d<SUB>13</SUB></I></TD><TD>...</TD><TD><I>d<SUB>1w</SUB></I></TD></TR>
+<TR><TD><I>d<SUB>21</SUB></I></TD><TD><I>d<SUB>22</SUB></I></TD><TD><I>d<SUB>23</SUB></I></TD><TD>...</TD><TD><I>d<SUB>2w</SUB></I></TD></TR>
+<TR><TD></TD><TD></TD><TD></TD><TD>...</TD><TD></TD></TR>
+<TR><TD><I>d<SUB>h1</SUB></I></TD><TD><I>d<SUB>h2</SUB></I></TD><TD><I>d<SUB>h3</SUB></I></TD><TD>...</TD><TD><I>d<SUB>hw</SUB></I></TD></TR>
+</TABLE>
+
+</blockquote>
+
+The integers <i>w</i> and <i>h</i> are the lengths of the two sides of
+the floor of the warehouse in terms of widths of floor tiles.
+<i>w</i> and <i>h</i> are less than or equal to 7.  The integer
+<I>d<SUB>ij</SUB></I> represents what is initially on
+the corresponding floor area in the following way.
+
+<blockquote>
+
+<TABLE>
+<TR><TH VALIGN="top">0:</TH><TD>nothing (simply a floor tile)</TD></TR>
+<TR><TH VALIGN="top">1:</TH><TD>a pillar</TD></TR>
+<TR><TH VALIGN="top">2:</TH><TD>the cargo</TD></TR>
+<TR><TH VALIGN="top">3:</TH><TD>the goal</TD></TR>
+<TR><TH VALIGN="top">4:</TH><TD>the warehouseman (Mr. Schwarz)</TD></TR>
+</TABLE>
+
+</blockquote>
+
+<p>
+
+Each of the integers 2, 3 and 4 appears exactly once as
+<I>d<SUB>ij</SUB></I> in the map.
+Integer numbers in an input line are separated by at least one space
+character.  The end of the input is indicated by a line containing two
+zeros.
+
+<h2>Output</h2>
+
+For each map, your program should output a line containing the minimum
+number of pushes.  If the cargo cannot be moved to the goal, 
+ -1 should be output instead.
+
+<p>
+
+<h2>Sample Input</h2>
+
+<p>
+
+<pre>
+5 5
+0 0 0 0 0
+4 2 0 1 1
+0 1 0 0 0
+1 0 0 0 3
+1 0 0 0 0
+5 3
+4 0 0 0 0
+2 0 0 0 0
+0 0 0 0 3
+7 5
+1 1 4 1 0 0 0
+1 1 2 1 0 0 0
+3 0 0 0 0 0 0
+0 1 0 1 0 0 0
+0 0 0 1 0 0 0
+6 6
+0 0 0 0 0 3
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 2 0 0 0 0
+4 0 0 0 0 0
+0 0
+</pre>
+
+<p>
+
+<h2>Output for the Sample Input</h2>
+<p>
+<pre>
+5
+-1
+11
+8
+</pre>
+<hr WIDTH="100%"><br>
+<div align=right><i>ACM International Collegiate Programming Contest</i>
+<br><i>Asia Regional Contest, Tsukuba, 2000-11-12</i>
+</body></html>

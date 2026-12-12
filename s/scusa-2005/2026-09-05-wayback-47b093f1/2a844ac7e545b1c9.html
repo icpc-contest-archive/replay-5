@@ -1,0 +1,202 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/3.c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdlib.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;math.h&gt;</font>
+
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+   <font color=#009900>double</font> x<font color=#990000>;</font>
+   <font color=#009900>double</font> y<font color=#990000>;</font>
+   <font color=#009900>double</font> z<font color=#990000>;</font>
+<font color=#FF0000>}</font> coord_t<font color=#990000>;</font>
+
+<font color=#009900>int</font> xstreet<font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>;</font> <i><font color=#9A1900>/* x,y,z : 1 &lt;= x &lt;= 9 */</font></i>
+<font color=#009900>int</font> ystreet<font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>10</font><font color=#990000>]</font><font color=#990000>;</font> <i><font color=#9A1900>/* x,y,z : 1 &lt;= y &lt;= 9 */</font></i>
+
+coord_t location<font color=#990000>[</font><font color=#993399>4</font><font color=#990000>]</font><font color=#990000>;</font> <i><font color=#9A1900>/* 0 =&gt; us, 1-3 =&gt; Players A-C */</font></i>
+
+<font color=#009900>void</font> <b><font color=#000000>display</font></b><font color=#990000>(</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>int</font> x<font color=#990000>,</font> y<font color=#990000>,</font> z<font color=#990000>;</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>y<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> y <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> y<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>x<font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font> x <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> x<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>xstreet<font color=#990000>[</font>x<font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>]</font><font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"#"</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+         <b><font color=#0000FF>else</font></b>                       <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"."</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font> 
+      <font color=#FF0000>}</font>
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"\n"</font><font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>y<font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font> y <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> y<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>x<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> x <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> x<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>ystreet<font color=#990000>[</font>x<font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>]</font><font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"#"</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+         <b><font color=#0000FF>else</font></b>                       <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"."</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font> 
+      <font color=#FF0000>}</font>
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"\n"</font><font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>int</font> <b><font color=#000000>hidden</font></b> <font color=#990000>(</font>coord_t a<font color=#990000>,</font> coord_t b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>double</font> dx<font color=#990000>,</font> dy<font color=#990000>,</font> dz<font color=#990000>;</font>
+   <font color=#009900>double</font> x<font color=#990000>,</font> y<font color=#990000>,</font> z<font color=#990000>,</font> t<font color=#990000>;</font>
+
+   <i><font color=#9A1900>/* compute the differentials */</font></i>
+   dx <font color=#990000>=</font> b<font color=#990000>.</font>x <font color=#990000>-</font> a<font color=#990000>.</font>x<font color=#990000>;</font>
+   dy <font color=#990000>=</font> b<font color=#990000>.</font>y <font color=#990000>-</font> a<font color=#990000>.</font>y<font color=#990000>;</font>
+   dz <font color=#990000>=</font> b<font color=#990000>.</font>z <font color=#990000>-</font> a<font color=#990000>.</font>z<font color=#990000>;</font>
+
+   <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>    * formulas for projections of the line</font></i>
+<i><font color=#9A1900>    * on the x,z and y,z planes are:</font></i>
+<i><font color=#9A1900>    *  z = m1*x + b1</font></i>
+<i><font color=#9A1900>    *  z = m2*y + b2</font></i>
+<i><font color=#9A1900>    */</font></i>
+
+   <i><font color=#9A1900>/* look at x streets first */</font></i>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>x <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> x <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> x<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <i><font color=#9A1900>/* find the intersection with this street, if any */</font></i>
+
+      <i><font color=#9A1900>/* If we're parallel, we don't intersect */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dx <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> x <font color=#990000>!</font><font color=#990000>=</font> a<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>break</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* Chech that we're between the two points */</font></i>
+      t <font color=#990000>=</font> <font color=#990000>(</font>x <font color=#990000>-</font> a<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#990000>/</font> <font color=#990000>(</font>dx<font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>t <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> t <font color=#990000>&gt;</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* calculate y */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dy <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font> y <font color=#990000>=</font> a<font color=#990000>.</font>y<font color=#990000>;</font> <font color=#FF0000>}</font>
+      <b><font color=#0000FF>else</font></b>
+      <font color=#FF0000>{</font>
+         y <font color=#990000>=</font> <font color=#990000>(</font>dy <font color=#990000>*</font> t<font color=#990000>)</font> <font color=#990000>+</font> a<font color=#990000>.</font>y<font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* calculate z */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dz <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font> z <font color=#990000>=</font> a<font color=#990000>.</font>z<font color=#990000>;</font> <font color=#FF0000>}</font>
+      <b><font color=#0000FF>else</font></b>
+      <font color=#FF0000>{</font>
+         z <font color=#990000>=</font> <font color=#990000>(</font>dz <font color=#990000>*</font> t<font color=#990000>)</font> <font color=#990000>+</font> a<font color=#990000>.</font>z<font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* printf("Intersection (%lf,%lf,%lf)\n",x,y,z); */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>z <font color=#990000>&gt;</font> <font color=#993399>9</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* convert these to xstreet coordinates */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>xstreet<font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> x<font color=#990000>]</font><font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> y<font color=#990000>]</font><font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> z<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+
+   <i><font color=#9A1900>/* look at y streets next */</font></i>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>y <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> y <font color=#990000>&lt;</font> <font color=#993399>10</font><font color=#990000>;</font> y<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <i><font color=#9A1900>/* find the intersection with this street, if any */</font></i>
+
+      <i><font color=#9A1900>/* If we're parallel, we don't intersect */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dy <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> y <font color=#990000>!</font><font color=#990000>=</font> a<font color=#990000>.</font>y<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>break</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* Chech that we're between the two points */</font></i>
+      t <font color=#990000>=</font> <font color=#990000>(</font>y <font color=#990000>-</font> a<font color=#990000>.</font>y<font color=#990000>)</font> <font color=#990000>/</font> <font color=#990000>(</font>dy<font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>t <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> t <font color=#990000>&gt;</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* calculate x */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dx <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font> x <font color=#990000>=</font> a<font color=#990000>.</font>x<font color=#990000>;</font> <font color=#FF0000>}</font>
+      <b><font color=#0000FF>else</font></b>
+      <font color=#FF0000>{</font>
+         x <font color=#990000>=</font> <font color=#990000>(</font>dx <font color=#990000>*</font> t<font color=#990000>)</font> <font color=#990000>+</font> a<font color=#990000>.</font>x<font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* calculate z */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dz <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font> z <font color=#990000>=</font> a<font color=#990000>.</font>z<font color=#990000>;</font> <font color=#FF0000>}</font>
+      <b><font color=#0000FF>else</font></b>
+      <font color=#FF0000>{</font>
+         z <font color=#990000>=</font> <font color=#990000>(</font>dz <font color=#990000>*</font> t<font color=#990000>)</font> <font color=#990000>+</font> a<font color=#990000>.</font>z<font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* printf("Intersection (%lf,%lf,%lf)\n",x,y,z); */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>z <font color=#990000>&gt;</font> <font color=#993399>9</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* convert these to xstreet coordinates */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>ystreet<font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> x<font color=#990000>]</font><font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> y<font color=#990000>]</font><font color=#990000>[</font><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> z<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+
+   <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>int</font> <b><font color=#000000>main</font></b> <font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>int</font> datasets<font color=#990000>,</font> i<font color=#990000>,</font> j<font color=#990000>;</font>
+
+   <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %d "</font><font color=#990000>,</font> <font color=#990000>&amp;</font>datasets<font color=#990000>)</font><font color=#990000>;</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> datasets<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <font color=#009900>char</font> line<font color=#990000>[</font><font color=#993399>100</font><font color=#990000>]</font><font color=#990000>;</font>
+      <font color=#009900>int</font> x<font color=#990000>,</font>y<font color=#990000>,</font>z<font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* clear the streets */</font></i>
+      <b><font color=#000000>memset</font></b><font color=#990000>(</font>xstreet<font color=#990000>,</font><font color=#993399>0</font><font color=#990000>,</font><font color=#993399>1000</font><font color=#990000>*</font><b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#000000>memset</font></b><font color=#990000>(</font>ystreet<font color=#990000>,</font><font color=#993399>0</font><font color=#990000>,</font><font color=#993399>1000</font><font color=#990000>*</font><b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>y<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> y<font color=#990000>&lt;</font><font color=#993399>10</font><font color=#990000>;</font> y<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <i><font color=#9A1900>/* read in the next line of buildings */</font></i>
+         <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %s "</font><font color=#990000>,</font> line<font color=#990000>)</font><font color=#990000>;</font>
+         <i><font color=#9A1900>/* fill in values for this line */</font></i>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>x<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> x<font color=#990000>&lt;</font><font color=#993399>10</font><font color=#990000>;</font> x<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <font color=#009900>int</font> height<font color=#990000>;</font>
+   
+            height <font color=#990000>=</font> line<font color=#990000>[</font>x<font color=#990000>]</font> <font color=#990000>-</font> <font color=#FF0000>'0'</font><font color=#990000>;</font>
+  
+            <i><font color=#9A1900>/* mark buildings up to this height */</font></i>
+            <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>z<font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font> z<font color=#990000>&lt;</font><font color=#990000>=</font>height<font color=#990000>;</font> z<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>x <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font>  <font color=#FF0000>{</font> xstreet<font color=#990000>[</font>x<font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>]</font><font color=#990000>[</font>z<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>y <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font>  <font color=#FF0000>{</font> ystreet<font color=#990000>[</font>x<font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>]</font><font color=#990000>[</font>z<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>x <font color=#990000>&lt;</font> <font color=#993399>9</font><font color=#990000>)</font>  <font color=#FF0000>{</font> xstreet<font color=#990000>[</font>x<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>]</font><font color=#990000>[</font>z<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>y <font color=#990000>&lt;</font> <font color=#993399>9</font><font color=#990000>)</font>  <font color=#FF0000>{</font> ystreet<font color=#990000>[</font>x<font color=#990000>]</font><font color=#990000>[</font>y<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>[</font>z<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+      <i><font color=#9A1900>/* done building downtown map */</font></i>
+
+      <i><font color=#9A1900>/* read in our position and player positions */</font></i>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> j<font color=#990000>&lt;</font><font color=#993399>4</font><font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <font color=#009900>int</font> a<font color=#990000>;</font>
+         a <font color=#990000>=</font> <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" (%lf, %lf, %lf) "</font><font color=#990000>,</font> 
+               <font color=#990000>&amp;</font>location<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>x<font color=#990000>,</font> <font color=#990000>&amp;</font>location<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>y<font color=#990000>,</font> <font color=#990000>&amp;</font>location<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* test each player's sight line */</font></i>
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"Fragfest City #%d\n"</font><font color=#990000>,</font> i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font> j<font color=#990000>&lt;</font><font color=#993399>4</font><font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"Player %c is "</font><font color=#990000>,</font> <font color=#FF0000>'A'</font><font color=#990000>+</font><font color=#990000>(</font>j<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>hidden</font></b><font color=#990000>(</font>location<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>,</font>location<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"hiding\n"</font><font color=#990000>)</font><font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+         <b><font color=#0000FF>else</font></b>
+         <font color=#FF0000>{</font>
+            <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"in sight\n"</font><font color=#990000>)</font><font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+   <i><font color=#9A1900>/* done processing all data sets */</font></i>
+
+   <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/3.c.html">https://acm2005.scusa.lsu.edu/problems/3.c.html (2024-03-01 17:17)</a> (Wayback snapshot 2024-03-01 17:17; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301171739/https://acm2005.scusa.lsu.edu/problems/3.c.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/3.c.html">live</a></div>

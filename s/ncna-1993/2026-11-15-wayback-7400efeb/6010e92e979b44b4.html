@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/ec92/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM East-Central Regional, Problem B - Freeze Frame</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/ec92/prob_b.html">http://karrels.org/Ed/ACM/ec92/prob_b.html (2023-10-03 11:02)</a> (Wayback snapshot 2023-10-03 11:02; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/ec92/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="f6e8efad134745fb.html"> Problem C </a>
+ | <a href="d4581ed62bf9f10c.html">1992 ACM East-Central Regional problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003110206/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center><img src="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/header.gif" alt="1992 ACM East Central Regional Programming Contest" width=561 height=21></center>
+<p>
+
+<center>
+<img src="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/probb.gif" width=233 height=94><br>
+<img src="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/freezeframe.gif" width=188 height=91 alt="Freeze Frame">
+</center>
+<p>
+
+A word frame puzzle is a new twist on the classic word search puzzle.
+In a word frame puzzle, the hidden words are arranged in a rectangular
+frame, reather than in a single straight line.  Consider the two
+sample word frame puzzles below:
+<p>
+
+<table>
+<tr>
+<td><img src="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/crosswd1.gif" width=292 height=283>
+<td><center><strong>Hidden Word List</strong><p>
+    <code>&lt;--</code><p>
+    REPRESENTATIVE<br>
+    AMENDMENTS<br>
+    DISTRICT<br>
+    <hr>
+    <code>--&gt;</code><p>
+    PAINTERS<br>
+    MEDICALDOCTORS<br>
+    BOOKKEEPER<br></center>
+<td><img src="https://web.archive.org/web/20231003110206/http://karrels.org/Ed/ACM/ec92/crosswd2.gif" width=301 height=289>
+</table>
+<p>
+
+The solver must locate words from a given wordlist hidden in the
+puzzle diagram in the form of a rectangular frame parallel to the
+sides of the puzzle (a <em>word frame</em>).  Only words appearing in
+the puzzle in a word frame count (finding the letters of a word in a
+straight line or in any other rectilinear pattern is not considered to
+be the discovery of a hidden word).  Word frames may be nested or
+overlap within a puzzle.  Once all word frames have been located and
+all words not appearing in the puzzle have been discarded, the
+<em>frozen letters</em> letters that are not part of any word block)
+must be indicated on a line-by-line basis.  Note that any letters
+surrounded by a word frame are also considered frozen unless they are
+part of some other word block.  Write a program that will solve word
+frame puzzles.
+<p>
+
+<h3>Input</h3>
+
+The input file will contain a series of datasets in standard textfile
+format.  Each dataset will consist of a puzzle (15 lines of 15
+characters), an integer representing the size of the wordlist on the
+sixteenth line, and the wordlist itself (one word per line) beginning
+on the seventeenth line.  No word in the wordlist will be longer than
+20 characters and all words which are hidden in the puzzle and
+wordlist will be in uppercase.  There will be no intervening
+whitespace or extraneous characters.  There are an unknown number of
+datasets in the input file.  Your program must process all datasets in
+the file.
+<p>
+
+<h3>Output</h3>
+
+The output from this program will show the results of solving each
+puzzle.  Each result should be labeled with a puzzle number, beginning
+with 1.  These should be followed by a list of words from the wordlist
+which do not appear in the puzzle in the form of a word frame.
+Following the list of unused words will be a line-by-line listing of
+the frozen letters (from left to right).  If a row contains no frozen
+letters, it will appear in the frozen letters list with no letters
+indicated.  Several blank lines should separate the results from each
+dataset.  Refer to the example for the acceptable output format for
+this problem.
+
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+QUNJOIPPCHYQUEN
+PLOZZNYJACNETOT
+SCILLTHOCHEMIXS
+GRSSESPSWAIRTHC
+TOXEWLLMJLCOSNO
+OTANSQUAKETDIZL
+ROLXYBBEXRYCJPG
+LJSOIXOPSSACILM
+EGIASTLICVNOOBY
+PETMANITIFREPUG
+RESEXECOLOUTEMO
+PAINDMOCIBUSDRC
+EXATOMISHSJITAR
+RHRAWIBEOSENIBB
+EVITWTTEMMRGDEW
+20
+POLITICS
+AMENDMENTS
+BUSINESS
+COMMETTEES
+DISTRICT
+CONSTITUENTS
+DEBATING
+TABLED
+DEMOCRAT
+FILIBUSTER
+JOINTSESSION
+SPEAKERS
+LOBBYIST
+MAKELAWS
+PRESTIGE
+REPRESENTATIVE
+CHAIRMEN
+REPUBLICAN
+SENATORS
+LEGISLATOR
+RIHCRNERBRAINTE
+OOFEONYOUINAPSR
+PRACTTALKCCHIRO
+RSLANTORSMECIAN
+UERTSCARPODICAB
+NSPLYODLACITUAE
+ARFUSNEISTPAREL
+EEBMEGRRKOOBBUT
+SERSAIETAIDREEL
+IARPPNEMSTRIKSO
+ACPASTBARBETANR
+OSERREPESSSSMUS
+URNABARENNUSROC
+RETROOKKGORJETA
+FOOREFATIEGANIT
+25
+CARPENTERS
+JANITORS
+APPRAISERS
+PROFESSORS
+SURGEONS
+PLUMBERS
+BARBER
+CONSULTANT
+MECHANIC
+ROOFER
+BARTENDERS
+BEAUTICIAN
+NURSES
+ENGINEER
+SEAMSTRESS
+ATTORNEY
+BRICKLAYER
+MEDICALDOCTORS
+PODIATRIST
+BOOKKEEPER
+DRESSMAKER
+PAINTERS
+COUNSELORS
+BUTLER
+CHIROPRACTOR
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+---Results of Puzzle #1---
+
+TABLED - not found
+
+Frozen Letters in Row # 1: QUPPCHYQ
+Frozen Letters in Row # 2: PLZZYJAO
+Frozen Letters in Row # 3: SCLLHOCEX
+Frozen Letters in Row # 4: GPH
+Frozen Letters in Row # 5: TXWLLJO
+Frozen Letters in Row # 6: SQUZL
+Frozen Letters in Row # 7: OXXYCJPH
+Frozen Letters in Row # 8: JOXM
+Frozen Letters in Row # 9: IVOOY
+Frozen Letters in Row #10: EAG
+Frozen Letters in Row #11: XCOOU
+Frozen Letters in Row #12: AIR
+Frozen Letters in Row #13: XAOIHJ
+Frozen Letters in Row #14: HRWBOIB
+Frozen Letters in Row #15: WMMRW
+
+
+---Results of Puzzle #1---
+
+PROFESSORS - not found
+BARTENDERS - not found
+
+Frozen Letters in Row # 1: A
+Frozen Letters in Row # 2: OFENOU
+Frozen Letters in Row # 3: CIRO
+Frozen Letters in Row # 4: L
+Frozen Letters in Row # 5: RSARPOCA
+Frozen Letters in Row # 6: Y
+Frozen Letters in Row # 7: AF
+Frozen Letters in Row # 8: EEKO
+Frozen Letters in Row # 9: 
+Frozen Letters in Row #10: I
+Frozen Letters in Row #11: AASTBRBT
+Frozen Letters in Row #12: OR
+Frozen Letters in Row #13: UAARN
+Frozen Letters in Row #14: RGEA
+Frozen Letters in Row #15: FOOATIT
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 12, 1999
+</body>
+</html>

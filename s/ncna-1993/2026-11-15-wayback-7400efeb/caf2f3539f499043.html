@@ -1,0 +1,236 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/97/prob_d.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1997 ACM Finals, Problem D - RAID!</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/97/prob_d.html">http://karrels.org/Ed/ACM/97/prob_d.html (2023-10-02 11:51)</a> (Wayback snapshot 2023-10-02 11:51; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/prob_d.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/97/prob_d.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="995e49edfd37f758.html">Problem E</a>
+ | <a href="89d00c4c2488ab9a.html">1997 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002115140/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h3>The Twenty-first Annual ACM International Collegiate</h3>
+<h1>Programming Contest Finals</h1>
+<h4>sponsored by</h4>
+<img src="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/microsoft.gif">
+<p>
+<font face="Arial,Helvetica" size=+3>Problem D<br>
+<font size=+2>RAID!
+</font></font></h2>
+</center>
+<p>
+
+RAID (Redundant Array of Inexpensive Disks) is a technique which uses
+multiple disks to store data. By storing the data on more than one
+disk, RAID is more fault tolerant than storing data on a single
+disk. If there is a problem with one of the disks, the system can
+still recover the original data provided that the remaining disks do
+not have corresponding problems.
+<p>
+
+
+One approach to RAID breaks data into blocks and stores these blocks
+on all but one of the disks. The remaining disk is used to store the
+parity information for the data blocks. This scheme uses <em>vertical
+parity</em> in which bits in a given position in data blocks are
+exclusive ORed to form the corresponding parity bit. The parity block
+moves between the disks, starting at the first disk, and moving to the
+next one in order. For instance, if there were five disks and 28 data
+blocks were stored on them, they would be arranged as follows:
+<p>
+<table frame=below border=2 cellpadding=2>
+<th>Disk 1
+<th>Disk 2
+<th>Disk 3
+<th>Disk 4
+<th>Disk 5
+<tr>
+<td bgcolor=#a8a8a8>Parity for 1-4
+<td>Data block 1
+<td>Data block 2
+<td>Data block 3
+<td>Data block 4
+<tr>
+<td>Data block 5
+<td bgcolor=#a8a8a8>Parity for 5-8
+<td>Data block 6
+<td>Data block 7
+<td>Data block 8
+<tr>
+<td>Data block 9
+<td>Data block 10
+<td bgcolor=#a8a8a8>Parity for 9-12
+<td>Data block 11
+<td>Data block 12
+<tr>
+<td>Data block 13
+<td>Data block 14
+<td>Data block 15
+<td bgcolor=#a8a8a8>Parity for 13-16
+<td>Data block 16
+<tr>
+<td>Data block 17
+<td>Data block 18
+<td>Data block 19
+<td>Data block 20
+<td bgcolor=#a8a8a8>Parity for 17-20
+<tr>
+<td bgcolor=#a8a8a8>Parity for 21-24
+<td>Data block 21
+<td>Data block 22
+<td>Data block 23
+<td>Data block 24
+<tr>
+<td>Data block 25
+<td bgcolor=#a8a8a8>Parity for 25-28
+<td>Data block 26
+<td>Data block 27
+<td>Data block 28
+</table>
+<br>
+
+With this arrangement of disks, a block size of two bits and even
+parity, the hexadecimal sample data 6C7A79EDFC (01101100 01111010
+01111001 11101101 11111100 in binary) would be stored as:
+<p>
+
+<table border=2 cellpadding=2>
+<th>Disk 1
+<th>Disk 2
+<th>Disk 3
+<th>Disk 4
+<th>Disk 5
+<tr>
+<td bgcolor=#a8a8a8>00
+<td>01
+<td>10
+<td>11
+<td>00
+<tr>
+<td>01
+<td bgcolor=#a8a8a8>10
+<td>11
+<td>10
+<td>10
+<tr>
+<td>01
+<td>11
+<td bgcolor=#a8a8a8>01
+<td>10
+<td>01
+<tr>
+<td>11
+<td>10
+<td>11
+<td bgcolor=#a8a8a8>11
+<td>01
+<tr>
+<td>11
+<td>11
+<td>11
+<td>00
+<td bgcolor=#a8a8a8>11
+</table>
+<br>
+
+If a block becomes unavailable, its information can still be retrieved
+using the information on the other disks. For example, if the first
+bit of the first block of disk 3 becomes unavailable, it can be
+reconstructed using the corresponding parity and data bits from the
+other four disks. We know that our sample system uses even parity:
+<blockquote>
+   0 <img src="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/xor.gif"> 0 <img src="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/xor.gif"> ?
+   <img src="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/xor.gif"> 1 <img src="https://web.archive.org/web/20231002115140/http://karrels.org/Ed/ACM/97/xor.gif"> 0 = 0
+</blockquote>
+So the missing bit must be 1.
+<p>
+
+An arrangement of disks is invalid if a parity error is detected, or
+if any data block cannot be reconstructed because two or more disks
+are unavailable for that block.
+<p>
+
+Write a program to report errors and recover information from RAID
+disks.
+<p>
+
+<h3>Input</h3>
+The input consists of several disk sets.
+<p>
+
+Each disk set has 3 parts. The first part of the disk set contains
+three integers on one line: the first integer <em>d</em>, 2 &lt;=
+<em>d</em> &lt;= 6, is the number of disks, the second integer
+<em>s</em>, 1 &lt;= <em>s</em> &lt;= 64, is the size of each block in
+bits, and the third integer <em>b</em>, 1 &lt;= <em>b</em> &lt;= 100,
+is the total number of data and parity blocks on each disk. The second
+part of the disk set is a single letter on a line, either
+"E" signifying even parity or "O" signifying odd
+parity. The third part of the disk set contains <em>d</em> lines, one
+for each disk, each holding <em>s</em> &#215; <em>b</em> characters
+representing the bits on the disk, with the most significant bits
+first. Each bit will be specified as "0" or "1" if
+it holds valid data, or "x" if that bit is unavailable.  The
+end of input will be a disk set with <em>d</em>= 0. There will be no
+other data for this set which should not be processed.
+
+<h3>Output</h3>
+For each disk set in the input, display the number of the set and
+whether the set is valid or invalid. If the set is valid, display the
+recovered data bits in hexadecimal. If necessary, add extra
+&#1470&#148 bits at the end of the recovered data so the number of
+bits is always a multiple of 4. All output shall be appropriately
+labeled.
+
+<h3>Sample Input</h3>
+<pre>
+5 2 5
+E
+0001011111
+0110111011
+1011011111
+1110101100
+0010010111
+3 2 5
+E
+0001111111
+0111111011
+xx11011111
+3 5 1
+O
+11111
+11xxx
+x1111
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Disk set 1 is valid, contents are: 6C7A79EDFC
+Disk set 2 is invalid.
+Disk set 3 is valid, contents are: FFC
+</pre>
+
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 6, 1997
+</body>
+</html>

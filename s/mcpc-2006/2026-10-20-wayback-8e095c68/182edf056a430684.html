@@ -1,0 +1,78 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob12.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #12: &quot;Postfix Expressions&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob12.html">http://mcpc.cs.rockhurst.edu/potw/prob12.html (2006-09-12 04:43)</a> (Wayback snapshot 2006-09-12 04:43; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044352/http://mcpc.cs.rockhurst.edu/potw/prob12.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob12.html">live</a></div>
+
+<H1>Programming Problem #12<BR>
+&quot;Postfix Expressions&quot;</H1>
+
+Most of us are used to writing expressions in infix notation, <I>e.g.</I>,
+the sum of X and Y is written &quot;X+Y&quot;, with the operator
+&quot;+&quot; written between the operands X and Y.  Another (somewhat)
+popular notation is postfix, in which the operator is written after the
+operands, <I>e.g.</I>, &quot;XY+&quot;.  As a more significant example,
+the expression &quot;<SAMP>(A*(B-C))/(X+Y*Z)</SAMP>&quot; is written
+&quot;<SAMP>ABC-*XYZ*+/</SAMP>&quot;.  Postfix expressions are useful because
+parentheses are never required and they are easy to evaluate using a computer.
+Your task is to demonstrate the latter
+point by writing a program to evaluate postfix expressions with operator
+definitions. <P>
+
+The input will consist of one or more lines, each of which begins with the
+letter D or E.  Lines beginning with D are definitions of the form
+<SAMP>Dx&quot;...&quot;</SAMP>, where <SAMP>x</SAMP> is the operator to be
+defined and <SAMP>...</SAMP> is its definition.
+The operator <SAMP>x</SAMP> cannot be a control character, a double quote,
+a digit, a space, or a predefined operator, but otherwise it may be any
+single character. <P>
+
+A line beginning with E is an evaluation and is of the form
+<SAMP>E&quot;...&quot;</SAMP>, where <SAMP>...</SAMP> is a valid postfix
+expression consisting of nonnegative integers, predefined operators and defined
+operators.  Spaces may be used to separate adjacent numbers but are otherwise
+ignored.  The predefined operators are <SAMP>-</SAMP> (subtraction),
+<SAMP>/</SAMP> (division), <SAMP>!</SAMP> (duplicate) and <SAMP>%</SAMP> (swap).
+All operations are performed using floating-point arithmetic, and division by
+zero is arbitrarily defined to yield zero.  For each E line in the input,
+display the result with exactly three digits
+to the right of the decimal point. <P>
+
+Input must be read from the file &quot;<CODE>prob12.in</CODE>&quot;,
+and output must be written to the file &quot;<CODE>prob12.out</CODE>&quot;.
+All output to the screen will be ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+D+&quot; 0%--&quot;
+E&quot;1 2+&quot;
+D*&quot; 1%//&quot;
+E&quot;3 4*&quot;
+D@&quot;!!**&quot;
+E&quot;17 4@+6*5/&quot;
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+3.000
+12.000
+97.200
+</PRE>
+<HR>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

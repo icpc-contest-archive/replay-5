@@ -1,0 +1,332 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/4.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;queue&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;ctype.h&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled with -DDEBUG, each dataset will be printed back out</font></i>
+<i><font color="#9A1900"> * to stderr with all bricks on the shortest path marked with lowercase letters.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* Maximum width and height allowed by the problem statement */</font></i>
+<b><font color="#000080">#define</font></b> ROWS <font color="#993399">20</font>
+<b><font color="#000080">#define</font></b> COLS <font color="#993399">20</font>
+
+<i><font color="#9A1900">/* A convenient way to represent a single coordinate */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> point<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Number of cells adjacent to any other given cell */</font></i>
+<b><font color="#000080">#define</font></b> DIRS <font color="#993399">4</font>
+
+<i><font color="#9A1900">/* Movement cost used as starting point for shortest path algorithm */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">MAXCOST </font></b><font color="#990000">(</font>std<font color="#990000">::</font>numeric_limits<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;::</font><b><font color="#000000">max</font></b><font color="#990000">())</font>
+
+<i><font color="#9A1900">/* List of all possible directions that one can move from one cell to another */</font></i>
+point dir<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <b><font color="#000000">point</font></b><font color="#990000">(</font>  <font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#990000">),</font>
+    <b><font color="#000000">point</font></b><font color="#990000">(</font>  <font color="#993399">0</font><font color="#990000">,</font> <font color="#990000">+</font><font color="#993399">1</font> <font color="#990000">),</font>
+    <b><font color="#000000">point</font></b><font color="#990000">(</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">0</font> <font color="#990000">),</font>
+    <b><font color="#000000">point</font></b><font color="#990000">(</font> <font color="#990000">+</font><font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">0</font> <font color="#990000">),</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Data structure representing a single unit in the wall */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> cell_s <font color="#FF0000">{</font>
+    <font color="#009900">char</font> letter<font color="#990000">;</font>  <i><font color="#9A1900">/* Letter assigned to this unit as read in from the input */</font></i>
+
+    <i><font color="#9A1900">/* These fields are used by Dijkstra's algorithm in shortest_path() */</font></i>
+    point prev<font color="#990000">;</font>   <i><font color="#9A1900">/* DEBUG ONLY: Coordinate of previous cell on shortest path */</font></i>
+    <font color="#009900">int</font> cost<font color="#990000">;</font>     <i><font color="#9A1900">/* Tentative shortest path cost to this cell */</font></i>
+<font color="#FF0000">}</font> cell_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Array representing the entire wall */</font></i>
+cell_t wall<font color="#990000">[</font>ROWS<font color="#990000">][</font>COLS<font color="#990000">];</font>
+
+<i><font color="#9A1900">/* Wall height and width for current data set */</font></i>
+<font color="#009900">int</font> rows<font color="#990000">,</font> cols<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Comparison function object required for priority_queue&lt;point&gt; in</font></i>
+<i><font color="#9A1900"> * shortest_path. Since each point in the queue refers to a specific cell_t in</font></i>
+<i><font color="#9A1900"> * the grid, this function object compares the costs associated with the two</font></i>
+<i><font color="#9A1900"> * cells. A greater than (&gt;) comparison produces a priority queue with the</font></i>
+<i><font color="#9A1900"> * smallest cost node on top.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">class</font></b> cost_compare <font color="#FF0000">{</font>
+    <b><font color="#0000FF">public</font></b><font color="#990000">:</font>
+        <b><font color="#0000FF">inline</font></b> <font color="#009900">bool</font> <b><font color="#0000FF">operator</font></b><font color="#990000">()(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font> <b><font color="#0000FF">const</font></b>
+        <font color="#FF0000">{</font>
+            <font color="#009900">int</font> cost1 <font color="#990000">=</font> wall<font color="#990000">[</font>a<font color="#990000">.</font>first<font color="#990000">][</font>a<font color="#990000">.</font>second<font color="#990000">].</font>cost<font color="#990000">;</font>
+            <font color="#009900">int</font> cost2 <font color="#990000">=</font> wall<font color="#990000">[</font>b<font color="#990000">.</font>first<font color="#990000">][</font>b<font color="#990000">.</font>second<font color="#990000">].</font>cost<font color="#990000">;</font>
+            <b><font color="#0000FF">return</font></b> cost1 <font color="#990000">&gt;</font> cost2<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: This function implements a simple recursive flood fill algorithm</font></i>
+<i><font color="#9A1900"> * that starts at unit [row][col] in the wall and changes wall[i][j].letter to</font></i>
+<i><font color="#9A1900"> * lowercase for every (ith, jth) adjacent wall unit that is part of the same</font></i>
+<i><font color="#9A1900"> * brick (i.e. based on the letter "match"). Used for debug outout to show which</font></i>
+<i><font color="#9A1900"> * bricks have to be removed on the shortest path.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">flood_fill</font></b><font color="#990000">(</font><font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> col<font color="#990000">,</font> <font color="#009900">char</font> match<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Stop recursing if coordinate (row, col) is outside of the wall */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>row <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> col <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> row <font color="#990000">&gt;=</font> rows <font color="#990000">||</font> col <font color="#990000">&gt;=</font> cols<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <font color="#009900">char</font> <font color="#990000">&amp;</font>letter <font color="#990000">=</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>letter<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Stop if this is not the unit we're looking for */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>letter <font color="#990000">!=</font> match<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Stop if this wall unit has already been converted to lowercase */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">islower</font></b><font color="#990000">(</font>letter<font color="#990000">))</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Convert this wall unit's letter to lowercase */</font></i>
+    letter <font color="#990000">=</font> <b><font color="#000000">tolower</font></b><font color="#990000">(</font>letter<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Recursively flood fill all neighbors of this unit */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> DIRS<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#000000">flood_fill</font></b><font color="#990000">(</font>row <font color="#990000">+</font> dir<font color="#990000">[</font>i<font color="#990000">].</font>first<font color="#990000">,</font> col <font color="#990000">+</font> dir<font color="#990000">[</font>i<font color="#990000">].</font>second<font color="#990000">,</font> match<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Print out the overall shortest path in the wall by converting</font></i>
+<i><font color="#9A1900"> * all bricks along that path to lowercase letters. This function makes use of</font></i>
+<i><font color="#9A1900"> * flood_fill() to mark every brick along the shortest path starting from</font></i>
+<i><font color="#9A1900"> * the brick at column "endcol" in the bottom most row.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">print_path</font></b><font color="#990000">(</font><font color="#009900">int</font> endcol<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Starting location for shortest path in the bottom most row */</font></i>
+    point <b><font color="#000000">loc</font></b><font color="#990000">(</font>rows <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> endcol<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Follow the shortest path in reverse, marking every brick along the way */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(</font>loc <font color="#990000">!=</font> <b><font color="#000000">point</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">))</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> row <font color="#990000">=</font> loc<font color="#990000">.</font>first<font color="#990000">;</font>
+        <font color="#009900">int</font> col <font color="#990000">=</font> loc<font color="#990000">.</font>second<font color="#990000">;</font>
+        
+        <b><font color="#000000">flood_fill</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">,</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>letter<font color="#990000">);</font>
+        loc <font color="#990000">=</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>prev<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Print out brick letter grid after marking the shortest path on it */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>letter<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Run Dijkstra's algorithm starting with the cell at column "start" in the</font></i>
+<i><font color="#9A1900"> * top row, and return the shortest path found to any cell in the bottom row.</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If the "print" flag is specified, the shortest path is printed</font></i>
+<i><font color="#9A1900"> * out to stderr.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">shortest_path</font></b><font color="#990000">(</font><font color="#009900">int</font> start<font color="#990000">,</font> <font color="#009900">bool</font> print<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Priority queue for picking the next least cost wall unit */</font></i>
+    priority_queue<font color="#990000">&lt;</font>point<font color="#990000">,</font> vector<font color="#990000">&lt;</font>point<font color="#990000">&gt;,</font> cost_compare<font color="#990000">&gt;</font> queue<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Initialize data grid */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>prev <font color="#990000">=</font> <b><font color="#000000">point</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">);</font>
+            wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>cost <font color="#990000">=</font> MAXCOST<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Setup the starting cell as required by Dijkstra's algorithm */</font></i>
+    wall<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">][</font>start<font color="#990000">].</font>cost <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+    queue<font color="#990000">.</font><b><font color="#000000">push</font></b><font color="#990000">(</font> <b><font color="#000000">point</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> start<font color="#990000">)</font> <font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Keep running Dijkstra until all nodes are visited */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(!</font>queue<font color="#990000">.</font><b><font color="#000000">empty</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+    
+        <i><font color="#9A1900">/* Remove the closest cell from the priority queue */</font></i>
+        <font color="#009900">int</font> row <font color="#990000">=</font> queue<font color="#990000">.</font><b><font color="#000000">top</font></b><font color="#990000">().</font>first<font color="#990000">;</font>
+        <font color="#009900">int</font> col <font color="#990000">=</font> queue<font color="#990000">.</font><b><font color="#000000">top</font></b><font color="#990000">().</font>second<font color="#990000">;</font>
+        queue<font color="#990000">.</font><b><font color="#000000">pop</font></b><font color="#990000">();</font>
+        
+        <i><font color="#9A1900">/* Check all adjacent cells to this one */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> DIRS<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> cost<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* The coordinate of the adjacent cell */</font></i>
+            <font color="#009900">int</font> newrow <font color="#990000">=</font> row <font color="#990000">+</font> dir<font color="#990000">[</font>i<font color="#990000">].</font>first<font color="#990000">;</font>
+            <font color="#009900">int</font> newcol <font color="#990000">=</font> col <font color="#990000">+</font> dir<font color="#990000">[</font>i<font color="#990000">].</font>second<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Skip this coordinate point if it's outside the wall */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>newrow <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> newcol <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> newrow <font color="#990000">&gt;=</font> rows <font color="#990000">||</font> newcol <font color="#990000">&gt;=</font> cols<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Edge cost is 0 to same brick and 1 to different brick */</font></i>
+            cost <font color="#990000">=</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>letter <font color="#990000">==</font> wall<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">].</font>letter <font color="#990000">?</font> <font color="#993399">0</font> <font color="#990000">:</font> <font color="#993399">1</font><font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Check if real cost is smaller than tentative cost */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>cost <font color="#990000">+</font> cost <font color="#990000">&lt;</font> wall<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">].</font>cost<font color="#990000">)</font> <font color="#FF0000">{</font>
+
+                <i><font color="#9A1900">/* Adjust tentative cost and enqueue adjacent cell */</font></i>
+                wall<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">].</font>cost <font color="#990000">=</font> wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>cost <font color="#990000">+</font> cost<font color="#990000">;</font>
+                wall<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">].</font>prev <font color="#990000">=</font> <b><font color="#000000">point</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">);</font>
+                queue<font color="#990000">.</font><b><font color="#000000">push</font></b><font color="#990000">(</font> <b><font color="#000000">point</font></b><font color="#990000">(</font>newrow<font color="#990000">,</font> newcol<font color="#990000">)</font> <font color="#990000">);</font>
+            <font color="#FF0000">}</font>                
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <font color="#009900">int</font> mincost <font color="#990000">=</font> MAXCOST<font color="#990000">;</font>
+    <font color="#009900">int</font> endcol <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+        
+    <i><font color="#9A1900">/* Return the shortest path found to any bottom row from "start" column */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> cost <font color="#990000">=</font> wall<font color="#990000">[</font>rows <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">][</font>col<font color="#990000">].</font>cost<font color="#990000">;</font>
+
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cost <font color="#990000">&lt;</font> mincost<font color="#990000">)</font> <font color="#FF0000">{</font>
+            mincost <font color="#990000">=</font> cost<font color="#990000">;</font>
+            endcol <font color="#990000">=</font> col<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/* DEBUG ONLY: Print out the overall shortest path */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>print<font color="#990000">)</font> <font color="#FF0000">{</font>  
+        <b><font color="#000000">print_path</font></b><font color="#990000">(</font>endcol<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+
+    <b><font color="#0000FF">return</font></b> mincost<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Compute and return the minimum number of bricks that have to be removed to</font></i>
+<i><font color="#9A1900"> * create a gap in the wall. The entire wall can be treated as a graph where</font></i>
+<i><font color="#9A1900"> * each wall unit (or cell) is a node in the graph and there exists an edge</font></i>
+<i><font color="#9A1900"> * from every cell to each of the 4 adjacent cells. If that edge leads to a</font></i>
+<i><font color="#9A1900"> * cell with the same letter (and therefore part of the same brick), then the</font></i>
+<i><font color="#9A1900"> * cost of that edge is 0; if the edge leads to a different brick the edge</font></i>
+<i><font color="#9A1900"> * cost is 1. Computing all pairs shortest paths and then finding the minimum</font></i>
+<i><font color="#9A1900"> * length path between any cell in the top row and any cell in the bottom row,</font></i>
+<i><font color="#9A1900"> * will give the minimum number of bricks to remove.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * In this solution Dijkstra's algorithm is run once for each of the cells in</font></i>
+<i><font color="#9A1900"> * the top most row to obtain the same result.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * Potential Optimization: An extra dummy row can be added either on the top</font></i>
+<i><font color="#9A1900"> * or the bottom of the wall. If this row is treated as a single brick that</font></i>
+<i><font color="#9A1900"> * is distinct from all other bricks, then just one pass of Dijkstra's would be</font></i>
+<i><font color="#9A1900"> * enough.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">analyze</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> mincost <font color="#990000">=</font> MAXCOST<font color="#990000">;</font>
+    <font color="#009900">int</font> startcol <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Find shortest path from each top row cell to any bottom row cell */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> cost <font color="#990000">=</font> <b><font color="#000000">shortest_path</font></b><font color="#990000">(</font>col<font color="#990000">,</font> <b><font color="#0000FF">false</font></b><font color="#990000">);</font>
+        
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>cost <font color="#990000">&lt;</font> mincost<font color="#990000">)</font> <font color="#FF0000">{</font>
+            mincost <font color="#990000">=</font> cost<font color="#990000">;</font>
+            startcol <font color="#990000">=</font> col<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/* DEBUG ONLY: Recompute and print out the overall shortest path */</font></i>
+    <b><font color="#000000">shortest_path</font></b><font color="#990000">(</font>startcol<font color="#990000">,</font> <b><font color="#0000FF">true</font></b><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+    
+    <b><font color="#0000FF">return</font></b> mincost<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> row<font color="#990000">,</font> col<font color="#990000">;</font>
+    
+        <i><font color="#9A1900">/* Read in the height and width of this wall */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> rows <font color="#990000">&gt;&gt;</font> cols<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* SANITY CHECK: Make sure the wall size is within limits */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>rows <font color="#990000">&lt;=</font> <font color="#993399">0</font> <font color="#990000">||</font> cols <font color="#990000">&lt;=</font> <font color="#993399">0</font> <font color="#990000">||</font> rows <font color="#990000">&gt;</font> ROWS <font color="#990000">||</font> cols <font color="#990000">&gt;</font> COLS<font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Bad wall size: "</font> <font color="#990000">&lt;&lt;</font> rows <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> cols <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>        
+        
+        <i><font color="#9A1900">/* Read in the brick wall representation into array */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> c<font color="#990000">;</font>
+            
+                cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+                wall<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">].</font>letter <font color="#990000">=</font> c<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* SANITY CHECK: Make sure wall units are valid letters */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(!</font><b><font color="#000000">isupper</font></b><font color="#990000">(</font>c<font color="#990000">))</font> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Bad wall unit character: "</font> <font color="#990000">&lt;&lt;</font> c <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+                    <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Compute and printout the smallest number of bricks to remove */</font></i>
+        <font color="#009900">int</font> mincost <font color="#990000">=</font> <b><font color="#000000">analyze</font></b><font color="#990000">();</font>
+        cout <font color="#990000">&lt;&lt;</font> mincost <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        cerr <font color="#990000">&lt;&lt;</font> mincost <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/4.cpp.html">https://acm2007.scusa.lsu.edu/regional/4.cpp.html (2024-10-13 03:30)</a> (Wayback snapshot 2024-10-13 03:30; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013033029/https://acm2007.scusa.lsu.edu/regional/4.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/4.cpp.html">live</a></div>

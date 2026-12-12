@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_d.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem D - The Fortified Forest</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_d.html">http://karrels.org/Ed/ACM/99/prob_d.html (2023-10-03 10:52)</a> (Wayback snapshot 2023-10-03 10:52; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003105246/http://karrels.org/Ed/ACM/99/prob_d.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_d.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="662605e4ee20be62.html"> Problem E </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003105246/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003105246/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem D <br>
+The Fortified Forest
+</h2>
+</center>
+<br>
+
+Once upon a time, in a faraway land, there lived a king. This king
+owned a small collection of rare and valuable trees, which had been
+gathered by his ancestors on their travels. To protect his trees from
+thieves, the king ordered that a high fence be built around them. His
+wizard was put in charge of the operation.
+<p>
+
+Alas, the wizard quickly noticed that the only suitable material
+available to build the fence was the wood from the trees
+themselves. In other words, it was necessary to cut down some trees in
+order to build a fence around the remaining trees. Of course, to
+prevent his head from being chopped off, the wizard wanted to minimize
+the value of the trees that had to be cut. The wizard went to his
+tower and stayed there until he had found the best possible solution
+to the problem. The fence was then built and everyone lived happily
+ever after.
+<p>
+
+You are to write a program that solves the problem the wizard faced.
+<p>
+
+<h3>Input</h3>
+
+The input contains several test cases, each of which describes a
+hypothetical forest. Each test case begins with a line containing a
+single integer <em>n</em>, 2 &lt;= <em>n</em> &lt;= 15, the number of
+trees in the forest. The trees are identified by consecutive integers
+1 to <em>n</em>. Each of the subsequent <em>n</em> lines contains 4
+integers <em>x</em><sub>i</sub>, <em>y</em><sub>i</sub>,
+<em>v</em><sub>i</sub>, <em>l</em><sub>i</sub> that describe a single
+tree. (<em>x</em><sub>i</sub>, <em>y</em><sub>i</sub>) is the position
+of the tree in the plane, <em>v</em><sub>i</sub> is its value, and
+<em>l</em><sub>i</sub> is the length of fence that can be built using
+the wood of the tree. <em>v</em><sub>i</sub> and
+<em>l</em><sub>i</sub> are between 0 and 10,000.
+<p>
+
+The input ends with an empty test case (<em>n</em> = 0).
+<p>
+
+<h3>Output</h3>
+
+For each test case, compute a subset of the trees such that, using the
+wood from that subset, the remaining trees can be enclosed in a single
+fence. Find the subset with minimum value. If more than one such
+minimum-value subset exists, choose one with the smallest number of
+trees. For simplicity, regard the trees as having zero diameter.
+<p>
+
+Display, as shown below, the test case numbers (1, 2, ...), the
+identity of each tree to be cut, and the length of the excess fencing
+(accurate to two fractional digits).
+<p>
+
+Display a blank line between test cases.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+6
+ 0  0  8  3
+ 1  4  3  2
+ 2  1  7  1
+ 4  1  2  3
+ 3  5  4  6
+ 2  3  9  8
+3
+ 3  0 10  2
+ 5  5 20 25
+ 7 -3 30 32
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Forest 1
+Cut these trees: 2 4 5 
+Extra wood: 3.16
+
+Forest 2
+Cut these trees: 2 
+Extra wood: 15.00
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

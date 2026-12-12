@@ -1,0 +1,48 @@
+body{
+	font-size:12px;
+	font-family: Tahoma, 'Bitstream Vera Sans';
+	color:#0080FF
+}
+
+table{
+	border:1px solid #0080FF;
+	border-collapse:separate
+}
+
+table.content{
+	border:0px
+}
+
+table.content td,table.content th{
+	border-bottom:1px solid #0080FF;
+}
+
+th{
+	font-size:12px;
+	text-align:right
+}
+
+td{
+	font-size:12px;
+}
+
+input,textarea,select{
+   color:#0066CC;
+   font-size:12px;
+	font-family:'Courier New','Bitstream Vera Sans Mono','Monospace';
+   border:1px solid #0080FF;
+   background:#D7EBFF
+}
+
+input:focus,textarea:focus,select:focus{
+	background:#FFFFFF
+}
+
+a{
+	color:#0080FF;
+}
+
+hr{
+	margin:0px;
+	color:#0080FF;
+}

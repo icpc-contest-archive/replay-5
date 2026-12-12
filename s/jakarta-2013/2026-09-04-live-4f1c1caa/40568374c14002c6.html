@@ -1,0 +1,112 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://competition.binus.ac.id/icpc2013/ps/inc/h.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>INC 2013 - H</title>
+
+<style>
+body {
+	font-family: "Arial";
+	font-size: 10pt;
+}
+</style>
+
+<com:TContent id="body">
+<center>
+<h3>ACM-ICPC Indonesia National Contest 2013</h3>
+<h2>Problem H</h3>
+<h1>The Shortest Problem</h1>
+Time Limit: 4 seconds
+</center>
+<br/>
+
+<p>Hooray! You have came to the right problem! This problem has the shortest description... at least in this contest :-)</p>
+<p>In this task, you are given an undirected unrooted tree of N vertices and Q queries; you should process all queries one by one.</p>
+<p>
+There are two types of query:
+<ul>
+<li><font face="Courier New">u A B K</font>&nbsp;&nbsp;: add all vertices' value that lie in the path from node A to B, inclusive, by K (could be negative).</li>
+<li><font face="Courier New">q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>&nbsp;&nbsp;: output the highest value of any vertex in the entire tree at that moment.</li>
+</ul>
+Initially all vertices have zero value.
+</p>
+
+<br/>
+
+<h3>Input</h3>
+<p>The first line of input contains an integer T (1 &le; T &le; 100) the number of cases. Each case begins with two integers N and Q (1 &le; N &le; 20,000; 1 &le; Q &le; 5,000) denoting the number of vertices in the tree and the number of queries respectively. The vertices are numbered from 1..N. The next N-1 lines each contains two integers a<sub>i</sub> and b<sub>i</sub> (1 &le; a<sub>i</sub>, b<sub>i</sub> &le; N; a &ne; b) representing an edge connecting vertex a<sub>i</sub> and vertex b<sub>i</sub>. The next Q lines contains one of the two following format:
+<ol>
+<li><font face="Courier New">u a<sub>i</sub> b<sub>i</sub> k<sub>i</sub></font> (1 &le; a<sub>i</sub>, b<sub>i</sub> &le; N; -1,000 &le; k<sub>i</sub> &le; 1,000) .</li>
+<li><font face="Courier New">q</font></li>
+</ol>
+There will be at least one <font face="Courier New">q</font> query.</p>
+<p><i>Warning: This problem has a large input file.</i></p><br/>
+
+
+</p>
+
+<h3>Output</h3>
+<p>For each case, output in a line "<font face="Courier New">Case #X:</font>" where <font face="Courier New">X</font> is the case number starts from 1. For each <font face="Courier New">q</font> query in the input, output in a line the highest value in any vertex in the tree at that moment. </p>
+<br/>
+
+<br/><table border="0" cellspacing="0" cellpadding="0" bgcolor="#000000">
+<tr><td>
+<table border="0" cellspacing="1" cellpadding="4" width="600">
+<tr><th align="left" width="250" bgcolor="#FFFFFF">Sample Input</th><th align="left" width="250" bgcolor="#FFFFFF">Output for Sample Input</th></tr>
+<tr valign="top"><td bgcolor="#FFFFFF"><pre>2
+5 7
+1 2
+2 3
+3 4
+2 5
+u 1 3 2
+u 5 4 3
+q
+u 2 3 -4
+q
+u 1 1 10
+q
+3 5
+1 2
+2 3
+q
+u 1 2 -5
+q
+u 2 3 -6
+q
+</pre>
+</td><td bgcolor="#FFFFFF"><pre>Case #1:
+5
+3
+12
+Case #2:
+0
+0
+-5
+</pre>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<br/><br/>
+<p><i>Explanation for the 1<sup>st</sup> sample input.</i></p>
+<p>The initial condition:</p>
+<img src="../../_assets/35/35753419f814ed2f23c7c0c4d0fd912aeb5e267e3d7c2800b8d35f5cb9caa57b.gif" width="279" height="129"/>
+<p>After the first update (<font face="Courier New">u 1 3 2</font>):</p>
+<img src="../../_assets/5d/5dc30083b2fccc145ad67ff5a09b2e93a6af596371d2f1b34fb75df1a6389f28.gif" width="279" height="129"/>
+<p>After the second update (<font face="Courier New">u 5 4 3</font>):</p>
+<img src="../../_assets/da/da6ae416ddf925cf03cc842d9a6aefe09010abc8a33bee960041712711a4b6f0.gif" width="279" height="129"/>
+<p><font face="Courier New">q</font> query on this tree will output 5 (node 2 and node 3 have such value).</p>
+<p>After the third update (<font face="Courier New">u 2 3 -4</font>):</p>
+<img src="../../_assets/8c/8cf5618d3e90592187c76c6fac9b0bfb096d34dde276f41d9eb857027b212eda.gif" width="279" height="129"/>
+<p><font face="Courier New">q</font> query on this tree will output 3 (node 4 and node 5 have such value).</p>
+<p>After the fourth update (<font face="Courier New">u 1 1 10</font>):</p>
+<img src="../../_assets/62/62cac773ecc3728b04c5cb3c8939a8dcc19fc9350f98dd4bf19141e2d21456c5.gif" width="279" height="129"/>
+<p><font face="Courier New">q</font> query on this tree will output 12 (node 1 has such value).</p>
+
+
+<br/><br/>
+</com:TContent>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://competition.binus.ac.id/icpc2013/ps/inc/h.html">https://competition.binus.ac.id/icpc2013/ps/inc/h.html</a> (live crawl 2026-09-03; website copy, 88 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/jakarta-2013.html">jakarta-2013</a> &middot; <a href="https://web.archive.org/web/*/https://competition.binus.ac.id/icpc2013/ps/inc/h.html">wayback</a> &middot; <a href="https://competition.binus.ac.id/icpc2013/ps/inc/h.html">live</a></div>

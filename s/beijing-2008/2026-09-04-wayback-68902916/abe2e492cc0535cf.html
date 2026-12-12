@@ -1,0 +1,165 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1000">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BJTU OnlineJudge -- ACM/ICPC Contest version 2008</title>
+<link href="https://web.archive.org/web/20081003205037/http://acm.bjtu.edu.cn:80/OnlineJudge/style.css" rel="stylesheet" type="text/css" />
+<style>
+#problem
+{
+	background:#eee;
+} 
+h4
+{
+	padding-left:5px;
+}
+h2
+{
+	text-align:center;
+	margin-bottom:5px;
+	margin-top:0px;
+}
+p.center
+{
+	margin-top:0.2em;
+	margin-bottom:0.2em;
+	text-align:center;
+	color:green;
+	font-weight:bold;
+}
+
+.p_sub
+{
+	text-align:center;
+}
+
+.p_sub a
+{
+	border:1px solid #ddd;
+	text-decoration:none;
+	color:#000;
+	padding:8px;
+	
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:hover
+{
+	background:#ff0;
+}
+
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1000">http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1000 (2008-10-03 20:50)</a> (Wayback snapshot 2008-10-03 20:50; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20081003205037/http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1000">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1000">live</a></div>
+
+	ï»¿
+	<!--Barner: Fify -->
+    <div id="head">
+    </div> 
+    <!-- -->
+
+<h3 style="text-align:right;float:right;">ACM/ICPC 2008 Asia Beijing Regional Contest Online<BR></h3>
+
+
+<!-- if the user hasn't logged in -->
+<form id="login" method="post" action="https://web.archive.org/web/20081003205037/http://acm.bjtu.edu.cn:80/OnlineJudge/Login?action=submit" >
+      <p><label> Team : </label> <input class="text" type="text" name="user" id="user" /></p>
+      <p><label> Pass : </label> <input class="text" type="password" name="pass" id="pass" /><input name="" type="submit" value="Login" id="btn" /></p>
+</form>
+
+<!-- end if -->
+
+    <!-- -->
+    <ul id="nav">
+    	<li><a href="b606f28726e64258.html">News</a></li>
+        <li><a href="3fb94307f2a3de9c.html">Problem</a></li>
+        <li><a href="2eba4c6a8114e69b.html">Status</a></li>
+        <li><a href="1d49d5ed0682a054.html">My Status</a></li>
+        <li><a href="389386ca43f38d4f.html" target="_blank">Team Rank</a></li>
+        <li><a href="05ef2f82fa80e661.html">FAQ</a></li>
+        <li>2008-10-04 04:50:37</li>
+    </ul>
+
+    
+    <h3>Problem&nbsp;&nbsp;1000</h3>
+    
+    <h2>Classmates
+</h2>
+    
+    
+    <p class="center">Time Limit : 1000MS&nbsp;&nbsp;&nbsp;Memory Limit : 65536Kb
+</p>
+    <p class="center">Accepted : 55&nbsp;&nbsp;&nbsp;Submit : 235
+</p>
+ 	
+ 	<div id="problem">
+<h4>Description</h4>
+<p>Mike graduated from high school several years ago. One day a question suddenly comes to his mind: how many classmates did he have in his high school? He doesn't remember, and it's obviously too hard for him to recall everyone. But he does remember something --- a game played on a New Year's Day. Because all his classmates had joined that game, Mike thinks he can figure out the number of his classmates by some clues.<br>
+<br>
+The game went like this: At first, all classmates stood one by one in a circle, labeled clockwisely from No.1 to No. n. Of course n is the total number of all classmates. Then, starting from the No. 2 guy, they kicked out every 2nd guy. After each guy was kicked out, counting and kicking continued around the circle that remained, until there was only one guy left. That luck guy would get a gift. As shown in the picture below, if there were 6 classmates in the game, the people been kicked out would be in the order of No.2, No.4, No.6, No.3 and No.1, and in the end the No.5 guy would win the gift. <br>
+</p>
+<div align="center"><img src="https://web.archive.org/web/20081003205037/http://acm.bjtu.edu.cn:80/OnlineJudge/images/1000.jpg"/></div>
+<br/>
+<p>
+Mike can only remember what number he was labeled, and how many classmates still remained in the circle when he was going to be kicked out. You should help him calculate the minimum possible total number of his classmates.
+</p>
+
+<h4>Input</h4>
+<p>The input consists of several cases. Every case is one line with two positive integer m and k (1<=m<=1,000,000,000, 1<=k<=1,000,000,000). m is Mike's number in the game, and k is the total number of people remained in the circle when Mike was going to be kicked out. (Mike was among those k people)<br>
+The input ends with a line containing two zero.<br>
+
+</p>
+
+<h4>Output</h4>
+<p>For each test case, you should print the minimum possible total number of Mike's classmates. If it's impossible to find that number according to the input, please print "Impossible".<br>
+You may assume that the answer fits in a signed 64-bit integer.<br>
+<br>
+</p>
+
+<h4>Sample Input</h4>
+<p>
+1 1<br/>
+3 3<br/>
+53 9<br/>
+100 2<br/>
+999999999 999999999<br/>
+0 0<br/>
+</p>
+
+<h4>Sample Output</h4>
+<p>
+1<br>
+6<br>
+60<br>
+Impossible<br>
+2499999996<br>
+<br>
+</p>
+</div>
+
+ 	<p class="p_sub"><a href="https://web.archive.org/web/20081003205037/http://acm.bjtu.edu.cn:80/OnlineJudge/submit?pid=1000">Submit</a></p>
+    <div id="bottom">
+    <p>BJTU Online Judge For ACM/ICPC 2008 Special version 0.2</p>
+    </div> 
+</body>
+
+</html>

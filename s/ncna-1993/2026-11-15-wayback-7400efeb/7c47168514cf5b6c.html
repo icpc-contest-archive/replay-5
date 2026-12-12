@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/ec92/prob_d.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM East-Central Regional, Problem D - Hip to be Square</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/ec92/prob_d.html">http://karrels.org/Ed/ACM/ec92/prob_d.html (2023-10-03 11:29)</a> (Wayback snapshot 2023-10-03 11:29; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003112939/http://karrels.org/Ed/ACM/ec92/prob_d.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/ec92/prob_d.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="55829d6509988a53.html"> Problem E </a>
+ | <a href="d4581ed62bf9f10c.html">1992 ACM East-Central Regional problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003112939/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center><img src="https://web.archive.org/web/20231003112939/http://karrels.org/Ed/ACM/ec92/header.gif" alt="1992 ACM East Central Regional Programming Contest" width=561 height=21></center>
+<p>
+
+<center>
+<img src="https://web.archive.org/web/20231003112939/http://karrels.org/Ed/ACM/ec92/probd.gif" width=233 height=94><br>
+<img src="https://web.archive.org/web/20231003112939/http://karrels.org/Ed/ACM/ec92/hipsquare.gif" width=218 height=88 alt="Hip to be Square">
+</center>
+<p>
+
+<img src="https://web.archive.org/web/20231003112939/http://karrels.org/Ed/ACM/ec92/crossword.gif" width=356 height=358 align=left>
+Writings discovered inside the walls of the Great Pyramids have often
+revealed the ancient Egyptian's affinity for mathematical logic and
+problem solving.
+<p>
+
+Recently, a team of archaeologists returning from an expedition to the
+pyramids brought back several examples of ancient hieroglyphics which,
+when translated into their English equivalents, provided further
+evidence of their mathematical prowess.
+<p>
+
+The grid at the left, one of many derived from the hieroglyphics, was
+presented to a team of mathematical scholars for their analysis.  After
+careful study, they determined that this grid represented a mathematical
+challenge.  To the best of their knowledge, the goal seems to be to fill
+in the empty spaces with the numbers from one through nine, subject
+to the following constraints:
+<ul>
+<li> numbers initially appearing inthe grid are fixed and <em>cannot be moved</em>;
+<li> each number may appear only once in each horizontal row and vertical column; and
+<li> each number may appear only once in each smaller square of nine as
+     delineated by the heavier lines in the grid diagram
+</ul>
+
+In an effort to better understand this ancient civilization (and to use the
+technology of the present to address the challenges of the past), your team
+has decided to develop a program that will "complete the squares", so
+to speak, found in the pyramids.
+<br clear=both>
+
+
+<h3>Input</h3>
+
+The input will consist of a series of Egyptian squares.  On the first
+line of the input file will be a single integer stating the number of
+Egyptian squares in the dataset.  This will be followed by data for
+that many Egyptian squares.  Each Egyptian square will consist of nine
+lines of nine single-digit integers that are separated by spaces.  In
+each Egyptian square, at least four fixed numbers in each row, column,
+and smaller square of nine will be provided, with the empty spaces
+denoted by the integer zero.  Every number from 1 to 9 will appear at
+least once in each Egyptian square as a fixed digit.  Only valid data
+will appear in the input file.
+<p>
+
+<h3>Output</h3>
+
+Since the Egyptians prided themselves on their mathematical abilities, it is
+safe to assume that each square will have at least one solution.  Should multiple
+answers be possible, your program may output any of these answers
+(but only one).  Each Egyptian square is to be assigned an identification
+number, beginning with square #1.  A heading of EGYPTIAN SQUARE #<em>n</em>
+should be output, followed by a blank line, and the lines showing the solved square.  The numbers within an Egyptian square should be output right-justified in a field width of two character positions.  The output for one Egyptian square is to be separated from the output of the next Egyptian square by a blank line.  Refer to the example on the next page.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+2
+4 0 0 7 0 3 9 5 0
+0 9 7 0 0 1 6 0 4
+5 0 2 6 5 0 0 0 1
+6 0 0 0 2 5 1 9 0
+0 7 3 1 0 0 0 2 8
+2 5 0 8 9 0 3 0 0
+0 6 4 0 0 2 8 7 0
+0 2 0 0 1 8 0 6 3
+8 0 5 4 7 0 0 0 9
+0 9 0 1 0 0 0 4 7
+4 0 1 0 2 0 0 0 5
+6 0 0 0 8 7 9 0 0
+0 6 5 9 0 0 0 2 0
+0 0 8 0 5 6 7 0 0
+1 0 0 0 0 3 5 0 6
+2 0 0 0 9 4 0 5 0
+0 8 0 3 0 0 0 7 9
+0 3 9 5 0 0 2 0 0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+EGYPTIAN SQUARE #1
+
+ 4 1 6 7 8 3 9 5 2
+ 3 9 7 2 5 1 6 8 4
+ 5 8 2 6 4 9 7 3 1
+ 6 4 8 3 2 5 1 9 7
+ 9 7 3 1 6 4 5 2 8
+ 2 5 1 8 9 7 3 4 6
+ 1 6 4 9 3 2 8 7 5
+ 7 2 9 5 1 8 4 6 3
+ 8 3 5 4 7 6 2 1 9
+
+EGYPTIAN SQUARE #2
+
+ 8 9 2 1 3 5 6 4 7
+ 4 7 1 6 2 9 3 8 5
+ 6 5 3 4 8 7 9 1 2
+ 3 6 5 9 7 1 4 2 8
+ 9 4 8 2 5 6 7 3 1
+ 1 2 7 8 4 3 5 9 6
+ 2 1 6 7 9 4 8 5 3
+ 5 8 4 3 6 2 1 7 9
+ 7 3 9 5 1 8 2 6 4
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 12, 1999
+</body>
+</html>

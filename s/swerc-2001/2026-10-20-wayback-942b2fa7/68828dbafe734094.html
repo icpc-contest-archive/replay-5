@@ -1,0 +1,192 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/F.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem F</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/F.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/F.html (2002-06-28 00:16)</a> (Wayback snapshot 2002-06-28 00:16; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628001606/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/F.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/F.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;F: Reliable Programs</h1>
+</font>
+
+<P align="justify">
+Consider a machine with <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> integer registers <!-- MATH
+ $r_1, r_2, \ldots, r_n$
+ -->
+<IMG
+ WIDTH="99" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/bf/bf3f3205d5a9580a9ad60316918dcdb2e7a2f178e5259160caaeccb3f6e3e3ee.gif"
+ ALT="$r_1, r_2, \ldots, r_n$"> 
+and a single type of 
+<I>compare-exchange instruction</I>, CE<IMG
+ WIDTH="40" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/02/024264a0438f8506bdcb7db75d8210afd4fffc7c8b257c8fd1ce7cc07dc715c2.gif"
+ ALT="$(i,j)$"> defined as follows, where
+<!-- MATH
+ $1 \le i < j \le n$
+ -->
+<IMG
+ WIDTH="108" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/73/73a4d606fda6ddb4f9b8a8250af7d5974c46cfce9601ea7ef4bea475acc8cb84.gif"
+ ALT="$1 \le i &lt; j \le n$"> are the register indices:
+<PRE><TT>
+CE<IMG
+ WIDTH="40" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/02/024264a0438f8506bdcb7db75d8210afd4fffc7c8b257c8fd1ce7cc07dc715c2.gif"
+ ALT="$(i,j)$"> : if content(<IMG
+ WIDTH="18" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/23/23f85d9691ab5ad551d54d0aa34e6a306b6fe0fdb269c7fb7c7b5488a289d67a.gif"
+ ALT="$r_i$">) <IMG
+ WIDTH="18" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/c7/c71e420920c82b5e8aa968285275ad44802f48001d22e7a4fa44b24e27d960e5.gif"
+ ALT="$&gt;$"> content(<IMG
+ WIDTH="19" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/68/68578b1458c83fb15d6b656ffcc7c5dcb2488de69cda10fcaffa60e65b08237d.gif"
+ ALT="$r_j$">) then 
+<BR>
+exchange the contents of registers <IMG
+ WIDTH="18" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/23/23f85d9691ab5ad551d54d0aa34e6a306b6fe0fdb269c7fb7c7b5488a289d67a.gif"
+ ALT="$r_i$"> and <IMG
+ WIDTH="19" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/68/68578b1458c83fb15d6b656ffcc7c5dcb2488de69cda10fcaffa60e65b08237d.gif"
+ ALT="$r_j$">.
+</TT></PRE>
+
+<P align="justify">
+A compare-exchange program (shortly CE-program)
+is any finite sequence of compare-exchange instructions.
+A CE-program is called <I>minimum-finding</I> if
+after its execution the register <IMG
+ WIDTH="20" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/8b/8ba4242a49a641a5e9fb102eb08f367e83292d059c97709c533f4e470ea65fea.gif"
+ ALT="$r_1$"> always contains the minimum value
+among all the initial values in the registers. 
+Furthermore, such program is  called <I>reliable</I> if it 
+remains a minimum-finding program after removing any single
+compare-exchange instruction.
+
+<P align="justify">
+Given a CE-program <IMG
+ WIDTH="18" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/6a/6a2cded5b795d5b33babae05869632a56fa2e244172f3950395019744102855d.gif"
+ ALT="$P$">, what is the minimum number of
+instructions that should be added at the end of program <IMG
+ WIDTH="18" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/6a/6a2cded5b795d5b33babae05869632a56fa2e244172f3950395019744102855d.gif"
+ ALT="$P$"> 
+in order to make it reliable?
+
+<font color="#0000FF"><H2>Example</H2></font>
+
+<P align="justify">
+Consider the following 3-register CE-program: CE<IMG
+ WIDTH="43" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/8a/8a4355aa6889b74e740b61f0dd746695b785414c77a3168496a735840aa5dbab.gif"
+ ALT="$(1,2)$">; CE<IMG
+ WIDTH="43" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/5d/5d8d3dadc0cbd7f45a87eceff8b7a796538a1bfecea62018ff4d04cc3c50c731.gif"
+ ALT="$(2,3)$">; CE<IMG
+ WIDTH="43" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/8a/8a4355aa6889b74e740b61f0dd746695b785414c77a3168496a735840aa5dbab.gif"
+ ALT="$(1,2)$">.
+<BR>
+In order to make this program reliable it suffices to
+add only two extra instructions, namely CE<IMG
+ WIDTH="43" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/92/92bc748a4bf770aee491a7051f3d3b8ae8f3ae4293d4646486fc20a7e5e213ef.gif"
+ ALT="$(1,3)$">
+and CE<IMG
+ WIDTH="43" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/8a/8a4355aa6889b74e740b61f0dd746695b785414c77a3168496a735840aa5dbab.gif"
+ ALT="$(1,2)$">.
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that reads the description of a CE-program,
+and determines the minimum number of CE-instructions that
+should be added to make this program reliable.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The first line of input contains the number of registers <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$">,
+where <!-- MATH
+ $0\le n \le 1000$
+ -->
+<IMG
+ WIDTH="105" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/07/072c60c647808771891c544fa55acc06155b71357150686e1cbdffa2d3c1c8c2.gif"
+ ALT="$0\le n \le 1000$">,
+followed by the number of program instructions <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$">, 
+where <!-- MATH
+ $0\le m \le 3000$
+ -->
+<IMG
+ WIDTH="110" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/c2/c2d2a34d724ca0a9a5f8271a1d0bc8636632b589c2241230f8b7487f8e954805.gif"
+ ALT="$0\le m \le 3000$">.
+
+<P align="justify">
+The next line contains the program itself: a sequence of <IMG
+ WIDTH="28" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/07/07251573c1e9289368252f8bdc7bccd467d1c18c0bbb066385249d201bc76675.gif"
+ ALT="$2m$"> integers,
+separated by spaces, where each CE-instruction consists of 
+two consecutive integers
+on positions <IMG
+ WIDTH="51" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/7d/7d40f5671771b1537dcb2ea3f3aafa84407565424dac83b5b0c778d03208bf76.gif"
+ ALT="$2j-1$"> and <IMG
+ WIDTH="21" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/20/2080a49f97b861c6edb80c22571343c256a469a4f0a3ff0a0f5946e1d732589c.gif"
+ ALT="$2j$">, with <IMG
+ WIDTH="83" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/48/48f7760fa2f11e498f294d64146bc01497c256db0b7413466527ef97bcc8c1d5.gif"
+ ALT="$1\le j \le m$">.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output consists of a single integer: the minimal number of instructions
+that should be added to the input program in order to make this
+program reliable.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+3 3
+1 2 2 3 1 2
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+2
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

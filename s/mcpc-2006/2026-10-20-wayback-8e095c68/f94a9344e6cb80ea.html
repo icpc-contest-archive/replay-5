@@ -1,0 +1,78 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob10.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #10: &quot;Text Justification&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob10.html">http://mcpc.cs.rockhurst.edu/potw/prob10.html (2006-09-12 04:48)</a> (Wayback snapshot 2006-09-12 04:48; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044816/http://mcpc.cs.rockhurst.edu/potw/prob10.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob10.html">live</a></div>
+
+<H1>Programming Problem #10<BR>
+&quot;Text Justification&quot;</H1>
+
+One of the most important functions of a word processor is
+<EM>text justification</EM>, which means formatting paragraphs so that
+lines are as full as possible without breaking any words.  In this
+problem you will write a simple text justifier. <P>
+
+The input consists of one or more paragraphs.  Each paragraph begins with a
+line containing the target width W (0 &lt; W &lt;= 80) in the first column.
+This is followed by one or more lines of text that are terminated by the next
+paragraph or the end of the file.  No input line will be longer than 80
+characters.  Paragraph text may contain numbers, but
+they will never begin in the first column of an input line (although they may
+end up in the first column of an output line). <P>
+
+Each paragraph must be displayed according to the following rules.  A &quot;word&quot;
+is any consecutive sequence of nonblank characters.
+
+<OL>
+<LI>Each line must be left-justified and as long as possible.
+<LI>No line may be longer than W characters.
+<LI>Adjacent words in the output must be separated by exactly one space.
+<LI>Words may be broken only at a hyphen, as shown in the example below.
+<LI>Successive paragraphs must be separated by one blank line.
+</OL>
+
+Input must be read from the file &quot;<CODE>prob10.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob10.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+35
+One   characteristic   of the
+&#32;          Von Neumann
+architecture is   one-word-at-a-time   execution.
+15
+&quot;Cry 'Havoc!',
+
+and let slip the dogs of war.&quot;
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+One characteristic of the Von
+Neumann architecture is one-word-
+at-a-time execution.
+
+&quot;Cry 'Havoc!',
+and let slip
+the dogs of
+war.&quot;
+</PRE>
+<HR>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,117 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1081">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>锘爷与矩阵</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/submitpage.php?id=1081">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1081">http://acm.xidian.edu.cn/problem.php?id=1081 (2019-08-22 12:28)</a> (Wayback snapshot 2019-08-22 12:28; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/problem.php?id=1081">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1081">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1081. -- 锘爷与矩阵</title><center><h2>1081: 锘爷与矩阵</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>292&nbsp;&nbsp;<span class=green>解决: </span>79<br>[<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/submitpage.php?id=1081">提交</a>][<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/problemstatus.php?id=1081">状态</a>][<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1081">讨论版</a>]</center><h2>题目描述</h2><div class=content><p><style type="text/css">p { margin-bottom: 0.25cm; direction: ltr; color: rgb(0, 0, 0); line-height: 120%; text-align: justify; }p.western { font-family: "Times New Roman",serif; font-size: 10pt; }p.cjk { font-family: "宋体"; font-size: 10pt; }p.ctl { font-family: "Times New Roman",serif; font-size: 10pt; }</style></p>
+<p class="cjk" style="margin-bottom: 0cm; line-height: 100%"></p>
+<p><span style="font-size: larger;"> </span></p>
+<p>锘爷有一二阶方阵A={Aij}，且</p>
+<p>A11=a, A12=b, A21=c, A22=d<br />
+<br />
+我们都知道，矩阵A的<strike>秩</strike><strong>行列式的值</strong>为<br />
+<br />
+det(A) = ad - bc<br />
+<br />
+现在你知道a的取值范围为闭区间[a1,a2]内的实数，同样的，b为[b1,b2]，c为[c1,c2]，d为[d1,d2]，你的任务是判断是否存在使得det(A)=0的矩阵A。</p></div><h2>输入</h2><div class=content><p><style type="text/css">p { margin-bottom: 0.25cm; direction: ltr; color: rgb(0, 0, 0); line-height: 120%; text-align: justify; }p.western { font-family: "Times New Roman",serif; font-size: 10pt; }p.cjk { font-family: "宋体"; font-size: 10pt; }p.ctl { font-family: "Times New Roman",serif; font-size: 10pt; }</style></p>
+<p><style type="text/css">p { margin-bottom: 0.25cm; direction: ltr; color: rgb(0, 0, 0); line-height: 120%; text-align: justify; }p.western { font-family: "Times New Roman",serif; font-size: 10pt; }p.cjk { font-family: "宋体"; font-size: 10pt; }p.ctl { font-family: "Times New Roman",serif; font-size: 10pt; }</style></p>
+<p>多组数据，处理到EOF。<br />
+<br />
+每组数据包含一行，每行为8个正整数，分别表示a1, a2, b1, b2, c1, c2, d1, d2，且8个数都在[1,10<sup>8</sup>]范围内，而且a1&lt;=a2, b1&lt;=b2, c1&lt;=c2, d1&lt;=d2。</p></div><h2>输出</h2><div class=content><p class="cjk" style="margin-bottom: 0cm; line-height: 100%"><span style="font-size: larger;">对于每组数据，如果存在符合条件的矩阵，输出&ldquo;YES&rdquo;，否则输出&ldquo;NO&rdquo;。</span></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>1 1 1 1 1 1 1 1
+1 1 2 2 3 3 4 4</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>YES
+NO</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/problemset.php?search=暑期集训-2015A">暑期集训-2015A</a></p></div><center>[<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/submitpage.php?id=1081">提交</a>][<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/problemstatus.php?id=1081">状态</a>][<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1081">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190822122800/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190822122800/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

@@ -1,0 +1,155 @@
+.container{
+  width: 100%; 
+  background-color: white;
+  margin: 10px auto;
+  position:relative;
+  padding: 0px;
+  text-align:left;
+  border:1px solid #aaa;   
+  -webkit-box-shadow: 0 0 4px rgba(0, 0, 0, 0.2), inset 0 0 50px rgba(0, 0, 0, 0.1);  
+  -moz-box-shadow: 0 0 4px rgba(0, 0, 0, 0.2), inset 0 0 50px rgba(0, 0, 0, 0.1);  
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2), inset 0 0 50px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.image22{
+  margin-left: auto; 
+  margin-right: auto; 
+  display: block; 
+  margin-top: 20px; 
+  margin-bottom:20px
+}
+
+.standings{
+  border-collapse:collapse;
+  margin: 15px;
+  width:97.8%;
+  padding-left:5px;
+  padding-right:5px;
+  padding-top:3px;
+  padding-bottom:0px;
+  border-bottom:2px solid #AAAAAA;
+  border-top:2px solid #AAAAAA;
+  border-right:1px solid #CCCCCC;
+  border-left:1px solid #CCCCCC;
+}
+
+.accepted {
+  background-color: #99FF99;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+}
+
+.firstaccepted {
+  background-color: #0FCA1D;
+  color:#FFFFFF;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+}
+
+.pending {
+  background-color: #6495ED;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+  color: yellow;
+}
+
+.extreme {
+  font-weight: bold;
+  background-color: #006400;
+}
+
+.notaccepted {
+  background-color: #FF9999; 
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+}
+
+.notattemped {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+}
+
+#namecol {
+  white-space: nowrap; 
+  width: 0.1px; 
+  display: block; 
+  width: 10%;
+}
+
+.headerrow {
+  font-weight: bolder; 
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em;
+  padding-left: 6px; 
+  padding-right: 5px;
+  padding-top: 3px;
+  padding-bottom: 0px;
+  border-bottom: 2px solid #AAAAAA;
+  border-top: 2px solid #AAAAAA;
+  border-right: 1px solid #CCCCCC;
+  border-left: 1px solid #CCCCCC;
+}
+
+#rankcol {
+  width: 2em;
+}
+
+#name_col {
+  width: 25em;
+}
+
+#slvcol {
+  width: 2em;
+}
+
+#timecol {
+  width: 4em; 
+  padding-left: 6px;
+}
+
+#problems_1 {
+  width: 6%;
+}
+
+#problems_2 {
+  padding-left: 5px;
+}
+
+.notheaderrow {
+  padding-left: 6px;
+}
+
+.problemsfooter {
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 3px;
+  padding-bottom: 0px;
+  border-bottom: 2px solid #AAAAAA;
+  border-top: 2px solid #AAAAAA;
+  border-right: 1px solid #CCCCCC;
+  border-left: 1px solid #CCCCCC;
+}
+
+.statisticsrow {
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 3px;
+  padding-bottom: 0px;
+  border-bottom: 2px solid #AAAAAA;
+  border-top: 2px solid #AAAAAA;
+  border-right: 1px solid #CCCCCC;
+  border-left: 1px solid #CCCCCC;
+}
+
+.statistics {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9em; 
+  padding-left: 6px;
+}
+

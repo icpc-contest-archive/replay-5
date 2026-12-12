@@ -1,0 +1,105 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2010.scusa.lsu.edu/c_guide/2.3.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+C Guide--2.3 errno.h
+</title>
+<!-- Changed by: eric huss, 12-Mar-1997 -->
+</head>
+<body text="#000000" bgcolor="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2010.scusa.lsu.edu/c_guide/2.3.html">http://ld2010.scusa.lsu.edu/c_guide/2.3.html (2024-11-13 15:27)</a> (Wayback snapshot 2024-11-13 15:27; website copy, 134 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2010.html">scusa-2010</a> &middot; <a href="https://web.archive.org/web/20241113152710/http://ld2010.scusa.lsu.edu/c_guide/2.3.html">wayback</a> &middot; <a href="http://ld2010.scusa.lsu.edu/c_guide/2.3.html">live</a></div>
+
+
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="b39691b3fb59b3c9.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+2.2 ctype.h</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="2976cf80198a309f.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.4 float.h</a></td>
+</tr>
+</table>
+</center>
+<hr>
+
+<h1>2.3  errno.h</h1>
+<p>
+     The errno header is used as a general error handler.
+<p>
+Macros:
+<blockquote><code><b>
+     EDOM<br>
+     ERANGE<br>
+</b></code></blockquote>
+Variables:
+<blockquote><code><b>
+     errno
+</b></code></blockquote>
+<a name="edom"></a>
+<h2>2.3.1     EDOM</h2>
+<p>
+Declaration:
+<blockquote><code><b>
+     #define EDOM</b></code> <i>some_value</i>
+</blockquote>
+     <code><b>EDOM</b></code> is an identifier macro declared with <code><b>#define</b></code>.  Its value represents a domain error
+which is returned by some math functions when a domain error occurs.
+<p>
+
+<a name="erange"></a>
+<h2>2.3.2     ERANGE</h2>
+<p>
+Declaration:
+<blockquote><code><b>
+     #define ERANGE</b></code> <i>some_value</i>
+</blockquote>
+     <code><b>ERANGE</b></code> is an identifier macro declared with <code><b>#define</b></code>.  Its value represents a range error
+which is returned by some math functions when a range error occurs.
+<p>
+<a name="errno"></a>
+<h2>2.3.3     errno</h2>
+<p>
+Declaration:
+<blockquote><code><b>
+     int errno;
+</b></code></blockquote>
+     The <code><b>errno</b></code> variable has a value of zero at the beginning of the program.  If an error
+occurs, then this variable is given the value of the error number.
+<hr>
+
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="b39691b3fb59b3c9.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+2.2 ctype.h</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="2976cf80198a309f.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.4 float.h</a></td>
+</tr>
+</table>
+</center>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.amrita.ac.in/2009/problems/E_Trip_Compulsion.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.amrita.ac.in/2009/problems/E_Trip_Compulsion.html">http://icpc.amrita.ac.in/2009/problems/E_Trip_Compulsion.html (2011-11-27 21:08)</a> (Wayback snapshot 2011-11-27 21:08; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/amritapuri-2009.html">amritapuri-2009</a> &middot; <a href="https://web.archive.org/web/20111127210854/http://icpc.amrita.ac.in/2009/problems/E_Trip_Compulsion.html">wayback</a> &middot; <a href="http://icpc.amrita.ac.in/2009/problems/E_Trip_Compulsion.html">live</a></div>
+
+<h2>
+  <center>
+    ACM-ICPC Asia-Amritapuri Site 2009<br><br>
+    <strong>E: Trip Compulsion</strong>
+  </center>
+</h2>
+<center>
+  <strong>Time Limit :: 24 Seconds </strong>
+</center>
+<strong></strong><br />
+Being a very quirky person, you've modeled your large neighbourhood as  a set of numbered junctions and two-way roads connecting these  junctions. Somewhat disturbingly, you've actually measured the length  of each road in nanometers! Whenever you take a trip from one junction  to another, you always note down the lengths of the longest road and  the shortest road in your trip and then compute the difference between  the two. One day, before you set out on a trip, you're overwhelmed by a  strong desire to find out what the lowest possible difference is among  all trips that have the same starting and ending junction as yours. Of  course, computing all this on paper will take you ages and your trip is  a little urgent (you must leave in the next 5 hours), so you decide to  write a program.<br />
+<br />
+<strong>Input Format:</strong><br />
+The first line contains <strong>T</strong>, the number of test cases. The first line of each test case contains two space separated numbers - <strong>N</strong> (the number of junctions) and <strong>R</strong> (the number of roads). The second line of each test case contains the two space separated numbers - <strong>start</strong> (the starting junction of your trip) and <strong>end</strong> (the ending junction of your trip). Each of the next <strong>R</strong> lines contains three space separated numbers - <strong>from</strong> (the starting junction of a road), <strong>to</strong> (the ending junction of a road) and <strong>length</strong> (the length of the two-way road connecting <strong>from</strong> and <strong>to</strong>).<br />
+<br />
+<strong>Constraints:</strong><br />
+1 &lt;= <strong>T</strong> &lt;= 10<br />
+2 &lt;= <strong>N</strong> &lt;= 2000<br />
+0 &lt;= <strong>R</strong> &lt;= 3000<br />
+0 &lt;= <strong>start</strong>, <strong>end</strong>, <strong>from</strong>, <strong>to</strong> &lt; <strong>N</strong><br />
+1 &lt;= <strong>length</strong> &lt;= 2,000,000,000<br />
+<strong>start</strong> and <strong>end</strong> will be different.<br />
+<br />
+<strong>Output Format:</strong><br />
+For each test case, output a single line containing one integer - the  lowest possible difference. If no trip is possible between <strong>start</strong> and <strong>end</strong>, output a single line saying &quot;NO PATH&quot; (quotes for clarity).<br />
+<br />
+<strong>Sample Input:</strong><br />
+3<br />
+3 2<br />
+0 2<br />
+0 1 1000<br />
+1 2 5000<br />
+2 1<br />
+0 1<br />
+0 1 1000<br />
+2 0<br />
+0 1<br />
+<br />
+<strong>Sample Output:</strong><br />
+4000<br />
+0<br />
+NO PATH<br />
+<br>
+<i>
+Problemsetter: Ajay Somani<br>
+Special thanks to: Harsha Suryanarayana, Adrian Kuegel
+</i>
+
+</body>
+</html>

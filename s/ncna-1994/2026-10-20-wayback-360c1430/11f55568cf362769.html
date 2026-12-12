@@ -1,0 +1,105 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94e.c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Problem E sample solution</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94e.c">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94e.c (2008-05-08 03:21)</a> (Wayback snapshot 2008-05-08 03:21; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1994.html">ncna-1994</a> &middot; <a href="https://web.archive.org/web/20080508032141/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94e.c">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94e.c">live</a></div>
+
+
+<PRE>/*
+   ACM North Central Region, 1994-95
+   Problem E, Processing MX Records
+
+   Ed Karrels, May 1996
+*/
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct {
+   char from[80], to[80];
+   int pri, up;
+} MX;
+
+void Read(MX *mx) {
+   static char from[80];
+   char c;
+   
+   scanf(&quot;%*[^\n]&quot;);
+   c = getchar();  /* newline */
+   c = getchar();  /* first character, next line */
+   if (isspace(c)) {
+      strcpy(mx-&gt;from, from);
+      scanf(&quot;%d %s&quot;, &amp;mx-&gt;pri, mx-&gt;to);
+   } else {
+      ungetc(c, stdin);
+      scanf(&quot;%s %d %s&quot;, from, &amp;mx-&gt;pri, mx-&gt;to);
+      strcpy(mx-&gt;from, from);
+   }
+   mx-&gt;up = 1;
+}
+
+int Match(char *s1, char *s2) {
+   if (!strcmp(s1, s2)) return 1;
+
+   if (s2[0] == '*') {
+      s2++;
+      s1 += strlen(s1) - strlen(s2);
+      if (!strcmp(s1, s2)) return 1;
+   }
+
+   return 0;
+}
+
+int main() {
+   int n, i, best_i, best_pri;
+   MX *mx;
+   char cmd, addr[80];
+
+   scanf(&quot;%d&quot;, &amp;n);
+   mx = (MX*)malloc(sizeof(MX) * n);
+   
+   for (i=0; i&lt;n; i++) Read(mx+i);
+   
+   scanf(" %c", &cmd);
+   while (cmd != 'X') {
+      scanf("%s", addr);
+      switch (cmd) {
+       case 'A':
+	 best_i = -1;
+	 for (i=0; i&lt;n; i++) {
+	    if (mx[i].up &amp;&amp; Match(addr, mx[i].from)) {
+	       if (best_i == -1 || mx[i].pri < best_pri) {
+		  best_i = i;
+		  best_pri = mx[i].pri;
+	       }
+	    }
+	 }
+	 printf("%s => %s\n", addr, (best_i==-1) ? "" : mx[best_i].to);
+	 break;
+       case 'D':
+	 for (i=0; i&lt;n; i++) {
+	    if (!strcmp(addr, mx[i].to)) mx[i].up = 0;
+	 }
+	 break;
+       case 'U':
+	 for (i=0; i&lt;n; i++) {
+	    if (!strcmp(addr, mx[i].to)) mx[i].up = 1;
+	 }
+	 break;
+      }
+      scanf(" %c", &cmd);
+   }
+
+   return 0;
+}
+</PRE>
+</BODY>
+</HTML>

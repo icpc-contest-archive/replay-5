@@ -1,0 +1,351 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/7.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;string&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Maximum possible size of grid in columns */</font></i>
+<b><font color=#000080>#define</font></b> MAXCOLS <font color=#993399>50</font>
+
+<i><font color=#9A1900>/* Maximum possible size of grid in rows */</font></i>
+<b><font color=#000080>#define</font></b> MAXROWS <font color=#993399>50</font>
+
+<i><font color=#9A1900>/* Maximum possible number of species */</font></i>
+<b><font color=#000080>#define</font></b> MAXSPECIES <font color=#993399>26</font>
+
+<i><font color=#9A1900>/* Maximum number of neighbors any cell can have */</font></i>
+<b><font color=#000080>#define</font></b> MAXNEIGHBOR <font color=#993399>9</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Defines all possible directions aronud a cell where neighbors could be</font></i>
+<i><font color=#9A1900> * located. The directions are defined in the form of { row_offset, col_offset }</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> dir<font color=#990000>[</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font>
+    <font color=#FF0000>{</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font> <font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font> <font color=#FF0000>}</font><font color=#990000>,</font>
+    <font color=#FF0000>{</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>1</font> <font color=#FF0000>}</font><font color=#990000>,</font> <font color=#FF0000>{</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font> <font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Since the state for a cell depends only on the state from the previous turn,</font></i>
+<i><font color=#9A1900> * two boards are needed to keep state. One board is checked to see if a cell</font></i>
+<i><font color=#9A1900> * lives or dies, and the second board is updated with the results for next</font></i>
+<i><font color=#9A1900> * turn.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>char</font> board0<font color=#990000>[</font>MAXROWS<font color=#990000>]</font><font color=#990000>[</font>MAXCOLS<font color=#990000>]</font><font color=#990000>;</font>
+<font color=#009900>char</font> board1<font color=#990000>[</font>MAXROWS<font color=#990000>]</font><font color=#990000>[</font>MAXCOLS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * To avoid having to copy data back and forth between the two boards, the</font></i>
+<i><font color=#9A1900> * "current" points points to the board being checked against the rules, and</font></i>
+<i><font color=#9A1900> * the "next" points to the board being updated with the results of the rules.</font></i>
+<i><font color=#9A1900> * After each turn, the two pointers are simply swapped.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>char</font> <font color=#990000>(</font><font color=#990000>*</font>current<font color=#990000>)</font><font color=#990000>[</font>MAXCOLS<font color=#990000>]</font> <font color=#990000>=</font> board0<font color=#990000>;</font>
+<font color=#009900>char</font> <font color=#990000>(</font><font color=#990000>*</font>next<font color=#990000>)</font><font color=#990000>[</font>MAXCOLS<font color=#990000>]</font> <font color=#990000>=</font> board1<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * These two arrays keep track of the survival and birth rules. For each</font></i>
+<i><font color=#9A1900> * species,  eight separate booleans keep track if that number of neighbors</font></i>
+<i><font color=#9A1900> * causes a new cell to be born or the current cell to survive.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> born<font color=#990000>[</font>MAXSPECIES<font color=#990000>]</font><font color=#990000>[</font>MAXNEIGHBOR<font color=#990000>]</font><font color=#990000>;</font>
+<font color=#009900>bool</font> survive<font color=#990000>[</font>MAXSPECIES<font color=#990000>]</font><font color=#990000>[</font>MAXNEIGHBOR<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Board size, num species, and num turns for the current simulation */</font></i>
+<font color=#009900>int</font> rows_num<font color=#990000>,</font> cols_num<font color=#990000>,</font> species_num<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* For each species, keep track of the maximum and minimum number of cells */</font></i>
+<font color=#009900>int</font> max_count<font color=#990000>[</font>MAXSPECIES<font color=#990000>]</font><font color=#990000>;</font>
+<font color=#009900>int</font> min_count<font color=#990000>[</font>MAXSPECIES<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Initialize board layout from the input */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> rows_num<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> cols_num<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> c<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Parse the next input character */</font></i>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* A period denotes an empty space */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'.'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Otherwise, a capital letter specifies the species */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>            
+                <i><font color=#9A1900>/* Verify the species is valid */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>&lt;</font> <font color=#FF0000>'A'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>&gt;</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> species_num <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font>
+                    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid species"</font><font color=#990000>;</font>
+
+                <i><font color=#9A1900>/* Assign species to the board */</font></i>
+                current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> c<font color=#990000>;</font>
+            <font color=#FF0000>}</font>                
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Initialize rule arrays from input */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_rules</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> species<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Process the ruleset for each species */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>species <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> species <font color=#990000>&lt;</font> species_num<font color=#990000>;</font> species<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string line<font color=#990000>;</font>
+        <font color=#009900>int</font> rule<font color=#990000>,</font> i<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Reset the rulset for this species */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>rule <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> rule <font color=#990000>&lt;</font> MAXNEIGHBOR<font color=#990000>;</font> rule<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            born<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>[</font>rule<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+            survive<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>[</font>rule<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Read the entire ruleset line */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> line<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Begin with processing survival rules first */</font></i>
+        <font color=#009900>bool</font> <font color=#990000>*</font>ruleset <font color=#990000>=</font> survive<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>;</font>
+                
+        <i><font color=#9A1900>/* Iterate over all characters in the string */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> line<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> c <font color=#990000>=</font> line<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>;</font>
+        
+            <i><font color=#9A1900>/* If a "/" character is encountered, switch to birth ruleset */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'/'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                ruleset <font color=#990000>=</font> born<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Otherwise, character specifies the neighbor count */</font></i>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/* Verify the input is valid */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>&lt;</font> <font color=#FF0000>'0'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>&gt;</font> <font color=#FF0000>'8'</font><font color=#990000>)</font>
+                    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid character in rule"</font><font color=#990000>;</font>
+                    
+                <i><font color=#9A1900>/* Check the same neighbor number is not used twice */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>ruleset<font color=#990000>[</font>c <font color=#990000>-</font> <font color=#FF0000>'0'</font><font color=#990000>]</font><font color=#990000>)</font>
+                    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Duplicate neighbor number in rule"</font> <font color=#990000>+</font> line<font color=#990000>;</font>
+                    
+                <i><font color=#9A1900>/* Assign to ruleset array */</font></i>
+                ruleset<font color=#990000>[</font>c <font color=#990000>-</font> <font color=#FF0000>'0'</font><font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Count the number of cells present of a particular species in current board */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>count_species</font></b><font color=#990000>(</font><font color=#009900>int</font> species<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>,</font> total <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+    
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> rows_num<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> cols_num<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>        
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> species <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>)</font>
+                total<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> total<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Return number of living cells of "species" adjacent to (cur_row, cur_col) */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>adjacent</font></b><font color=#990000>(</font><font color=#009900>int</font> cur_row<font color=#990000>,</font> <font color=#009900>int</font> cur_col<font color=#990000>,</font> <font color=#009900>int</font> species<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> i<font color=#990000>,</font> total <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all possible adjacent directions */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> MAXNEIGHBOR<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+        <i><font color=#9A1900>/* Calculate new indicies */</font></i>
+        <font color=#009900>int</font> row <font color=#990000>=</font> cur_row <font color=#990000>+</font> dir<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>;</font>
+        <font color=#009900>int</font> col <font color=#990000>=</font> cur_col <font color=#990000>+</font> dir<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>[</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* If adjacent position is out of bounds, ignore it */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> row <font color=#990000>&gt;</font><font color=#990000>=</font> rows_num <font color=#990000>|</font><font color=#990000>|</font> col <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> col <font color=#990000>&gt;</font><font color=#990000>=</font> cols_num<font color=#990000>)</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* If adjacent position has a cell of the right species, count it */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> species <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>)</font>
+            total<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> total<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Perform one turn of the actual simulation */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>simulate</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>,</font> species<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> rows_num<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> cols_num<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Assume cell in next turn will not survive */</font></i>
+            next<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Check the rules for each species type */</font></i>
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font>species <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> species <font color=#990000>&lt;</font> species_num<font color=#990000>;</font> species<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                <font color=#009900>bool</font> <font color=#990000>*</font>ruleset<font color=#990000>;</font>
+                <font color=#009900>int</font> num<font color=#990000>;</font>
+                            
+                <i><font color=#9A1900>/* Use ruleset appropriate to cell surviving or being born */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> species <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>)</font>
+                    ruleset <font color=#990000>=</font> survive<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>;</font>
+                <b><font color=#0000FF>else</font></b>
+                    ruleset <font color=#990000>=</font> born<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>;</font>
+                    
+                <i><font color=#9A1900>/* Count the number of cells adjacent to this one */</font></i>
+                num <font color=#990000>=</font> <b><font color=#000000>adjacent</font></b><font color=#990000>(</font>row<font color=#990000>,</font> col<font color=#990000>,</font> species<font color=#990000>)</font><font color=#990000>;</font>
+
+                <i><font color=#9A1900>/* If cell lives, do not try other species */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>ruleset<font color=#990000>[</font>num<font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                    next<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> species <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>;</font>
+                    <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+                <font color=#FF0000>}</font>                
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Swap pointers in preparation for next simulation turn */</font></i>
+    <font color=#009900>char</font> <font color=#990000>(</font><font color=#990000>*</font>temp<font color=#990000>)</font><font color=#990000>[</font>MAXCOLS<font color=#990000>]</font> <font color=#990000>=</font> current<font color=#990000>;</font>
+    current <font color=#990000>=</font> next<font color=#990000>;</font>
+    next <font color=#990000>=</font> temp<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Update counts for each species */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>species <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> species <font color=#990000>&lt;</font> species_num<font color=#990000>;</font> species<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> num <font color=#990000>=</font> <b><font color=#000000>count_species</font></b><font color=#990000>(</font>species<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>num <font color=#990000>&gt;</font> max_count<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>)</font>
+            max_count<font color=#990000>[</font>species<font color=#990000>]</font> <font color=#990000>=</font> num<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>num <font color=#990000>&lt;</font> min_count<font color=#990000>[</font>species<font color=#990000>]</font><font color=#990000>)</font>
+            min_count<font color=#990000>[</font>species<font color=#990000>]</font> <font color=#990000>=</font> num<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<b><font color=#000080>#ifdef</font></b> DEBUG
+<i><font color=#9A1900>/* Bring out the current board state for debugging purposes */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_board</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> rows_num<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> cols_num<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Print a cell if it is present, or print period for empty spaces */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> current<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>;</font>
+            <b><font color=#0000FF>else</font></b>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"."</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+<b><font color=#000080>#endif</font></b>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> sim_num<font color=#990000>,</font> sim_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Throw exceptions on unexpected EOF */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit<font color=#990000>)</font><font color=#990000>;</font>
+       
+    <i><font color=#9A1900>/* Read how many boards are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> sim_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each board separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>sim_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> sim_idx <font color=#990000>&lt;</font> sim_num<font color=#990000>;</font> sim_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>,</font> turns<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Parse the board size and number of species */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> cols_num <font color=#990000>&gt;</font><font color=#990000>&gt;</font> rows_num <font color=#990000>&gt;</font><font color=#990000>&gt;</font> species_num<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Verify all numbers are within their limits */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cols_num <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> cols_num <font color=#990000>&gt;</font> MAXCOLS<font color=#990000>)</font>
+            <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid X size"</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>rows_num <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> rows_num <font color=#990000>&gt;</font> MAXROWS<font color=#990000>)</font>
+            <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid Y size"</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>species_num <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> species_num <font color=#990000>&gt;</font> MAXSPECIES<font color=#990000>)</font>
+            <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid number of species"</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Initialize board layout and ruleset from input */</font></i>
+        <b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#000000>parse_rules</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Initialize min/max counts for all species */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> species_num<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            max_count<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#000000>count_species</font></b><font color=#990000>(</font>i<font color=#990000>)</font><font color=#990000>;</font>
+            min_count<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#000000>count_species</font></b><font color=#990000>(</font>i<font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+<b><font color=#000080>#ifdef</font></b> DEBUG
+        <i><font color=#9A1900>/* Print out iniital board state */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Initial state:"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <b><font color=#000000>print_board</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+        
+        <i><font color=#9A1900>/* Read in total number of turns to simulate */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> turns<font color=#990000>;</font>        
+        
+        <i><font color=#9A1900>/* Run the simulation */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Simulation #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> sim_idx <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> turns<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#000000>simulate</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+            
+<b><font color=#000080>#ifdef</font></b> DEBUG
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"State after turn #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> i <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+            <b><font color=#000000>print_board</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+        <font color=#FF0000>}</font>        
+        
+        <i><font color=#9A1900>/* Prinout out the results after all simulations */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> species_num<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Species "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font>i <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>": "</font><font color=#990000>;</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"At most "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> max_count<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" live, "</font><font color=#990000>;</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"at least "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> min_count<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" live."</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>string <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF on input */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>ee<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: Unexpected EOF on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/7.cpp.html">https://acm2005.scusa.lsu.edu/problems/7.cpp.html (2024-03-01 18:29)</a> (Wayback snapshot 2024-03-01 18:29; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301182911/https://acm2005.scusa.lsu.edu/problems/7.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/7.cpp.html">live</a></div>

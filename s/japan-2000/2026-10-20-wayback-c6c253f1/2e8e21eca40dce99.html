@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.score.is.tsukuba.ac.jp/problems/A.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Fermat's Last Theorem</TITLE>
+</HEAD>
+<BODY LANG="EN">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.score.is.tsukuba.ac.jp/problems/A.html">http://icpc.score.is.tsukuba.ac.jp/problems/A.html (2006-01-08 08:46)</a> (Wayback snapshot 2006-01-08 08:46; website copy, 82 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2000.html">japan-2000</a> &middot; <a href="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/A.html">wayback</a> &middot; <a href="http://icpc.score.is.tsukuba.ac.jp/problems/A.html">live</a></div>
+
+
+<div align=right>
+<i>ACM International Collegiate Programming Contest</i><br>
+<i>Japan Domestic, 2000-10-13</i><br>
+<hr WIDTH="100%">
+</div>
+
+<center>
+<H1>
+Problem A<br>
+Fermat's Last Theorem
+</H1>
+</center>
+
+<P>
+In the 17th century, Fermat wrote that he proved for any integer
+<IMG WIDTH=38 HEIGHT=24 ALIGN=MIDDLE ALT="n &gt;= 3" SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat1.gif">,
+there exist no positive integers <I>x</I>, <I>y</I>, <I>z</I> such that
+<IMG WIDTH=91 HEIGHT=24 ALIGN=MIDDLE ALT="x^n + y^n = z^n" SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat2.gif">.
+However he never disclosed the proof.  Later, this claim was named
+Fermat's Last Theorem or Fermat's Conjecture.
+<P>
+If Fermat's Last Theorem holds in case of <I>n</I>, then it also holds
+in case of any multiple of <I>n</I>.
+Thus it suffices to prove cases where <I>n</I> is a prime number
+and the special case <I>n</I> = 4.
+<P>
+A proof for the case <I>n</I> = 4 was found in Fermat's own memorandum.
+The case <I>n</I> = 3 was proved by Euler in the 18th century.
+After that, many mathematicians attacked Fermat's Last Theorem.
+Some of them proved some part of the theorem, which was a
+partial success.
+Many others obtained nothing.
+It was a long history.
+Finally, Wiles proved Fermat's Last Theorem in 1994.
+<P>
+Fermat's Last Theorem implies that for any integers
+<IMG WIDTH=38 HEIGHT=24 ALIGN=MIDDLE ALT="n &gt;= 3" SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat1.gif">
+and <I>z</I> &gt; 1, it always holds that
+<BLOCKQUOTE>
+<IMG WIDTH=418 HEIGHT=16 ALIGN=BOTTOM ALT="z^n &gt; max {x^n + y^n | x &gt; 0, y &gt; 0, x^n + y^n &lt;= z^n }." SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat3.gif">
+</BLOCKQUOTE>
+<P>
+Your mission is to write a program that verifies this in the case
+<I>n</I> = 3 for a given <I>z</I>.  Your program should read in
+integer numbers greater than 1, and, corresponding to each input
+<I>z</I>, it should output the following:
+<BLOCKQUOTE>
+<IMG WIDTH=412 HEIGHT=18 ALIGN=BOTTOM ALT="z^3 - max {x^3 + y^3 | x &gt; 0, y &gt; 0, x^3 + y^3 &lt;= z^3 }." SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat4.gif">
+</BLOCKQUOTE>
+<H2>Input</H2>
+The input is a sequence of lines each containing one positive integer
+number followed by a line containing a zero.  You may assume that all of
+the input integers are greater than 1 and less than 1111.
+<H2>Output</H2>
+The output should consist of lines each containing a single
+integer number.  Each output integer should be
+<BLOCKQUOTE>
+<IMG WIDTH=410 HEIGHT=18 ALIGN=BOTTOM ALT="z^3 - max {x^3 + y^3 | x &gt; 0, y &gt; 0, x^3 + y^3 &lt;= z^3 }" SRC="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/problems/fermat5.gif">
+</BLOCKQUOTE>
+for the corresponding input integer <I>z</I>.
+No other characters should appear in any output line.
+<H2>Sample Input</H2>
+<PRE>
+6
+4
+2
+0
+</PRE>
+<H2>Output for the Sample Input</H2>
+<PRE>
+27
+10
+6
+</PRE>
+
+<h2>First Input Data</h2>
+Your first input data is <a href="https://web.archive.org/web/20060108084618/http://icpc.score.is.tsukuba.ac.jp/input/A1">here</a>.
+
+<hr WIDTH="100%">
+<br><i>The ACM ICPC</i>
+
+</BODY>
+</HTML>

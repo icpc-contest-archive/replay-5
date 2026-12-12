@@ -1,0 +1,49 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/jakt.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem C, Jaktstart</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/jakt.html">https://fileadmin.cs.lth.se/contest/c99/problems/jakt.html</a> (live crawl 2026-09-05; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c99/problems/jakt.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/jakt.html">live</a></div>
+
+<CENTER>
+<FONT SIZE="+2">
+Problem C
+<P>
+Jaktstart
+</FONT>
+<P><I>Källkod: jakt.*</I>
+</CENTER>
+<P>
+Agne är en ambitiös sportproducent. Han har fått förtroendet att TV-övervaka jaktstarten vid skidspelen i Falun och är fast övertygad om att knäppa chefen Bo på näsan för att han bara fick vara scripta förra veckan i Lahti. Nu skall det alltså bli tidernas produktion och då räcker det naturligtvis inte med den segrande skidlöparens målgång i slow motion, ackompanjerat av ljuv violinmusik och rytmiskt svängande slem i skäggstubben, till eftertexterna. Ett nytt genialiskt grepp vore, enligt Agne, att även visa segrarens start i ultrarapid, förhoppningsvis utan snor, men gärna till tonerna av häftig ungdomsmusik. För att förvissa sig om att få en minuts (sextio sekunders) upptagning av segraren så måste han filma varje skidlöpare under minst denna tid vid starten. Så hur skall det gå till? I en jaktstart startar ju löparna med olika långa tidsmellanrum och antagligen går de ut olika hårt. Därför måste man dedikera en TV-kamera åt varje startande löpare under dennes första minut i loppet. Då en löpare har skildrats kan kameran omedelbart återanvändas till en ny atlet som står i begrepp att starta. Som den undersökande journalist han är, har Agne bestämt sig för att göra en grundlig studie för att försöka uppskatta hur många kameror som kommer att krävas. Han har därför samlat på sig innevarande säsongs samtliga jaktstartlistor. Det visade sig att inte vid något av alla dessa tävlingstillfällen kom mer än 200 till start.  Hur kan du hjälpa Agne att analysera dessa startlistor så att han slipper släpa för många kameror till Dalarna?
+<P>
+<B>Indata</B><BR>
+Indata består av flera testfall. Varje testfall inleds med ett positivt heltal, <I>n</I>, på en egen rad som anger antalet deltagande i jaktstarten. Därefter följer <I>n-1</I> rader med icke-negativa heltal. Talet på rad <I>i</I> av de <I>n-1</I> raderna anger tidsavståndet i sekunder mellan löpare <I>i+1</I> och löpare <I>i</I>, det vill säga det första talet anger skillnaden mellan första och andra löparens starttid, det andra talet skillnaden mellan den andra och den tredje löparens starttid och så vidare. Indata avslutas med ett testfall med <I>n=0</I>. För detta testfall skall ingen utdata genereras.
+<P>
+<B>Utdata</B><BR>
+Utdata består för varje testfall av en rad med ett tal som anger det minsta antal kameror som behövs i startområdet för att skildra alla löpare.
+<P>
+<B>Exempel</B>
+<PRE>
+indata:
+3
+100
+100
+4
+30
+30
+30
+0
+
+utdata:
+1
+2
+</PRE>
+<P>
+</BODY>
+</HTML>

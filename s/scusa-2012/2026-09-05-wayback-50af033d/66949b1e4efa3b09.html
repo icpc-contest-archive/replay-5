@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2012.scusa.lsu.edu/python/bugs.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Reporting Bugs in Python &mdash; Python v2.6.4 documentation</title>
+    <link rel="stylesheet" href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/default.css" type="text/css" />
+    <link rel="stylesheet" href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/pygments.css" type="text/css" />
+    
+    
+    
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Search within Python v2.6.4 documentation"
+          href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/opensearch.xml"/>
+    <link rel="author" title="About these documents" href="5e21d295229e177a.html" />
+    <link rel="copyright" title="Copyright" href="05437db073e0e3b0.html" />
+    <link rel="top" title="Python v2.6.4 documentation" href="2ac2fb2711c274cb.html" />
+    <link rel="next" title="Copyright" href="05437db073e0e3b0.html" />
+    <link rel="prev" title="About these documents" href="5e21d295229e177a.html" />
+    <link rel="shortcut icon" type="image/png" href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/py.png" />
+ 
+
+  </head>
+  <body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2012.scusa.lsu.edu/python/bugs.html">http://ld2012.scusa.lsu.edu/python/bugs.html (2025-04-11 04:12)</a> (Wayback snapshot 2025-04-11 04:12; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2012.html">scusa-2012</a> &middot; <a href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/bugs.html">wayback</a> &middot; <a href="http://ld2012.scusa.lsu.edu/python/bugs.html">live</a></div>
+
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="3ac83e57c4c879a8.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="91b681cc4f9c7164.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="05437db073e0e3b0.html" title="Copyright"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="5e21d295229e177a.html" title="About these documents"
+             accesskey="P">previous</a> |</li>
+        <li><img src="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/py.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="2ac2fb2711c274cb.html">Python v2.6.4 documentation</a> &raquo;</li>
+ 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="reporting-bugs-in-python">
+<span id="reporting-bugs"></span><h1>Reporting Bugs in Python<a class="headerlink" href="#reporting-bugs-in-python" title="Permalink to this headline">¶</a></h1>
+<p>Python is a mature programming language which has established a reputation for
+stability.  In order to maintain this reputation, the developers would like to
+know of any deficiencies you find in Python.</p>
+<p>Bug reports should be submitted via the Python Bug Tracker
+(<a class="reference external" href="https://web.archive.org/web/20250411041238/http://bugs.python.org/">http://bugs.python.org/</a>).  The bug tracker offers a Web form which allows
+pertinent information to be entered and submitted to the developers.</p>
+<p>The first step in filing a report is to determine whether the problem has
+already been reported.  The advantage in doing so, aside from saving the
+developers time, is that you learn what has been done to fix it; it may be that
+the problem has already been fixed for the next release, or additional
+information is needed (in which case you are welcome to provide it if you can!).
+To do this, search the bug database using the search box on the top of the page.</p>
+<p>In the case of documentation bugs, look at the most recent development docs at
+<a class="reference external" href="https://web.archive.org/web/20250411041238/http://docs.python.org/dev">http://docs.python.org/dev</a> to see if the bug has been fixed.</p>
+<p>If the problem you&#8217;re reporting is not already in the bug tracker, go back to
+the Python Bug Tracker.  If you don&#8217;t already have a tracker account, select the
+&#8220;Register&#8221; link in the sidebar and undergo the registration procedure.
+Otherwise, if you&#8217;re not logged in, enter your credentials and select &#8220;Login&#8221;.
+It is not possible to submit a bug report anonymously.</p>
+<p>Being now logged in, you can submit a bug.  Select the &#8220;Create New&#8221; link in the
+sidebar to open the bug reporting form.</p>
+<p>The submission form has a number of fields.  For the &#8220;Title&#8221; field, enter a
+<em>very</em> short description of the problem; less than ten words is good.  In the
+&#8220;Type&#8221; field, select the type of your problem; also select the &#8220;Component&#8221; and
+&#8220;Versions&#8221; to which the bug relates.</p>
+<p>In the &#8220;Comment&#8221; field, describe the problem in detail, including what you
+expected to happen and what did happen.  Be sure to include whether any
+extension modules were involved, and what hardware and software platform you
+were using (including version information as appropriate).</p>
+<p>Each bug report will be assigned to a developer who will determine what needs to
+be done to correct the problem.  You will receive an update each time action is
+taken on the bug.</p>
+<div class="admonition-see-also admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference external" href="https://web.archive.org/web/20250411041238/http://www.chiark.greenend.org.uk/~sgtatham/bugs.html">How to Report Bugs Effectively</a></dt>
+<dd>Article which goes into some detail about how to create a useful bug report.
+This describes what kind of information is useful and why it is useful.</dd>
+<dt><a class="reference external" href="https://web.archive.org/web/20250411041238/http://developer.mozilla.org/en/docs/Bug_writing_guidelines">Bug Writing Guidelines</a></dt>
+<dd>Information about writing a good bug report.  Some of this is specific to the
+Mozilla project, but describes general good practices.</dd>
+</dl>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="5e21d295229e177a.html"
+                                  title="previous chapter">About these documents</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="05437db073e0e3b0.html"
+                                  title="next chapter">Copyright</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_sources/bugs.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="59cff969ac08095e.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="3ac83e57c4c879a8.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="91b681cc4f9c7164.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="05437db073e0e3b0.html" title="Copyright"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="5e21d295229e177a.html" title="About these documents"
+             >previous</a> |</li>
+        <li><img src="https://web.archive.org/web/20250411041238/http://ld2012.scusa.lsu.edu/python/_static/py.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="2ac2fb2711c274cb.html">Python v2.6.4 documentation</a> &raquo;</li>
+ 
+      </ul>
+    </div>
+    <div class="footer">
+    &copy; <a href="05437db073e0e3b0.html">Copyright</a> 1990-2009, Python Software Foundation.
+    <br />
+    The Python Software Foundation is a non-profit corporation.  
+    <a href="https://web.archive.org/web/20250411041238/http://www.python.org/psf/donations/">Please donate.</a>
+    <br />
+    Last updated on Oct 30, 2009.
+    Created using <a href="https://web.archive.org/web/20250411041238/http://sphinx.pocoo.org/">Sphinx</a> 0.6.2.
+    </div>
+
+  </body>
+</html>

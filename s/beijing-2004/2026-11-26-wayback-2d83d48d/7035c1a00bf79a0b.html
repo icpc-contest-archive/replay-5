@@ -1,0 +1,129 @@
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2050">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>2050 -- Searching the Web</title>
+<STYLE type=text/css>A {TEXT-DECORATION: none} A:hover {COLOR: red; TEXT-DECORATION: underline }</STYLE>
+</head>
+<body leftmargin=5 link=blue alink=blue vlink=blue>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2050">http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2050 (2004-12-13 19:20)</a> (Wayback snapshot 2004-12-13 19:20; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2004.html">beijing-2004</a> &middot; <a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2050">wayback</a> &middot; <a href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2050">live</a></div>
+
+<a name=top></a>
+<table width=980 border=1 bordercolor=#FFFFFF style="border-collapse: collapse"><TR><TD align=middle colSpan=5><img border=0 src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/logo.jpg" width=980 height=97></TD></TR><TR vAlign=top align=center bgcolor=#6589D1><TH width=196>Online Judge</TH><TH  width=196>Problem Set</TH><TH width=196>Authors</TH><TH width=197>Online Contests</TH><TH width=197>User</TH></TR><TR vAlign=top align=center bgcolor=#F1F1FD><TD><A href="a86268e9499328e6.html">Web Board</A><br><A href="8d086bf25ca6e9eb.html">Home Page</A><br><A href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/faq.htm" target=_blank>F.A.Qs</A><br>Announcement</TD><TD><form method=get action="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/gotoproblem"><A href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/problemlist">Problems</A><br><A href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/submitpage">Submit Problem</A><br><A href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/status">Status (Online)</A><br><font color=blue>Prob.ID:</font><input type=text name=pid size=6><input type=Submit value=Go name=pb1></form></TD><TD><form method=GET action="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/searchuser"><a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/registerpage">Register</a><br><a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/modifyuserpage">Update your info</a><br><a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/userlist">Authors ranklist</a><br><input type=text name=user_id size=10><input type=Submit value=Search name=B1></form></TD>
+<TD>
+<font color=#1a5cc8>Current Contest</font><br>
+<a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/pastcontests">Past Contests</a><br>
+<a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/contests">Scheduled Contests</a>
+<br><a href="63fca7779f8a3c48.html" target=_blank><font color=red>Award Contest</font></a>
+</td><TD>
+<iframe scrolling=no align=middle border=0 frameborder=0 width=197 height=90 src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/login"></iframe>
+</td></TR></TABLE>
+<table border=0 width=100% background="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/table_back.jpg"><tr><td>
+<p align="center"><font color=blue size=5>Searching the Web</font></p>
+<p align="center">Time Limit:5000MS&nbsp; Memory Limit:30000K<br>
+Total Submit:201 Accepted:58
+</p>
+<p align="left"><b><font color="#333399" size="5">Description</font>
+</b>
+<p><font face="Times New Roman" size="3">
+The word "search engine" may not be strange to you. Generally speaking, a search engine searches the web pages available in the Internet, extracts and organizes the information and responds to users' queries with the most relevant pages. World famous search engines, like GOOGLE, have become very important tools for us to use when we visit the web. Such conversations are now common in our daily life:<br><blockquote>"What does the word like ****** mean?"<br>"Um... I am not sure, just google it."</blockquote><br>In this problem, you are required to construct a small search engine. Sounds impossible, does it? Don't worry, here is a tutorial teaching you how to organize large collection of texts efficiently and respond to queries quickly step by step. You don't need to worry about the fetching process of web pages, all the web pages are provided to you in text format as the input data. Besides, a lot of queries are also provided to validate your system.<br>Modern search engines use a technique called inversion for dealing with very large sets of documents. The method relies on the construction of a data structure, called an inverted index,which associates terms (words) to their occurrences in the collection of documents. The set of terms of interest is called the vocabulary, denoted as V. In its simplest form, an inverted index is a dictionary where each search key is a term ¦Ø¡ÊV. The associated value b(¦Ø) is a pointer to an additional intermediate data structure, called a bucket. The bucket associated with a certain term ¦Ø is essentially a list of pointers marking all the occurrences of ¦Ø in the text collection. Each entry in each bucket simply consists of the document identifier (DID), the ordinal number of the document within the collection and the ordinal line number of the term's occurrence within the document.<br>Let's take Figure-1 for an example, which describes the general structure. Assuming that we only have three documents to handle, shown at the right part in Figure-1; first we need to tokenize the text for words (blank, punctuations and other non-alphabetic characters are used to separate words) and construct our vocabulary from terms occurring in the documents. For simplicity, we don't need to consider any phrases, only a single word as a term. Furthermore, the terms are case-insensitive (e.g. we consider "book" and "Book" to be the same term) and we don't consider any morphological variants (e.g. we consider "books" and "book", "protected" and "protect" to be different terms) and hyphenated words (e.g. "middle-class" is not a single term, but separated into 2 terms "middle" and "class" by the hyphen). The vocabulary is shown at the left part in Figure-1.Each term of the vocabulary has a pointer to its bucket. The collection of the buckets is shown at the middle part in Figure-1. Each item in a bucket records the DID of the term's occurrence.<br>After constructing the whole inverted index structure, we may apply it to the queries. The query is in any of the following formats:<br>term<br>term AND term<br>term OR term<br>NOT term<br>A single term can be combined by Boolean operators: AND, OR and NOT ("term1 AND term2" means to query the documents including term1 and term2; "term1 OR term2" means to query the documents including term1 or term2; "NOT term1" means to query the documents not including term1). Terms are single words as defined above. You are guaranteed that no non-alphabetic characters appear in a term, and all the terms are in lowercase. Furthermore, some meaningless stop words (common words such as articles, prepositions, and adverbs, specified to be "the, a, to, and, or, not" in our problem) will not appear in the query, either.<br>For each query, the engine based on the constructed inverted index searches the term in the vocabulary, compares the terms' bucket information, and then gives the result to user. Now can you construct the engine?<br><center><img src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/2050_1.jpg"></center></font></p>
+<p align="left"><b><font color="#333399" size="5">Input</font>
+</b>
+<p><font face="Times New Roman" size="3">
+The input starts with integer N (0 < N < 100) representing N documents provided. Then the next N sections are N documents. Each section contains the document content and ends with a single line of ten asterisks.<br>**********<br>You may assume that each line contains no more than 80 characters and the total number of lines in the N documents will not exceed 1500.<br>Next, integer M (0 < M <= 50000) is given representing the number of queries, followed by M lines, each query in one line. All the queries correspond to the format described above.</font></p>
+<p align="left"><b><font color="#333399" size="5">Output</font>
+</b>
+<p><font face="Times New Roman" size="3">
+For each query, you need to find the document satisfying the query, and output just the lines within the documents that include the search term (For a NOT query, you need to output the whole document). You should print the lines in the same order as they appear in the input. Separate different documents with a single line of 10 dashes.<br>----------<br>If no documents matching the query are found, just output a single line: "Sorry, I found nothing."<br>The output of each query ends with a single line of 10 equal signs.<br>==========</font></p>
+<p align="left"><b><font color="#333399" size="5">Sample Input</font>
+</b>
+<p><font face="Times New Roman" size="3"><pre>
+4
+A manufacturer, importer, or seller of 
+digital media devices may not (1) sell, 
+or offer for sale, in interstate commerce, 
+or (2) cause to be transported in, or in a 
+manner affecting, interstate commerce, 
+a digital media device unless the device 
+includes and utilizes standard security 
+technologies that adhere to the security 
+system standards.
+**********
+Of course, Lisa did not necessarily 
+intend to read his books. She might 
+want the computer only to write her 
+midterm. But Dan knew she came from 
+a middle-class family and could hardly 
+afford the tuition, let alone her reading 
+fees. Books might be the only way she 
+could graduate
+**********
+Research in analysis (i.e., the evaluation 
+of the strengths and weaknesses of 
+computer system) is essential to the 
+development of effective security, both 
+for works protected by copyright law 
+and for information in general. Such 
+research can progress only through the 
+open publication and exchange of 
+complete scientific results
+**********
+I am very very very happy!
+What about you?
+**********
+6
+computer
+books AND computer
+books OR protected
+NOT security
+very
+slick
+</pre></font></p>
+<p align="left"><b><font color="#333399" size="5">Sample Output</font>
+</b>
+<p><font face="Times New Roman" size="3"><pre>
+want the computer only to write her 
+----------
+computer system) is essential to the 
+==========
+intend to read his books. She might 
+want the computer only to write her 
+fees. Books might be the only way she 
+==========
+intend to read his books. She might 
+fees. Books might be the only way she 
+----------
+for works protected by copyright law 
+==========
+Of course, Lisa did not necessarily 
+intend to read his books. She might 
+want the computer only to write her 
+midterm. But Dan knew she came from 
+a middle-class family and could hardly 
+afford the tuition, let alone her reading 
+fees. Books might be the only way she 
+could graduate
+----------
+I am very very very happy!
+What about you?
+==========
+I am very very very happy!
+==========
+Sorry, I found nothing.
+==========
+</pre></font></p>
+<p align="left"><b><font color="#333399" size="5">Source</font>
+</b>
+<p><font face="Times New Roman" size="3">
+Beijing 2004</font></p>
+</td></tr></table>
+<font color="#333399" size="3"><p align="center">
+[<a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/submitpage?problem_id=2050">Submit</a>]&nbsp;&nbsp;
+ [<a href="javascript:history.go(-1)">Go Back</a>]&nbsp;&nbsp; [<a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/problemstatus?problem_id=2050">Status</a>]&nbsp;&nbsp; 
+[<a href="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/bbs?problem_id=2050">Discuss</a>]
+</font></p>
+<p><img height=29 src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/home.jpg" width=40 border=0><font  size=3><a href="8d086bf25ca6e9eb.html">Home Page</a> </font>&nbsp;&nbsp;<img height=29 src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/goback.jpg" width=40 border=0><font  size=3><a href=javascript:history.go(-1)>Go Back</a>&nbsp;&nbsp;<img height=29 width=40 border=0 src="https://web.archive.org/web/20041213192032/http://acm.pku.edu.cn/JudgeOnline/images/top.jpg"><a href=#top>To top</a></font><br><hr><p align=center><font  size=3>All Copyright Reserved 2003<br>Any problem, Please <a href=mailto:hawking@pku.edu.cn>Contact Administrator</a></font></p></body></html>

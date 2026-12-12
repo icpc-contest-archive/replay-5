@@ -1,0 +1,712 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://midatl.cs.vt.edu/judges-comments1.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>2003 Mid-Atlantic Region Judges' Comments</title></head>
+
+  <body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://midatl.cs.vt.edu/judges-comments1.htm">http://midatl.cs.vt.edu/judges-comments1.htm (2004-01-21 12:24)</a> (Wayback snapshot 2004-01-21 12:24; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mausa-2003.html">mausa-2003</a> &middot; <a href="https://web.archive.org/web/20040121122419/http://midatl.cs.vt.edu/judges-comments1.htm">wayback</a> &middot; <a href="http://midatl.cs.vt.edu/judges-comments1.htm">live</a></div>
+
+    <h1>2003 Mid-Atlantic Region Judges' Comments</h1>
+
+
+<h1>General Comments</h1>
+<p>We would like to provide the following general comments and
+      suggestions based on the contest.</p>
+
+<ul>
+<li>Read the problem descriptions and read the clarifications issued
+	to other teams.  There is no sense in requesting a clarification
+	if you haven't read the problem description carefully.  For
+	example, the Problem C description contained the following
+	text:
+<blockquote>
+Words
+consist of the characters {<samp>a-z,A-Z,0-9</samp>}.  Words are separated by
+whitespace, end-of-line, and punctuation.  The punctuation that may be
+found includes the characters <samp>.;\'`\"()/:-</samp>.  No other
+characters will be found in the input.
+
+The input ends at end-of-file.
+
+Word comparisons are case-insensitive.
+</blockquote>
+and
+<blockquote>
+Following that line will be the words that occurred n times, one per
+line. The words may be listed in any order.
+</blockquote>
+	Almost every single clarification request for Problem C was
+	answered by these two passages.  Clarifications are intended
+	to address ambiguities in the problem description, not to make
+	up for a failure to read the problem description carefully.
+	Furthermore, there were five clarifications issued to
+	"what is the output for this input" questions for
+      Problem C during
+	the contest, and most of these tested the same concept,
+	whether the problem description really meant that words are
+	separated by punctuation.  Make use of other teams'
+	clarifications  before asking your own.
+
+</li><li>Don't consider trick input first.  While occasionally a problem
+	might have unexpected input, most of the time the input sets
+	are fairly straightforward.  In particular, the judges' input
+	sets always follow the input format specification in
+	the problem description,  so don't waste your time or ours
+	asking what your 
+	program should do if the test input doesn't meet the input
+	specs.  Similarly, if you come up with a particularly bizarre
+	idea for an input set that the output specification doesn't
+	address (no candidates in Problem E, for example), it's a good
+	bet it's not in our test set.  That's difficult as a hard and
+	fast rule, but we encourage teams to look for bugs in their
+	code harder than they look for bugs in the specifications.
+
+</li><li>Read the notes at the beginning of the problem set.  You have a
+	copy of these for several hours in the morning.  Find time to
+	read them.
+
+</li><li>All lines end with a newline.  If we wanted something bizarre like
+	no newline on a line, the problem statement would say so
+	explicitly.  Don't waste time going down bizarre formatting
+	roads.
+
+</li><li>Read previous problem sets and try out some of the problems.
+	Questions that require formatting 
+	floating point output and detecting end-of-file have been
+	asked repeatedly over the last five years.
+
+</li><li>The availability of the STL and JDK API gives a powerful set of
+	basic data structures and algorithms to the teams.
+	Additionally, the string types of C++ and java simplify much
+	of the string processing.  While their use is not mandatory,
+	and all problems can be solved without them, they certainly
+	help.  The judges make full use of these libraries in their
+	solutions and assume
+	that the teams will do so when appropriate (in particular,
+	because the problem set must be challenging to all teams, it
+	must be challenging to teams using the libraries).  For
+	example, using a hashtable or map significantly simplifies
+	Problem C.  Writing a solution without a library is certainly
+	possible for any student who has taken data structures, but it
+	will take longer and be more prone to errors.  Also, using
+	these libraries (instead of arrays) simplifies solving
+	problems where the size of the dataset is not specified in
+	advance.
+ 
+
+</li></ul>
+
+
+<h1>Comments on specific questions</h1>
+
+<h3>Problem A</h3>
+<p>Since the problem description specified that there are four
+      problems and that there will not be a tie, only a fixed loop
+      calculating each team's score and comparing it with the previous
+      best was required for this problem.  </p>
+
+<h3>Problem B</h3>
+<p>There are multiple possible solutions for the problems posed in the
+      datasets. The judges were aware of these solutions.</p>
+
+<p>The judges were very surprised that only two teams made serious
+      progress toward solving this problem.  This question is
+      a fairly straightfoward shortest path problem, and given that
+      teams can bring documentation and books with them, we expect
+      that most teams will have an algorithms book with them.  The
+      only two tricks were reducing the output (printing the final
+      city reached on each road, rather than each city passed on the
+      same road) and the minimum turns question.  That could be solved
+      either by using a function to calculate the costs for each
+      possibile turn or by using a dual of the graph.  The judges worked
+      out the problem using both approaches.</p>
+
+<p>Of the two teams that came close to this problem, one did not
+      properly reduce the output, and the other had an incorrect path
+      for one of the queries posed (that had only one correct
+      path).</p>
+
+<h3>Problem C</h3>
+    <p>The number of clarification requests and difficulties this
+      problem posed surprised us.  By making it case-insensitive and
+      letting all whitespace and punctuation separate words, we
+      intended the problem to eliminate all of
+      the complexities of typical word search problems.  It seemed
+      like a lot of teams tried to make it much more complex than it
+      was.  </p>
+
+<h3>Problem D</h3>
+    <p>This problem is fairly straightforward once you work out the
+      geometry.  Doing that takes a bit of work, but there are various
+    equations that can be used, and the judges' solutions show several
+    of these techniques.  One "trick" input gave a peg that
+      was well outside the hole, requiring more than a simple
+      intersection check to see if the peg was in the hole.</p>
+
+<h3>Problem E</h3>
+    <p>Several teams had problems interpretting the sentence: </p><blockquote>Votes are then re-tabulated with each ballot's highest vote for a
+remaining candidate being counted.</blockquote>  In other words, a ballot
+      does not have a vote to be used for each round, but a ballot is
+      used simply to rank the candidates in an order of preference,
+      only moving to the next candidate when the earlier candidates
+      are eliminated.<p></p>
+
+<h3>Problem F</h3>
+    <p>This problem is fairly straightforward with a bit of geometry.
+      With the insight that the Pythagorean Theorem can be used as an
+      inequality, the solution is relatively simple.  More complex
+      solutions involving the law of cosines are also possible.</p>
+
+    <p>The judges did not anticipate that the most common mistake with
+      this problem would be mistaking a line of input that began with
+      a -1.0 for the line indicating the end of the input.  All of the
+      judges' solutions simply checked for the number of numbers found
+      on a line and exited based on that information.  Since this
+      technique is fairly simple, it never occured to any of the
+      judges that it would be a major problem.  After realizing what was
+      confusing the teams, we discussed the problem, and concluded
+      that every language had a straightforward way of solving this
+      problem, whether checking return codes or checking the number of
+      tokens, so although it was an unanticipated challenge, we
+      believed it was just part of a programming contest.</p> 
+
+    <p>As judges, the most frustrating part of this problem was the
+      attention received by the sentence, </p><blockquote>None of the test sets contain non-right angles in the range 88-92
+degrees, nor do any of the test sets include any non-equal side
+lengths for one triangle within 0.01 of one another.</blockquote>
+  A key to understanding computer programming is
+      that floating point arithmetic is inexact.  So tests along the
+      lines of <code>(angle == 90.0)</code> or <code>(c2 == (a2+b2))</code> rarely actually work
+      as intended.  Instead, you must test for approximately equal,
+      e.g. <code>(angle &gt; 88.0 &amp;&amp; angle &lt; 92.0)</code>.  THE ONLY
+      INFORMATION THAT SENTENCE WAS TRYING TO CONVEY WAS HOW CLOSE
+      TO SET YOUR COMPARISONS.  Instead, many teams seemed to become
+      convinced that understanding this sentence was key to
+      understanding the problem, and many clarification requests were
+      issued probing along the boundary of these margins.  There was
+      no magic here, and the actual dataset was checked to make sure
+      there were no comparisons nearly as close as we specified teams
+      could use.  Well-designed software can be designed to specify
+      comparisons in terms of the number of significant bits in the
+      floating point mantissa, but this type of comparison is beyond
+      the scope of programming contest problems.<p></p>
+
+<h3>Problem G</h3>
+    <p>This problem was fairly straightforward if you realized that the first
+      step was to calculate the earliest and latest time that each
+      dock is open on each day.  Then a dynamic programming technique
+      can be used to calculate the earliest day on which each dock can
+      be reached.  However, it took a bit of thought to uncover the
+      easiest way to solve this problem, and there were a number of
+      details to get right, so the judges expected that
+      only a couple of teams might be able to solve it.</p>
+
+<h3>Problem H</h3>
+    <p>This problem produced a number of clarification requests of the
+      form "How should we handle invalid input."  Again,
+      there is no such thing in programming contest data sets.</p>
+    <p>The
+      other issue was with the legality of numbers that cannot be
+      represented by roman numerals.  The problem description
+      specified that range should be checked only when a number is
+      printed, so intermediate values could be &lt; 1 or &gt;
+      4999.</p>
+
+
+<h1>Clarifications</h1>
+<p>The following clarifications were broadcast during the contest.  No
+      changes have been made to the original problem set as it was
+      distributed.</p>
+
+<pre>********************************************************************************
+
+Clarification 1
+   Site     : 3
+   Problem  : G
+   To all?  : Yes
+   Elapsed  : 1
+   Question : What should the output be if the trip requires staying at the same dock
+for multiple days?
+
+   Answer   : The output should include one integer for each day of the trip.  This may require repetition of the same dock number.
+
+
+
+********************************************************************************
+
+Clarification 23
+   Site     : 5
+   Problem  : E
+   To all?  : Yes
+   Elapsed  : 255
+   Question : What is the output for:
+
+3 3
+One Two Three
+Two Three One
+Three One Two
+0 0
+   Answer   : it is a tie between Three and Two and One
+
+
+
+********************************************************************************
+
+Clarification 6
+   Site     : 9
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 142
+   Question : For input below what is the output
+
+0.000 0.000 0.000 0.000 5.000 2.000
+0.000 0.000 1.000 0.000 2.000 0.000
+-5.000 1.000 0.000 0.000 5.000 1.000
+-5.000 1.000 0.000 0.000 3.000 1.000
+0 1 2 0 0 0
+0 1 2 0 -1 0
+1 0 -1 0 0 2
+-1
+   Answer   : Not a Triangle
+Not a Triangle
+Isosceles Obtuse
+Scalene Obtuse
+Scalene Right
+Scalene Obtuse
+Isosceles Acute
+End of Output
+
+********************************************************************************
+
+
+Clarification 14
+   Site     : 5
+   Problem  : E
+   To all?  : Yes
+   Elapsed  : 149
+   Question : What is the output for:
+
+4 3
+Bush Gore
+Gore Joe
+Joe Bob
+0 0
+   Answer   : it is a tie between Bush and Gore and Joe
+
+
+
+
+********************************************************************************
+
+Clarification 5
+   Site     : 8
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 18
+   Question : What is the output if the input is only end-of-file?
+   Answer   : You are guaranteed that the input will have at least one word.
+
+
+
+********************************************************************************
+
+Clarification 7
+   Site     : 2
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 138
+   Question : Can any of the coordinates be -1.000?
+   Answer   : yes
+
+********************************************************************************
+
+
+
+Clarification 9
+   Site     : 2
+   Problem  : H
+   To all?  : Yes
+   Elapsed  : 158
+   Question : What is the result of this:
+
+I
+IV
+X
+-
+-
+=
+
+   Answer   : VII
+
+
+
+********************************************************************************
+
+Clarification 5
+   Site     : 3
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 67
+   Question : What is the correct output for this input:
+-1 -1 0 0 0 0
+-1
+   Answer   : Not a Triangle
+End of Output
+
+
+
+********************************************************************************
+
+Clarification 4
+   Site     : 7
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 58
+   Question : What is the correct output for this input:
+
+---------------
+don't don't don't test Test don 
+t
+---------------
+
+   Answer   : 4 occurrences
+t
+don
+
+
+
+********************************************************************************
+
+Clarification 8
+   Site     : 4
+   Problem  : H
+   To all?  : Yes
+   Elapsed  : 221
+   Question : What is the output for this:
+
+I
+IV
+X
+/
+=
+-
+=
+   Answer   : out of range exception
+I
+
+
+
+********************************************************************************
+
+Clarification 6
+   Site     : 7
+   Problem  : B
+   To all?  : Yes
+   Elapsed  : 74
+   Question : Is it possible that there will be multiple shortest paths for a single input?
+   Answer   : In the case of a tie for shortest path, output any one of the tied paths.
+
+
+
+********************************************************************************
+
+Clarification 4
+   Site     : 3
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 51
+   Question : What is the correct output for this input?
+
+ab12ab12ab
+   Answer   : 1 occurrences
+ab12ab12ab
+
+
+
+********************************************************************************
+
+Clarification 9
+   Site     : 3
+   Problem  : H
+   To all?  : Yes
+   Elapsed  : 144
+   Question : What is the output for this input?
+
+I
+II
+-
+=
++
+=
+I
+=
+
+   Answer   : out of range exception
+stack underflow
+out of range exception
+I
+
+
+
+********************************************************************************
+
+Clarification 17
+   Site     : 3
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 204
+   Question : what is the suggested output for
+
+300002 300000 0 0 100000 100000
+-1
+   Answer   : we would consider that to be illegal input, although the actual problem specification does not formally specify the precision required
+
+
+
+********************************************************************************
+
+Clarification 2
+   Site     : 4
+   Problem  : H
+   To all?  : Yes
+   Elapsed  : 76
+   Question : on request for an operation, are we supposed to pop the top two (if there are) and then push the result of the operation (if valid)?
+   Answer   : A +-/* operation pops the top two values from the stack and pushes the result onto the stack.  The = operator prints the top value from the stack, but does not pop it.
+
+
+
+********************************************************************************
+
+Clarification 3
+   Site     : 4
+   Problem  : H
+   To all?  : Yes
+   Elapsed  : 84
+   Question : can the multiplication opeation cause an overflow if one is using the C++ int type?
+   Answer   : You may assume that any intermediate values can be represented by an "int"
+
+
+
+********************************************************************************
+
+Clarification 20
+   Site     : 5
+   Problem  : E
+   To all?  : Yes
+   Elapsed  : 238
+   Question : can either of candidates or ballots from the first line of a new data set be 0 without it being the end of input?
+   Answer   : no
+
+
+
+********************************************************************************
+
+Clarification 22
+   Site     : 5
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 244
+   Question : Is output case-sensitive?
+   Answer   : yes
+
+
+
+********************************************************************************
+
+Clarification 20
+   Site     : 7
+   Problem  : E
+   To all?  : Yes
+   Elapsed  : 267
+   Question : Problem states no ballot contains votes for all candidates, but clarification for
+3 3
+One Two Three
+...etc
+which contains votes for all three candidates was said to be valid
+   Answer   : Replace the phrase
+"A ballot may not contain votes for all candidates"
+with
+"A ballot might not contain votes for all candidates."
+
+
+
+********************************************************************************
+*
+
+Clarification 9
+   Site     : 8
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 50
+   Question : The list of punctuation characters includes two "\" (backslashes).  Should one be ignored or a different character?
+   Answer   : there should only be one \
+
+
+
+********************************************************************************
+
+Clarification 5
+   Site     : 2
+   Problem  : A
+   To all?  : Yes
+   Elapsed  : 105
+   Question : If the input is 
+3
+Me 1 2 3 4 5 6 7 8
+You 1 2 3 4 5 6 7 200
+Them 1 0 2 0 3 0 1 1
+
+What is the output supposed to be?
+   Answer   : Me 4 260
+
+
+
+********************************************************************************
+
+Clarification 3
+   Site     : 3
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 43
+   Question : What is the correct output for:
+and-and
+?
+   Answer   : 2 occurrences
+and
+
+
+
+********************************************************************************
+
+Clarification 10
+   Site     : 8
+   Problem  : E
+   To all?  : Yes
+   Elapsed  : 71
+   Question : Case sensitivity on candidate names?
+   Answer   : Candidate names are case-sensitive
+
+
+
+********************************************************************************
+
+Clarification 7
+   Site     : 3
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 133
+   Question : what is the output for
+0.000 0.000 4.000 0.000 2.000 3.464
+-1
+   Answer   : Equilateral Acute
+End of Output
+
+
+Clarification 21
+   Site     : 8
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 263
+   Question : What is in the output for the input 
+
+a
+   Answer   : 1 occurrences
+a
+
+
+
+********************************************************************************
+
+Clarification 10
+   Site     : 5
+   Problem  : F
+   To all?  : Yes
+   Elapsed  : 119
+   Question : what is the correct output for:
+=================================
+0.0 0.0 1.0 1.0 2.0 2.0
+-1
+   Answer   : Not a Triangle
+End of Output
+
+
+
+********************************************************************************
+
+Clarification 5
+   Site     : 7
+   Problem  : G
+   To all?  : Yes
+   Elapsed  : 58
+   Question : Is the starting dock considered dock number 0 or dock number 1? 
+   Answer   : Docks are numbered from 0
+
+
+
+********************************************************************************
+
+Clarification 1
+   Site     : 5
+   Problem  : C
+   To all?  : Yes
+   Elapsed  : 6
+   Question : Does case matter in the output for the duplicate words?
+   Answer   : Case does not matter in the output.
+
+
+
+********************************************************************************
+
+Clarification 1
+   Site     : 8
+   Problem  : A
+   To all?  : Yes
+   Elapsed  : 7
+   Question : Max team name length?
+   Answer   : 80
+
+
+********************************************************************************
+
+Clarification 12
+   Site     : 8
+   Problem  : D
+   To all?  : Yes
+   Elapsed  : 97
+   Question : Do we have to worry about the following input case:
+
+4 .5 1.0 1.0
+0.0 0.0
+2.0 0.0
+0.0 2.0
+2.2 2.2
+
+Because the hole edges cross themselves in the middle.
+
+   Answer   : You may assume that the edges of the polygon do not intercept.
+
+********************************************************************************
+
+
+Clarification 11
+   Site     : 7
+   Problem  : A
+   To all?  : Yes
+   Elapsed  : 119
+   Question : If the first line of input is 0 what should the output be
+   Answer   : There will be at least one team.
+
+
+
+********************************************************************************
+</pre>
+
+    <hr>
+<!-- Created: Sat Nov 15 12:53:37 EST 2003 -->
+<!-- hhmts start -->
+Last modified: Tue Nov 18 15:44:23 EST 2003
+<!-- hhmts end -->
+  </body></html>

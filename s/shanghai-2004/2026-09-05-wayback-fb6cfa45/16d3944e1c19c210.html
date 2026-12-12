@@ -1,0 +1,427 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm.sjtu.edu.cn/ds/final_project">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>
+    final_project    [Data Structure 2012]
+  </title>
+
+  <meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="date" content="2012-04-06T10:49:20+0800"/>
+<meta name="keywords" content="final_project"/>
+<link rel="search" type="application/opensearchdescription+xml" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/exe/opensearch.php" title="Data Structure 2012"/>
+<link rel="start" href="99993b68e1806b1d.html"/>
+<link rel="contents" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/final_project?do=index" title="Sitemap"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/feed.php?mode=list&amp;ns="/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/_export/xhtml/final_project"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/_export/raw/final_project"/>
+<link rel="canonical" href="16d3944e1c19c210.html"/>
+<link rel="stylesheet" media="screen" type="text/css" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="all" type="text/css" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?s=all&amp;t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="print" type="text/css" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/exe/css.php?s=print&amp;t=default&amp;tseed=1330182366"/>
+
+
+  <link rel="shortcut icon" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/favicon.ico" />
+<link rel="apple-touch-icon" href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/apple-touch-icon.png" />
+
+  </head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm.sjtu.edu.cn/ds/final_project">https://acm.sjtu.edu.cn/ds/final_project (2019-08-25 14:07)</a> (Wayback snapshot 2019-08-25 14:07; website copy, 107 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/shanghai-2004.html">shanghai-2004</a> &middot; <a href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/final_project">wayback</a> &middot; <a href="https://acm.sjtu.edu.cn/ds/final_project">live</a></div>
+
+<div class="dokuwiki">
+  
+  <div class="stylehead">
+
+    <div class="header">
+      <div class="pagename">
+        [[<a href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/final_project?do=backlink"  title="Backlinks">final_project</a>]]
+      </div>
+      <div class="logo">
+        <a href="99993b68e1806b1d.html"  name="dokuwiki__top" id="dokuwiki__top" accesskey="h" title="[H]">Data Structure 2012</a>      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+    
+    <div class="bar" id="bar__top">
+      <div class="bar-left" id="bar__topleft">
+        <form class="button btn_source" method="post" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>      </div>
+
+      <div class="bar-right" id="bar__topright">
+        <form class="button btn_recent" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="recent" /><input type="submit" value="Recent changes" class="button" accesskey="r" title="Recent changes [R]" /></div></form>        <form action="99993b68e1806b1d.html" accept-charset="utf-8" class="search" id="dw__search" method="get"><div class="no"><input type="hidden" name="do" value="search" /><input type="text" id="qsearch__in" accesskey="f" name="id" class="edit" title="[F]" /><input type="submit" value="Search" class="button" title="Search" /><div id="qsearch__out" class="ajax_qsearch JSpopup"></div></div></form>&nbsp;
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+        <div class="breadcrumbs">
+      <span class="bchead">Trace:</span> <span class="bcsep">&bull;</span> <span class="curid"><a href="16d3944e1c19c210.html"  class="breadcrumbs" title="final_project">final_project</a></span>          </div>
+    
+    
+  </div>
+  
+  
+  <div class="page">
+    <!-- wikipage start -->
+    <!-- TOC START -->
+<div class="toc">
+<div class="tocheader toctoggle" id="toc__header">Table of Contents</div>
+<div id="toc__inside">
+
+<ul class="toc">
+<li class="level3"><div class="li"><span class="li"><a href="#final_project_bees" class="toc">Final Project(Bees)</a></span></div></li>
+<li class="level2"><div class="li"><span class="li"><a href="#introduction" class="toc">Introduction</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#name_of_projectbees" class="toc">Name of Project: Bees</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#requirements_overview" class="toc">Requirements Overview</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#origin_of_project" class="toc">Origin of Project</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#about_template_class" class="toc">About Template Class</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#about_iterator" class="toc">About Iterator</a></span></div></li>
+<li class="level2"><div class="li"><span class="li"><a href="#tutorial" class="toc">Tutorial</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#what_does_bees_mean" class="toc">What does &quot;Bees&quot; mean?</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#contents_of_tutorial" class="toc">Contents of tutorial</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#bottom-upa_way_of_thinking" class="toc">Bottom-up: A way of thinking</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#must_be_clarified" class="toc">Must be clarified</a></span></div></li>
+<li class="level2"><div class="li"><span class="li"><a href="#q_a" class="toc">Q&amp;A</a></span></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h3 class="sectionedit1"><a name="final_project_bees" id="final_project_bees">Final Project(Bees)</a></h3>
+<div class="level3">
+
+</div>
+
+<h2 class="sectionedit2"><a name="introduction" id="introduction">Introduction</a></h2>
+<div class="level2">
+
+</div>
+
+<h3 class="sectionedit3"><a name="name_of_projectbees" id="name_of_projectbees">Name of Project: Bees</a></h3>
+<div class="level3">
+
+</div>
+
+<h3 class="sectionedit4"><a name="requirements_overview" id="requirements_overview">Requirements Overview</a></h3>
+<div class="level3">
+<pre class="code"> ArrayList 
+ HashMap 
+ TreeSet 
+ HashSet
+ LinkedList
+ TreeMap</pre>
+
+</div>
+
+<h3 class="sectionedit5"><a name="origin_of_project" id="origin_of_project">Origin of Project</a></h3>
+<div class="level3">
+
+<p>
+本次作业Xiao哥的初衷是用C++实现JAVA的STL，关于原本JAVA的STL，大家可以参见
+<a href="https://web.archive.org/web/20190825140704/http://download.oracle.com/javase/6/docs/api/" class="urlextern" title="http://download.oracle.com/javase/6/docs/api/"  rel="nofollow">JAVA STL</a>
+</p>
+
+<p>
+但注意JAVA和C++有很大不同，所以只能说把JAVA中函数的功能在表面上实现了。就像英语中有些意思中文无法表达，中文的有些意思英文无法表达一样。所以请不要有“我实现了JAVA的STL”这种想法。我们这里注重的是数据结构的使用，STL只是一个包装而已。
+</p>
+
+</div>
+
+<h3 class="sectionedit6"><a name="about_template_class" id="about_template_class">About Template Class</a></h3>
+<div class="level3">
+
+<p>
+先说下非常重要的一点：因为这里的所有集合类都是模板类，所以所有方法的实现都必须在.h文件中写好，不能把实现放到.cpp文件中去。我和小胖在.h文件里面把大括号{}在每个函数后面都打好了，就是警告大家别把实现放到别的地方去。至于原因可能是这样，有兴趣的同学可以看下：
+</p>
+
+<p>
+模板类的编译过程和普通类不同，是“碰到一个，生成一个”，比如发现程序中有个vector&lt;int&gt;，才会去对vector专门生成一个int版本的代码，而如果你只include了函数声明，没有函数的实现，而C++又是单文件编译的，那么函数实现的代码就没有被生成出来！因此，必须把声明和实现的代码都放到库文件中去。
+</p>
+
+</div>
+
+<h3 class="sectionedit7"><a name="about_iterator" id="about_iterator">About Iterator</a></h3>
+<div class="level3">
+
+<p>
+关于迭代器也必须说下：我们这里只实现最“弱”的迭代器，就是说在一个迭代器的生命周期里，我们不允许用别的方法对集合进行操作（比如用集合类的方法把迭代器的下一个元素删除）。所以在实现迭代器的时候不用考虑外界的影响。
+迭代器的操作和C++中不同，有必要说下：
+</p>
+
+<p>
+我们考虑把集合类的所有元素按规定的顺序列成一个数组，然后迭代器就像一个指针从前往后扫。最开始迭代器在第一个元素之前，next操作返回第一个元素的引用，同时迭代器往后移动一格。直到迭代器的最后一格元素，这时hasNext()返回false，遍历结束。当调用remove方法时，前面必须紧跟一个next方法，这时remove方法会集合类中把前面那个next()方法返回的元素删除（如果集合类是数组或者链表，那么后面的元素会前移占掉被删除元素的位置），因此，不允许连续调用两个remove()方法。
+</p>
+
+<p>
+对每个集合的遍历都能由迭代器实现，有些集合对遍历的顺序有要求，在库文件中有注释，请仔细阅读。
+</p>
+
+<p>
+所有类都有拷贝构造，复制操作符，和析构函数，大家注意，因为空间是动态申请的，所以请认真地手动编写这些函数，不能依靠编译器的自动生成。
+</p>
+
+<p>
+我们在模板构造函数里前加了个explicit，这样做的目的是防止出现自动类型转换（不加问题也不大）。
+</p>
+
+<p>
+支持了const的集合创建，iterator分成了两个Iterator和ConstIterator，ConstIterator没有remove操作，有关“提取元素引用”的方法都重载了const和非const的版本，区别就在返回的是正常引用或者常量引用，他们会发现这两个函数的“外貌”（函数名，参数）一样，一个后面跟了const，一个没跟。当你对一个const的集合对象调用get时，就会调用那个const的版本，当你对一个正常集合对象调用get时，会调用非const的版本。
+</p>
+
+<p>
+因为const的关系使得函数变得多了一些，因此删去了一些无关紧要的函数（比如那些能由别的函数简单组合得到的函数），希望注重数据结构的使用而不是STL库的功能。
+</p>
+
+<p>
+注意，所有get方法返回引用，而不是一个值，这样做的目的是让操作更加简化。可以通过get()返回的引用直接调用元素的域或者方法。
+对于Set来说，如果返回一个正常引用让用户能修改内容的话，就会破坏类的内部结构，因此在这里的迭代器我们只返回const引用。
+</p>
+
+<p>
+我们在Utility.h中给出了两个异常，有兴趣的同学可以实现抛出异常的代码，获得加分。如果一个函数可能抛出异常，会在注释中写出。
+另外在Utility.h中也给出了一些函数（比较重要的如addAll)，这些函数由小胖特别附赠，可能会对大家有帮助。
+</p>
+
+<p>
+Author: Htx,zjj
+</p>
+
+</div>
+
+<h2 class="sectionedit8"><a name="tutorial" id="tutorial">Tutorial</a></h2>
+<div class="level2">
+
+</div>
+
+<h3 class="sectionedit9"><a name="what_does_bees_mean" id="what_does_bees_mean">What does &quot;Bees&quot; mean?</a></h3>
+<div class="level3">
+
+<p>
+本次大作业的目的是让大家能熟练地掌握本学期所学的几种数据结构：队列、Hash表、平衡树，使用它们去实现在JAVA标准库中的一些集合类Set,Map,List。在我们的压缩包中，将会给出6个库文件，分别是
+</p>
+<ol>
+<li class="level1"><div class="li"> Arraylist</div>
+</li>
+<li class="level1"><div class="li"> Linkedlist</div>
+</li>
+<li class="level1"><div class="li"> Hashmap</div>
+</li>
+<li class="level1"><div class="li"> Hashset</div>
+</li>
+<li class="level1"><div class="li"> Treemap</div>
+</li>
+<li class="level1"><div class="li"> Treeset</div>
+</li>
+</ol>
+
+<p>
+还有一个比较特殊的文件是utility，这个文件中包含了一些会用到的子类（两个异常类和map的entry），还有一些可能会对大家有帮助的方法，是由一个很萌的助教提供的。在这些库文件中，我们给出了每个类的“接口”（公共方法），而大家所要做的，就是去写出这些类的私有域，并给出这些类的是实现。每个库文件都给出了非常详尽的注释，包括了每个类用什么数据结构实现，每个方法的用途和细节，参考的时间复杂度。还有要注意的是，因为模板类的关系，必须把实现和库文件放在一起。关于原本JAVA的STL，大家可以参见<a href="https://web.archive.org/web/20190825140704/http://download.oracle.com/javase/6/docs/api/" class="urlextern" title="http://download.oracle.com/javase/6/docs/api/"  rel="nofollow">JAVA STL</a>
+</p>
+
+</div>
+
+<h3 class="sectionedit10"><a name="contents_of_tutorial" id="contents_of_tutorial">Contents of tutorial</a></h3>
+<div class="level3">
+
+<p>
+很多人见到我就喜欢说“大作业咋写啊？坑爹啊！”这种话，显然是没经过思考说的，就像“你今天饭吃过没？”一样。如何做这个大作业，显然不是你平时走走路随便想想就知道的，但只要你静下心坐到电脑前，好好地看看那些库文件，就会发现本次大作业的思路其实是非常清晰的，本次大作业，其实就是你实现了某个数据结构，然后用一个类将其包装起来，仅此而已。如果上学期仔细学习了C++中的vector类的实现的话，一切会非常清楚。我的建议是先实现最简单的arraylist类，之后的五个类都基本是换汤不换药了，我还是希望大家不要看我下面写的东西，认真地阅读我们写的注释，结合所学的知识，这个大作业应该没啥难度。在下面，我将给出一个如何去完成一个类的一种“思考模式”，还有关于这个大作业的实现中可能会遇到的一些问题。
+</p>
+
+</div>
+
+<h3 class="sectionedit11"><a name="bottom-upa_way_of_thinking" id="bottom-upa_way_of_thinking">Bottom-up: A way of thinking</a></h3>
+<div class="level3">
+
+<p>
+首先，不要马上开始动手写，一段时间的纵观全局是必须的。我们必须把这个库文件总体浏览一遍，在看的时候动脑子：我需要什么东西去实现这个接口？就拿Arraylist来说，首先我知道我肯定需要一个数组去维护所存储的数据，那么与它相关的，有这个数组的长度等等信息。然后我们发现有一个方法叫做ensureCapacity，即如果元素各种超过容量的话，这个类会自动扩容。因此立刻想到：这个数组得去动态申请，还得准备一个扩容的方法。就这样，慢慢地我的脑子里就知道了我们需要那些私有域和私有方法。
+</p>
+
+<p>
+有了谱之后就可以开始实现私有域了和私有方法了，在这里我的建议是，一旦把某个接口方法需要的私有域实现了，就立刻去把这个公有方法给实现了，这样你能最快地发现你私有域实现的问题，同时一边实现私有域和公有域，会让你发现你还需要一些什么东西，或者你可能会发现一开始完全想错了，没关系，重头再来。
+</p>
+
+<p>
+综上，你先要知道你需要什么东西，并马上在私有域中去实现它，在实现的过程中再去发现你还需要什么东西，慢慢地这个类就完整了。  
+</p>
+
+</div>
+
+<h3 class="sectionedit12"><a name="must_be_clarified" id="must_be_clarified">Must be clarified</a></h3>
+<div class="level3">
+
+</div>
+
+<h4><a name="about_iterator1" id="about_iterator1">About Iterator</a></h4>
+<div class="level4">
+
+<p>
+首先大家最关心的可能就是迭代器了。首先要说明的是，C++中的内部类和JAVA中的不太一样，这个内部类并不是被“包”在它的外部对象里面的，C++的内部类和它的外部类是相互独立的，因此，当你构造一个ArrayList::Iterator的时候，要给这个迭代器对象传递一个外部类的指针（this指针），换句话说，就是让这个迭代器对象知道自己是对应于哪个arraylist对象。这点请大家注意，还有可能会有同学考虑如果两个迭代器同时作用于一个集合类会不会出问题，这里大家不用考虑这么多，我们假设这种情况不存在。
+</p>
+
+<p>
+还有就是迭代器所谓的remove()方法，一句话：删掉最近一次next()方法返回的元素，也就是说，在没有用过next()方法时就remove返回异常，连续两次调用remove也返回异常。因此大家应该想到了，在一些比较复杂的集合类中，如hashset，存下上次next()返回元素所在位置的指针会省下不少事情。
+</p>
+
+<p>
+关于迭代器遍历顺序的问题，每个库文件里有写了，请大家自行查阅。
+</p>
+
+</div>
+
+<h4><a name="about_exception" id="about_exception">About Exception</a></h4>
+<div class="level4">
+
+<p>
+大家可能会异常的知识掌握的不够，没关系，这里给出如何抛出一个异常和抓取一个异常最简单的代码：    
+下面的代码抛出了异常：  
+</p>
+<pre class="code">  void add(int index, E element)  
+  {  
+      if (index &lt; 0 || index &gt; length)  
+          { throw IndexOutOfBound(); }  
+  }</pre>
+
+<p>
+下面的代码有捕获异常的能力：
+</p>
+<pre class="code">  try  
+  {  
+      TreeSet&lt;int&gt; ss;  
+      for (int i = 0;i &lt; 10;i++) { ss.add(i); }  
+      TreeSet&lt;int&gt;::Iterator iter = ss.iterator();  
+      cout &lt;&lt; iter.next() &lt;&lt; endl;  
+      iter.remove();  
+      iter.remove();  
+  }  
+  catch(...)  
+  {  
+      cout &lt;&lt; &quot;ERROR CATCHED&quot; &lt;&lt; endl;  
+  }  </pre>
+
+<p>
+如何程序正常结束，则没有异常抛出，如果有异常将会输出ERROR CATCHED
+</p>
+
+</div>
+
+<h4><a name="about_constructor" id="about_constructor">About Constructor</a></h4>
+<div class="level4">
+
+<p>
+所有类都有拷贝构造，复制操作符，和析构函数，大家注意，因为空间是动态申请的，所以请认真地手动编写这些函数，不能依靠编译器的自动生成。  
+我们在模板构造函数里前加了个explicit，这样做的目的是防止出现自动类型转换（不加问题也不大）。
+</p>
+
+</div>
+
+<h2 class="sectionedit13"><a name="q_a" id="q_a">Q&amp;A</a></h2>
+<div class="level2">
+
+</div>
+
+<h5><a name="问_为什么要把实现写放到库文件里去" id="问_为什么要把实现写放到库文件里去">问：为什么要把实现写放到库文件里去</a></h5>
+<div class="level5">
+
+<p>
+答：模板类的编译过程和普通类不同，是“碰到一个，生成一个”，比如发现程序中有个vector&lt;int&gt;，才会去对vector专门生成一个int版本的代码，而如果你只include了函数声明，没有函数的 实现，而C++又是单文件编译的，那么函数实现的代码就没有被生成出来！因此，必须把声明和实现的代码都放到库文件中去。
+</p>
+
+</div>
+
+<h5><a name="问_这次大作业和java有什么联系" id="问_这次大作业和java有什么联系">问：这次大作业和JAVA有什么联系?</a></h5>
+<div class="level5">
+
+<p>
+答：注意JAVA和C++有很大不同，所以只能说把JAVA中函数的功能在表面上实现了。就像英语中有些意思中文无法表达，中文的有些意思英文无法表达一样。所以请不要有“我实现了JAVA的STL”这种想法。我们这里注重的是数据结构的使用，STL只是一个包装而已。
+</p>
+
+</div>
+
+<h5><a name="问_arraylistiterator和arraylist的关系是" id="问_arraylistiterator和arraylist的关系是">问：ArrayList::iterator和ArrayList的关系是?</a></h5>
+<div class="level5">
+
+<p>
+答：不要认为一个容器类和它的迭代器类是有附属关系的，要知道他们两个只是名字空间上有附属关系，别的地方时独立的，如：假如你arraylist有一个私有域叫做int len;你的arraylist::iterator里面是不能直接调用这个len变量的，这两个类是完全独立的。那么如何解决这个问题呢？只需要在arraylist::iterator里面开一个私有域arrayList *arr，在iterator()方法里，构造一个迭代器的时候把this指针赋给这个arr，然后在迭代器里，就可以通过这个arr去修改这个迭代器所对应的arraylist了。  
+</p>
+
+</div>
+
+<h5><a name="问_什么是map" id="问_什么是map">问：什么是Map?</a></h5>
+<div class="level5">
+
+<p>
+答：很多人不知道map是何物。我就举个例子吧，map里面存的就是一个一个的键-值对，就拿我们班来举例子，我们可以搞一个学号（键）-人名（值）对Map&lt;int,string&gt; ACMclass，里面存的就是  
+</p>
+<pre class="code">   1-LCC  
+   2-msh  
+   3-ec  
+   4-pure  </pre>
+
+<p>
+这样，然后，我们可以向这个map询问某个键对应的值是什么，或者某个值存不存在，这些方法。很多人发现treeset和treemap在实现的时候几乎一摸一样，这是对的，因为treemap&lt;K,V&gt;模糊点说就是treeset&lt;Entry&lt;K,V&gt; ，除了一个键只能对应一个值。  
+</p>
+
+</div>
+
+    <!-- wikipage stop -->
+  </div>
+
+  <div class="clearer"></div>
+
+  
+  <div class="stylefoot">
+
+    <div class="meta">
+      <div class="user">
+              </div>
+      <div class="doc">
+        final_project.txt &middot; Last modified: 2012/04/06 10:49 by xcyan      </div>
+    </div>
+
+   
+    <div class="bar" id="bar__bottom">
+      <div class="bar-left" id="bar__bottomleft">
+        <form class="button btn_source" method="post" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>              </div>
+      <div class="bar-right" id="bar__bottomright">
+                <form class="button btn_media" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="media" /><input type="submit" value="Media Manager" class="button" title="Media Manager" /></div></form>                        <form class="button btn_login" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="login" /><input type="hidden" name="sectok" value="a9373978f0d720e9988249c61f40566e" /><input type="submit" value="Login" class="button" title="Login" /></div></form>        <form class="button btn_index" method="get" action="16d3944e1c19c210.html"><div class="no"><input type="hidden" name="do" value="index" /><input type="submit" value="Sitemap" class="button" accesskey="x" title="Sitemap [X]" /></div></form>        <a class="nolink" href="#dokuwiki__top"><input type="button" class="button" value="Back to top" onclick="window.scrollTo(0, 0)" title="Back to top" /></a>&nbsp;
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+  </div>
+
+  
+</div>
+
+<div class="footerinc">
+
+  <a  href="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/feed.php" title="Recent changes RSS feed"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-rss.png" width="80" height="15" alt="Recent changes RSS feed" /></a>
+
+  
+  <a  href="https://web.archive.org/web/20190825140704/http://www.dokuwiki.org/donate" title="Donate"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-donate.gif" alt="Donate" width="80" height="15" /></a>
+
+  <a  href="https://web.archive.org/web/20190825140704/http://www.php.net" title="Powered by PHP"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-php.gif" width="80" height="15" alt="Powered by PHP" /></a>
+
+  <a  href="https://web.archive.org/web/20190825140704/http://validator.w3.org/check/referer" title="Valid XHTML 1.0"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-xhtml.png" width="80" height="15" alt="Valid XHTML 1.0" /></a>
+
+  <a  href="https://web.archive.org/web/20190825140704/http://jigsaw.w3.org/css-validator/check/referer?profile=css3" title="Valid CSS"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-css.png" width="80" height="15" alt="Valid CSS" /></a>
+
+  <a  href="https://web.archive.org/web/20190825140704/http://dokuwiki.org/" title="Driven by DokuWiki"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/tpl/default/images/button-dw.png" width="80" height="15" alt="Driven by DokuWiki" /></a>
+
+
+
+</div>
+
+<div class="no"><img src="https://web.archive.org/web/20190825140704/https://acm.sjtu.edu.cn/ds/lib/exe/indexer.php?id=final_project&amp;1566742024" width="2" height="1" alt="" /></div>
+</body>
+</html>

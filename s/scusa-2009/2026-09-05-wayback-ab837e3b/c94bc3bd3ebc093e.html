@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+ <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/php/function.msql-connect.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>Open mSQL connection</title>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+ </head>
+ <body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/php/function.msql-connect.html">http://ld2009.scusa.lsu.edu/php/function.msql-connect.html (2018-01-30 23:29)</a> (Wayback snapshot 2018-01-30 23:29; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu/php/function.msql-connect.html">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/php/function.msql-connect.html">live</a></div>
+<div style="text-align: center;">
+ <div class="prev" style="text-align: left; float: left;"><a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-close.html">msql_close</a></div>
+ <div class="next" style="text-align: right; float: right;"><a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-create-db.html">msql_create_db</a></div>
+ <div class="up"><a href="3514933ae9cf3e0c.html">mSQL Functions</a></div>
+ <div class="home"><a href="7de3154e9c661637.html">PHP Manual</a></div>
+</div><hr /><div id="function.msql-connect" class="refentry">
+ <div class="refnamediv">
+  <h1 class="refname">msql_connect</h1>
+  <p class="verinfo">(PHP 4, PHP 5)</p><p class="refpurpose"><span class="refname">msql_connect</span> &mdash; <span class="dc-title">Open mSQL connection</span></p>
+
+ </div>
+ <div class="refsect1 description">
+  <h3 class="title">Description</h3>
+  <div class="methodsynopsis dc-description">
+   <span class="type">resource</span> <span class="methodname"><b><b>msql_connect</b></b></span>
+    ([ <span class="methodparam"><span class="type">string</span> <tt class="parameter">$hostname</tt></span>
+  ] )</div>
+
+  <p class="para rdfs-comment">
+   <b>msql_connect()</b> establishes a connection to a mSQL 
+   server.
+  </p>
+  <p class="para">
+   In case a second call is made to <b>msql_connect()</b> with
+   the same arguments, no new link will be established, but instead, the 
+   link identifier of the already opened link will be returned.
+  </p>
+  <p class="para">
+   The link to the server will be closed as soon as the execution of the 
+   script ends, unless it&#039;s closed earlier by explicitly calling
+   <a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-close.html" class="function">msql_close()</a>.
+  </p>
+ </div>
+
+ <div class="refsect1 parameters">
+  <h3 class="title">Parameters</h3>
+  <p class="para">
+   <dl>
+
+    <dt>
+
+     <span class="term"><i><tt class="parameter">hostname</tt></i>
+</span>
+
+     <dd>
+
+      <p class="para">
+       The hostname can also include a port number. e.g. 
+       <i>hostname,port</i>.
+      </p>
+      <p class="para">
+       If not specified, the connection is established by the means of a Unix
+       domain socket, being then more efficient then a localhost TCP socket 
+       connection.
+      </p>
+      <blockquote><p><b class="note">Note</b>: 
+       
+        While this function will accept a colon (<i>:</i>) as a
+        host/port separator, a comma (<i>,</i>) is the preferred
+        method.
+       <br />
+      </p></blockquote>
+     </dd>
+
+    </dt>
+
+   </dl>
+
+  </p>
+ </div>
+
+ <div class="refsect1 returnvalues">
+  <h3 class="title">Return Values</h3>
+  <p class="para">
+   Returns a positive mSQL link identifier on success, or <b><tt>FALSE</tt></b> on
+   error.
+  </p>
+ </div>
+
+ <div class="refsect1 seealso">
+  <h3 class="title">See Also</h3>
+  <p class="para">
+   <ul class="simplelist">
+    <li class="member"><a href="0bcfe94aaee5b15a.html" class="function" rel="rdfs-seeAlso">msql_pconnect()</a></li>
+    <li class="member"><a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-close.html" class="function" rel="rdfs-seeAlso">msql_close()</a></li>
+   </ul>
+  </p>
+ </div>
+
+</div><hr /><div style="text-align: center;">
+ <div class="prev" style="text-align: left; float: left;"><a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-close.html">msql_close</a></div>
+ <div class="next" style="text-align: right; float: right;"><a href="https://web.archive.org/web/20180130232956/http://ld2009.scusa.lsu.edu:80/php/function.msql-create-db.html">msql_create_db</a></div>
+ <div class="up"><a href="3514933ae9cf3e0c.html">mSQL Functions</a></div>
+ <div class="home"><a href="7de3154e9c661637.html">PHP Manual</a></div>
+</div></body></html>

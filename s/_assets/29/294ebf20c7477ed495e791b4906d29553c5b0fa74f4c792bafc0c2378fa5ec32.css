@@ -1,0 +1,1033 @@
+/* $Id: zen.css,v 1.14 2008/09/15 10:36:22 johnalbin Exp $ */
+
+/*
+ * ZEN STYLES
+ *
+ * This is an example stylesheet. Sub-themes should NOT include the zen/zen.css
+ * file, but instead copy this CSS to their own stylesheets.
+ *
+ * In this stylesheet, we have included all of the classes and IDs from this
+ * theme's tpl.php files. We have also included many of the useful Drupal core
+ * styles to make it easier for theme developers to see them.
+ *
+ * Many of these styles are over-riding Drupal's core stylesheets, so if you
+ * remove a declaration from here, the styles may still not be what you want
+ * since Drupal's core stylesheets are still styling the element. See the
+ * drupal6-reference.css file for a list of all Drupal 5.x core styles.
+ *
+ * In addition to the style declarations in this file, other Drupal styles that
+ * you might want to override or augment are those for:
+ *
+ *   Book Navigation  See line 74  of Zen's drupal6-reference.css file
+ *   Forum            See line 197 of Zen's drupal6-reference.css file
+ *   Menus            See line 667 of Zen's drupal6-reference.css file
+ *   News Aggregator  See line 20  of Zen's drupal6-reference.css file
+ *   Polls            See line 287 of Zen's drupal6-reference.css file
+ *   Search           See line 320 of Zen's drupal6-reference.css file
+ *   User Profiles    See line 945 of Zen's drupal6-reference.css file
+ */
+
+
+/** body **/
+  body
+  {
+	background-color: #BB7900;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10pt;
+    margin: 0;
+    padding: 0;
+  }
+
+/** header **/
+  #header
+  {
+	background-color: black;
+	border-bottom: 1px solid white;
+  }
+
+  #logo /* Wrapper for logo */
+  {
+    margin: 0 10px 0 0;
+    padding: 0;
+  }
+
+  h1#site-name, div#site-name /* The name of the website */
+  {
+    border:none;
+    font-family:  Times New Roman, Times, serif;
+    font-size: 18pt;
+    font-style: italic;
+    font-weight: bold;
+	padding: 5px;
+  }
+  
+  #site-name a
+  {
+    color: #EBB733;
+	margin-left: 5px;
+  }
+
+/** main (container for everything else) **/
+  #main
+  {
+	background-color: #BB7900;
+	background-image: url(https://web.archive.org/web/20110827085252im_/http://sites.cs.dal.ca/apics/sites/all/themes/fcs/water.jpg);
+	background-position: top;
+	background-repeat: repeat-x;
+  }
+
+  #main-inner
+  {
+	background-color: white;
+  }
+
+/** content **/
+  a 
+  {
+	text-decoration:none;
+	color:#336699;
+  }
+
+  a:hover 
+  {
+	text-decoration:underline;
+  }
+
+  #content-inner
+  {
+	border-top: 1px solid white;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10pt;
+  }
+
+  .breadcrumb /* The path to the current page in the form of a list of links */
+  {
+    padding-bottom: 3px;; /* Undo system.css */
+    font-size: 10px;
+  }
+
+  h1.title, /* The title of the page */
+  h2.title, /* Block title or the title of a piece of content when it is given in a list of content */
+  h3.title /* Comment title */
+  {
+    margin: 0;
+	text-align: center;
+  }
+  
+  h1.title {
+	color: #55891A;	
+  }
+  
+  #CStitle /* Title for the website. The main title that is coloured on the home page */
+  {
+  	color: #55891a;
+    font-family: "Arial Narrow", Helvetica, sans-serif;
+    font-size: 35pt;
+    font-weight: bold;
+    margin: 0px 0px 0px 0px;
+    padding: 0px 0px 0px 25px;
+
+  }
+
+  .help /* Help text on a page */
+  {
+    margin: 1em 0;
+  }
+
+  .more-help-link /* Link to more help */
+  {
+    font-size: 0.85em;
+    text-align: right;
+  }
+
+  .pager /* A list of page numbers when more than 1 page of content is available */
+  {
+    clear: both;
+    margin: 1em 0;
+    text-align: center;
+  }
+
+  .pager a, .pager strong.pager-current
+  {
+    padding: 0.5em;
+  }
+
+  .feed-icons /* The links to the RSS or Atom feeds for the current list of content */
+  {
+    margin: 1em 0;
+  }
+
+/** navbar **/
+  #navbar-inner
+  {
+	background-color: #003366;
+  }
+
+  #edit-search-block-form-1-wrapper label /* Label that says "Search this site:" */
+  {
+    display: none;
+  }
+
+  #sidebar-left-inner
+  {
+	border-top: 1px solid white;
+  }
+  
+  
+  .topword
+  {
+        font-family: "Arial", Helvetica, sans-serif;
+        color: #55891a;
+        font-size: 12pt;
+        font-weight: bold;
+        margin: 0px 0px 0px 0px;
+        padding: 0px 0px 0px 0px;
+        display:inline;
+  }
+
+/** footer **/
+  #footer
+  {
+	background-color: #BB7900;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10pt;
+    	color: #FFFFFF;
+  }
+
+  #footer-inner
+  {
+	background-color: #003366;
+	border: 1px solid white;
+  }
+
+  #footer-message /* Wrapper for the footer message from Drupal's "Site information"
+                     and for any blocks placed in the footer region */
+  {
+	padding: 8px;	
+  }
+
+  #footer-green
+  {
+	background-color: #55891A;
+	border-width: 0 1px 1px 1px;
+	border-color: white;
+	border-style: solid;
+  }
+
+#footer a
+  {
+	color: white;
+	border-bottom: 1px dotted white;
+  }
+  
+  .node-unpublished div.unpublished, /* The word "Unpublished" displayed beneath the content. */
+  .comment-unpublished div.unpublished
+  {
+    height: 0;
+    overflow: visible;
+    color: #d8d8d8;
+    font-size: 75px;
+    line-height: 1;
+    font-family: Impact, "Arial Narrow", Helvetica, sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    word-wrap: break-word; /* A very nice CSS3 property */
+  }
+
+  .marker /* "New" or "Updated" marker for content that is new or updated for the current user */
+  {
+    color: #c00;
+  }
+
+  .node.node-unpublished .picture,
+  .comment.comment-unpublished .picture
+  {
+    position: relative; /* Otherwise floated pictures will appear below the "Unpublished" text. */
+  }
+  
+  .node div.links /* Wrapper for node links */
+  {
+    margin: 1em 0;
+  }
+
+  ul.links /* Taxonomy links, node links, comment links */
+  {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul.links.inline
+  {
+    display: inline;
+  }
+
+  ul.links li
+  {
+    display: inline;
+    list-style-type: none;
+    padding: 0 0.5em;
+  }
+
+/** Drupal comments **/
+  #comments /* Wrapper for the list of comments and its title */
+  {
+    margin: 1em 0;
+  }
+
+  .new /* "New" marker for comments that are new for the current user */
+  {
+    color: #c00;
+  }
+
+  .comment div.links /* Wrapper for comment links. See also the ul.links declaration in the node section above. */
+  {
+    margin: 1em 0;
+  }
+
+/** Drupal blocks **/
+  .block /* Block wrapper */
+  {
+    margin-bottom: 1em;
+  }
+
+  #block-user-0 /* "User login form" block */
+  {
+	margin-left: 0px;
+    background-color: #ccc;
+  }
+
+  #block-user-0 .block-inner /* Inner block of User login. */
+  {
+  	margin-left: 10px;
+  }
+
+  .more-link /* Aggregator, blog, and forum more link */
+  {
+    text-align: right;
+  }
+
+  #user-login-form /* Drupal's default login form */
+  {
+    text-align: left;
+  }
+
+  tr.even, tr.odd /* Some tables have rows marked even or odd. See also the ".section-admin tr.even" declaration below. */
+  {
+    border-bottom: none;
+    padding: 0;
+  }
+  
+  ul.menu li/* An item in a Drupal menu */
+  {
+    display:inline;
+    list-style-type: none;
+  }
+
+  ul.menu/* An item in a Drupal menu */
+  {
+    padding: 0;
+    margin: 0;
+  }
+
+  ul.menu a /* An item in a Drupal menu */
+  {
+    display:block;
+    background-color:black;
+    border-bottom: 1px dotted white;
+    padding: 4px 10px 4px 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10pt;
+  }
+
+  li a.active /* The active item in a Drupal menu */
+  {
+    background-color: #ccc;
+    color: #000;
+  }
+
+  li a:hover 
+  {
+    color: #C57226;
+    text-decoration:none;
+  }
+
+  li.expanded a /* The active item in a Drupal menu */
+  {
+    background-color: #ccc;
+    color: #000;
+  }
+
+  li.expanded li.leaf a
+  {
+    background-color:#FFFFFF;
+   color:#000000;
+   border-color: black;
+   padding-left:15px;
+  }
+  
+  /** Drupal Views custom CSS**/
+  
+ 
+#block-views-Todays_Events-block_1 {
+	position:relative;
+	width: 240px;
+	float: right;
+	margin-right:3ex;
+}
+
+
+
+#block-views-Todays_Events-block_1 ul {
+	margin: 2px; 
+    border-style: solid; border-width: 1px; border-color: rgb(204, 204, 204);
+    position: relative;
+    border-bottom:none;
+}
+
+#block-views-Todays_Events-block_1 h2{
+	border-top:1px solid #55891A;
+	color:#55891A;
+	margin-bottom:0.5em;
+	font-size: 12pt;
+	font-weight:bold;
+}
+
+div.view-footer {
+    margin:2px;        
+    border-style: solid; border-width: 1px; border-color: rgb(204, 204, 204);
+    border-top:none;
+    text-align:center;
+    margin-top:-4px;
+    padding:1ex;
+}
+
+#block-views-CS_News-block_1 {
+	position:relative;
+	width: 240px;
+	float: left;
+}
+
+
+#block-views-CS_News-block_1 ul {
+	margin: 2px; 
+    border-style: solid; border-width: 1px; border-color: rgb(204, 204, 204);
+    border-bottom:none;
+}
+
+#block-views-CS_News-block_1 h2{
+	border-top:1px solid #55891A;
+	color:#55891A;
+	margin-bottom:0.5em;
+	font-size: 12pt;
+	font-weight:bold;
+}
+
+
+
+/** Drupal forms **/
+  .form-item, /* Wrapper for a form element (or group of form elements) and its label */
+  .form-checkboxes,
+  .form-radios
+  {
+    margin: 1em 0;
+  }
+
+  .form-item input.error, /* Highlight the form elements that caused a form submission error */
+  .form-item textarea.error,
+  .form-item select.error
+  {
+    border: 2px solid #c00;
+  }
+
+  .form-item label /* The label for a form element */
+  {
+    display: block;
+    font-weight: bold;
+  }
+
+  .form-item label.option /* The label for a radio button or checkbox */
+  {
+    display: inline;
+    font-weight: normal;
+  }
+
+  .form-required /* The part of the label that indicates a required field */
+  {
+    color: #c00;
+  }
+
+  .form-item .description /* The descriptive help text (separate from the label) */
+  {
+    font-size: 0.85em;
+  }
+
+  .form-checkboxes .form-item, /* Pack groups of checkboxes and radio buttons closer together */
+  .form-radios .form-item
+  {
+    margin: 0.4em 0;
+  }
+
+  .container-inline div, .container-inline label /* Inline labels and form divs */
+  {
+    display: inline;
+  }
+
+  .tips /* Tips for Drupal's input formats */
+  {
+    margin: 0;
+    padding: 0;
+    font-size: 0.9em;
+  }
+
+/** Drupal admin tables **/
+  /* We overrode these styles in html-elements.css, but restore them for the
+   * admin section of the site.
+   */
+  .section-admin tbody
+  {
+    border-top: 1px solid #ccc;
+  }
+  
+  .section-admin table
+  {
+  	width: 100%;
+  }
+  
+  .section-admin th
+  {
+    text-align: left;
+    padding-right: 1em;
+    border-bottom: 3px solid #ccc;
+  }
+
+  .section-admin tbody th
+  {
+    border-bottom: 1px solid #ccc;
+  }
+
+  .section-admin thead th
+  {
+    text-align: left;
+    padding-right: 1em;
+    border-bottom: 3px solid #ccc;
+  }
+
+  .section-admin tr.even,
+  .section-admin tr.odd
+  {
+    background-color: #eee;
+    border-bottom: 1px solid #ccc;
+    padding: 0.1em 0.6em;
+  }
+
+/** Drupal Views Module **/
+.view-faculty-staff {
+	font-size: 8pt;
+	color: #888;
+}
+
+.view-faculty-staff {
+	width:100%;
+	padding:0px;
+        background-color:white;
+        color: black;
+}
+
+.view-faculty-staff caption{
+        background-color:#003366;
+        color:white;
+        text-align:left;
+	font-weight:bold;
+	font-size:12px;
+        padding-bottom:0px;
+        margin-bottom:0px;
+        border-bottom:0px;
+}
+
+.view-faculty-staff td
+{
+  width:30%;
+  cell-spacing:2ex;
+}
+
+/*.view-faculty-staff td+td{
+width:20%;
+
+}*/
+
+.view-faculty-staff table{
+border:0px;
+margin-top:0px;
+padding-top:0px;
+}
+
+td.views-field-value-3, td.views-field-value-1, td.views-field-value-5{
+  width:15%;
+}
+
+
+.view-davebar-fcsfile table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-fcsfile td {
+background-color: #fff;
+}
+
+.view-davebar-csid table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-csid td {
+background-color: #fff;
+}
+
+.view-davebar-mail table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-mail td {
+background-color: #fff;
+}
+
+.view-davebar-grad table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-grad td {
+background-color: #fff;
+}
+
+.view-davebar-undergrad table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-undergrad td {
+background-color: #fff;
+}
+
+.view-davebar-ssh table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-ssh td {
+background-color: #fff;
+}
+
+.views-field-field-start-date-value {
+width: 23%;
+}
+
+.views-field-field-end-date-value {
+width: 23%;
+}
+
+.view-id-recent_events td {
+background-color: #eee;
+}
+
+.view-id-scheduled_events td {
+background-color: #eee;
+}
+
+
+/** FCS Additions **/
+
+
+#address
+{
+	float: left;
+	color: white;
+	padding: 5px;
+}
+
+.theme-info {
+	font-size: 12px;
+}
+
+.theme-info h2 {
+	font-size: 12px;
+}
+
+.thmr_call .screenshot {
+	width: 80px;
+	height: 50px;
+}
+
+
+
+#content-field-overview {
+	width: 900px;
+	background: #fff;
+}
+
+#content-field-overview td {
+	padding: 3px;
+}
+
+
+/** System Status Page **/
+
+
+.view-davebar-fcsfile table {
+border: 0;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-fcsfile th {
+text-align: center;
+}
+
+.view-davebar-fcsfile td, td.views-field-field-fcsfile-value td{
+background-color: #fff !important;
+}
+
+.view-davebar-csid table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-csid th {
+text-align: center;
+}
+
+.view-davebar-csid td, .views-field-field-csid-value td {
+background-color: #fff !important;
+}
+
+.view-davebar-mail table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-mail th {
+text-align: center;
+}
+
+.view-davebar-mail td, .views-field-field-mail-value td {
+background-color: #fff !important;
+}
+
+.view-davebar-grad table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-grad th {
+text-align: center;
+}
+
+.view-davebar-grad td, .views-field-field-grad-value td {
+background-color: #fff !important;
+}
+
+.view-davebar-undergrad table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-undergrad th {
+text-align: center;
+}
+
+.view-davebar-undergrad td, .views-field-field-undergrad-value td {
+background-color: #fff !important;
+}
+
+.view-davebar-ssh table {
+border: 0px;
+width: 16%;
+text-align: center;
+float: left;
+}
+
+.view-davebar-ssh th {
+text-align: center;
+}
+
+.view-davebar-ssh td, .views-field-field-ssh-value td {
+background-color: #fff !important;
+}
+
+.views-field-field-start-date-value {
+width: 15%;
+}
+
+.views-field-field-end-date-value {
+width: 15%;
+}
+
+.views-field-title {
+width: 30%;
+}
+
+.views-table .odd td {
+background-color: #ddd;
+}
+
+.views-table .even td {
+background-color: #eee;
+}
+
+#help-box {
+	clear: both;
+}
+
+#ops-wrapper {
+	margin: 20px 0 10px 0;
+	clear: both;
+}
+
+#op-contents {
+	padding-top: 10px;
+	clear: both;
+}
+
+.tips {
+	list-style-type: none;
+}
+
+/***** Directory Listing *****/
+
+.view-cs-directory .view-content table {
+	width: 100%;
+}
+
+.view-cs-directory .view-content table caption {
+	text-align: left;
+	background: #003366;
+	color: #fff;
+	font-weight: 700;
+	padding: 3px;
+}
+
+.view-cs-directory .view-content table tr {
+	padding: 0;	
+	margin: 0;
+	border-bottom: 1px dotted #ececec;
+}
+
+.view-cs-directory .view-content table tr td {
+	padding: 0 3px;
+	margin: 0;
+	background: #fff;
+	font-size: 11px;
+}
+
+.view-cs-directory .view-content table tr td.views-field-title { width: 30%;}
+	
+.view-cs-directory .view-content table tr td.views-field-field-faculty-email-value { width: 30%; }
+	
+.view-cs-directory .view-content table tr td.views-field-field-faculty-room-value { width: 20%; }
+
+.view-cs-directory .view-content table tr td p {
+	padding: 3px 0;
+	margin: 0;
+}
+
+.field-field-faculty-portrait {
+	float: right;
+}
+
+h3 {
+	font-size: 13px;
+}
+
+table#attachments {
+	border-top: 3px solid #ededed;
+	width: 100%;
+}
+
+table#attachments tr {
+	border-bottom: 1px dotted #ececec;
+}
+
+
+table#attachments tr td{
+	padding: 3px 0;
+	background: #fff;
+}
+
+.node-type-list dd {
+	padding-bottom: 10px;
+}
+
+.sticky-table {
+	width: 100%;
+}
+
+/***** Technical Report Styling *****/
+
+.node-type-technical-report .field-field-report-title {
+	text-align: center;
+	font-size: 20px;
+	line-height:20px;
+	font-weight: bold;
+}
+
+.node-type-technical-report .field-field-report-authors {
+	font-size: 14px;
+	text-align: center;
+	font-weight: bold;
+}
+
+.field-label-inline-first {
+	display: inline;
+}
+
+.node-type-technical-report .field-field-report-designation {
+	text-align: center;
+	padding-bottom: 5px;
+}
+
+.node-type-technical-report .field-field-report-designation p {
+	display: inline;
+}
+
+.node-type-technical-report .field-field-report-date {
+	text-align: center;
+}
+
+.node-type-technical-report .field-field-report-abstract {
+	margin: 30px 0;
+}
+
+
+.view-techreports .date-display-single {
+	font-size: 16px;
+}
+
+.view-techreports .views-field-field-report-title-value {
+	margin-left: 30px;
+	font-weight: bold;
+}
+
+.view-techreports .views-field-field-report-authors-value {
+	margin-left: 30px;
+}
+
+.view-news-archive .views-field-title, .view-news .views-field-title {
+	margin-top: 5px;
+	width: 100%;
+	font-size: 14px;
+}
+
+.view-news-archive .views-field-teaser, .view-news .views-field-teaser {
+	border-bottom: 1px solid #ececec;
+	padding-bottom: 5px;
+	margin-bottom: 5px;
+}
+
+#block-views-news-block_1 {
+	width: 260px;
+	padding-top: 3px;
+	border-top: 1px solid #bb7900;
+	float: left;
+}
+
+#block-views-news-block_1 .views-field-title {
+	font-size: 12px;
+}
+
+#block-views-news-block_1 .block-inner .title {
+	font-size: 14px;
+	color: #bb7900;
+
+}
+
+#block-views-important_dates-block_1 {
+	float: right;
+	width: 260px;
+	padding-top: 3px;
+	border-top: 1px solid #4f7f18;
+}
+
+#block-views-important_dates-block_1 .views-field-title {
+	font-size: 12px;
+	color: black;
+	display: inline;
+}
+
+#block-views-important_dates-block_1 .date-display-single {
+	font-weight: bold;
+	font-size: 12px;
+	color: black;
+	display: inline;
+}
+
+#block-views-important_dates-block_1 .block-inner .title {
+	font-size: 14px;
+	color: #4f7f18;
+	padding-bottom: 3px;
+}
+
+
+.view-guest-speakers h3 {
+	font-size: 14px;
+	text-align: center;
+	width: 100%;
+}
+
+.view-guest-speakers {
+	width: 100%;
+} 
+
+.view-guest-speakers .views-field-title {
+	margin-top: 5px;
+	margin-left: 20px;
+	font-weight: bold;	
+}
+
+.view-guest-speakers .views-field-field-speakertitle-value {
+	margin-left: 20px;
+}
+
+.view-guest-speakers .views-row-odd, .view-guest-speakers .views-row-even {
+	padding: 3px;
+	border-bottom: 1px solid #ececec;
+}
+
+.field-field-speakerloc {
+	padding-bottom: 10px;
+	border-bottom: 1px solid #ececec;
+	margin-bottom: 10px;
+}
+
+
+#content-area {
+	clear: both;
+}
+
+#content-bottom {
+	clear: both;
+}

@@ -1,0 +1,332 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/5.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled with -DDEBUG, then for each invalid puzzle in a</font></i>
+<i><font color="#9A1900"> * dataset the reason it is invalid gets printed to stderr.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: used for assertion purposes to check for even/odd numbers */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">odd</font></b><font color="#990000">(</font>x<font color="#990000">)</font>  <font color="#990000">((</font>x<font color="#990000">)</font> <font color="#990000">%</font> <font color="#993399">2</font><font color="#990000">)</font>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">even</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <font color="#990000">(!</font><b><font color="#000000">odd</font></b><font color="#990000">(</font>x<font color="#990000">))</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * SANITY CHECK: assertion macro for verifying input and internal state. Must</font></i>
+<i><font color="#9A1900"> * be used in a context where local variables "row" and "col" are defined.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#990000">\</font>
+    <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" at "</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> <font color="#FF0000">","</font> <font color="#990000">&lt;&lt;</font> col <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>                                                      
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: macro that prints out the details of why a particular puzzle</font></i>
+<i><font color="#9A1900"> * configuration is invalid. Must be used in a context where local variables</font></i>
+<i><font color="#9A1900"> * "row" and "col" are defined.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">INVALID</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#990000">\</font>
+    <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"INVALID: "</font> <font color="#990000">&lt;&lt;</font> e <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" at "</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> <font color="#FF0000">","</font> <font color="#990000">&lt;&lt;</font> col <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Maximum width and height as defined in the problem statement */</font></i>
+<b><font color="#000080">#define</font></b> MAXSIZE <font color="#993399">20</font>
+
+<i><font color="#9A1900">/* Encode the 4 adjacent directions we can to from any given cell or grid */</font></i>
+<b><font color="#000080">#define</font></b> DIRS <font color="#993399">4</font>
+<font color="#009900">int</font> drow<font color="#990000">[</font>DIRS<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+<font color="#009900">int</font> dcol<font color="#990000">[</font>DIRS<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Raw representation of the board as read in from the input. Line segments</font></i>
+<i><font color="#9A1900"> * visited by path_start() and path_next() are replaced with '*' to keep</font></i>
+<i><font color="#9A1900"> * track of them.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">char</font> board<font color="#990000">[</font>MAXSIZE <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font>MAXSIZE <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">];</font>
+
+<i><font color="#9A1900">/* Size of the current board in dots; i.e. 2*H+1 and 2*W+1 */</font></i>
+<font color="#009900">int</font> rows<font color="#990000">,</font> cols<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * For each cell containing a number, verify that the number of adjacent line</font></i>
+<i><font color="#9A1900"> * segments agrees with the number.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">verify_numbers</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Iterate only over cells (not line segments or dots) */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row <font color="#990000">+=</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col <font color="#990000">+=</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            
+            <i><font color="#9A1900">/* Only check cells with a number in them */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">'?'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                <font color="#009900">int</font> count <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            
+                <i><font color="#9A1900">/* Convert '0', '1', '2' or '3' character to integer value */</font></i>
+                <font color="#009900">int</font> number <font color="#990000">=</font> board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">-</font> <font color="#FF0000">'0'</font><font color="#990000">;</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>number <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> number <font color="#990000">&lt;=</font> <font color="#993399">3</font><font color="#990000">);</font>
+                
+                <i><font color="#9A1900">/* Check each of the 4 adjacent directions */</font></i>
+                <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> d <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> d <font color="#990000">&lt;</font> DIRS<font color="#990000">;</font> d<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                    <font color="#009900">char</font> c <font color="#990000">=</font> board<font color="#990000">[</font> row <font color="#990000">+</font> drow<font color="#990000">[</font>d<font color="#990000">]</font> <font color="#990000">][</font> col <font color="#990000">+</font> dcol<font color="#990000">[</font>d<font color="#990000">]</font> <font color="#990000">];</font>
+                    
+                    <i><font color="#9A1900">/* Count any line segments present in this direction */</font></i>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'-'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'|'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                        count<font color="#990000">++;</font>
+                    <font color="#FF0000">}</font>
+                <font color="#FF0000">}</font>
+                
+                <i><font color="#9A1900">/* The board is invalid if grid numbers don't agree */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>count <font color="#990000">!=</font> number<font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                    <b><font color="#000000">INVALID</font></b><font color="#990000">(</font><font color="#FF0000">"Bad number"</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+                    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If no problems found, then the board may yet be valid */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Find some horizontal line segment on the grid from which we can start</font></i>
+<i><font color="#9A1900"> * tracing the path. The line segment is marked as visited, the coords</font></i>
+<i><font color="#9A1900"> * (row,col) are set to the lattice dot immediately to the right of the line</font></i>
+<i><font color="#9A1900"> * segment, (srow,scol) to the coordinates immediately to the left of the</font></i>
+<i><font color="#9A1900"> * line segment, and true is returned. If no initial segment could be found,</font></i>
+<i><font color="#9A1900"> * then false is returned since the grid cannot possibly contain a valid loop.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">path_start</font></b><font color="#990000">(</font><font color="#009900">int</font> <font color="#990000">&amp;</font>srow<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>scol<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>row<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>col<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Iterate only over potential horizontal segments */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>srow <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> srow <font color="#990000">&lt;</font> rows<font color="#990000">;</font> srow <font color="#990000">+=</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>scol <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font> scol <font color="#990000">&lt;</font> cols<font color="#990000">;</font> scol <font color="#990000">+=</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        
+            <i><font color="#9A1900">/* The first horizontal line segment is our starting point */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>board<font color="#990000">[</font>srow<font color="#990000">][</font>scol<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">'-'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            
+                <i><font color="#9A1900">/* Mark segment as visited */</font></i>
+                board<font color="#990000">[</font>srow<font color="#990000">][</font>scol<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">'*'</font><font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Continue traversal from the dot on the right */</font></i>
+                row <font color="#990000">=</font> srow<font color="#990000">;</font>
+                col <font color="#990000">=</font> scol <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* The initial start point is dot to the left of line segment */</font></i>
+                scol<font color="#990000">--;</font>
+
+                <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* A valid board must have at least one horizontal line segment somewhere */</font></i>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"INVALID: No horizontal line segments found"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>    
+<b><font color="#000080">#endif</font></b>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Given the coordinate of some dot along the current path, verify that only</font></i>
+<i><font color="#9A1900"> * one unvisited segment exists from that dot. Mark the segment as visited,</font></i>
+<i><font color="#9A1900"> * advanve (row,col) to the other dot this line segment connects to, and</font></i>
+<i><font color="#9A1900"> * return true. If a dangler/cross over is detected at the current dot</font></i>
+<i><font color="#9A1900"> * or if no unvisited line segments are present (i.e. the path is not</font></i>
+<i><font color="#9A1900"> * connected) then return false.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">path_next</font></b><font color="#990000">(</font><font color="#009900">int</font> <font color="#990000">&amp;</font>row<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>col<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> count <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">,</font> dir<font color="#990000">;</font>
+
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">'#'</font><font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Check each of the 4 adjacent directions */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> d <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> d <font color="#990000">&lt;</font> DIRS<font color="#990000">;</font> d<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+        <font color="#009900">int</font> newrow <font color="#990000">=</font> row <font color="#990000">+</font> drow<font color="#990000">[</font>d<font color="#990000">];</font>
+        <font color="#009900">int</font> newcol <font color="#990000">=</font> col <font color="#990000">+</font> dcol<font color="#990000">[</font>d<font color="#990000">];</font>
+        
+        <i><font color="#9A1900">/* Do not check positions that go over the edge of the grid */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>newrow <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> newcol <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> newrow <font color="#990000">&lt;</font> rows <font color="#990000">&amp;&amp;</font> newcol <font color="#990000">&lt;</font> cols<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <font color="#009900">char</font> c <font color="#990000">=</font> board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">];</font>
+
+            <i><font color="#9A1900">/* Count any line segments present in this direction */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'-'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'|'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                dir <font color="#990000">=</font> d<font color="#990000">;</font> <i><font color="#9A1900">// Remember direction containing line segment */</font></i>
+                count<font color="#990000">++;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* If no unvisited line segments are present, the path is not closed */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>count <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        <b><font color="#000000">INVALID</font></b><font color="#990000">(</font><font color="#FF0000">"Open path"</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* More than one unvisited line segment, is a dangler or cross over */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>count <font color="#990000">!=</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        <b><font color="#000000">INVALID</font></b><font color="#990000">(</font><font color="#FF0000">"Dangler"</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Mark this line segment as visited */</font></i>
+    board<font color="#990000">[</font> row <font color="#990000">+</font> drow<font color="#990000">[</font>dir<font color="#990000">]</font> <font color="#990000">][</font> col <font color="#990000">+</font> dcol<font color="#990000">[</font>dir<font color="#990000">]</font> <font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">'*'</font><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Advance (row,col) to the next lattice dot along the path */</font></i>
+    row <font color="#990000">=</font> row <font color="#990000">+</font> drow<font color="#990000">[</font>dir<font color="#990000">]</font> <font color="#990000">*</font> <font color="#993399">2</font><font color="#990000">;</font>
+    col <font color="#990000">=</font> col <font color="#990000">+</font> dcol<font color="#990000">[</font>dir<font color="#990000">]</font> <font color="#990000">*</font> <font color="#993399">2</font><font color="#990000">;</font>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">'#'</font><font color="#990000">);</font>
+
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Find an arbitrary line segment and try following the path. If the path is</font></i>
+<i><font color="#9A1900"> * a closed loop, does not cross itself, and does not contain any "danglers"</font></i>
+<i><font color="#9A1900"> * then return true. Each line segment reached on the path is replaced with</font></i>
+<i><font color="#9A1900"> * a "*" to mark that it has been visited.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">verify_path</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> srow<font color="#990000">,</font> scol<font color="#990000">;</font> <i><font color="#9A1900">/* Starting dot position for path traversal */</font></i>
+    <font color="#009900">int</font> row<font color="#990000">,</font> col<font color="#990000">;</font>   <i><font color="#9A1900">/* Current dot position for path traversal */</font></i>
+
+    <i><font color="#9A1900">/* Find starting position for path traversal */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(!</font><b><font color="#000000">path_start</font></b><font color="#990000">(</font>srow<font color="#990000">,</font> scol<font color="#990000">,</font> row<font color="#990000">,</font> col<font color="#990000">))</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Traverse path until we loop back to the starting point */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(</font>row <font color="#990000">!=</font> srow <font color="#990000">||</font> col <font color="#990000">!=</font> scol<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(!</font><b><font color="#000000">path_next</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">))</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* The path is intact so this may yet be a valid board */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Return false if any unvisited line segments are still left on the puzzle</font></i>
+<i><font color="#9A1900"> * since this indicates that another separate shape exists which could not</font></i>
+<i><font color="#9A1900"> * be reached by the path traversal.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">verify_visited</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Iterate over all positions in the grid */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">char</font> c <font color="#990000">=</font> board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+            
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'-'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'|'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                <b><font color="#000000">INVALID</font></b><font color="#990000">(</font><font color="#FF0000">"Extra path"</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+                <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If no unmatched line segments are left then the puzzle is valid */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> board_num<font color="#990000">,</font> board_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many boards are to be analyzed */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> board_num<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Process each board separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>board_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> board_idx <font color="#990000">&lt;</font> board_num<font color="#990000">;</font> board_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">,</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Read in the size of this board */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> rows <font color="#990000">&gt;&gt;</font> cols<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>rows <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> rows <font color="#990000">&lt;=</font> MAXSIZE<font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>cols <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> cols <font color="#990000">&lt;=</font> MAXSIZE<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Convert from number of cells to number of dots */</font></i>
+        rows <font color="#990000">=</font> rows <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">;</font>
+        cols <font color="#990000">=</font> cols <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in board definition */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> rows<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> cols<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> c<font color="#990000">;</font>
+                cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                 * SANITY CHECK: Verify the correct characters are used in</font></i>
+<i><font color="#9A1900">                 * in the proper positions of the puzzle grid.</font></i>
+<i><font color="#9A1900">                 */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <b><font color="#000000">even</font></b><font color="#990000">(</font>row<font color="#990000">)</font> <font color="#990000">&amp;&amp;</font> <b><font color="#000000">even</font></b><font color="#990000">(</font>col<font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'#'</font><font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+                <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <b><font color="#000000">even</font></b><font color="#990000">(</font>row<font color="#990000">)</font> <font color="#990000">&amp;&amp;</font> <b><font color="#000000">odd</font></b><font color="#990000">(</font>col<font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'-'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'.'</font><font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+                <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <b><font color="#000000">odd</font></b><font color="#990000">(</font>row<font color="#990000">)</font> <font color="#990000">&amp;&amp;</font> <b><font color="#000000">even</font></b><font color="#990000">(</font>col<font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'|'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'.'</font><font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+                <b><font color="#0000FF">else</font></b> <i><font color="#9A1900">/* odd(row) &amp;&amp; odd(col) */</font></i> <font color="#FF0000">{</font>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'?'</font> <font color="#990000">||</font> <font color="#990000">(</font>c <font color="#990000">&gt;=</font> <font color="#FF0000">'0'</font> <font color="#990000">&amp;&amp;</font> c <font color="#990000">&lt;=</font> <font color="#FF0000">'3'</font><font color="#990000">));</font>
+                <font color="#FF0000">}</font>
+                
+                board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> c<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    
+        <i><font color="#9A1900">/* Check if the puzzle is valid */</font></i>
+        <font color="#009900">bool</font> valid <font color="#990000">=</font> <b><font color="#000000">verify_numbers</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> <b><font color="#000000">verify_path</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> <b><font color="#000000">verify_visited</font></b><font color="#990000">();</font>
+        
+        <i><font color="#9A1900">/* Print final result */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>valid <font color="#990000">?</font> <font color="#FF0000">"VALID"</font> <font color="#990000">:</font> <font color="#FF0000">"INVALID"</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>valid<font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"VALID"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+    <font color="#FF0000">}</font>    
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/5.cpp.html">https://acm2007.scusa.lsu.edu/regional/5.cpp.html (2024-10-13 04:17)</a> (Wayback snapshot 2024-10-13 04:17; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013041751/https://acm2007.scusa.lsu.edu/regional/5.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/5.cpp.html">live</a></div>

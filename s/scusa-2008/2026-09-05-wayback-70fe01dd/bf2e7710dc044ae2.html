@@ -1,0 +1,223 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/9.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Vi</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<font color="#009900">MAX_SIZE</font> <font color="#990000">=</font> <font color="#993399">100</font>
+
+<i><font color="#9A1900"># As usual, we use classes as structures.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># deleteLeft deletes one character to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">deleteLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># If we're on the left side, do nothing.  Otherwise ...</font></i>
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>buffer<font color="#990000">.</font>cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+      <i><font color="#9A1900"># Move the cursor one space left.</font></i>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">-=</font> <font color="#993399">1</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># deleteWordLeft deletes a single word to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">deleteWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># As always, we only care if we're not on the left edge ...</font></i>
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># All right.  Let's find the first space before the cursor.</font></i>
+      curr<font color="#009900">_</font>loc <font color="#990000">=</font> buffer<font color="#990000">.</font>cursor
+      <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>loc <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> buffer<font color="#990000">.</font>text<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">' '</font><font color="#990000">:</font>
+         curr<font color="#009900">_</font>loc <font color="#990000">-=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Got it.  Build the new text.</font></i>
+      new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>curr<font color="#009900">_</font>loc<font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+      <i><font color="#9A1900"># Move the cursor the appropriate number of spaces.</font></i>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">-=</font> buffer<font color="#990000">.</font>cursor <font color="#990000">-</font> curr<font color="#009900">_</font>loc
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># dupLeft duplicates the letter to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">dupLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># You know the drill about left commands.</font></i>
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+      buffer<font color="#990000">.</font>cursor <font color="#990000">+=</font> <font color="#993399">1</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># dupWordLeft duplicates the word to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">dupWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Find the first space before the cursor.</font></i>
+      curr<font color="#009900">_</font>loc <font color="#990000">=</font> buffer<font color="#990000">.</font>cursor
+      <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>loc <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> buffer<font color="#990000">.</font>text<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">' '</font><font color="#990000">:</font>
+         curr<font color="#009900">_</font>loc <font color="#990000">-=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Got it.  Build the new text.</font></i>
+      new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>curr<font color="#009900">_</font>loc<font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">])</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+      <i><font color="#9A1900"># Move ahead the length of the duplicated word.</font></i>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">+=</font> buffer<font color="#990000">.</font>cursor <font color="#990000">-</font> curr<font color="#009900">_</font>loc
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># reverseWordLeft reverses the word to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">reverseWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Find the first space before the cursor.</font></i>
+      curr<font color="#009900">_</font>loc <font color="#990000">=</font> buffer<font color="#990000">.</font>cursor
+      <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>loc <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> buffer<font color="#990000">.</font>text<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">' '</font><font color="#990000">:</font>
+         curr<font color="#009900">_</font>loc <font color="#990000">-=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Got it.  Build the new text.</font></i>
+      new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>curr<font color="#009900">_</font>loc<font color="#990000">])</font>
+      reverse<font color="#009900">_</font>text <font color="#990000">=</font> buffer<font color="#990000">.</font>text<font color="#990000">[</font>curr<font color="#009900">_</font>loc<font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">]</font>
+
+      reverse<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">reverse</font></b><font color="#990000">()</font>
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>reverse<font color="#009900">_</font>text<font color="#990000">)</font>
+
+      new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+      <i><font color="#9A1900"># The cursor doesn't move with reverses.</font></i>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># killLeft kills everything to the left of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">killLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   buffer<font color="#990000">.</font>text <font color="#990000">=</font> buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:]</font>
+   buffer<font color="#990000">.</font>cursor <font color="#990000">=</font> <font color="#993399">0</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># killRight kills everything to the right of the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">killRight</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   buffer<font color="#990000">.</font>text <font color="#990000">=</font> buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">]</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># move moves the cursor.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">move</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> delta<font color="#990000">):</font>
+
+   buffer<font color="#990000">.</font>cursor <font color="#990000">+=</font> delta
+   <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&lt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">elif</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">&gt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">):</font>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># insert handles standard character inserts.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">insert</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> character<font color="#990000">):</font>
+
+   new<font color="#009900">_</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+   new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font>buffer<font color="#990000">.</font>cursor<font color="#990000">])</font>
+   new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>character<font color="#990000">)</font>
+   new<font color="#009900">_</font>text<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">[</font>buffer<font color="#990000">.</font>cursor<font color="#990000">:])</font>
+   buffer<font color="#990000">.</font>text <font color="#990000">=</font> new<font color="#009900">_</font>text
+
+   buffer<font color="#990000">.</font>cursor <font color="#990000">+=</font> <font color="#993399">1</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># handleKeystroke handles a single keystroke.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">handleKeystroke</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> key<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Commands first.</font></i>
+   <b><font color="#0000FF">if</font></b> key <font color="#990000">==</font> <font color="#FF0000">"x"</font><font color="#990000">:</font>
+      <b><font color="#000000">deleteLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"K"</font><font color="#990000">:</font>
+      <b><font color="#000000">deleteWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"c"</font><font color="#990000">:</font>
+      <b><font color="#000000">dupLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"D"</font><font color="#990000">:</font>
+      <b><font color="#000000">dupWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"R"</font><font color="#990000">:</font>
+      <b><font color="#000000">reverseWordLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"p"</font><font color="#990000">:</font>
+      <b><font color="#000000">killLeft</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"W"</font><font color="#990000">:</font>
+      <b><font color="#000000">killRight</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"h"</font><font color="#990000">:</font>
+      <b><font color="#000000">move</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"L"</font><font color="#990000">:</font>
+      <b><font color="#000000">move</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"f"</font><font color="#990000">:</font>
+      <b><font color="#000000">move</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> <font color="#990000">-</font><font color="#009900">MAX_SIZE</font><font color="#990000">)</font>
+   <b><font color="#0000FF">elif</font></b> key <font color="#990000">==</font> <font color="#FF0000">"G"</font><font color="#990000">:</font>
+      <b><font color="#000000">move</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> <font color="#009900">MAX_SIZE</font><font color="#990000">)</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      <b><font color="#000000">insert</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> key<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printBuffer prints out the buffer.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printBuffer</font></b><font color="#990000">(</font>buffer<font color="#990000">):</font>
+
+   to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><b><font color="#000000">len</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">)</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">if</font></b> buffer<font color="#990000">.</font>cursor <font color="#990000">==</font> i<font color="#990000">:</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"^"</font>
+      <b><font color="#0000FF">if</font></b> i <font color="#990000">&lt;</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>buffer<font color="#990000">.</font>text<font color="#990000">):</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> buffer<font color="#990000">.</font>text<font color="#990000">[</font>i<font color="#990000">]</font>
+
+   <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+         
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Each dataset is a fresh buffer.</font></i>
+      buffer <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+      buffer<font color="#990000">.</font>text <font color="#990000">=</font> <font color="#990000">[]</font>
+      buffer<font color="#990000">.</font>cursor <font color="#990000">=</font> <font color="#993399">0</font>
+
+      <i><font color="#9A1900"># Read in the series of keystrokes.</font></i>
+      keystrokes <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+      <b><font color="#0000FF">for</font></b> keystroke <b><font color="#0000FF">in</font></b> keystrokes<font color="#990000">:</font>
+         <b><font color="#000000">handleKeystroke</font></b><font color="#990000">(</font>buffer<font color="#990000">,</font> keystroke<font color="#990000">)</font>
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#000000">printBuffer</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Print out the result.</font></i>
+      <b><font color="#000000">printBuffer</font></b><font color="#990000">(</font>buffer<font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/9.python.html">https://acm2008.scusa.lsu.edu/results/problems/9.python.html (2024-06-20 11:35)</a> (Wayback snapshot 2024-06-20 11:35; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620113555/https://acm2008.scusa.lsu.edu/results/problems/9.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/9.python.html">live</a></div>

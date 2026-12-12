@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/07prg/solved/c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft9{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/07prg/solved/c">https://contest.felk.cvut.cz/07prg/solved/c</a> (live crawl 2026-09-03; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-2007.html">ctuo-2007</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/07prg/solved/c">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/07prg/solved/c">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:12;left:205"><span class="ft0">Czech ACM Student Chapter</span></div>
+<div style="position:absolute;top:27;left:170"><span class="ft1">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:45;left:199"><span class="ft1">Charles University in Prague</span></div>
+<div style="position:absolute;top:12;left:461"><span class="ft0"> Technical University of Ostrava</span></div>
+<div style="position:absolute;top:27;left:450"><span class="ft1">Slovak University of Technology</span></div>
+<div style="position:absolute;top:45;left:491"><span class="ft1">Masaryk University</span></div>
+<div style="position:absolute;top:22;left:712"><span class="ft2"> acm</span></div>
+<div style="position:absolute;top:38;left:720"><span class="ft2">cz</span></div>
+<div style="position:absolute;top:21;left:711"><span class="ft3">acm</span></div>
+<div style="position:absolute;top:37;left:720"><span class="ft3">cz</span></div>
+<div style="position:absolute;top:89;left:320"><span class="ft4">CTU Open Contest 2007</span></div>
+<div style="position:absolute;top:178;left:322"><span class="ft5">Calendar of Events</span></div>
+<div style="position:absolute;top:224;left:230"><span class="ft1">calendar.c, calendar.C, calendar.p, calendar.java</span></div>
+<div style="position:absolute;top:268;left:100"><span class="ft1">Marketing people are very creative and must regularly attend many creative meetings. In the</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft1">past, the meetings used to repeat every week. Now, there are so many of them, that the period</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft1">must have been changed to one month.</span></div>
+<div style="position:absolute;top:333;left:100"><span class="ft1">The monthly schedule of ACM now contains one meeting for each of the first N days in every</span></div>
+<div style="position:absolute;top:352;left:100"><span class="ft1">month (including weekends). Meetings are identified by non-negative integer numbers. Recently,</span></div>
+<div style="position:absolute;top:370;left:100"><span class="ft1">ACM found out that the schedule must be reorganized and the order of meetings changed. The</span></div>
+<div style="position:absolute;top:389;left:100"><span class="ft1">new order has already been chosen. The only problem is that the meeting-planning department</span></div>
+<div style="position:absolute;top:408;left:100"><span class="ft1">has very limited privileges and must follow many directives that are in e.ect.</span></div>
+<div style="position:absolute;top:435;left:100"><span class="ft1">It fact, the only change that the department is allowed to do, is to issue a request to reverse the</span></div>
+<div style="position:absolute;top:454;left:100"><span class="ft1">order of meetings in the first D days of the month (D may be selected arbitrarily). For example,</span></div>
+<div style="position:absolute;top:473;left:100"><span class="ft1">if the current schedule is "1 2 3 4 5&quot; and the department issues a request to reverse the first 3</span></div>
+<div style="position:absolute;top:492;left:100"><span class="ft1">days, the new schedule will be "3 2 1 4 5&quot;.</span></div>
+<div style="position:absolute;top:519;left:100"><span class="ft1">Another limitation is that the department is allowed to issue only one request per week. Since</span></div>
+<div style="position:absolute;top:538;left:100"><span class="ft1">they need the whole reorganization to finish in one year, the number of requests may not exceed</span></div>
+<div style="position:absolute;top:556;left:100"><span class="ft1">52. As you can see, their situation is not easy. Will you help.</span></div>
+<div style="position:absolute;top:600;left:100"><span class="ft7">Input Specification</span></div>
+<div style="position:absolute;top:638;left:100"><span class="ft1">The input contains a sequence of several reorganizations, the last one followed by a line with</span></div>
+<div style="position:absolute;top:656;left:100"><span class="ft1">zero.</span></div>
+<div style="position:absolute;top:684;left:100"><span class="ft1">Each reorganization consists of three lines: the first line contains a positive integer N -the</span></div>
+<div style="position:absolute;top:702;left:100"><span class="ft1">number of days in month that are considered, 1 . N . 30. The second line describes the</span></div>
+<div style="position:absolute;top:721;left:100"><span class="ft1">old schedule and the third line the new schedule, each of them contains N meeting identifiers,</span></div>
+<div style="position:absolute;top:740;left:100"><span class="ft1">separated with spaces. Some meetings may appear more than once.</span></div>
+<div style="position:absolute;top:788;left:100"><span class="ft7">Output Specification</span></div>
+<div style="position:absolute;top:826;left:100"><span class="ft1">For each reorganization, output a single line containing at most 52 positive integer numbers D</span></div>
+<div style="position:absolute;top:832;left:719"><span class="ft8">1</span></div>
+<div style="position:absolute;top:826;left:726"><span class="ft1"> ,</span></div>
+<div style="position:absolute;top:845;left:100"><span class="ft6">D</span></div>
+<div style="position:absolute;top:851;left:113"><span class="ft8">2</span></div>
+<div style="position:absolute;top:845;left:119"><span class="ft1">, ..., D</span></div>
+<div style="position:absolute;top:851;left:165"><span class="ft9">k</span></div>
+<div style="position:absolute;top:845;left:178"><span class="ft1"> separated by a space (1 . D</span></div>
+<div style="position:absolute;top:851;left:373"><span class="ft9">i</span></div>
+<div style="position:absolute;top:845;left:383"><span class="ft6"> . N). The numbers must form a valid sequence of</span></div>
+<div style="position:absolute;top:863;left:100"><span class="ft1">requests that will be issued to transform the old schedule to the new one.</span></div>
+<div style="position:absolute;top:891;left:100"><span class="ft1">You are guaranteed that such a sequence will exist. If there are more valid sequences, feel free</span></div>
+<div style="position:absolute;top:909;left:100"><span class="ft1">to output any of them.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft8{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft9{font-style:italic;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft7">Sample Input</span></div>
+<div style="position:absolute;top:1162;left:100"><span class="ft1">5</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft1">148910</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft1">489101</span></div>
+<div style="position:absolute;top:1219;left:100"><span class="ft1">0</span></div>
+<div style="position:absolute;top:1283;left:100"><span class="ft7">Output for Sample Input</span></div>
+<div style="position:absolute;top:1321;left:100"><span class="ft1">54</span></div>
+</body>
+</html>

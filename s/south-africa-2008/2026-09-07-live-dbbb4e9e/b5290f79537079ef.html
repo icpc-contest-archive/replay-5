@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://marco-za.blogspot.com/2008/02/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link href="https://www.blogger.com/static/v1/widgets/4165133002-widget_css_bundle.css" rel='stylesheet' type='text/css'/>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
+<meta content='blogger' name='generator'/>
+<link href="http://marco-za.blogspot.com/favicon.ico" rel='icon' type='image/x-icon'/>
+<link href="b5290f79537079ef.html" rel='canonical'/>
+<link rel="alternate" type="application/atom+xml" title="Marco&#39;s Blog - Atom" href="http://marco-za.blogspot.com/feeds/posts/default" />
+<link rel="alternate" type="application/rss+xml" title="Marco&#39;s Blog - RSS" href="http://marco-za.blogspot.com/feeds/posts/default?alt=rss" />
+<link rel="service.post" type="application/atom+xml" title="Marco&#39;s Blog - Atom" href="https://www.blogger.com/feeds/3952876501331659855/posts/default" />
+<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
+<meta content='http://marco-za.blogspot.com/2008/02/' property='og:url'/>
+<meta content='Marco&#39;s Blog' property='og:title'/>
+<meta content='Programming contest experiences, odds and ends of Google happenings and other random things blogged by Marco Gallotta' property='og:description'/>
+<title>Marco's Blog: February 2008</title>
+<style id='page-skin-1' type='text/css'><!--
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Minima
+Designer: Douglas Bowman
+URL:      www.stopdesign.com
+Date:     26 Feb 2004
+Updated by: Blogger Team
+----------------------------------------------- */
+/* Variable definitions
+====================
+<Variable name="bgcolor" description="Page Background Color"
+type="color" default="#fff">
+<Variable name="textcolor" description="Text Color"
+type="color" default="#333">
+<Variable name="linkcolor" description="Link Color"
+type="color" default="#58a">
+<Variable name="pagetitlecolor" description="Blog Title Color"
+type="color" default="#666">
+<Variable name="descriptioncolor" description="Blog Description Color"
+type="color" default="#999">
+<Variable name="titlecolor" description="Post Title Color"
+type="color" default="#c60">
+<Variable name="bordercolor" description="Border Color"
+type="color" default="#ccc">
+<Variable name="sidebarcolor" description="Sidebar Title Color"
+type="color" default="#999">
+<Variable name="sidebartextcolor" description="Sidebar Text Color"
+type="color" default="#666">
+<Variable name="visitedlinkcolor" description="Visited Link Color"
+type="color" default="#999">
+<Variable name="bodyfont" description="Text Font"
+type="font" default="normal normal 100% Georgia, Serif">
+<Variable name="headerfont" description="Sidebar Title Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS',Trebuchet,Arial,Verdana,Sans-serif">
+<Variable name="pagetitlefont" description="Blog Title Font"
+type="font"
+default="normal normal 200% Georgia, Serif">
+<Variable name="descriptionfont" description="Blog Description Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif">
+<Variable name="postfooterfont" description="Post Footer Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif">
+*/
+/* Use this with templates/template-twocol.html */
+body {
+background:#ffffff;
+margin:0;
+color:#333333;
+font:x-small Georgia Serif;
+font-size/* */:/**/small;
+font-size: /**/small;
+text-align: center;
+}
+a:link {
+color:#5588aa;
+text-decoration:none;
+}
+a:visited {
+color:#999999;
+text-decoration:none;
+}
+a:hover {
+color:#cc6600;
+text-decoration:underline;
+}
+a img {
+border-width:0;
+}
+/* Header
+-----------------------------------------------
+*/
+#header-wrapper {
+width:660px;
+margin:0 auto 10px;
+border:1px solid #cccccc;
+}
+#header-inner {
+background-position: center;
+margin-left: auto;
+margin-right: auto;
+}
+#header {
+margin: 5px;
+border: 1px solid #cccccc;
+text-align: center;
+color:#666666;
+}
+#header h1 {
+margin:5px 5px 0;
+padding:15px 20px .25em;
+line-height:1.2em;
+text-transform:uppercase;
+letter-spacing:.2em;
+font: normal normal 200% Georgia, Serif;
+}
+#header a {
+color:#666666;
+text-decoration:none;
+}
+#header a:hover {
+color:#666666;
+}
+#header .description {
+margin:0 5px 5px;
+padding:0 20px 15px;
+max-width:700px;
+text-transform:uppercase;
+letter-spacing:.2em;
+line-height: 1.4em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+color: #999999;
+}
+#header img {
+margin-left: auto;
+margin-right: auto;
+}
+/* Outer-Wrapper
+----------------------------------------------- */
+#outer-wrapper {
+width: 660px;
+margin:0 auto;
+padding:10px;
+text-align:left;
+font: normal normal 100% Georgia, Serif;
+}
+#main-wrapper {
+width: 410px;
+float: left;
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;     /* fix for long non-text content breaking IE sidebar float */
+}
+#sidebar-wrapper {
+width: 220px;
+float: right;
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;      /* fix for long non-text content breaking IE sidebar float */
+}
+/* Headings
+----------------------------------------------- */
+h2 {
+margin:1.5em 0 .75em;
+font:normal normal 78% 'Trebuchet MS',Trebuchet,Arial,Verdana,Sans-serif;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.2em;
+color:#999999;
+}
+/* Posts
+-----------------------------------------------
+*/
+h2.date-header {
+margin:1.5em 0 .5em;
+}
+.post {
+margin:.5em 0 1.5em;
+border-bottom:1px dotted #cccccc;
+padding-bottom:1.5em;
+}
+.post h3 {
+margin:.25em 0 0;
+padding:0 0 4px;
+font-size:140%;
+font-weight:normal;
+line-height:1.4em;
+color:#cc6600;
+}
+.post h3 a, .post h3 a:visited, .post h3 strong {
+display:block;
+text-decoration:none;
+color:#cc6600;
+font-weight:normal;
+}
+.post h3 strong, .post h3 a:hover {
+color:#333333;
+}
+.post p {
+margin:0 0 .75em;
+line-height:1.6em;
+}
+.post-footer {
+margin: .75em 0;
+color:#999999;
+text-transform:uppercase;
+letter-spacing:.1em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+line-height: 1.4em;
+}
+.comment-link {
+margin-left:.6em;
+}
+.post img {
+padding:4px;
+border:1px solid #cccccc;
+}
+.post blockquote {
+margin:1em 20px;
+}
+.post blockquote p {
+margin:.75em 0;
+}
+/* Comments
+----------------------------------------------- */
+#comments h4 {
+margin:1em 0;
+font-weight: bold;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.2em;
+color: #999999;
+}
+#comments-block {
+margin:1em 0 1.5em;
+line-height:1.6em;
+}
+#comments-block .comment-author {
+margin:.5em 0;
+}
+#comments-block .comment-body {
+margin:.25em 0 0;
+}
+#comments-block .comment-footer {
+margin:-.25em 0 2em;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.1em;
+}
+#comments-block .comment-body p {
+margin:0 0 .75em;
+}
+.deleted-comment {
+font-style:italic;
+color:gray;
+}
+#blog-pager-newer-link {
+float: left;
+}
+#blog-pager-older-link {
+float: right;
+}
+#blog-pager {
+text-align: center;
+}
+.feed-links {
+clear: both;
+line-height: 2.5em;
+}
+/* Sidebar Content
+----------------------------------------------- */
+.sidebar {
+color: #666666;
+line-height: 1.5em;
+}
+.sidebar ul {
+list-style:none;
+margin:0 0 0;
+padding:0 0 0;
+}
+.sidebar li {
+margin:0;
+padding:0 0 .25em 15px;
+text-indent:-15px;
+line-height:1.5em;
+}
+.sidebar .widget, .main .widget {
+border-bottom:1px dotted #cccccc;
+margin:0 0 1.5em;
+padding:0 0 1.5em;
+}
+.main .Blog {
+border-bottom-width: 0;
+}
+/* Profile
+----------------------------------------------- */
+.profile-img {
+float: left;
+margin: 0 5px 5px 0;
+padding: 4px;
+border: 1px solid #cccccc;
+}
+.profile-data {
+margin:0;
+text-transform:uppercase;
+letter-spacing:.1em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+color: #999999;
+font-weight: bold;
+line-height: 1.6em;
+}
+.profile-datablock {
+margin:.5em 0 .5em;
+}
+.profile-textblock {
+margin: 0.5em 0;
+line-height: 1.6em;
+}
+.profile-link {
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+text-transform: uppercase;
+letter-spacing: .1em;
+}
+/* Footer
+----------------------------------------------- */
+#footer {
+width:660px;
+clear:both;
+margin:0 auto;
+padding-top:15px;
+line-height: 1.6em;
+text-transform:uppercase;
+letter-spacing:.1em;
+text-align: center;
+}
+/** Page structure tweaks for layout editor wireframe */
+body#layout #header {
+margin-left: 0px;
+margin-right: 0px;
+}
+/* Label Cloud Styles
+----------------------------------------------- */
+#labelCloud {text-align:center;font-family:arial,sans-serif;}
+#labelCloud .label-cloud li{display:inline;background-image:none !important;padding:0 5px;margin:0;vertical-align:baseline !important;border:0 !important;}
+#labelCloud ul{list-style-type:none;margin:0 auto;padding:0;}
+#labelCloud a img{border:0;display:inline;margin:0 0 0 3px;padding:0}
+#labelCloud a{text-decoration:none}
+#labelCloud a:hover{text-decoration:underline}
+#labelCloud li a{}
+#labelCloud .label-cloud {}
+#labelCloud .label-count {padding-left:0.2em;font-size:9px;color:#000}
+#labelCloud .label-cloud li:before{content:"" !important}
+
+--></style>
+
+
+<link href="https://www.blogger.com/dyn-css/authorization.css?targetBlogID=3952876501331659855&amp;zx=cc473807-8f7b-4dc2-bb82-b7a93b6dd0df" media='none' onload='if(media!=&#39;all&#39;)media=&#39;all&#39;' rel='stylesheet'/><noscript><link href="https://www.blogger.com/dyn-css/authorization.css?targetBlogID=3952876501331659855&amp;zx=cc473807-8f7b-4dc2-bb82-b7a93b6dd0df" rel='stylesheet'/></noscript>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<!-- data-ad-client=ca-pub-8952215054710350 -->
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://marco-za.blogspot.com/2008/02/">http://marco-za.blogspot.com/2008/02/</a> (live crawl 2026-09-07; website copy, 136 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/south-africa-2008.html">south-africa-2008</a> &middot; <a href="https://web.archive.org/web/*/http://marco-za.blogspot.com/2008/02/">wayback</a> &middot; <a href="http://marco-za.blogspot.com/2008/02/">live</a></div>
+
+<div class='navbar section' id='navbar'><div class='widget Navbar' data-version='1' id='Navbar1'>
+<div id="navbar-iframe-container"></div>
+
+
+</div></div>
+<div id='outer-wrapper'><div id='wrap2'>
+<!-- skip links for text browsers -->
+<span id='skiplinks' style='display:none;'>
+<a href='#main'>skip to main </a> |
+      <a href='#sidebar'>skip to sidebar</a>
+</span>
+<div id='header-wrapper'>
+<div class='header section' id='header'><div class='widget Header' data-version='1' id='Header1'>
+<div id='header-inner'>
+<div class='titlewrapper'>
+<h1 class='title'>
+<a href="http://marco-za.blogspot.com/">
+Marco's Blog
+</a>
+</h1>
+</div>
+<div class='descriptionwrapper'>
+<p class='description'><span>Programming contest experiences, odds and ends of Google happenings and other random things blogged by Marco Gallotta</span></p>
+</div>
+</div>
+</div></div>
+</div>
+<div id='content-wrapper'>
+<div id='crosscol-wrapper' style='text-align:center'>
+<div class='crosscol section' id='crosscol'><div class='widget AdSense' data-version='1' id='AdSense1'>
+<div class='widget-content'>
+
+
+<div class='clear'></div>
+</div>
+</div></div>
+</div>
+<div id='main-wrapper'>
+<div class='main section' id='main'><div class='widget Blog' data-version='1' id='Blog1'>
+<div class='blog-posts hfeed'>
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Friday, February 29, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='4829551324509175046'></a>
+<h3 class='post-title entry-title'>
+<a href="a6cd41fcd93dc5ea.html">Google Student Ambassador Programme</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>A couple of days ago I received an email from a university programs coordinator at Google about the Google Student Ambassador Programme they are launching in Africa and the Middle East. One student is selected from a university as the student ambassador and his role is responsible for representing Google at his university. This involves organising Google-sponsored events and handing out Google goodies. One of their popular things they like to do is organise pizza for the other students during exams and other deadlines when people are pulling all-nighters.<br /><br />The requirements of the job are pretty standard:<br /><ul><li>Student in Computer Science or related field</li><li>2nd or 3rd year undergraduate or graduate-level student</li><li>Excellent academic performance (equivalent to an A- mean grade or above)</li><li>One-year commitment</li><li>Active in university student community</li><li>Passion for technology, innovation and learning</li></ul>But not the benefits :P :<br /><ul><li>Leadership role   </li><li>Exposure for your university at Google   </li><li>Free food   </li><li>Google gear   </li><li>Admiration from your CS peers </li></ul>It's a small step, but an interesting one I find. Very often companies approach the staff as an entrance point into universities, but not with Google. Yes, they did have a series of meetings one day with our staff, but they have made a far greater effort in approaching the students directly. Is it necessarily a good thing though? Well, it is unusual and that alone gives it a chance of working. But in many cases students just aren't interested in this sort of thing.<br /><br />Is the fact that they are just Google going to make this work? Would it work for any other company? My feeling is that it very much depends on the company and its culture. NVIDIA, for example, has the right culture to make a strong student-company relationship work as well. I was actually trying to discuss this very sort of relationship with them towards the end of my internship. I think it also requires that the student has an active interest in the company, such as I do in Google.<br /><br />If you are interested in applying (and you are a UCT student) then let me know and I can recommend you to Google. I found some further information on the program <a href="http://www.google.com/support/jobs/bin/static.py?page=studentseu.html&amp;sid=ambassador">here</a> and you can also read the email below. This is definitely a step forwards, but I hope it moves further.<br /><br />The full email I received:<br /><blockquote>Dear Marco,<br /><br />I hope this email finds you well.<br /><br />We wanted to get in touch with regards to a Google Student Ambassador Programme we have just launched for students enrolled at universities in Middle East and Africa.<br /><br />The Google Student Ambassador Programme, an exciting new opportunity open to high-achieving technical students at select universities in Middle East and Africa.<br /><p>Google Student Ambassadors are the voice of Google on university campuses and work with Google to plan and implement university events, which promote information technology, Google products, and student learning.<span>  </span><br /></p><p>Ambassadors act as a technical resource amongst their fellow students and a university liaison for Google.<span> </span>Students who participate in this programme become part of an international network of students dedicated to improving knowledge transfer between industry and academia.<br /></p>    <p>One student per university is chosen to serve for the duration of the academic year, after which they'll receive an official certificate in recognition of their achievements and contributions in this role.<span>  </span>While the responsibilities associated with this position are a considerable time commitment, they are also a fun way to learn more about Google and give back to the university community.</p>Being a former intern we believe you know Google, our culture and products very well and could make you a very good ambassador.<p>We have just launched the programme and are currently soliciting details of interested students to whom we will reach out with more information about how to apply to become a Google Student Ambassador by March 10th, 2008. I wanted to get in touch with you before though to see whether you would be interested in applying for the programme.<br /></p><p>If you can't commit, maybe you know fellow students that you could refer?<br /></p><p>The requirements for becoming an Ambassador are:</p><ul><li>Student in Computer Science or related field</li><li>2nd or 3rd year undergraduate or graduate-level student</li><li>Excellent academic performance (equivalent to an A- mean grade or above)</li><li>One-year commitment</li><li>Active in university student community</li><li>Passion for technology, innovation and learning</li></ul>If you can think of someone who would make a great ambassador, please do not hesitate to send me their contact details and we will reach out to them with further details by March 10th, 2008.<p>Please let me know should you have any questions in the meantime.</p><p>We look forward to hearing from you.</p>    <p>Best regards,</p>Maria</blockquote></p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="a6cd41fcd93dc5ea.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-29T22:33:00+02:00'>10:33&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="a6cd41fcd93dc5ea.html#comment-form" onclick=''>7
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=4829551324509175046&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/google" rel='tag'>google</a>,
+<a href="http://marco-za.blogspot.com/search/label/gsa" rel='tag'>gsa</a>,
+<a href="http://marco-za.blogspot.com/search/label/varsity" rel='tag'>varsity</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/google-student-ambassador-programme_29.html&amp;title=Google%20Student%20Ambassador%20Programme" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Friday, February 22, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='2058427044334497730'></a>
+<h3 class='post-title entry-title'>
+<a href="21ca395ab1eb88f1.html">RoboCup</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p><a href="http://www.robocup.org/">RoboCup</a> has become fairly well-known over the past few years. It's a soccer championship for robots. It started out by using <a href="http://en.wikipedia.org/wiki/AIBO">Sony AIBO</a> robots and just getting the teams develop the AI for the generic robots to play against one another. Many leagues have since been introduced to concentrate on different aspects of the game. Recently they have gone into the area of humanoid robots, which add a whole new level of complexity as they now have to learn to walk and recover from falls.<br /><br />Towards the end of last year UCT was invited to participate, working together with a German and Austrian institute. This has resulted in the merger of our Agents and Robotics labs to work together on this one big goal together. The <a href="http://robocup-cn.org/en/">next championship</a> takes place in <a href="http://maps.google.com/maps?q=Suzhou,+China">Suzhou, China</a> in July and our aim is to be ready to participate by then.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQT0OecCaKNYJ84ZgxlkoyUA6uaymTX_M0MgrhxhFLSKSYIlOiO7LpT5XK5rE5soa888La_EKJYfxA4at41e6ja_pLD3HI0OPp0H43b6Vj0q7Rl4G3XzbRT5wEpM_uaTLQQQEfX68LpzS6/s1600-h/robocup08.gif" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5169684171218703250" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQT0OecCaKNYJ84ZgxlkoyUA6uaymTX_M0MgrhxhFLSKSYIlOiO7LpT5XK5rE5soa888La_EKJYfxA4at41e6ja_pLD3HI0OPp0H43b6Vj0q7Rl4G3XzbRT5wEpM_uaTLQQQEfX68LpzS6/s320/robocup08.gif" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Going on the assumption that I will get into either UIUC or Waterloo, I have six months before I would start. Six months that I didn't want to sit around doing nothing. I'm back in Cape Town now by the way -- my internship at NVIDIA is over. So I went to visit <a href="http://people.cs.uct.ac.za/%7Eanet/">Anet Potgieter</a>, the Computer Science lecturer supervising the local RoboCup effort to see what was still open for the taking. They are participating in two leagues, but the one that interested me most was the humanoid league. They will soon be receiving four <a href="http://www.engadget.com/2007/01/15/aldebaran-robotics-nao-humanoid-robot-in-action/">Aldebaran Robotics' Nao humanoid robots</a> to compete with. Here's a video clip of one walking:<br /><br /><a class="abp-objtab-08552858822438942 visible ontop" href="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" style="left: 0px ! important; top: 15px ! important;" title="Click here to block this object with Adblock Plus"></a><a class="abp-objtab-08552858822438942 visible ontop" href="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" style="left: 0px ! important; top: 15px ! important;" title="Click here to block this object with Adblock Plus"></a><a class="abp-objtab-08552858822438942 visible ontop" href="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" style="left: 0px ! important; top: 15px ! important;" title="Click here to block this object with Adblock Plus"></a><a class="abp-objtab-08552858822438942 visible ontop" href="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" style="left: 0px ! important; top: 15px ! important;" title="Click here to block this object with Adblock Plus"></a><a class="abp-objtab-08552858822438942 visible ontop" href="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" style="left: 0px ! important; top: 15px ! important;" title="Click here to block this object with Adblock Plus"></a><object height="355" width="425"><param name="movie" value="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1"><param name="wmode" value="transparent"><embed src="http://www.youtube.com/v/NbnELOZbsls&amp;rel=1" type="application/x-shockwave-flash" wmode="transparent" height="355" width="425"></embed></object><br /><br />The component that caught my interest was the computer vision. The robots each have a small webcam that record at 30 FPS. The stream needs to be processed in realtime and when you consider that these things have only a 500MHz processor this is a rather daunting task. I know from my segmentation research last year that any sort of image processing takes time and being responsive in this game is crucial. So I envisage myself doing a lot of optimisations and dropping as much redundant data as possible while still being able to get decent results. It's going to be all about trade-offs between accuracy and efficiency.<br /><br />Most of the work is done with a simulator, which is apparently very realistic. Since we haven't got the robots yet, we're pretty much stuck with the simulator only. My work on vision I foresee being impacted the most by external factors such as lighting and so I'm very anxious to get the real bots. The simulator (screen below) has ridiculous recommended system requirements. It needs a quad core and an 8800GT to run effectively. It literally crawls with even a single robot on my dual 2GHz laptop!<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEJrwl9xLJWICxeNcVgptOVe8NZTKoaH9EwsIv8Dw0zGJKC9aRRzRFJ1SRRLYcHC3WxbREOMpkOnqiG-WDeeyXKHmyOcyM3KpbISfmfeCVtQ6QnnNa8qsS7_ZrSP-q2uqhEIwHHJamWGwL/s1600-h/webots.png" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5169683123246683010" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEJrwl9xLJWICxeNcVgptOVe8NZTKoaH9EwsIv8Dw0zGJKC9aRRzRFJ1SRRLYcHC3WxbREOMpkOnqiG-WDeeyXKHmyOcyM3KpbISfmfeCVtQ6QnnNa8qsS7_ZrSP-q2uqhEIwHHJamWGwL/s320/webots.png" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />It definitely sounds like a lot of fun and not being too restricted (I'm doing this more as a filler than anything else) should make it more so and I'm really looking forward to digging in deep. I'll keep this blog updated with progress as things get moving!</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="21ca395ab1eb88f1.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-22T08:34:00+02:00'>8:34&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="21ca395ab1eb88f1.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=2058427044334497730&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/robocup" rel='tag'>robocup</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/robocup.html&amp;title=RoboCup" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Friday, February 15, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='3084287487476798819'></a>
+<h3 class='post-title entry-title'>
+<a href="0284d55a648caac5.html">They're Running Out!</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>From Princeton:<br /><blockquote>Dear Mr. Gallotta:<br /><br />Thank you for applying to our Graduate School for the 2008-2009 academic year. While I assure you that the materials you submitted were carefully reviewed by the faculty in the Department of Computer Science and by the Graduate School, I regret to inform you that the department did not recommend your admission for the coming year.<br /><br />The number of places available at Princeton for entering graduate students is extremely limited and we cannot offer admission to all who are well-qualified. Indeed, many departments consistently have applicants who would be admitted without hesitation if the resources were available. Our decisions take into account not only the applicants&#8217; merits, but also the suitability of the department&#8217;s programs to the candidates&#8217; expressed interests. Our goal is to achieve a sound match between the strengths of our programs and the interests of the relatively small number of outstanding students that can be accommodated.<br /><br />We chose to advise you of our decision via email on the assumption that a timely response would outweigh the informality of this means of communication. I would be happy to provide a formal letter upon request.<br /><br />I wish you success in your plans for graduate study and thank you for considering Princeton University.<br /><br />Sincerely,<br /><br />William B. Russel<br /><br />Dean of the Graduate School</blockquote>So, only two places left: UIUC an Waterloo. And UIUC is the one I really wanted!</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="0284d55a648caac5.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-15T23:42:00+02:00'>11:42&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="0284d55a648caac5.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=3084287487476798819&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/varsity" rel='tag'>varsity</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/theyre-running-out.html&amp;title=They&#x27;re%20Running%20Out!" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Thursday, February 14, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='2576458323226553131'></a>
+<h3 class='post-title entry-title'>
+<a href="d7ffa05bdd0af985.html">It Won't Be The Bay Area For Me</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>This just in from UC Berkeley:<br /><blockquote>I regret to inform you that you have not been accepted for graduate study in Electrical Engineering and Computer Sciences at the University of California, Berkeley.<br /><br />The Berkeley campus has a strict enrollment ceiling and thus each department is limited in the number of new students it may admit each year.  Our department has the difficult task of selecting students with the strongest overall records from a large pool of well-qualified applicants.  Unfortunately, this means we are not able to offer admission to many applicants who are capable of excellent academic work.<br /><br />I am sorry that we do not have a place for you and hope that you will be able to make other arrangements to achieve your academic goals.<br /><br />Sincerely,<br /><br />Joe Hellerstein, Vice Chair<br />EECS Graduate Matters</blockquote>I'm not sure how wide-spread this his, but a friend tells me he hasn't heard of any South African being accepted by more than two US universities. I can only hope this is the reason I am getting all these negative responses back.<blockquote></blockquote></p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="d7ffa05bdd0af985.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-14T23:00:00+02:00'>11:00&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="d7ffa05bdd0af985.html#comment-form" onclick=''>1 comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=2576458323226553131&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/varsity" rel='tag'>varsity</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/it-wont-be-bay-area-for-me.html&amp;title=It%20Won&#x27;t%20Be%20The%20Bay%20Area%20For%20Me" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Wednesday, February 13, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='5228778769494485921'></a>
+<h3 class='post-title entry-title'>
+<a href="de8ad9dc11dbc30c.html">SACO Training Camp One Online</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>Making the SACO final round and the online training camp available to the general public has proven rather successful, so we're planning on continuing to do so indefinitely. We've been getting lots of participation from <a href="http://www.topcoder.com/tc">TopCoder</a> members, however, we'd really like stronger participation from South Africans. So if you're a South African reading this and are interested or know someone that might be interested please read further.<br /><br />The first training camp of the year is being held in two weeks time over the weekend of 23-24 February.  We'll be holding it online during at the same times as the on-site contest:<br /><ul><li>Saturday 23 February at <a href="http://www.timeanddate.com/worldclock/fixedtime.html?day=23&amp;month=2&amp;year=2008&amp;hour=8&amp;min=30&amp;sec=0&amp;p1=56">08:30</a> to <a href="http://www.timeanddate.com/worldclock/fixedtime.html?day=23&amp;month=2&amp;year=2008&amp;hour=13&amp;min=30&amp;sec=0&amp;p1=56">13:30</a> SAST</li><li>Sunday 24 February at <a href="http://www.timeanddate.com/worldclock/fixedtime.html?day=24&amp;month=2&amp;year=2008&amp;hour=9&amp;min=0&amp;sec=0&amp;p1=56">09:00</a> to <a href="http://www.timeanddate.com/worldclock/fixedtime.html?day=24&amp;month=2&amp;year=2008&amp;hour=14&amp;min=0&amp;sec=0&amp;p1=56">14:00</a> SAST</li></ul>To participate, all you have to do is register over here:<br /><br /><a href="https://olympiad.cs.uct.ac.za:8082/contests/camp1-2008/">https://olympiad.cs.uct.ac.za:8082/contests/camp1-2008/</a><br /><br />If you have already registered for a previous contest, then you don't need to re-register as your account will carry over to the new contest.   The coaches will be on IRC, in #saco on the FreeNode network during the contest for any potential issues that may arise. To see what type of problems to expect, have a quick look through the <a href="http://olympiad.cs.uct.ac.za/old/">problem archive</a>.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="de8ad9dc11dbc30c.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-13T00:02:00+02:00'>12:02&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="de8ad9dc11dbc30c.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=5228778769494485921&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/saco" rel='tag'>saco</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/saco-training-camp-one-online.html&amp;title=SACO%20Training%20Camp%20One%20Online" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Tuesday, February 12, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='4580793162527003915'></a>
+<h3 class='post-title entry-title'>
+<a href="b780edf3a91b09ae.html">One Down, Four To Go</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>Just a couple of hours ago, the following hit my inbox:<br /><blockquote>February 11, 2007<br /><br />Dear Marco Franco Antonio Gallotta,<br /><br />Thank you for applying to the Computer Science Ph.D. Program at Stanford University. The Ph.D. Admissions Committee has reviewed your application and we are sorry to inform you that the committee did not recommend you for admission. The number of applicants far exceeds the number of those we can admit, which makes the admissions process a difficult and painstaking one. As a result, many strong candidates must be turned down.<br /><br />We wish you every success in satisfying your educational and career goals.<br /><br />Sincerely yours,<br /><br />Graduate Admissions<br />Computer Science Department<br />Stanford University<br /></blockquote>I'm not sure what my response is to it yet, but it's sinking in fast. This is a big step I'm taking, one which will decide my future for at least the next five years. And now that that the first response has come in, I'm starting to feel very nervous as the rest are likely to start coming through rather soon now. Nervous as hell! I just want it to be over, either way!</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="b780edf3a91b09ae.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-12T03:27:00+02:00'>3:27&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="b780edf3a91b09ae.html#comment-form" onclick=''>5
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=4580793162527003915&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/varsity" rel='tag'>varsity</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/one-down-four-to-go.html&amp;title=One%20Down,%20Four%20To%20Go" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Monday, February 4, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='8949559297430101424'></a>
+<h3 class='post-title entry-title'>
+<a href="0a7f6df7f14ef650.html">Overbooking...The Joy!</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>Flying is fun. I love it. Well ok, not the flying part, but the travelling bit. But airlines have their way of miraculously screwing up your entire trip...just like that! And the scary thing is, they get can away with it. Maybe I've had bad luck, but I don't think so. I've heard too many bad experiences from others, but this one I just had went a little far.<br /><br />Two weeks ago I went to Las Vegas. It was a wonderful, amazing experience and I'll post more about this and my trip down to Southern California when I return to South Africa in two weeks. Unfortunately though, we missed out on <span style="font-style: italic;">so much</span> in Vegas. United Airlines are the ones to blame for this, not us.<br /><br />We were supposed to fly out on Friday evening. I had booked tickets about two weeks in advance, however, I was not able to select seats at the time, which I assumed at the time was due to the flight being rather full. I was travelling with my aunt who was visiting from London and my two roommates from South Africa, Migael and Nick. Migael and Nick booked separately as they were taking a different return flight, but otherwise we were all on the same flight to Las Vegas.<br /><br />When we checked-in they told us we had to get seats at the gate. This has happened to me enough times already so I hadn't started worrying at all. We get to the gate and they tell us to wait until we're called up. Now that's when a little worry started creeping in. Some time later I overheard them say there were 16 passengers without seats and only 7 available. Soon after they started boarding the plane and still they had not started calling us up. Then only did they make the announcement that they were overbooked and they were asking passengers t step down and get re-routed through Los Angeles arriving in Vegas early the following morning, with the only compensation being out up in a hotel in LA and getting either a free round-trip within the US or $400 United vouchers.<br /><br />I think I remember about 4 or 5 people taking the offer to step down. We thought about it for a brief moment, but it really wasn't worth losing one of only two nights in Vegas. Most people were busy boarding so they either didn't hear the announcement or didn't have enough time to think about it. I've seen this happen plenty times in Europe, especially at Heathrow, but they know well in advance that they might have an overbooking situation on their hands and they have signs up when you first arrive at the gate so many more people actually take note of it and they have plenty time to consider the option. This was the part about this experience that frustrated me the most -- the complete lack of organisation and prior planning. Non-existent!<br /><br />Eventually they started assigning seats to those like us without seats. Migael and Nick were one of the first few to be called up and they quickly boarded the plane. However, we waited anxiously while they called up other groups. After a while it appeared as though they had stopped calling people up. They were constantly being overwhelmed by several others that were on standby for the flight after having missed an earlier one trying to find out if there was any possibility they could get on the flight. Their policy, however, was that passengers booked on the flight had precedence over those that had been booted off an earlier flight, even if it was purely the airline's fault! In the position I was in, I was obviously glad this was the case, but looking back I find it rather disturbing that those that are affected just get constantly treated so shockingly and without any consideration whatsoever. It's as if their sole priority is to reduce the number of bad experiences and not dampen the effects in any way whatsoever!<br /><br />The reality started sinking in when I saw the gate close. They carried on hacking away at their computers as though there was still the slightest possibility they could make something happen, but I knew the truth. It wasn't long before the plane took-off and we were left behind. Yet still they were busy hacking away!! Finally I lost my patience and I was determined to get anything out of them. They told us we could either take the route via LA and arrive in Vegas the following morning or be put on standby for the last flight to Vegas at 22:25. Unfortunately, if we took the standby option and missed it we would also miss the LA flight and only end up arriving in Vegas Saturday evening as all the flights till then were also fully booked. And the later flight was also likely to fall under the exact same overbooking issues we had just experienced! So we were advised to take the flight to LA.<br /><br />They seemed to take a ridiculously long time to book us onto this LA flight and in that time they finally realised we would be able to make this US Airlines flight to Vegas at 20:30 that evening. However, they couldn't have done a better job at screwing that one up royally. They were on the phone with someone (turned out to be the same person we were to next bump into) to try get us on that flight. They took such a long time and it appeared as though it was US Airways being a pain, but as it turned out it was actually the guy at our end... Only after booking the tickets were we told we had to run all the way to the other terminal. It ended up being about a 10 minute rush to catch the flight. But we arrived only to hear that the gate was closed. Oh dear! Apparently the US Airways staff had told United that the gate had already closed even when they were attempting to purchase the tickets! How far can these guys go?!<br /><br />By this time time were four of us doing the running up and down together. There was my aunt and I, Sarah who was in the exact same situation as us and was missing a huge party that night due to this gemorse and Yousef who had missed the flight by such a small margin and was trying to follow the same flights we were being put on. When we got back to the United counter we had to start all over again as we couldn't get though security back to those who were originally dealing with us. We got this guy that I swear didn't have an ounce of personality. We would tell him to contact Michelle Hughes who was trying to help us at first, but he would give absolutely no response. But he heard us and eventually we figured he was listening. I don't even feel like getting into this guy any more as I'd just explode.<br /><br />After waiting patiently yet again he finally came back to us, with the <span style="font-style: italic;">wrong flight</span>!! Sigh...<br /><br />It took him a while, but finally we got everything sorted out and we were on the flight to LA. We had lunch, waited a bit, boarded the flight and arrived in LA past midnight. You can just imagine what time we arrived at the hotel! And we were to catch a 06:30 flight to Vegas, leaving us about three hours sleep...<br /><br />Never again! I will remember next time to never ever, never take United Airlines again! Unfortunately my flight from San Francisco to Frankfurt is with them when I return home and I have these $400 vouchers with them, which wonderfully last for only a year.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="0a7f6df7f14ef650.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-02-04T05:36:00+02:00'>5:36&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="0a7f6df7f14ef650.html#comment-form" onclick=''>1 comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=8949559297430101424&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/rant" rel='tag'>rant</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/02/overbookingthe-joy.html&amp;title=Overbooking...The%20Joy!" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+        </div></div>
+      
+</div>
+<div class='blog-pager' id='blog-pager'>
+<span id='blog-pager-newer-link'>
+<a class='blog-pager-newer-link' href="http://marco-za.blogspot.com/search?updated-max=2008-04-11T07:01:00%2B02:00&amp;max-results=7&amp;reverse-paginate=true" id='Blog1_blog-pager-newer-link' title='Newer Posts'>Newer Posts</a>
+</span>
+<span id='blog-pager-older-link'>
+<a class='blog-pager-older-link' href="http://marco-za.blogspot.com/search?updated-max=2008-02-04T05:36:00%2B02:00&amp;max-results=7" id='Blog1_blog-pager-older-link' title='Older Posts'>Older Posts</a>
+</span>
+<a class='home-link' href="http://marco-za.blogspot.com/">Home</a>
+</div>
+<div class='clear'></div>
+<div class='blog-feeds'>
+<div class='feed-links'>
+Subscribe to:
+<a class='feed-link' href="http://marco-za.blogspot.com/feeds/posts/default" target='_blank' type='application/atom+xml'>Posts (Atom)</a>
+</div>
+</div>
+</div></div>
+</div>
+<div id='sidebar-wrapper'>
+<div class='sidebar section' id='sidebar'><div class='widget Subscribe' data-version='1' id='Subscribe1'>
+<div style='white-space:nowrap'>
+<h2 class='title'>Subscribe To</h2>
+<div class='widget-content'>
+<div class='subscribe-wrapper subscribe-type-POST'>
+<div class='subscribe expanded subscribe-type-POST' id='SW_READER_LIST_Subscribe1POST' style='display:none;'>
+<div class='top'>
+<span class='inner' onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+Posts
+</span>
+<div class='feed-reader-links'>
+<a class='feed-reader-link' href="https://www.netvibes.com/subscribe.php?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fposts%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-netvibes.png"/>
+</a>
+<a class='feed-reader-link' href="https://add.my.yahoo.com/content?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fposts%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-yahoo.png"/>
+</a>
+<a class='feed-reader-link' href="http://marco-za.blogspot.com/feeds/posts/default" target='_blank'>
+<img align='absmiddle' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+                  Atom
+                </a>
+</div>
+</div>
+<div class='bottom'></div>
+</div>
+<div class='subscribe' id='SW_READER_LIST_CLOSED_Subscribe1POST' onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<div class='top'>
+<span class='inner'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<span onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+Posts
+</span>
+</span>
+</div>
+<div class='bottom'></div>
+</div>
+</div>
+<div class='subscribe-wrapper subscribe-type-COMMENT'>
+<div class='subscribe expanded subscribe-type-COMMENT' id='SW_READER_LIST_Subscribe1COMMENT' style='display:none;'>
+<div class='top'>
+<span class='inner' onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+All Comments
+</span>
+<div class='feed-reader-links'>
+<a class='feed-reader-link' href="https://www.netvibes.com/subscribe.php?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fcomments%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-netvibes.png"/>
+</a>
+<a class='feed-reader-link' href="https://add.my.yahoo.com/content?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fcomments%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-yahoo.png"/>
+</a>
+<a class='feed-reader-link' href="http://marco-za.blogspot.com/feeds/comments/default" target='_blank'>
+<img align='absmiddle' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+                  Atom
+                </a>
+</div>
+</div>
+<div class='bottom'></div>
+</div>
+<div class='subscribe' id='SW_READER_LIST_CLOSED_Subscribe1COMMENT' onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<div class='top'>
+<span class='inner'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<span onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+All Comments
+</span>
+</span>
+</div>
+<div class='bottom'></div>
+</div>
+</div>
+<div style='clear:both'></div>
+</div>
+</div>
+<div class='clear'></div>
+</div><div class='widget Profile' data-version='1' id='Profile1'>
+<h2>Contributors</h2>
+<div class='widget-content'>
+<ul>
+<li><a class='profile-name-link g-profile' href="https://www.blogger.com/profile/16754096242097302012" style='background-image: url(http://www.blogger.com/img/logo-16.png);'>Unknown</a></li>
+<li><a class='profile-name-link g-profile' href="https://www.blogger.com/profile/09634973425351931784" style='background-image: url(http://www.blogger.com/img/logo-16.png);'>Unknown</a></li>
+</ul>
+<div class='clear'></div>
+</div>
+</div><div class='widget Label' data-version='1' id='Label1'>
+<h2>Label Cloud</h2>
+<div class='widget-content'>
+<div id='labelCloud'></div>
+
+<noscript>
+<ul>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/2010">2010</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/aipc">aipc</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/alg_circle">alg_circle</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/bugs">bugs</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/codejam">codejam</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/cuil">cuil</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/electronics">electronics</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/f1">f1</a>
+
+        (4)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/fp">fp</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ga">ga</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/gaming">gaming</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/google">google</a>
+
+        (24)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/gsa">gsa</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/honours">honours</a>
+
+        (9)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/hpc">hpc</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icfp">icfp</a>
+
+        (11)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icpc">icpc</a>
+
+        (19)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icts">icts</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ioi">ioi</a>
+
+        (21)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/iphone">iphone</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ipsc">ipsc</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/itchallenge">itchallenge</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/lcc">lcc</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/linux">linux</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/masters">masters</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/microsoft">microsoft</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/nvidia">nvidia</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/party">party</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/phd">phd</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/python">python</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rant">rant</a>
+
+        (9)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/riddle">riddle</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/robocup">robocup</a>
+
+        (12)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rondebosch">rondebosch</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rugby">rugby</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/saco">saco</a>
+
+        (16)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/segmentation">segmentation</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/theory">theory</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/traffic">traffic</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/training">training</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/travel">travel</a>
+
+        (40)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/varsity">varsity</a>
+
+        (20)
+      </li>
+</ul>
+</noscript>
+<div class='clear'></div>
+</div>
+</div><div class='widget BlogArchive' data-version='1' id='BlogArchive1'>
+<h2>Blog Archive</h2>
+<div class='widget-content'>
+<div id='ArchiveList'>
+<div id='BlogArchive1_ArchiveList'>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2013/">
+2013
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2013/07/">
+July
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/">
+2012
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/09/">
+September
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/04/">
+April
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2010/">
+2010
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2010/05/">
+May
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/">
+2009
+</a>
+<span class='post-count' dir='ltr'>(3)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/08/">
+August
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/02/">
+February
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="351ba76c95c95dc5.html">
+2008
+</a>
+<span class='post-count' dir='ltr'>(60)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="92f27da5613f5515.html">
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="d5e379230b79a200.html">
+November
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="e34ccd61d613280b.html">
+October
+</a>
+<span class='post-count' dir='ltr'>(4)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="829d9c979dc7f588.html">
+September
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="8bcec761201519bf.html">
+August
+</a>
+<span class='post-count' dir='ltr'>(11)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="822e95f9318f6059.html">
+July
+</a>
+<span class='post-count' dir='ltr'>(8)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="78c1b845fda42378.html">
+June
+</a>
+<span class='post-count' dir='ltr'>(5)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="4203e7275155ba8c.html">
+May
+</a>
+<span class='post-count' dir='ltr'>(6)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="98a6f5846b568e22.html">
+April
+</a>
+<span class='post-count' dir='ltr'>(12)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="bb60c8ec2d0e45bb.html">
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="b5290f79537079ef.html">
+February
+</a>
+<span class='post-count' dir='ltr'>(7)</span>
+<ul class='posts'>
+<li><a href="a6cd41fcd93dc5ea.html">Google Student Ambassador Programme</a></li>
+<li><a href="21ca395ab1eb88f1.html">RoboCup</a></li>
+<li><a href="0284d55a648caac5.html">They&#39;re Running Out!</a></li>
+<li><a href="d7ffa05bdd0af985.html">It Won&#39;t Be The Bay Area For Me</a></li>
+<li><a href="de8ad9dc11dbc30c.html">SACO Training Camp One Online</a></li>
+<li><a href="b780edf3a91b09ae.html">One Down, Four To Go</a></li>
+<li><a href="0a7f6df7f14ef650.html">Overbooking...The Joy!</a></li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="84141dce66c3f92e.html">
+January
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/">
+2007
+</a>
+<span class='post-count' dir='ltr'>(93)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/12/">
+December
+</a>
+<span class='post-count' dir='ltr'>(4)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/11/">
+November
+</a>
+<span class='post-count' dir='ltr'>(14)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/10/">
+October
+</a>
+<span class='post-count' dir='ltr'>(12)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/09/">
+September
+</a>
+<span class='post-count' dir='ltr'>(17)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/08/">
+August
+</a>
+<span class='post-count' dir='ltr'>(15)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/07/">
+July
+</a>
+<span class='post-count' dir='ltr'>(16)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/06/">
+June
+</a>
+<span class='post-count' dir='ltr'>(15)</span>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class='clear'></div>
+</div>
+</div><div class='widget BlogList' data-version='1' id='BlogList1'>
+<h2 class='title'>Friendly Blogs</h2>
+<div class='widget-content'>
+<div class='blog-list-container' id='BlogList1_container'>
+<ul id='BlogList1_blogs'>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vEPZu6UmdOZm1cDOw3V8wjfLTjtucxW0CgcCjBsyM8a0bDJ59Y8IxwwN23U265OC_2wtuN-08b8xqCHplZjSvxA1gg1WYgwcBxVRIC=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://blog.brucemerry.org.za/" target='_blank'>
+Entropy always increases</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://blog.brucemerry.org.za/2025/01/icpc-world-finals-2024-solutions.html" target='_blank'>
+ICPC World Finals 2024 solutions
+</a>
+</span>
+<div class='item-time'>
+1 year ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_v7oF9s99igb9C4lbpzE_u0DcBhCntgS10gZ4-3ZdhoRaqfVoWZ5agkO3kjRYv6yi1WPcrDNesZl3TjVAWEaf67L0HcXIQhGoZI1NBLOg=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://idiots-mind.blogspot.com/" target='_blank'>
+The idiot's mind</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://idiots-mind.blogspot.com/2017/06/kakadu-musical.html" target='_blank'>
+Kakadu - The Musical
+</a>
+</span>
+<div class='item-time'>
+9 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_uRDVrt5JtLdy1sW-X3JZLf3mj0ciFRlhY_4H7XV4N61botOUAGcEGlXOvmQ-eJ5l86Ftt0E-Mp7nRrSaolTWTMYzpShcX3KB7xOUzIczHv=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://chrispparker.blogspot.com/" target='_blank'>
+Christopher's Blog</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://chrispparker.blogspot.com/2016/03/bergabung-bersama-mejaqq-situs-agen.html" target='_blank'>
+Bergabung Bersama Mejaqq Situs Agen Judi Poker Dominoqq Bandarq Online 
+Terpercaya
+</a>
+</span>
+<div class='item-time'>
+10 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_taw26OQ3UudIOGzhdAs5THXFKgLkejx_kMNpWVm8qBUF13-qAKNu4AyQ8mSeXvQi_myWwrgQoN7xZDyLbV8v7y0PmzXoMFLQ1izMHZhxzCV3E9rS0=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://butterflies-dance.blogspot.com/" target='_blank'>
+Butterflies Dance</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://butterflies-dance.blogspot.com/2013/09/adventures-in-sewing-bunting.html" target='_blank'>
+Adventures in Sewing: Bunting
+</a>
+</span>
+<div class='item-time'>
+13 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vjC6TCbjZpy7Rsd5Z9L50_QWi0F1Y_786RscCYVlCMGa2Hg6XIFRd2WkOQ8XhPowlvqwGTZsWWcqoRRKpoqnixdN4kBp87fnK6yBKO2yFH=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://paolopileggi.blogspot.com/" target='_blank'>
+oloap's glob</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://paolopileggi.blogspot.com/2012/08/paolopileggi.html" target='_blank'>
+paolopileggi
+</a>
+</span>
+<div class='item-time'>
+14 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_uzXCKI7nXSCnKVhYegq3sINRzybQCGdQtpJrZj89-DR3J9f4NADP1zsaxvzvNuwxWVkpNhpcYJMI1CegCHv0e7gi0P0kyXrg=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://tumbleweed.org.za" target='_blank'>
+Tumbleweed Rants - Stefano's World</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://tumbleweed.org.za/2011/09/05/ubuntu-global-jam-oneiric" target='_blank'>
+Ubuntu Global Jam Oneiric
+</a>
+</span>
+<div class='item-time'>
+15 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_ug_KqRnRb2p7jpWh8Fht6jz6Wir9wbKU1wIkqf8k3_axkwHENeYiO-AquM8DvBHh93TIv3TOasoXxZULPK-eXllX8OA3bVzBw=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://squing.blogspot.com/" target='_blank'>
+The Most Fuun You Can Have</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://squing.blogspot.com/2008/11/beautiful-folding.html" target='_blank'>
+Beautiful folding
+</a>
+</span>
+<div class='item-time'>
+17 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_v4N1ae82R_7MleWV5PGuW4aWuMFagccimdCPLa7s4YivpUO4PChj3DTAQ8oxuR3x8-cIUNRVkhxXGca7afMf4_oWGe5DnMnQK7e5Y=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://tumble.timokeller.net/rss" target='_blank'>
+Timothy Keller</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_tKtMn4GmzAavCGPUlEs07Mf1avTL5vYJLysxOCPCV6HB25NkBicRKHFmQCBJTWh38dm20AqfUWNIX7z6WI8Xh12vrDghpiuWey5Q=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://feeds.feedburner.com/grahamweekly" target='_blank'>
+Graham Poulter's News</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_sjTJ9EMXc3VxB6Dwv98GaX2xLyrdXJ5RO4kp-FE5Jt6diaBYbYfO1YC2hSRVJCiaLyI6INd8pL0haszzGlKFaJ2XP6y3ZjfTyeSCtVk1d5=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://weblog.timothy.stranex.com/feeds/posts/default" target='_blank'>
+Machines of Gods</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vkaVMb74YxRQTYKodGFlvn0JepHODmMjv6-eRnO494iiKYL-rP4tiNhPHRLxQUK51kRK6vNlt1kqzp_0H4vX5chBLs391F_D58q8eWDg4TxPArmcsNoSo=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://voices-in-carls-head.blogspot.com/feeds/posts/default" target='_blank'>
+i hear voices</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_u4RfDMlIyyHs1C1lJCSMB2JguqLHTfFqWV5Gm_ViRr2lS4MsqcoKTUv9fexNvivSWgI7-UKJBt-m0vCVh4aBl4ZI1a4gckQzwP2rG7KbeQfQ=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://blog.frith.co.za/?feed=rss2" target='_blank'>
+Adrian's Thoughts</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_u6ah1U5ZbDHA1pEdFadVwD-dX_chVZRdxy25tKbdnOIiORLSiYuVPvvYHWs5P3ZHIPAd4X31xyK9jY2TXsVRTQ4S-T9BsTTdMyP5vQ3g=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://seanpackham.blogspot.com/feeds/posts/default" target='_blank'>
+Sean and his thoughts...</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vU-68bAyttSYdnH5A1eLNgg6hiaj8ajjyp_zr-uW-1QFRX_52pi2HEvLHMsVeuvkgezQKm4QaJxoS64NHHDBYzlBDx2acOmMI=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://www.timokeller.net/feed/" target='_blank'>
+Tim Keller</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+</ul>
+<div class='show-option'>
+<span id='BlogList1_show-n' style='display: none;'>
+<a href='javascript:void(0)' onclick='return false;'>
+Show 5
+</a>
+</span>
+<span id='BlogList1_show-all' style='margin-left: 5px;'>
+<a href='javascript:void(0)' onclick='return false;'>
+Show All
+</a>
+</span>
+</div>
+<div class='clear'></div>
+</div>
+</div>
+</div><div class='widget AdSense' data-version='1' id='AdSense2'>
+<div class='widget-content'>
+
+
+<div class='clear'></div>
+</div>
+</div></div>
+</div>
+<!-- spacer for skins that want sidebar and main to be the same height-->
+<div class='clear'>&#160;</div>
+</div>
+<!-- end content-wrapper -->
+<div id='footer-wrapper'>
+<div class='footer no-items section' id='footer'></div>
+</div>
+</div></div>
+<!-- end outer-wrapper -->
+
+
+
+
+
+
+</body>
+</html>

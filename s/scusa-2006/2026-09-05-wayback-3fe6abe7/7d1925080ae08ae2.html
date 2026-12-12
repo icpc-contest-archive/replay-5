@@ -1,0 +1,346 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/6.c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdlib.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;string.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;limits.h&gt;</font>
+
+<b><font color=#000080>#define</font></b> DEBUGGING <font color=#993399>0</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>DEBUG0</font></b><font color=#990000>(</font>a<font color=#990000>)</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>DEBUGGING<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font>a<font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>DEBUG1</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>)</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>DEBUGGING<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>DEBUG2</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>)</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>DEBUGGING<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>DEBUG3</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>,</font>d<font color=#990000>)</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>DEBUGGING<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>,</font>d<font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>DEBUG4</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>,</font>d<font color=#990000>,</font>e<font color=#990000>)</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>DEBUGGING<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font>a<font color=#990000>,</font>b<font color=#990000>,</font>c<font color=#990000>,</font>d<font color=#990000>,</font>e<font color=#990000>)</font><font color=#990000>;</font> <font color=#FF0000>}</font>
+<b><font color=#000080>#define</font></b> MAXPOLYS <font color=#993399>10</font>
+<b><font color=#000080>#define</font></b> MAXEDGES <font color=#993399>20</font>
+<b><font color=#000080>#define</font></b> VERTICAL <font color=#993399>10000</font> <i><font color=#9A1900>/* this works since max slope is really 200 */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>MINDIFF</font></b>  <font color=#990000>(</font><font color=#993399>1.0</font><font color=#990000>/</font><font color=#990000>(</font><font color=#009900>double</font><font color=#990000>)</font>VERTICAL<font color=#990000>)</font> <i><font color=#9A1900>/* min difference between 'same' slopes */</font></i>
+
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font> <font color=#009900>double</font> x<font color=#990000>;</font> <font color=#009900>double</font> y<font color=#990000>;</font> <font color=#FF0000>}</font> point_t<font color=#990000>;</font>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font> point_t pstart<font color=#990000>;</font> point_t pend<font color=#990000>;</font> <font color=#009900>double</font> slope<font color=#990000>;</font> <font color=#FF0000>}</font> edge_t<font color=#990000>;</font>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font> <font color=#009900>int</font> edgecount<font color=#990000>;</font> edge_t e<font color=#990000>[</font>MAXEDGES<font color=#990000>]</font><font color=#990000>;</font> <font color=#FF0000>}</font> poly_t<font color=#990000>;</font>
+
+FILE <font color=#990000>*</font>infile<font color=#990000>;</font>
+
+<font color=#009900>int</font> numpolys<font color=#990000>;</font>
+poly_t poly<font color=#990000>[</font>MAXPOLYS<font color=#990000>]</font><font color=#990000>;</font>
+
+<font color=#009900>int</font> <b><font color=#000000>points_equal</font></b><font color=#990000>(</font>point_t pt1<font color=#990000>,</font> point_t pt2<font color=#990000>)</font> <font color=#FF0000>{</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>pt1<font color=#990000>.</font>x <font color=#990000>!</font><font color=#990000>=</font> pt2<font color=#990000>.</font>x <font color=#990000>|</font><font color=#990000>|</font> pt1<font color=#990000>.</font>y <font color=#990000>!</font><font color=#990000>=</font> pt2<font color=#990000>.</font>y<font color=#990000>)</font> <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+   <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>double</font> <b><font color=#000000>slope</font></b><font color=#990000>(</font>point_t pt1<font color=#990000>,</font> point_t pt2<font color=#990000>)</font> <font color=#FF0000>{</font>
+   <font color=#009900>double</font> dx<font color=#990000>,</font> dy<font color=#990000>;</font>
+   dx <font color=#990000>=</font> pt1<font color=#990000>.</font>x <font color=#990000>-</font> pt2<font color=#990000>.</font>x<font color=#990000>;</font>
+   dy <font color=#990000>=</font> pt1<font color=#990000>.</font>y <font color=#990000>-</font> pt2<font color=#990000>.</font>y<font color=#990000>;</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>dx <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      <b><font color=#0000FF>return</font></b> VERTICAL<font color=#990000>;</font>
+   <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+      <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>dy <font color=#990000>/</font> dx<font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>int</font> <b><font color=#000000>readds</font></b> <font color=#990000>(</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+   <font color=#009900>int</font> i<font color=#990000>,</font>j<font color=#990000>;</font>
+   <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>infile<font color=#990000>,</font><font color=#FF0000>"%d"</font><font color=#990000>,</font><font color=#990000>&amp;</font>numpolys<font color=#990000>)</font><font color=#990000>;</font>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>i<font color=#990000>&lt;</font>numpolys<font color=#990000>;</font>i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      <font color=#009900>int</font> numedges<font color=#990000>;</font>
+      <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>infile<font color=#990000>,</font><font color=#FF0000>"%d"</font><font color=#990000>,</font><font color=#990000>&amp;</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>edgecount<font color=#990000>)</font><font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>j<font color=#990000>&lt;</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>edgecount<font color=#990000>;</font>j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>infile<font color=#990000>,</font><font color=#FF0000>"%lf,%lf"</font><font color=#990000>,</font> <font color=#990000>&amp;</font><font color=#990000>(</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>)</font><font color=#990000>,</font> <font color=#990000>&amp;</font><font color=#990000>(</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>j<font color=#990000>!</font><font color=#990000>=</font><font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>.</font>x <font color=#990000>=</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>;</font>
+            poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>.</font>y <font color=#990000>=</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+      poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>.</font>x <font color=#990000>=</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>;</font>
+      poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>-</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>.</font>y <font color=#990000>=</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* now calculate slopes */</font></i>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>j<font color=#990000>&lt;</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>edgecount<font color=#990000>;</font>j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>slope <font color=#990000>=</font> <b><font color=#000000>slope</font></b><font color=#990000>(</font>poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>,</font> poly<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>)</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Does the given point lie on the given edge? */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>point_on_edge</font></b><font color=#990000>(</font>point_t pt<font color=#990000>,</font> edge_t e<font color=#990000>)</font> <font color=#FF0000>{</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>points_equal</font></b><font color=#990000>(</font>e<font color=#990000>.</font>pstart<font color=#990000>,</font> pt<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> <b><font color=#000000>points_equal</font></b><font color=#990000>(</font>e<font color=#990000>.</font>pend<font color=#990000>,</font> pt<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>e<font color=#990000>.</font>slope <font color=#990000>&gt;</font> <font color=#990000>(</font><b><font color=#000000>slope</font></b><font color=#990000>(</font>e<font color=#990000>.</font>pstart<font color=#990000>,</font> pt<font color=#990000>)</font> <font color=#990000>+</font> MINDIFF<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+       e<font color=#990000>.</font>slope <font color=#990000>&lt;</font> <font color=#990000>(</font><b><font color=#000000>slope</font></b><font color=#990000>(</font>e<font color=#990000>.</font>pstart<font color=#990000>,</font> pt<font color=#990000>)</font> <font color=#990000>-</font> MINDIFF<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>e<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> VERTICAL<font color=#990000>)</font> <font color=#FF0000>{</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>(</font> pt<font color=#990000>.</font>y <font color=#990000>&gt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>y <font color=#990000>&lt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pend<font color=#990000>.</font>y <font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+          <font color=#990000>(</font> pt<font color=#990000>.</font>y <font color=#990000>&gt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pend<font color=#990000>.</font>y   <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>y <font color=#990000>&lt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+      <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>(</font> pt<font color=#990000>.</font>x <font color=#990000>&gt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>x <font color=#990000>&lt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pend<font color=#990000>.</font>x <font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+       <font color=#990000>(</font> pt<font color=#990000>.</font>x <font color=#990000>&gt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pend<font color=#990000>.</font>x   <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pt<font color=#990000>.</font>x <font color=#990000>&lt;</font><font color=#990000>=</font> e<font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+   <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Finds the intersection between e1 and e2.</font></i>
+<i><font color=#9A1900> * If we have to extend e1 to get an intersection, then we will.</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#000000>edges_intersect</font></b><font color=#990000>(</font>edge_t e1<font color=#990000>,</font> edge_t e2<font color=#990000>,</font> point_t <font color=#990000>*</font>intersection<font color=#990000>,</font> <font color=#009900>int</font> <font color=#990000>*</font>extended<font color=#990000>)</font> <font color=#FF0000>{</font>
+   <font color=#009900>double</font> b1<font color=#990000>,</font> b2<font color=#990000>;</font>
+
+   <font color=#990000>*</font>extended <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+
+   <i><font color=#9A1900>/* parallel case */</font></i>
+   <b><font color=#0000FF>if</font></b><font color=#990000>(</font>e1<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> e2<font color=#990000>.</font>slope<font color=#990000>)</font> <font color=#FF0000>{</font>
+      <i><font color=#9A1900>/* parallel and separate??? */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>slope</font></b><font color=#990000>(</font>e1<font color=#990000>.</font>pstart<font color=#990000>,</font>e2<font color=#990000>.</font>pstart<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> e1<font color=#990000>.</font>slope<font color=#990000>)</font> <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+      <i><font color=#9A1900>/* share same line */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>point_on_edge</font></b><font color=#990000>(</font>e1<font color=#990000>.</font>pstart<font color=#990000>,</font>e2<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <font color=#990000>*</font>intersection <font color=#990000>=</font> e1<font color=#990000>.</font>pstart<font color=#990000>;</font>
+         <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>point_on_edge</font></b><font color=#990000>(</font>e1<font color=#990000>.</font>pend<font color=#990000>,</font>e2<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <font color=#990000>*</font>intersection <font color=#990000>=</font> e1<font color=#990000>.</font>pend<font color=#990000>;</font>
+         <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+      <i><font color=#9A1900>/* must extend */</font></i>
+      <font color=#990000>*</font>extended <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+      <font color=#990000>*</font>intersection <font color=#990000>=</font> e2<font color=#990000>.</font>pstart<font color=#990000>;</font>
+      <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+
+   <i><font color=#9A1900>/* non-parallel, thank god! */</font></i>
+   <i><font color=#9A1900>/* remember the line formula: y=mx+b */</font></i>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>e1<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> VERTICAL <font color=#990000>|</font><font color=#990000>|</font> e2<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> VERTICAL<font color=#990000>)</font> <font color=#FF0000>{</font>
+      edge_t etemp<font color=#990000>;</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>e2<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> VERTICAL<font color=#990000>)</font> <font color=#FF0000>{</font>
+         b2 <font color=#990000>=</font> e1<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>-</font> <font color=#990000>(</font> e1<font color=#990000>.</font>slope <font color=#990000>*</font> e1<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>)</font><font color=#990000>;</font>
+         intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>=</font>e2<font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>;</font>
+         intersection<font color=#990000>-</font><font color=#990000>&gt;</font>y<font color=#990000>=</font>e1<font color=#990000>.</font>slope<font color=#990000>*</font>intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>+</font>b2<font color=#990000>;</font> 
+      <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+         b2 <font color=#990000>=</font> e2<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>-</font> <font color=#990000>(</font> e2<font color=#990000>.</font>slope <font color=#990000>*</font> e2<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>)</font><font color=#990000>;</font>
+         intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>=</font>e1<font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>;</font>
+         intersection<font color=#990000>-</font><font color=#990000>&gt;</font>y<font color=#990000>=</font>e2<font color=#990000>.</font>slope<font color=#990000>*</font>intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>+</font>b2<font color=#990000>;</font> 
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+      b1 <font color=#990000>=</font> e1<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>-</font> <font color=#990000>(</font> e1<font color=#990000>.</font>slope <font color=#990000>*</font> e1<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>)</font><font color=#990000>;</font>
+      b2 <font color=#990000>=</font> e2<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>-</font> <font color=#990000>(</font> e2<font color=#990000>.</font>slope <font color=#990000>*</font> e2<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>)</font><font color=#990000>;</font>
+      intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>=</font><font color=#990000>(</font>b2<font color=#990000>-</font>b1<font color=#990000>)</font><font color=#990000>/</font><font color=#990000>(</font>e1<font color=#990000>.</font>slope<font color=#990000>-</font>e2<font color=#990000>.</font>slope<font color=#990000>)</font><font color=#990000>;</font>
+      intersection<font color=#990000>-</font><font color=#990000>&gt;</font>y<font color=#990000>=</font>e2<font color=#990000>.</font>slope<font color=#990000>*</font>intersection<font color=#990000>-</font><font color=#990000>&gt;</font>x<font color=#990000>+</font>b2<font color=#990000>;</font> 
+   <font color=#FF0000>}</font>
+
+   <i><font color=#9A1900>/* Ok, so we have an intersection point.  Does it really</font></i>
+<i><font color=#9A1900>    * lie on the target edge?</font></i>
+<i><font color=#9A1900>    */</font></i>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>point_on_edge</font></b><font color=#990000>(</font><font color=#990000>*</font>intersection<font color=#990000>,</font>e2<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+
+   <i><font color=#9A1900>/* Ok, so it does lie on the target edge.  Do we have to</font></i>
+<i><font color=#9A1900>    * extend our edge to make it hit?</font></i>
+<i><font color=#9A1900>    */</font></i>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>point_on_edge</font></b><font color=#990000>(</font><font color=#990000>*</font>intersection<font color=#990000>,</font>e1<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>*</font>extended<font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font>
+
+   <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font> 
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* There are five classes of polygon intersections to consider:</font></i>
+<i><font color=#9A1900> *   1) shared endpoints</font></i>
+<i><font color=#9A1900> *   2) endpoint touches an edge</font></i>
+<i><font color=#9A1900> *   3) shared edges</font></i>
+<i><font color=#9A1900> *   4) crossing edges (non-endpoint)</font></i>
+<i><font color=#9A1900> *   5) containment (one polygon inside the other)</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>polys_intersect</font></b><font color=#990000>(</font>poly_t p1<font color=#990000>,</font> poly_t p2<font color=#990000>)</font> <font color=#FF0000>{</font>
+   <font color=#009900>int</font> i<font color=#990000>,</font> j<font color=#990000>,</font> crossings<font color=#990000>;</font>
+
+   <i><font color=#9A1900>/* check for shared endpoints */</font></i>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> i<font color=#990000>&lt;</font>p1<font color=#990000>.</font>edgecount<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> j<font color=#990000>&lt;</font>p2<font color=#990000>.</font>edgecount<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>=</font><font color=#990000>=</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>&amp;</font><font color=#990000>&amp;</font>
+             p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>=</font><font color=#990000>=</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#000000>DEBUG2</font></b><font color=#990000>(</font><font color=#FF0000>"Edges %d and %d share an endpoint\n"</font><font color=#990000>,</font>i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>j<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+
+   <i><font color=#9A1900>/* check for endpoint touches an edge */</font></i>
+   <i><font color=#9A1900>/* For this check we need for the endpoint's x and y</font></i>
+<i><font color=#9A1900>    * values to be between the x and y values of the edge</font></i>
+<i><font color=#9A1900>    * AND we need the slope from our endpoint to one of the</font></i>
+<i><font color=#9A1900>    * edge's endpoints to be the same as the edge's slope.</font></i>
+<i><font color=#9A1900>    */</font></i>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> i<font color=#990000>&lt;</font>p1<font color=#990000>.</font>edgecount<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      point_t mypoint<font color=#990000>=</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> j<font color=#990000>&lt;</font>p2<font color=#990000>.</font>edgecount<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         edge_t myedge<font color=#990000>=</font>p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>;</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font> <font color=#990000>(</font>mypoint<font color=#990000>.</font>x <font color=#990000>&gt;</font> myedge<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>&amp;</font><font color=#990000>&amp;</font> mypoint<font color=#990000>.</font>x <font color=#990000>&gt;</font> myedge<font color=#990000>.</font>pend<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+              <font color=#990000>(</font>mypoint<font color=#990000>.</font>x <font color=#990000>&lt;</font> myedge<font color=#990000>.</font>pstart<font color=#990000>.</font>x <font color=#990000>&amp;</font><font color=#990000>&amp;</font> mypoint<font color=#990000>.</font>x <font color=#990000>&lt;</font> myedge<font color=#990000>.</font>pend<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+              <font color=#990000>(</font>mypoint<font color=#990000>.</font>y <font color=#990000>&gt;</font> myedge<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>&amp;</font><font color=#990000>&amp;</font> mypoint<font color=#990000>.</font>y <font color=#990000>&gt;</font> myedge<font color=#990000>.</font>pend<font color=#990000>.</font>y<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font>
+              <font color=#990000>(</font>mypoint<font color=#990000>.</font>y <font color=#990000>&lt;</font> myedge<font color=#990000>.</font>pstart<font color=#990000>.</font>y <font color=#990000>&amp;</font><font color=#990000>&amp;</font> mypoint<font color=#990000>.</font>y <font color=#990000>&lt;</font> myedge<font color=#990000>.</font>pend<font color=#990000>.</font>y<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>myedge<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> <b><font color=#000000>slope</font></b><font color=#990000>(</font>myedge<font color=#990000>.</font>pend<font color=#990000>,</font>mypoint<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#000000>DEBUG2</font></b><font color=#990000>(</font><font color=#FF0000>"Edge %d touches edge %d with an endpoint\n"</font><font color=#990000>,</font>i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>j<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>         
+   <font color=#FF0000>}</font>
+
+   <i><font color=#9A1900>/* check for shared edges */</font></i>
+   <i><font color=#9A1900>/* Luckily, my implementation for the previous case</font></i>
+<i><font color=#9A1900>    * also takes care of this one, so do nothing... </font></i>
+<i><font color=#9A1900>    */</font></i>
+
+   <i><font color=#9A1900>/* check for crossing edges */</font></i>
+   <i><font color=#9A1900>/* check for containment */</font></i>
+   <i><font color=#9A1900>/* We'll do both of these at the same time. */</font></i>
+   
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> i<font color=#990000>&lt;</font>p1<font color=#990000>.</font>edgecount<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+      <font color=#009900>int</font> outside <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+      <font color=#009900>int</font> edge_tried<font color=#990000>[</font>MAXEDGES<font color=#990000>]</font><font color=#990000>;</font>
+      <b><font color=#000000>memset</font></b><font color=#990000>(</font><font color=#990000>&amp;</font>edge_tried<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>,</font><font color=#993399>0</font><font color=#990000>,</font><b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font><font color=#990000>*</font>MAXEDGES<font color=#990000>)</font><font color=#990000>;</font>
+      crossings<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> j<font color=#990000>&lt;</font>p2<font color=#990000>.</font>edgecount<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>edge_tried<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <font color=#FF0000>}</font>
+         edge_tried<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>=</font><font color=#993399>1</font><font color=#990000>;</font>
+         point_t intersection<font color=#990000>;</font>
+         <font color=#009900>int</font> extended<font color=#990000>;</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>edges_intersect</font></b><font color=#990000>(</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>,</font> <font color=#990000>&amp;</font>intersection<font color=#990000>,</font> <font color=#990000>&amp;</font>extended<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            edge_t e1<font color=#990000>,</font> e2<font color=#990000>,</font> enew<font color=#990000>;</font>
+            <font color=#009900>int</font> delta<font color=#990000>;</font>
+            <i><font color=#9A1900>/* edges intersect normally? */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font>extended<font color=#990000>)</font> <font color=#FF0000>{</font>
+               <b><font color=#000000>DEBUG4</font></b><font color=#990000>(</font><font color=#FF0000>"Edges %d and %d intersect at (%lf,%lf)"</font><font color=#990000>,</font>i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>j<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>intersection<font color=#990000>.</font>x<font color=#990000>,</font>intersection<font color=#990000>.</font>y<font color=#990000>)</font>
+               <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <i><font color=#9A1900>/* edges intersect only when p1.e[i] is extended */</font></i>
+            <i><font color=#9A1900>/* This is where we figure out if we're completely contained. */</font></i>
+            <i><font color=#9A1900>/* We do this by extending each edge of the original polygon to</font></i>
+<i><font color=#9A1900>             * the edge of the 'board', where we know the line will be outside</font></i>
+<i><font color=#9A1900>             * of the other polygon we're being compared to.  Following the</font></i>
+<i><font color=#9A1900>             * line back to its originating edge, we examine intersection </font></i>
+<i><font color=#9A1900>             * points where we hit the other polygon.  If we hit in the middle</font></i>
+<i><font color=#9A1900>             * of an edge, we've just crossed into or out of the other polygon's</font></i>
+<i><font color=#9A1900>             * interior. If we hit at the intersection of two of the other</font></i>
+<i><font color=#9A1900>             * polygon's edges then we have to determine if both edges lie on</font></i>
+<i><font color=#9A1900>             * the same side of our extended edge or not.  If so, we haven't</font></i>
+<i><font color=#9A1900>             * changed state (from outside to inside, or vice versa), otherwise</font></i>
+<i><font color=#9A1900>             * we have.  </font></i>
+<i><font color=#9A1900>             * Note that this works in both directions. For my purposes, I'll choose</font></i>
+<i><font color=#9A1900>             * left/down (that is, intersections with smaller x values, or smaller</font></i>
+<i><font color=#9A1900>             * y values for vertical intersections).</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <i><font color=#9A1900>/* First, let's see if this edge is parallel to us.  If so, ignore it. */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>slope<font color=#990000>)</font> <font color=#FF0000>{</font>
+               <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <i><font color=#9A1900>/* Similarly, if it is to the right or (for the vertical case) above us,</font></i>
+<i><font color=#9A1900>             * also ignore it.</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>slope<font color=#990000>=</font><font color=#990000>=</font>VERTICAL<font color=#990000>)</font> <font color=#FF0000>{</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersection<font color=#990000>.</font>y <font color=#990000>&gt;</font> p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>y<font color=#990000>)</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersection<font color=#990000>.</font>x <font color=#990000>&gt;</font> p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>)</font> <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <i><font color=#9A1900>/* Ok, this crossing counts */</font></i>
+            <font color=#990000>+</font><font color=#990000>+</font>crossings<font color=#990000>;</font>
+            <i><font color=#9A1900>/* Then, check to see if we hit at a midpoint */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>points_equal</font></b><font color=#990000>(</font>intersection<font color=#990000>,</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pstart<font color=#990000>)</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> 
+                <font color=#990000>!</font><b><font color=#000000>points_equal</font></b><font color=#990000>(</font>intersection<font color=#990000>,</font> p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>.</font>pend<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+               <b><font color=#0000FF>continue</font></b><font color=#990000>;</font> <i><font color=#9A1900>/* yep - midpoint */</font></i>
+            <font color=#FF0000>}</font>
+            <i><font color=#9A1900>/* We hit an endpoint, now we have to look at the other edge sharing it */</font></i>
+            <i><font color=#9A1900>/* If that other edge is parallel to us, then skip it and keep looking */</font></i>
+            e1<font color=#990000>=</font>p2<font color=#990000>.</font>e<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>;</font>
+            delta<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font>
+            <b><font color=#0000FF>do</font></b> <font color=#FF0000>{</font>
+               <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersection<font color=#990000>.</font>x <font color=#990000>=</font><font color=#990000>=</font> e1<font color=#990000>.</font>pstart<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#FF0000>{</font>
+                  <font color=#990000>-</font><font color=#990000>-</font>delta<font color=#990000>;</font>
+               <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                  <font color=#990000>+</font><font color=#990000>+</font>delta<font color=#990000>;</font>
+               <font color=#FF0000>}</font>
+               e2<font color=#990000>=</font>   p2<font color=#990000>.</font>e<font color=#990000>[</font><font color=#990000>(</font>j<font color=#990000>+</font>p2<font color=#990000>.</font>edgecount<font color=#990000>+</font>delta<font color=#990000>)</font><font color=#990000>%</font>p2<font color=#990000>.</font>edgecount<font color=#990000>]</font><font color=#990000>;</font>
+               edge_tried<font color=#990000>[</font><font color=#990000>(</font>j<font color=#990000>+</font>p2<font color=#990000>.</font>edgecount<font color=#990000>+</font>delta<font color=#990000>)</font><font color=#990000>%</font>p2<font color=#990000>.</font>edgecount<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font> <b><font color=#0000FF>while</font></b> <font color=#990000>(</font>e2<font color=#990000>.</font>slope <font color=#990000>=</font><font color=#990000>=</font> p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>slope<font color=#990000>)</font><font color=#990000>;</font>
+
+            <i><font color=#9A1900>/* Now we have to determine if both of these edges are on the same side of</font></i>
+<i><font color=#9A1900>             * our extended line.</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>points_equal</font></b><font color=#990000>(</font>intersection<font color=#990000>,</font> e1<font color=#990000>.</font>pstart<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font> 
+                enew<font color=#990000>.</font>pstart<font color=#990000>=</font>e2<font color=#990000>.</font>pstart<font color=#990000>;</font>
+                enew<font color=#990000>.</font>pend<font color=#990000>=</font>e1<font color=#990000>.</font>pend<font color=#990000>;</font>
+            <font color=#FF0000>}</font> <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                enew<font color=#990000>.</font>pstart<font color=#990000>=</font>e1<font color=#990000>.</font>pstart<font color=#990000>;</font>
+                enew<font color=#990000>.</font>pend<font color=#990000>=</font>e2<font color=#990000>.</font>pend<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            enew<font color=#990000>.</font>slope<font color=#990000>=</font><b><font color=#000000>slope</font></b><font color=#990000>(</font>enew<font color=#990000>.</font>pstart<font color=#990000>,</font>enew<font color=#990000>.</font>pend<font color=#990000>)</font><font color=#990000>;</font>
+            <i><font color=#9A1900>/* Ok, so we have this new bogus edge defined that connects the other</font></i>
+<i><font color=#9A1900>             * endpoints of the two edges whose endpoints we're hitting.</font></i>
+<i><font color=#9A1900>             * If my original extended segment intersects this new edge directly,</font></i>
+<i><font color=#9A1900>             * then I'm crossing in/out of the interior of the other polygon.</font></i>
+<i><font color=#9A1900>             * Otherwise, I'm not.</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>edges_intersect</font></b><font color=#990000>(</font>p1<font color=#990000>.</font>e<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> enew<font color=#990000>,</font> <font color=#990000>&amp;</font>intersection<font color=#990000>,</font> <font color=#990000>&amp;</font>extended<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+               <font color=#990000>+</font><font color=#990000>+</font>crossings<font color=#990000>;</font> <i><font color=#9A1900>/* nullify my earlier increment */</font></i>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>         if (p1.e[i].pstart.x == p2.e[j].pstart.x &amp;&amp;</font></i>
+<i><font color=#9A1900>             p1.e[i].pstart.y == p2.e[j].pstart.y) {</font></i>
+<i><font color=#9A1900>            return 1;</font></i>
+<i><font color=#9A1900>         }</font></i>
+<i><font color=#9A1900>*/</font></i>
+      <font color=#FF0000>}</font>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>(</font>crossings<font color=#990000>%</font><font color=#993399>2</font><font color=#990000>)</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#000000>DEBUG2</font></b><font color=#990000>(</font><font color=#FF0000>"Edge %d had %d crossings with poly"</font><font color=#990000>,</font>i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>crossings<font color=#990000>)</font>
+         <b><font color=#0000FF>return</font></b> <font color=#993399>1</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+
+   <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>int</font> <b><font color=#000000>main</font></b> <font color=#990000>(</font><font color=#009900>int</font> argc<font color=#990000>,</font> <font color=#009900>char</font> <font color=#990000>*</font>argv<font color=#990000>[</font><font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+   <font color=#009900>int</font> datasets<font color=#990000>,</font> i<font color=#990000>,</font> j<font color=#990000>,</font> k<font color=#990000>,</font> p1<font color=#990000>,</font> p2<font color=#990000>,</font> found_collision<font color=#990000>;</font>
+
+   infile<font color=#990000>=</font>stdin<font color=#990000>;</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>argc<font color=#990000>&gt;</font><font color=#993399>1</font><font color=#990000>)</font> infile<font color=#990000>=</font><b><font color=#000000>fopen</font></b><font color=#990000>(</font>argv<font color=#990000>[</font><font color=#993399>1</font><font color=#990000>]</font><font color=#990000>,</font><font color=#FF0000>"r"</font><font color=#990000>)</font><font color=#990000>;</font>
+
+   <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>infile<font color=#990000>,</font><font color=#FF0000>"%d"</font><font color=#990000>,</font><font color=#990000>&amp;</font>datasets<font color=#990000>)</font><font color=#990000>;</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> i<font color=#990000>&lt;</font>datasets<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+      <i><font color=#9A1900>/* read in this data set */</font></i>
+      <b><font color=#000000>readds</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* print the header */</font></i>
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"Data Set #%d\n"</font><font color=#990000>,</font>i<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* test the intersection of each pair of polys */</font></i>
+      found_collision <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>j <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> j <font color=#990000>&lt;</font> numpolys<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>k <font color=#990000>=</font> j <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font> k <font color=#990000>&lt;</font> numpolys<font color=#990000>;</font> k<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>polys_intersect</font></b><font color=#990000>(</font>poly<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>,</font>poly<font color=#990000>[</font>k<font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> 
+                <b><font color=#000000>polys_intersect</font></b><font color=#990000>(</font>poly<font color=#990000>[</font>k<font color=#990000>]</font><font color=#990000>,</font>poly<font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+               found_collision <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+               <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"%d %d\n"</font><font color=#990000>,</font>j<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font>k<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><font color=#990000>!</font>found_collision<font color=#990000>)</font> <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"no collisions\n"</font><font color=#990000>)</font><font color=#990000>;</font>
+
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/6.c.html">https://acm2006.scusa.lsu.edu/problems/6.c.html (2021-09-19 14:30)</a> (Wayback snapshot 2021-09-19 14:30; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919143031/https://acm2006.scusa.lsu.edu/problems/6.c.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/6.c.html">live</a></div>

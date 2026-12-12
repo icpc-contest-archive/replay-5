@@ -1,0 +1,195 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/C.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem C</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/C.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/C.html (2002-06-28 00:09)</a> (Wayback snapshot 2002-06-28 00:09; website copy, 38 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628000932/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/C.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/C.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;C: Maya Calendar</h1>
+</font>
+
+<P align="justify">
+The classical Maya civilization prospered in what today is
+southern Mexico, Guatemala, Belize and northern Honduras. 
+During the height of the Maya civilization they developed 
+a sophisticated system for 
+time keeping used both to record history and for
+divinatory rituals. Their calendar consisted of
+three components: the Tzolkin, the Haab and the Long Count.
+
+<P align="justify">
+For divinatory purposes the Maya used the Tzolkin which was composed
+of 20 day names to which a numeric coefficient from 1 to 13 was
+attached, giving a total of 260 distinct combinations. This is the 
+size of the Tzolkin, or ritual year.
+From Spanish colonial sources, we know the names of the days:
+
+<BLOCKQUOTE>
+<B>Day names</B>: I<SMALL>MIX, </SMALL>I<SMALL>K, </SMALL>A<SMALL>KBAL, </SMALL>K<SMALL>AN, </SMALL>C<SMALL>HIKCHAN, </SMALL>K<SMALL>IMI, </SMALL>M<SMALL>ANIK, </SMALL>L<SMALL>AMAT, </SMALL>M<SMALL>ULUK, </SMALL>O<SMALL>K,
+</SMALL>C<SMALL>HUEN, </SMALL>E<SMALL>B,  </SMALL>B<SMALL>EN, </SMALL>I<SMALL>X, </SMALL>M<SMALL>EN, </SMALL>K<SMALL>IB, </SMALL>K<SMALL>ABAN, </SMALL>E<SMALL>TZNAB, </SMALL>K<SMALL>AWAK, </SMALL>A<SMALL>JAW</SMALL>
+</BLOCKQUOTE>
+
+<P align="justify">
+For example, the sequence of days starting at 9.I<SMALL>MIX</SMALL> 
+is:
+9.I<SMALL>MIX&nbsp;/ 10.</SMALL>I<SMALL>K&nbsp;/ 11.</SMALL>A<SMALL>KBAL&nbsp;/ 12.</SMALL>K<SMALL>AN&nbsp;/ 13.</SMALL>C<SMALL>HIKCHAN&nbsp;/ 1.</SMALL>K<SMALL>IMI&nbsp;/
+2.</SMALL>M<SMALL>ANIK&nbsp;/...</SMALL>
+
+<P align="justify">
+The Haab calendar was used for astronomy. It had 365 days divided 
+into 19 months each with 20 days, except the last one which had only 
+5. In a manner similar to the Tzolkin each month name has a number 
+from 1 to 20 indicating the day number within the month.
+Again, from Spanish colonial sources, we know the names of the months:
+<BLOCKQUOTE>
+<B>Month names</B>: P<SMALL>OHP, </SMALL>W<SMALL>O, </SMALL>S<SMALL>IP, </SMALL>Z<SMALL>OTZ, </SMALL>S<SMALL>EK, </SMALL>X<SMALL>UL, </SMALL>Y<SMALL>AXKIN, </SMALL>M<SMALL>OL, </SMALL>C<SMALL>HEN, </SMALL>Y<SMALL>AX, </SMALL>S<SMALL>AK, </SMALL>K<SMALL>EH, </SMALL>M<SMALL>AK,
+</SMALL>K<SMALL>ANKIN, </SMALL>M<SMALL>UAN, </SMALL>P<SMALL>AX, </SMALL>K<SMALL>AYAB, </SMALL>K<SMALL>UMKU, </SMALL>W<SMALL>AYEB</SMALL>
+</BLOCKQUOTE>
+
+<P align="justify">
+The month W<SMALL>AYEB</SMALL> had just 5 days and was considered an unlucky time of
+the year. 
+
+<P align="justify">
+The Tzolkin and Haab were combined in the inscriptions to create the 
+so called Calendar Round, combining the 260 day cycle of the Tzolkin 
+and the 365 day cycle of the Haab. A typical Calendar Round date 
+in the inscriptions might be: ``3.L<SMALL>AMAT 6.</SMALL>P<SMALL>AX</SMALL>''. Note that not all of 
+the combination of days, months and coefficients are possible. How many
+days does it take to repeat a Calendar Round?
+
+<P align="justify">
+A typical sequence of days in the Calendar Round starting for example
+at ``3.L<SMALL>AMAT 6.</SMALL>P<SMALL>AX</SMALL>'': 
+<BLOCKQUOTE>
+3.L<SMALL>AMAT&nbsp;6.</SMALL>P<SMALL>AX&nbsp;/ 4.</SMALL>M<SMALL>ULUK&nbsp;7.</SMALL>P<SMALL>AX&nbsp;/ 5.</SMALL>O<SMALL>K&nbsp;8.</SMALL>P<SMALL>AX&nbsp;/ 6.</SMALL>C<SMALL>HUEN&nbsp;9.</SMALL>P<SMALL>AX&nbsp;/
+ 7.</SMALL>E<SMALL>B&nbsp;10.</SMALL>P<SMALL>AX&nbsp;/ 8.</SMALL>B<SMALL>EN&nbsp;11.</SMALL>P<SMALL>AX&nbsp;/ 9.</SMALL>I<SMALL>X&nbsp;12.</SMALL>P<SMALL>AX&nbsp;/ 10.</SMALL>M<SMALL>EN&nbsp;13.</SMALL>P<SMALL>AX&nbsp;/ 
+ 11.</SMALL>K<SMALL>IB&nbsp;14.</SMALL>P<SMALL>AX&nbsp;/ 12.</SMALL>K<SMALL>ABAN&nbsp;15.</SMALL>P<SMALL>AX&nbsp;/ 13.</SMALL>E<SMALL>TZNAB&nbsp;16.</SMALL>P<SMALL>AX&nbsp;/ 1.</SMALL>K<SMALL>AWAK&nbsp;17.</SMALL>P<SMALL>AX&nbsp;/
+ 2.</SMALL>A<SMALL>JAW&nbsp;18.</SMALL>P<SMALL>AX&nbsp;/ 3.</SMALL>I<SMALL>MIX&nbsp;19.</SMALL>P<SMALL>AX&nbsp;/ 4.</SMALL>I<SMALL>K&nbsp;20.</SMALL>P<SMALL>AX&nbsp;/ 5.</SMALL>A<SMALL>KBAL&nbsp;1.</SMALL>K<SMALL>AYAB&nbsp;/
+ 6.</SMALL>K<SMALL>AN&nbsp;2.</SMALL>K<SMALL>AYAB&nbsp;/ ...</SMALL>
+</BLOCKQUOTE>
+
+<P align="justify">
+Finally, at the beginning of the Classic Period (AD 200-900) the
+Maya developed an absolute calendar called Long Count which counted
+the number of days starting from a fixed date. Currently, most researchers 
+agree that this zero date was August&nbsp;13, 3114&nbsp;BC. According to Maya 
+belief this was the date of creation of our world.
+Dates in the Long Count are written (for simplicity) in 5-tuples of the 
+form: ``9.2.3.4.5''. Such a date reads ``9 baktuns 2 katuns 3 tuns 4
+winals 5 kin since the zero date''. A ``kin'' is just one day. A 
+``winal'' is a group of 20 days. A ``tun'' is a group of 18 winals (thus a tun
+has <IMG
+ WIDTH="61" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/18/1839bb5564723107bdf8022de9d7c529e0268a50164f385a37e676c9f239e5fa.gif"
+ ALT="$20\times 18$">&nbsp;=&nbsp;360 days, 5 days short of a year). 
+From here on 
+all units come in multiples of 20. Thus a ``katun'' is 20 tuns (almost 20
+years) and a ``baktun'' is 20 katuns (almost 400 years). 
+Thus  the date ``9.2.3.4.5''
+means ``<!-- MATH
+ $9\times 144000 + 2\times 7200 + 3\times 360 +
+4\times 20 + 5$
+ -->
+<IMG
+ WIDTH="349" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/e5/e5fb85b5335d39bfc368290fb9b1fd637e2bdaa532568db6db6f4fee744995f3.gif"
+ ALT="$9\times 144000 + 2\times 7200 + 3\times 360 +
+4\times 20 + 5$">&nbsp;days after the zero date''.   
+
+<P align="justify">
+Given the periodicity of the Calendar Round, a legal 
+date such as ``3.L<SMALL>AMAT 6.</SMALL>P<SMALL>AX</SMALL>'' has multiple occurrences in the Long 
+Count. Thus, one difficulty in reading Maya inscriptions is establishing
+the correspondence between a date given only in the 
+Calendar Round and the absolute date in the Long Count. 
+In this case, we must compute all the
+possible Long Count dates associated with the particular Calendar
+Round and deduce which one
+applies based on context information (for example,
+using references to a king whose lifespan is known).
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that computes
+all possible Long Count dates corresponding to a given 
+Calendar Round date. Only the 
+Long Count dates in the Baktuns 8 and 9 are of interest to us (they
+cover all the Classic Period).
+
+<P align="justify">
+As a starting point, you are given the information that the Long Count date 
+8.0.0.0.0 occurred on
+the Calendar Round ``9.A<SMALL>JAW&nbsp;3.</SMALL>S<SMALL>IP</SMALL>''. 
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The input consists of one Calendar Round date in the following format:
+<PRE>
+dayNumber.dayName dayNumber.monthName
+</PRE>
+The day and month names are written with an upper-case first letter
+and lower-case letters afterwards.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+Your output should be the corresponding sequence of Long Count dates
+in the Classic Period, in ascending order, 
+each displayed with the format
+``<TT>baktun.katun.tun.winal.kin</TT>'', separated by newlines. 
+
+<P align="justify">
+If there are no corresponding Long Count
+date for the given Calendar Round date, your output should be 
+``<TT>NO SOLUTION</TT>''.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<P align="justify">
+
+<PRE>
+3.Lamat 6.Pax
+</PRE>
+
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<P align="justify">
+
+<PRE>
+8.0.17.17.8
+8.3.10.12.8
+8.6.3.7.8 
+8.8.16.2.8 
+8.11.8.15.8
+8.14.1.10.8
+8.16.14.5.8
+8.19.7.0.8 
+9.1.19.13.8 
+9.4.12.8.8  
+9.7.5.3.8   
+9.9.17.16.8 
+9.12.10.11.8 
+9.15.3.6.8 
+9.17.16.1.8
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

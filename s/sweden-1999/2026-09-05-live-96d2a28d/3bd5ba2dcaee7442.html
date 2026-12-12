@@ -1,0 +1,65 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/matrix.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem D, Matrix</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/matrix.html">https://fileadmin.cs.lth.se/contest/c99/problems/matrix.html</a> (live crawl 2026-09-05; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c99/problems/matrix.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/matrix.html">live</a></div>
+
+<CENTER>
+<FONT SIZE="+2">
+Problem D
+<P>
+Matrix
+</FONT>
+<P><I>Source code: matrix.*</I>
+</CENTER>
+<P>
+The year is close to 2200 and machines with supreme artificial intelligence have conquered the world. Fortunately, the humans are still kept alive since they provide a good energy source for the machines. However, in order to keep mankind neutralized, most people are trapped in a computer program called the Matrix designed to simulate the 20th century, and thereby unaware of the 'real' world. Still, a few people like yourself have been released from the Matrix and others have even been born free. Together we try to fight the machines. The Oracle has spoken about one man who will save mankind, and the people outside the Matrix must enter it from time to time in order to try to find this chosen one. It is hazardous to enter though. The only way out of the Matrix is by being phoned from the outside on a stationary phone inside and there are supernatural agents in the Matrix who try to eliminate all trespassers. Everyone who has been caught by an agent so far has died, so the best thing to do when you encounter one is to run. Since the Matrix is a computer program, the agents know of your whereabouts all the time when you are inside it. On the other hand you know the location of the agents too, since the people helping you from outside the Matrix scan it and tell you what they see. You move at the same speed as the agents since you have learned to control the laws of the program. You want to know for a few scenarios if you would be able to escape the Matrix or if you would be caught by the agents, so you design a program. For simplicity, the Matrix is modelled by a two-player boardgame on an 8 by 8 square board with you and two agents as pieces. There are three kinds of squares: floor squares, wall squares and phone squares. A piece may be located on any square except the wall squares, even if the square is already occupied by another piece. The simulation begins by a move by you. Then the two agents move and after that it is your turn to move again. This moving scheme continues to alternate until either your piece gets to a vacant phone square which means that you succeed in escaping the Matrix, or until at least one of the agent pieces is on the same square as your piece, in which case you are captured, and thereby eliminated. A third outcome is possible if neither of the two breaking conditions mentioned above occurs. In that case you are said to be trapped in the Matrix. A move of a piece constitutes of moving the piece located at square (x,y) to one of (x,y),(x+1,y),(x-1,y),(x,y-1), or (x,y+1) that is not a wall square. 
+<P>
+<B>Input</B><BR>
+The input consists of several scenarios. For each scenario you are to determine whether the agent pieces cannot be sure to prevent you from escaping the Matrix despite how hard they try, or whether you cannot be certain to stop the agents from eliminating you. The first line of input is a positive number <I>n</I>. Then follow <I>n</I> scenarios, each consisting of 8 rows of 8 characters each from the set {'.','#','P','A','M'} describing the Matrix board. A '.'-character symbolizes a floor square, a '#'-character a wall square and a 'P'-character a phone square. There are exactly two 'A'-characters in each scenario indicating the starting positions of the two agents, and exactly one 'M'-character giving your position in the Matrix. The initial squares of the three pieces are all floor squares. At least half of the 64 squares are wall squares for all scenarios. All scenarios, including the last one, end with a blank line.  
+<P>
+<B>Output</B><BR>
+For each scenario, there should be one line of output. If your piece can escape the Matrix regardless of the efforts made by the agents to stop you, the text 'You can escape.' should be printed. If the agent pieces may capture you whatever moves your piece make, you are eliminated and the text 'You are eliminated.' should be printed. If neither of the two conditions described above are true, the text 'You are trapped in the Matrix.' should be printed.
+<P>
+<B>Example</B>
+<PRE>
+input:       output:
+3            You can escape.
+#####.##     You are trapped in the Matrix.
+#####.##     You are eliminated.
+#####.##
+AA.M...P
+#####.##
+#####.##
+#####.##
+#####.##
+
+########
+#..P...#
+#.####.#
+#P#M.#P#
+#.####.#
+#..P...#
+#A....A#
+########
+
+########
+#...A.P#
+#.######
+#..M...#
+#.####.#
+..####..
+#....A.#
+########
+
+</PRE>
+<P>
+</BODY>
+</HTML>

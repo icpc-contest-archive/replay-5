@@ -1,0 +1,274 @@
+
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://psc.cpsc.ucalgary.ca/acpc/2014/contest/clarify.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Alberta Collegiate Programming Contest - Clarifications</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://psc.cpsc.ucalgary.ca/acpc/2014/contest/clarify.php">http://psc.cpsc.ucalgary.ca/acpc/2014/contest/clarify.php (2021-01-02 08:36)</a> (Wayback snapshot 2021-01-02 08:36; website copy, 6 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/alberta-2014.html">alberta-2014</a> &middot; <a href="https://web.archive.org/web/20210102083622/http://psc.cpsc.ucalgary.ca/acpc/2014/contest/clarify.php">wayback</a> &middot; <a href="http://psc.cpsc.ucalgary.ca/acpc/2014/contest/clarify.php">live</a></div>
+
+
+<div align="center">
+<h1>View Clarifications</h1>
+</div>
+
+<hr><div align="center"><p>
+[ <a href="34c273c15be12b1e.html">Contest Page</a> | <a href="039a8510a38227dd.html">Scoreboard</a> | <a href="77986aa0d41fcc15.html">Submissions</a> | Clarifications | <a href="029f450391609f2b.html">Help</a> | <a href="ca2aa60eeff235ec.html">Log In</a> ]
+</p></div>
+   
+<hr>
+<div align="center">
+
+<p><b><big></big></b></p>
+<table border="1" width="75%" cellspacing="0" cellpadding="6">
+<tr bgcolor="#EEEEEE"><th width="25%">Problem</th><th>Clarification</th></tr>
+<tr><td>General</td>
+<td>
+I/O?<br />
+<br>
+<i>Please use standard in and standard out!<br />
+<br />
+Input --<br />
+Java: Scanner in = new Scanner(new BufferedReader(new InputStreamReader(System.in)));<br />
+C: scanf("%d %d", &integer1, &integer2);<br />
+C++: int x; cin >> x;<br />
+<br />
+Output --<br />
+Java: System.out.println("asdf");<br />
+C: printf("%d %d", integer1, integer2);<br />
+C++: int x = 5; cout << x << endl;<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Java class names?<br />
+<br>
+<i>Please use the following class names (make sure classes are public):<br />
+<br />
+Problem A - public class A { ... }<br />
+Problem B - public class B { ... }<br />
+. . .<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Compilers?<br />
+<br>
+<i>gcc 4.4.7<br />
+javac 1.6.0_41<br />
+Python 2.6.6<br />
+ghc 7.0.4<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Problem statements 404?<br />
+<br>
+<i>Yes, sorry - changed html to pdf<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+My printed statements are different from the on-line ones. Which one is correct.<br />
+<br>
+<i>On-line version supersedes the printed one.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+Important change (end of 3rd paragraph):<br />
+<br>
+<i> If country A is willing to lend money to country B, and A already owes B, A may transfer money to B to start the repayment process as long as A gets the amount repaid by B<br />
+</i></td>
+</td></tr>
+<tr><td>I - Triangle Graph</td>
+<td>
+Must all paths go down?<br />
+<br>
+<i>Read the problem statement.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Why are there no verdicts?<br />
+<br>
+<i>Good question. The answer you won't like. Judge picks whatever is in the queue and returns verdicts only after checking all submissions. I saw it pick 41 submissions. Yeah.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+is judge down?<br />
+<br>
+<i>No, just not very smart with a lot of submissions<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+How much is the backlog for the judge? How long is it going to take for it to be on time?<br />
+<br>
+<i>On time as in "within 5 minutes" - probably within next half an hour. I apologize for not anticipating this.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Beams</td>
+<td>
+If the first mirror goes from (1,1) to (2,2), does that count as hitting the mirror? The last line of the problem statement seems to imply that it can't, because it will come with 1e-9 of an endpoint, but the line will also go through an infinite number of points along that line segment.<br />
+<br>
+<i>See the second example.<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Why my submissions are not judged? It's more than half an hour that my first submission is not judged!<br />
+<br>
+<i>See the previous clarifications.<br />
+<br />
+At this time we expect 30 minute delay. Things should get back to normal eventually.<br />
+</i></td>
+</td></tr>
+<tr><td>B - Bouncing Beams</td>
+<td>
+The second example doesn't clarify this, we claim. If it "reflects" off of the mirror, that wouldn't change its direction. We want to know if it "hits" the mirror because that's what we want to output.<br />
+<br />
+TL;DR, we claim it's unclear what the answer to the following test case is:<br />
+<br />
+1<br />
+1 1 2 2<br />
+<br>
+<i>I see - no it does not hit the mirror.<br />
+</i></td>
+</td></tr>
+<tr><td>F - Arcurve's Party</td>
+<td>
+Why is our F "compile error"?<br />
+<br>
+<i>I emailed Paul (if that's not who is asking).<br />
+<br />
+Note again that our gcc is 4.4.7<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+What is answer for this case:<br />
+3 2 1<br />
+1 2 1<br />
+2 1 1<br />
+2 3 1<br />
+<br />
+I mean, in above example, 2 can lend 3 $1, so 2 has $1 to start the clear process. can 2 use that $1 to clear the debt between 1 and 2?<br />
+<br>
+<i>Sorry I cannot be more helpful - read the problem statement.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+Did we really get a compile error on this problem??<br />
+<br>
+<i>Yes - our gcc is 4.4.7, does not support c++11 if that is what you are using.<br />
+<br />
+These are passed to the compiler:<br />
+-std=c++0x -O2 -lm<br />
+</i></td>
+</td></tr>
+<tr><td>G - Pascal's Triangle</td>
+<td>
+is there a problem with the sample input for problem G?<br />
+<br />
+R is supposed to be >= 1, but is 0 in sample input 2.<br />
+<br>
+<i>R should be greater than or equal to zero, I am not sure how we missed that. But the examples and the rest of the statement should clarify it.<br />
+</i></td>
+</td></tr>
+<tr><td>G - Pascal's Triangle</td>
+<td>
+Why's our G Runtime Error?<br />
+<br>
+<i>Because it causes a runtime error? (segfault, if you like)<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Why is the judge so slow?<br />
+<br>
+<i>I am old.<br />
+<br />
+On a serious note - it's been slow the first half of the contest, now it is working fine.<br />
+I am not sure how to understand this question.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+Does the total amount of money that countries willing to lend to others won't exceed 250000 either?<br />
+<br>
+<i>Yes.<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+How about this case?<br />
+3 1 1<br />
+2 1 1<br />
+2 3 1<br />
+Can 2 lend 3 $1, so that 3 will pay 2 back $1 for 2 to pay 1 the debt? (Since 2 is unwilling to initially lend to 1).<br />
+<br>
+<i>Is that somehow forbidden in the statement?<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+If we have two countries 1,2 owing each other 1 dollar and 1 can lend 1 dollar 2, are we allowed to do the following sequence:<br />
+1 lends to 2<br />
+2 gives back to 1<br />
+<br />
+and the answer is Possible? "If country A is willing to lend money to country B, and A already owes B, A may transfer money to B to start the repayment process as long as A gets the amount repaid by B" is slightly unclear to us - does the sequence of moves above qualify for this requirement?<br />
+<br>
+<i>Yes, but what does that get you?<br />
+</i></td>
+</td></tr>
+<tr><td>F - Arcurve's Party</td>
+<td>
+Why am I getting compile error for F? It compiles fine on my machine!<br />
+<br>
+<i>That was weird - I rerun the judge against that submission and it ran fine (note the updated verdict)<br />
+</i></td>
+</td></tr>
+<tr><td>C - Debts</td>
+<td>
+If A owes B $5 and A is willing to lend $5 to B, is it possible? Is that what is meant by "If country A is willing to lend money to country B, and A already owes B, A may transfer money to B to start the repayment process as long as A gets the amount repaid by B"?<br />
+<br>
+<i>yes, but I am not sure how this is not clear from that sentence<br />
+</i></td>
+</td></tr>
+<tr><td>F - Arcurve's Party</td>
+<td>
+Are percentages rounded at all?<br />
+<br>
+<i>No<br />
+</i></td>
+</td></tr>
+<tr><td>General</td>
+<td>
+Why should Java classes have names A,B,C... ?<br />
+<br>
+<i>Because naming them pA, pB, pC causes some stuff to happen. Please don't do it.<br />
+</i></td>
+</td></tr>
+</table><br>
+
+</div>
+
+
+<hr><p><small>
+Ultra Cool Programming Contest Control Centre v1.8<br>
+Copyright (c) 2005-2010 by Sonny Chan<br>
+</small></p>
+
+</body>
+
+</html>

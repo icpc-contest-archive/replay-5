@@ -1,0 +1,202 @@
+﻿<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bnu.edu.cn/contest/faq.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Frequently Asked Question</title>
+<link rel=stylesheet href="../../_assets/bb/bbbda33ee489783a8161cb13661eb93af22798eb4640bb1d567cbe7122d00259.css">
+<link rel="shortcut icon" href="../../_assets/09/094495378e9b37f8fb99fcd21445d4978956808492212120157781e098945a29.ico" />
+<link type="text/css" rel="stylesheet" href="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/sh_style.css">
+
+
+
+
+
+
+
+
+
+
+</head>
+<body onload="sh_highlightDocument();">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bnu.edu.cn/contest/faq.php">http://acm.bnu.edu.cn/contest/faq.php (2015-10-05 02:06)</a> (Wayback snapshot 2015-10-05 02:06; website copy, 106 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2014.html">beijing-2014</a> &middot; <a href="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn/contest/faq.php">wayback</a> &middot; <a href="http://acm.bnu.edu.cn/contest/faq.php">live</a></div>
+
+<center>
+<table class="webtop" width="98%">
+<tr>
+<th width="60%"><img src="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/BNUOJ.gif" /></th>
+<th width="20%">
+<form action="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/login.php" method=post><table width=100%><tr><td style='width:20%'>Username: </td><td><input type='text' name='username' style='height:25px;width:100％'></td></tr><tr><td style='width:20%'>Password: </td><td><input type='password' name='password' style='height:25px;width:100％'></td></tr><tr><td style='width:20%'>Cookie: </td><td><select size=1 name=cksave><option value=0 selected>Never</option><option value=1>One Day</option><option value=7>One Week</option><option value=30>One Month</option><option value=365>One Year</option></select></table><table width=100%><tr><th><input name='login' type='submit' size=10 value='Login'>&nbsp;&nbsp;<a href="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/register.php">Register</a></th><tr></table></form></th>
+</tr>
+</table>
+<table class="menu" width="98%">
+<tr>
+<th width="14%" class='menu'><a href="7abb5cbf440e31fc.html" class='menu'>Home </a></th>
+<th width="14%" class='menu'><a href="573ce782f31219b5.html" class='menu'>Ranklist </a></th>
+<th width="14%" class='menu'><a href="2fcc19b2cf3adbff.html" class='menu'>Status </a></th>
+<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/problem_list.php?page=1" class='menu'>Problem </a></th>
+<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020601/http://acm.bnu.edu.cn:80/contest/contest_list.php" class='menu'>Contest </a></th>
+<th width="14%" class='menu'><a href="bc75000d9d8af534.html" class='menu'>Submit </a></th>
+<!--<th width="14%" class='menu'><a href="https://web.archive.org/web/20151005020601/http://www.oiegg.com/forumdisplay.php?fid=407" target='_blank' class='menu'>BBS </a></th>-->
+<th width="14%" class='menu'><a href="3ebd23cc3d196ac6.html"class='menu'>Discuss </a></th>
+</tr>
+</table>
+</center><marquee direction="left" behavior="alternate" scrollamount="1"><span class="substitle"></span></marquee>
+
+<div>
+
+  <p align="justify"><font color="#0000FF" size="4" face="Calibri">1.Q: 
+Where does my program input from and output to?</font></p>
+<p align="justify"><font size="4" face="Calibri">A: </font><font color="#FF0000" size="4" face="Calibri">Your 
+program should always input from stdin (standard input) and output to 
+stdout (standard output).</font><font size="4" face="Calibri"> For example, 
+you can use scanf in C or cin in C++ to read, and printf in C or cout 
+in C++ to write. User programs are NOT allowed to open and read from/write 
+to any file. </font> <br></p>
+
+<p align="justify"><font size="4" face="Calibri">More should be noted 
+about I/O operations in C++. Due to their complex underlying implementation 
+models, </font><font color="#FF0000" size="4" face="Calibri">cin and 
+cout are comparatively slower than scanf and printf. If a problem has 
+huge input, using cin and cout will possibly lead to Time Limit Exceed.</font> <br>
+</p>
+<p align="justify"><font color="#0000FF" size="4" face="Calibri">2.Q: 
+What are the compilers used by the judge? What should I notice when 
+using these compliers?</font></p>
+<p align="justify"><font size="4" face="Calibri">A: GCC 4.3.3(Debian 
+4.3.3-5) are provided for G++/GCC.The compilation options are</font> <br>
+</p>
+<p align="justify"><font color="#00B050" size="4" face="Calibri">gcc 
+runid.c -o runid -O -fno-asm -Wall</font></p>
+<p align="justify"><font color="#00B050" size="4" face="Calibri">g++ 
+runid.cpp -o runid -O -fno-asm -Wall</font> <br></p>
+<p align="justify"><font size="4" face="Calibri">Notice the difference 
+between GCC 4.3.3 and other compilers to avoid Compile Error when using 
+G++/GCC. </font> <br></p>
+
+<ul type="DISC">
+  <li><font color="#FF0000" size="4" face="Calibri">The return 
+  type of the main function must be int, otherwise it will cause Compile 
+  Error.</font></li>
+  <li><font color="#FF0000" size="4" face="Calibri">Remember 
+  to include &lt;cstdlib&gt; and &lt;cstring&gt; when using some functions 
+  in these library,GCC 4.3.3 won’t include them automatically when only 
+  &lt;iostream&gt; is included.</font></li>
+  <li><font color="#FF0000" size="4" face="Calibri">For 64-bit 
+  integers,only long long is supported.You should use “%lld” as the 
+  format string when using scanf or printf.</font></li>
+
+</ul>
+<p align="justify"><font size="4" face="Calibri"> </font></p>
+<p align="justify"><font size="4" face="Calibri">JDK 1.6 are provided 
+for JAVA.The compilation option are</font> <br></p>
+<p align="justify"><font color="#00B050" size="4" face="Calibri">javac 
+-g:none -Xlint Main.java</font></p>
+<p align="justify"><font color="#00B050" size="4" face="Calibri">java 
+-client Main</font> <br></p>
+<p align="justify"><font size="4" face="Calibri">A Java program must 
+be submitted as a single source file. Apart from complying with restrictions 
+imposed on all submitted programs, </font><font color="#FF0000" size="4" face="Calibri">it 
+must start execution in a static method named main in a class named 
+Main</font><font size="4" face="Calibri">, otherwise Compile Error will 
+be caused.</font> <br></p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri">Java 
+programs are allowed to run for THREE TIMES the time limit of GCC/G++, 
+ans to use TWICE the memory limit of GCC/G++.</font> <br></p>
+
+<p align="justify"><font color="#0000FF" size="4" face="Calibri">3.Q: 
+What are the meanings of the judge&#39;s replies?</font></p>
+<p align="justify"><font size="4" face="Calibri">A: Here is a list of 
+the judge&#39;s replies with their common abbreviations and exact meanings:</font> <br>
+</p>
+<p align="justify"><font size="4" face="Calibri"><b>Judging/Waiting</b>: Your 
+program is being judged or waiting to be judged.</font> <br></p>
+<p align="justify"><font size="4" face="Calibri"><b>Rejudging</b>: Your 
+program is waiting to be rejudged.</font> <br></p>
+<p align="justify"><font color="#0000FF" size="4" face="Calibri"><b>Accepted 
+(AC)</b></font><font size="4" face="Calibri">: Congratulations! Your 
+program has produced the correct output!</font> <br></p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Presentation Error 
+(PE)</b></font><font size="4" face="Calibri"> : Output Format Error.Your output is the same as the standard output 
+when all blank characters are ignored. Check your output for spaces, 
+blank lines, etc. against the problem output specification.</font> <br>
+
+</p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Wrong 
+Answer (WA)</b> </font><font size="4" face="Calibri">: Correct solution 
+not reached for the inputs. The inputs and outputs that we use to test 
+the programs are not public. Some problems with special judge may not 
+reply &quot;Presentation Error&quot;, replaced by &quot;Wrong Answer&quot;.</font> <br>
+</p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Runtime 
+Error (RE)</b></font><font size="4" face="Calibri"><b> </b>
+: Your program failed during the execution (segmentation fault, floating 
+point exception...). The exact cause is reported except Java.</font> <br>
+
+</p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Time 
+Limit Exceeded (TLE) </b></font><font size="4" face="Calibri">: Your 
+program tried to run with too much CPU time.</font><font color="#FF0000" size="4" face="Calibri"> 
+Java programs are allowed to run for THREE TIMES the time limit of GCC/G++.</font> <br>
+</p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Memory 
+Limit Exceeded (MLE) </b></font><font size="4" face="Calibri">: Your 
+program tried to use more memory than the judge default settings. </font><font color="#FF0000" size="4" face="Calibri">Java programs are allowed to 
+use TWICE the memory limit of GCC/G++.</font> <br></p>
+<p align="justify"><font color="#FF0000" size="4" face="Calibri"><b>Output 
+Limit Exceeded (OLE)</b></font><font size="4" face="Calibri"><b>:</b> 
+Your program tried to write too much. This usually occurs if it goes 
+into an infinite loop. </font><font color="#FF0000" size="4" face="Calibri">The 
+output limit is 32MB.</font> <br></p>
+
+<p align="justify"><font color="#00B050" size="4" face="Calibri"><b>Compile 
+Error (CE)</b></font><font size="4" face="Calibri"><b> : </b>
+The compiler could not compile your program. Of course, warning messages 
+are not error messages. Click the link at the judge reply to see the 
+actual error message.</font> <br></p>
+<p align="justify"><font size="4" face="Calibri"><b>Restricted Function 
+(RF):</b> Your program tried to call restricted functions. For example, 
+maybe you have tried to open a file which is forbidden on OJ. It may 
+also caused by Runtime Error (e.g. maybe a pointer point to wrong funtion), 
+just consider it as Runtime Error in this situation.</font> <br>
+</p>
+<p align="justify"><font color="#0000FF" size="4" face="Calibri">4.Q: 
+What does the phrase &quot;Special Judge&quot; under the problem title 
+means?</font></p>
+
+<p align="justify"><font size="4" face="Calibri">A: When a problem has 
+multiple acceptable answers, a special judge program is needed. The 
+special judge program uses the input data and some other information 
+to check your program&#39;s output and returns the result to the judge.Be 
+carefull that </font><font color="#FF0000" size="4" face="Calibri">Format 
+error may cause WA not PE for such problems.</font> <br></p>
+<p align="justify"><font color="#0000FF" size="4" face="Calibri">5.Q:My 
+program can get right answer for all data in the problem with my computer,but 
+when I submit it,it get WA.Why?</font> <br></p>
+<p align="justify"><font size="4" face="Calibri">A:After your source 
+code has been submitted,judgers will use data which is not public to 
+test your program.If you get wrong output for these data,Judgers will 
+reply Wrong Answer.So your program must have some bugs,please check 
+your program.</font> <br></p>
+<p align="justify"><font color="#0000FF" size="4" face="Calibri">6.Q:Some 
+problems which was Accepted when I submit it turn to be Wrong Answer,Why?</font></p>
+<p align="justify"><font size="4" face="Calibri">A:When judgers find 
+some bugs in test data,they may rejudge all submits.But </font><font color="#FF0000" size="4" face="Calibri">in a contest,problems never 
+be rejudged from AC to WA. </font></p>
+
+</div>
+
+
+<br>
+<hr>
+<center>
+<p>
+Distrubuted under GPLv3 by BNU-ICPC Team<br>
+Front-end Author: <a href="mailto:yichaonet@gmail.com">Yi Chao</a>&nbsp;&nbsp;<a href="mailto:hongtaozhy@qq.com">Hong Tao</a>&nbsp;&nbsp;&nbsp;&nbsp;Back-end Author: <a href="mailto:yichaonet@gmail.com">Yi Chao</a>&nbsp;&nbsp;<a href="mailto:tangqiaoboy@qq.com">Tang Qiao</a><br>
+</p>
+</center>
+</body>
+</html>

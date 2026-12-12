@@ -1,0 +1,75 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://neerc.ifmo.ru/Archive/2002/problems/amusing.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<style type="text/css" xml:space="preserve">
+h1 { text-align: center; font-size: large; text-decoration: underline }  
+h2 { text-align: center; font-size: large; margin-bottom: 0 } 
+.sample {border:solid windowtext .5pt}
+</style>
+<title>Amusing Numbers</title>
+<meta name="Author" value="Andrew Stankevich"></meta>
+<meta name="Contact" value="Roman Elizarov &lt;elizarov@acm.org&gt;"></meta>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://neerc.ifmo.ru/Archive/2002/problems/amusing.htm">http://neerc.ifmo.ru/Archive/2002/problems/amusing.htm (2003-05-29 00:19)</a> (Wayback snapshot 2003-05-29 00:19; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/west-neerc-2002.html">west-neerc-2002</a> &middot; <a href="https://web.archive.org/web/20030529001954/http://neerc.ifmo.ru/Archive/2002/problems/amusing.htm">wayback</a> &middot; <a href="http://neerc.ifmo.ru/Archive/2002/problems/amusing.htm">live</a></div>
+
+
+<h1>2002-2003 ACM Northeastern European Regional Programming Contest</h1>
+<h2>Problem A<br></br>&quot;Amusing Numbers&quot;</h2>
+
+<table>
+<tr><td colspan="1" rowspan="1"><strong>Input file:</strong></td><td colspan="1" rowspan="1"><tt>amusing.in</tt></td></tr>
+<tr><td colspan="1" rowspan="1"><strong>Output file:</strong></td><td colspan="1" rowspan="1"><tt>amusing.out</tt></td></tr>
+</table>
+
+<p>Let us consider the set of integer numbers between 1 and N inclusive. Let us 
+order them lexicographically (i. e. like in the vocabulary), for example, for 
+N&nbsp;=&nbsp;11 the order would be: 1, 10, 11, 2, 3, 4, 5, 6, 7, 8, 9.</p>
+
+<p>Let us denote the position of the number K in this ordering as Q<sub>N,K</sub>. 
+For example, Q<sub>11,2</sub>&nbsp;=&nbsp;4. Given numbers K and M find the 
+smallest N such that Q<sub>N,K</sub>&nbsp;=&nbsp;M.</p>
+
+<h3>Input</h3>
+
+<p>Input file contains two integer numbers K and M 
+(1&nbsp;&le;&nbsp;K,&nbsp;M&nbsp;&le;&nbsp;10<sup>9</sup>) 
+separated by a space.</p>
+
+<h3>Output</h3>
+
+<p>If such N that Q<sub>N,K</sub>&nbsp;=&nbsp;M exists then write to the
+output file the smallest such N, otherwise write 0.</p>
+
+<h3>Sample inputs and outputs</h3>
+
+<table cellpadding="4" width="100%">
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><b>amusing.in</b></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><b>amusing.out</b></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>2 4</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>11</tt></pre></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>2 1</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>0</tt></pre></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>100000001 1000000000</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>100000000888888879</tt></pre></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>1000000000 11</tt></pre></td>
+<td colspan="1" rowspan="1" valign="top" width="50%"><pre class="sample" xml:space="preserve"><tt>0</tt></pre></td>
+</tr>
+</table>
+
+</body>
+</html>

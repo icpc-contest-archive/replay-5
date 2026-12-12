@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/95/prob_a.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1995 ACM Finals, Problem A - Jill's Bike</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/95/prob_a.html">http://karrels.org/Ed/ACM/95/prob_a.html (2023-10-02 11:38)</a> (Wayback snapshot 2023-10-02 11:38; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002113830/http://karrels.org/Ed/ACM/95/prob_a.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/95/prob_a.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="c91c5715ae6c4c56.html">Problem B</a>
+ | <a href="eb3cb915b92f2a67.html">1995 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002113830/http://www.karrels.org/Ed/">my home page</a>]
+<br>
+<hr>
+
+<center>
+<em>
+<h2>1995 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by Microsoft &#174;</h4>
+</em>
+<p>
+
+<h2>
+Problem A
+<br>
+Jill's Bike
+</h2>
+</center>
+
+Jill Bates hates climbing hills. Jill rides a bicycle everywhere she
+goes, but she always wants to go the easiest and shortest way
+possible. The good news is that she lives in Greenhills, which has all
+its roads laid out in a strictly rectangular grid--east-west roads are
+<em>streets</em>; north-south roads are <em>avenues</em> and the
+distance between any two adjacent grid points is the same. The bad
+news is that Greenhills is very hilly and has many one-way roads.
+<p>
+
+In choosing a route between where she starts and where she ends, Jill
+has three rules:
+<ol>
+<li>Avoid any climb of more than 10 meters between adjacent grid points.
+<li>Never go the wrong way on a one-way road.
+<li>Always travel the shortest possible route.
+</ol>
+<p>
+Your program should help Jill find an acceptable route.
+<p>
+
+<h3>Input</h3>
+The input file contains data in the following form:
+<ul>
+<li> The first line contains two integers, separated by one or more
+spaces. The first integer <em>n</em> represents the number of streets,
+and the second integer <em>m</em> represents the number of avenues,
+1&lt;= <em>n</em> &lt;=20, 1&lt;= <em>m</em> &lt;=20.
+<li> The next <em>n</em> lines contain the altitudes of grid
+points. Each line represents a street and contains a sequence of
+<em>m</em> integers separated by one or more spaces. These integers
+represent the altitude in meters of the grid points along that
+street. Even if a particular street and avenue have no intersection,
+the altitude is still given for that grid point.
+<li> One or more lines follow that define the one-way roads. Each road
+is represented by two pairs of integers, separated by one or more
+spaces, in the form:
+<blockquote>
+<em>street avenue street avenue</em>
+</blockquote>
+The first street and avenue define the starting point of the road and
+the second pair define the ending point. Since Greenhills is a strict
+grid, if the two points are not adjacent in the grid, the road passes
+through all the intervening grid points. For example,
+<blockquote>
+<code>5 7 5 8<br>
+5 8 5 9<br>
+5 9 5 10</code>
+</blockquote>
+represents roads 5-7 to 5-8, 5-8 to 5-9, and 5-9 to 5-10. Road
+definitions are terminated by a line containing four zeroes in the
+above format.
+<li> Finally, one or more lines will follow that contain pairs of grid
+points between which Jill wants to find an optimal path, in the form:
+<blockquote>
+<em>street avenue street avenue</em>
+</blockquote>
+As before, the integer pairs are separated by one or more spaces. The
+end of the input set is defined by a line containing four zeroes,
+formatted as before.
+</ul>
+<p>
+You may assume that all street and avenue numbers are within the
+bounds defined by the first line of input, and that all road
+definitions are strictly north-south or east-west.
+<p>
+
+<h3>Output</h3>
+For each path query in the input file, output a sequence of grid
+points, from the starting grid point to the ending grid point, which
+meets Jill's three rules. Output grid points as
+'<em>street-avenue</em>' separated by the word '<code>to</code>'. If
+there is more than one path that meets Jill's criteria, any such path
+will be acceptable. If no route satisfies all the criteria, or if the
+starting and ending grid points are the same, output an appropriate
+message to that effect. Output a blank line between each output set.
+<p>
+
+<right><img align=right src="https://web.archive.org/web/20231002113830/http://karrels.org/Ed/ACM/95/jill.gif"></right>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+3 4
+10 15 20 25
+19 30 35 30
+10 19 26 20
+1 1 1 4
+2 1 2 4
+3 4 3 3
+3 3 1 3
+1 4 3 4
+2 4 2 1
+1 1 2 1
+0 0 0 0
+1 1 2 2
+2 3 2 3
+2 2 1 1
+0 0 0 0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+1-1 to 1-2 to 1-3 to 1-4 to 2-4 to 2-3 to 2-2
+
+To get from 2-3 to 2-3, stay put!
+
+There is no acceptable route from 2-2 to 1-1.
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

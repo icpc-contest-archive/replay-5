@@ -1,0 +1,217 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/h.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <meta name="description" content="H">
+   <meta name="keywords" content="problems">
+   <meta name="resource-type" content="document">
+   <meta name="distribution" content="global">
+   <title>Problem Ether Geometry</title>
+</head>
+<body bgcolor="#73d3d3">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/h.html">http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/h.html (2007-08-11 07:51)</a> (Wayback snapshot 2007-08-11 07:51; website copy, 82 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2000.html">japan-2000</a> &middot; <a href="https://web.archive.org/web/20070811075114/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/h.html">wayback</a> &middot; <a href="http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/h.html">live</a></div>
+
+
+<img src="../../_assets/26/263a3cd71fe7d60a36eeb8c16c6534f35ef07f5ac447e6eb43ed2f497fcd6cd7.gif">
+
+<br>
+<hr WIDTH="100%"></div>
+<center>
+<h2>
+Problem H<br>
+Ether Geometry<br>
+Input: ether.txt
+</h2></center>
+
+<p>
+Euclid, dwelt in Alexandria, still being convinced firmly that there is no
+Royal Road to Euclidean Geometry yet, began to feel gradually, reading
+newspaper articles, watching TV programs, or brainwashed by young students,
+that it might be possible to create such a discipline as e-Geometry or Geometry
+on the Internet. In an e-Geometry environment, he could timely discuss geometry
+issues with many friends of his including Pythagoras, or he could upload new
+versions of his unparalleled famous archive ``Elements of Geometry
+(Stoicheia)'' on his WWW site. He instantly made up his mind to join the
+Internet.
+
+<p>
+He started laying ether cable himself from the hub to his terminal in
+his uniquely shaped study. He designed the cable route as short as
+possible.
+
+<p>
+Figure 1 is a plan of his study. Integers in a pair of parentheses like
+<tt>(0 0)</tt> are x- and y-coordinates of the
+nearest pillar or hub or terminal. Between two adjacent pillars are
+walls indicated by the solid lines. Suppose A is the position of the hub
+and B his terminal, then the shortest cable may run as drawn with a
+broken line.
+
+<p>
+Your mission is to answer the sequence of the coordinates of turning
+points of the shortest cable route including those of both ends A and B
+for each plan. So, you are to answer as:<br> <tt>(1 1) (2 2) (8 4) (9 5)</tt> <br> for the example of
+Figure 1.<br>
+
+
+<center>
+<img SRC="../../_assets/a0/a0be2523cc5afbb2634e95d4404a51acc07be1334f00edbcd9344f6b7432ecdb.gif">
+</center>
+
+
+<p> 
+Remember, however, that this is a house of Euclid, the founder and
+master of Euclidean Geometry. The pillars, hub and terminal are ideal
+points of Euclidean Geometry. The walls and cable are line segments in
+the sense of geometry. Accordingly, the cable may overlap the walls or
+the pillars. Hence for Figures 2, 3 and 4, the answers should be as
+follows: (Hereafter, the layouts of the study are given by means of the
+lists of the pillar coordinates.)
+
+<p>
+
+Figure 2: Pillars:<br>
+<tt>(0 0) (2 0) (2 2) (4 2) (4 0) (6 0) (6 6) (4 6) (4 4) (2 4) (2 6) (0 6)</tt><br>
+Hub: <tt>(1 1)</tt>, Terminal: <tt>(5 1)</tt><br>
+The answer: <tt>(1 1) (2 2) (4 2) (5 1)</tt><br><br>
+Figure 3: Pillars:<br>
+<tt>(0 0) (2 0) (2 2) (4 2) (4 0) (6 0) (6 6) (4 6) (4 4) (2 4) (2 6) (0 6)</tt><br>
+Hub: <tt>(1 1)</tt>, Terminal: <tt>(5 5)</tt><br>
+The Answer: <tt>(1 1) (5 5)</tt><br>
+Warning: <tt>(2 2) (4 4)</tt> are not the turning points.<br><br>
+Figure 4:  Pillars:<br>
+<tt>(0 0) (2 0) (2 2) (4 2) (4 0) (6 0) (6 2) (8 2) (8 0) (10 0) (10 6) (8 6) (8 4) (6 4) (6 6) (4 6) (4 4) (2 4) (2 6) (0 6)</tt><br>
+Hub: <tt>(1 1)</tt>, Terminal: <tt>(9 1)</tt><br>
+The answer: <tt>(1 1) (2 2) (8 2) (9 1)</tt><br><br>
+
+
+
+<center>
+<img SRC="https://web.archive.org/web/20070811075114/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/euc.fig4.gif">
+</center>
+
+
+<p>
+
+All values of coordinates are integers. Walls are parallel to either x-
+or y-axis. Walls turn right or left at each pillar for which the
+coordinates are given. The coordinates of the pillars are given in the
+order to look the inside of study to the left. From the last pillar in
+the list, the next wall stretches to the first pillar. Every position of
+the pillar appears only once in the list.  Each pillar is connected to
+exactly two walls, one of which is parallel to x-axis and the other to
+y-axis.  The whole wall surrounds the study with single stroke closing
+line. No walls cross. No wall branches exist. It is known that no
+independent walls or other obstacles are found inside the study. Only
+one hub and one terminal exist inside the study for each plan, and their
+positions are always different.
+
+<p>
+Submit your program when it could solve for the study of complicated shape like
+Figure 5.
+This layout is included in the sample input.
+<p>
+
+Pillars:<br>
+<tt>(0 0) (2 0) (2 4) (4 4) (4 0) (14 0) (14 6) (10 6) (10 8) (14 8) (14 14) (4 14) (4 10) (2 10) (2 14) (0 14) (0 8) (6 8) (6 12) (12 12) (12 10) (8 10) (8 4) (12 4) (12 2) (6 2) (6 6) (0 6)</tt><br>
+Hub: <tt>(1 1)</tt>, Terminal: <tt>(1 13)</tt><br>
+The answer:<br>
+<tt>(1 1) (2 4) (4 4) (6 2) (12 2) (12 4) (10 6) (10 8) (12 10) (12 12) (6 12) (4 10) (2 10) (1 13)</tt><br><br>
+
+
+
+
+<center>
+<img SRC="https://web.archive.org/web/20070811075114/http://icpc.score.is.tsukuba.ac.jp/tsukuba-problems/euc.fig5.gif">
+</center>
+
+
+<h2>Input</h2>
+The input contains one or more data sets of the coordinates of the
+pillars, hubs and terminals. Each set begins with a line of an integer
+<i>n</i> (4 &lt= <i>n</i> &lt= 208),
+which is the number of the pillars of the study. The following lines
+contain the coordinates of pillars, five pairs of coordinates per
+line. After these lines comes one line that contains the coordinates of
+the hub (<i>a<sub>x</sub> a<sub>y</sub></i>) and
+the terminal (<i>b<sub>x</sub> b<sub>y</sub></i>).
+
+<p>
+The structure of one complete data set is as follows:
+(Input/output data do not use parentheses.)
+
+<table cellpadding="3.5">
+<tr><td><i>n</i></td></tr>
+<tr><td><i>x</i><sub>1</sub></td><td><i>y</i><sub>1</sub></td>
+<td><i>x</i><sub>2</sub></td><td><i>y</i><sub>2</sub></td>
+<td>...</td>
+<td><i>x</i><sub>5</sub></td>
+<td><i>y</i><sub>5</sub></td></tr>
+<tr><td><i>x</i><sub>6</sub></td><td><i>y</i><sub>6</sub></td>
+<td><i>x</i><sub>7</sub></td><td><i>y</i><sub>7</sub></td>
+<td>...</td>
+<td><i>x</i><sub>10</sub></td><td><i>y</i><sub>10</sub></td></tr>
+<tr><td><i>x</i><sub>11</sub></td><td><i>y</i><sub>11</sub></td>
+<td>...</td></tr>
+<tr><td></td><td>...</td><td><i>x<sub>n</sub></i></td><td><i>y<sub>n</sub></i></td></tr>
+<tr><td><i>a<sub>x</sub></i></td><td><i>a<sub>y</sub></i></td>
+<td><i>b<sub>x</sub></i></td><td><i>b<sub>y</sub></i></td></tr>
+</table>
+
+<p>
+To make the situation simple, the coordinates of the pillars are all
+even integers, while those of the hub and terminal are all odd. It is
+also known that the room size is less than 100 coordinate units in both
+x and y directions and the cable length is shorter than 1000 coordinate
+units.
+
+<p>
+The input is terminated by a line having one 0 after the last set.
+
+<h2>Output</h2>
+For each data set, print the sequence of the coordinates of turning points of
+the shortest cable with those of the hub at the beginning and those of the
+terminal at the end. Each line should contain five pairs of coordinates separated by a
+single space, except the last of these lines which may contain fewer than five. 
+In each coordinate pair, x and y values should be separated also by a single space.
+The last coordinate of each line may be followed by a single space. The answer
+of each data set must be followed by a single empty line.
+
+<h2>Sample Input</h2>
+The sample input corresponds to Figures 1 and 5.
+<pre>
+ 20                                      
+  0  0  2  0  2  2  4  2  4  0           
+  6  0  6  2  8  2  8  0 10  0           
+ 10  6  8  6  8  4  6  4  6  6           
+  4  6  4  4  2  4  2  6  0  6           
+  1  1  9  5                             
+ 28                                      
+  0  0  2  0  2  4  4  4  4  0           
+ 14  0 14  6 10  6 10  8 14  8           
+ 14 14  4 14  4 10  2 10  2 14           
+  0 14  0  8  6  8  6 12 12 12           
+ 12 10  8 10  8  4 12  4 12  2           
+  6  2  6  6  0  6                       
+  1  1  1 13                             
+ 0                                       
+</pre>
+
+<h2>Output for the Sample Input</h2>
+<pre>
+1 1 2 2 8 4 9 5                         
+                                        
+1 1 2 4 4 4 6 2 12 2                    
+12 4 10 6 10 8 12 10 12 12              
+6 12 4 10 2 10 1 13                     
+                                        
+</pre>
+
+<hr WIDTH="100%"><br>
+<div align=right><i>ACM International Collegiate Programming Contest</i>
+<br><i>Asia Regional Contest, Tsukuba, 2000-11-12</i>
+</body></html>

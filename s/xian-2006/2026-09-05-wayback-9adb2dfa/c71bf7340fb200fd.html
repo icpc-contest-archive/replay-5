@@ -1,0 +1,133 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1075">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>xry111的愤怒</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/submitpage.php?id=1075">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1075">http://acm.xidian.edu.cn/problem.php?id=1075 (2019-08-17 15:49)</a> (Wayback snapshot 2019-08-17 15:49; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/problem.php?id=1075">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1075">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1075. -- xry111的愤怒</title><center><h2>1075: xry111的愤怒</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>22&nbsp;&nbsp;<span class=green>解决: </span>2<br>[<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/submitpage.php?id=1075">提交</a>][<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/problemstatus.php?id=1075">状态</a>][<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1075">讨论版</a>]</center><h2>题目描述</h2><div class=content><p><span style="font-size: larger;">&nbsp; &nbsp; &nbsp; 众所周知<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>的脾气很不好，经常在实验室里拍桌子发火，一掌下去不知道多少桌子要被拍的粉碎，简直可怕。</span><span style="font-size: larger;">实验室每个人都有一个愤怒值，像<span lang="EN-US" style="font-family: Arial, sans-serif;">fpc</span>这样从来不会发火的人的怒气值就是<span lang="EN-US" style="font-family: Arial, sans-serif;">0 </span>，然而还有像小<span lang="EN-US" style="font-family: Arial, sans-serif;">W</span>这样脾气暴躁的人，怒气值会很大。</span></p>
+<p><span style="font-size: larger;">&nbsp; &nbsp; &nbsp; &nbsp;现在实验室所有人的桌子被摆成了一个九宫格，每个桌子都是长为<span lang="EN-US" style="font-family: Arial, sans-serif;">N</span>，宽为<span lang="EN-US" style="font-family: Arial, sans-serif;">M</span>，紧密的挨在一起，<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>在中间，（别问我他每天怎么进去的）。每当他生气的时候就会狠狠的拍一下他自己的桌子，然后对他手落在桌子上的点为圆心，<span lang="EN-US" style="font-family: Arial, sans-serif;">R</span>为半径的范围造成物理伤害，被打到的桌子就会剧烈的震动。当然事情没有这么简单，桌子被打到的人不会没有反应的，当被打到桌子的人的愤怒值之和加上<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>击打桌子时对其他桌子没被打到的人造成打扰而产生的愤怒值之和<strong>超过了</strong>实验室的和谐系数<span lang="EN-US" style="font-family: Arial, sans-serif;">K</span>，那么整个实验室的人都会一起来打他。当然即使愤怒的<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>，也不希望有人来打他，所以他对于小<span lang="EN-US" style="font-family: Arial, sans-serif;">W</span>这样的同学还是有些害怕的，于是每次发火都要瞄准一下桌子再打，尽量不打到别人的桌子。这时候，他将有<span lang="EN-US" style="font-family: Arial, sans-serif;">P</span>的概率打到他桌子的安全区域（不会打到别人的桌子），还有<span lang="EN-US" style="font-family: Arial, sans-serif;">(1-P)</span>的概率，<strong>等概率</strong>的打在他桌子的其他地方。当然不管打没打到别人，总是会打扰到其他人，巨大的声音让<strong>没有被打到桌子的每个人</strong>产生<span lang="EN-US" style="font-family: Arial, sans-serif;">A</span>单位愤怒值。现在他给你<span lang="EN-US" style="font-family: Arial, sans-serif;">P</span>，<span lang="EN-US" style="font-family: Arial, sans-serif;">A</span>，圆的半径<span lang="EN-US" style="font-family: Arial, sans-serif;">R</span>，桌子长<span lang="EN-US" style="font-family: Arial, sans-serif;">N</span>，宽<span lang="EN-US" style="font-family: Arial, sans-serif;">M</span>，以及每个人被打到桌子的愤怒值和和谐系数<span lang="EN-US" style="font-family: Arial, sans-serif;">K</span>，让你计算<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>被打的概率是多少</span><span style="font-size: 9pt;">。</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p></p></div><h2>输入</h2><div class=content><p><span style="font-size: larger;">第一行一个整数<span lang="EN-US" style="font-family: Arial, sans-serif;">T</span>代表数据组数，<span lang="EN-US" style="font-family: Arial, sans-serif;">T&lt;110</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">对于每一组数据</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">第一行一个小数<span lang="EN-US" style="font-family: Arial, sans-serif;">P</span>，代表打到安全区域的概率。</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">第二行一个整数<span lang="EN-US" style="font-family: Arial, sans-serif;">A</span>，代表因为巨大的声响使没有被打到桌子的人产生的愤怒值。<span lang="EN-US" style="font-family: Arial, sans-serif;">(A&lt;=100)</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">第三行一个整数<span lang="EN-US" style="font-family: Arial, sans-serif;">R</span>，<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>一掌下去圆的半径。数据保证<span lang="EN-US" style="font-family: Arial, sans-serif;">R&lt;min(N,M)/2;</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">第四行两个整数<span lang="EN-US" style="font-family: Arial, sans-serif;">N,M</span>，每个桌子的长宽。<span lang="EN-US" style="font-family: Arial, sans-serif;">(N,M&lt;=100)</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">第五行一个整数<span lang="EN-US" style="font-family: Arial, sans-serif;">K</span>，实验室和谐系数。<span lang="EN-US" style="font-family: Arial, sans-serif;">K&lt;=100</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">接下来<span lang="EN-US" style="font-family: Arial, sans-serif;">3*3</span>的矩阵，表示每个位置上的人被打到桌子时的愤怒值，和上面的<span lang="EN-US" style="font-family: Arial, sans-serif;">A</span>不做叠加。<span lang="EN-US" style="font-family: Arial, sans-serif;">(</span>愤怒值<span lang="EN-US" style="font-family: Arial, sans-serif;">&lt;=100)</span></span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">其中第二行第二列也就是<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>的位置一直是<span lang="EN-US" style="font-family: Arial, sans-serif;">0</span>。</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p><span style="font-size: larger;">圆与桌子相切不算打到。</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p></p></div><h2>输出</h2><div class=content><p><span style="font-size: larger;">对于每组数据，输出一个小数，保留四位有效数字，代表<span lang="EN-US" style="font-family: Arial, sans-serif;">xry111</span>被打的概</span><span style="font-size: 9pt;">率。</span><span lang="EN-US" style="font-size: 9pt; font-family: Arial, sans-serif;"><o:p></o:p></span></p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+0
+1
+2
+4 4
+2
+1 1 1
+1 0 1
+1 1 1
+1
+1
+2
+4 4
+5
+0 0 0
+0 0 0
+0 0 0
+</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>1.0000
+0.0000
+</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/problemset.php?search=110">110</a></p></div><center>[<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/submitpage.php?id=1075">提交</a>][<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/problemstatus.php?id=1075">状态</a>][<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1075">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190817154912/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190817154912/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

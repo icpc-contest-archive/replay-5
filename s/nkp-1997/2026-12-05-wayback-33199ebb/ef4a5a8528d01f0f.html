@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/inlemacs.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE></TITLE>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+   <META NAME="GENERATOR" CONTENT="Some Generator">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20050215104534/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/inlemacs.html">http://www.wing.rug.nl/~nkp/inlemacs.html (2005-02-15 10:45)</a> (Wayback snapshot 2005-02-15 10:45; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20050215104534/http://www.wing.rug.nl/~nkp/inlemacs.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/inlemacs.html">live</a></div>
+
+
+<P ALIGN=CENTER><FONT SIZE=+1>Kleine inleiding in Emacs</FONT></P>
+
+<A HREF="JavaScript:window.history.back();" onmouseover="overback();" onmouseout="outback()"><Img NAME="back" SRC="../../_assets/cf/cf9f88cfb755d9faa9b8b202e5500bc6832e711cb9480afb54fa5e1e9aabd54d.gif" BORDER=0></A>
+
+Het woord kleine is hier op zijn plaats want een moderne versie van
+emacs, compleet met lisp-files, is onwaarschijnlijk groot voor een
+editor. De mogelijkheden zijn ook ongekend groot en dat is ook de reden
+waarom veel mensen er graag mee werken. Als deelnemers er tijdens de
+wedstrijd mee aan de slag gaan maar er verder niets van weten is het
+handig alvast een paar dingen te weten.<BR>
+Emacs kan meerdere files tegelijk geopend hebben. Alle files komen in
+een eigen buffer, en deze buffers hebben ook de naam van de filenaam.
+Als emacs gestart wordt zonder filenaam in de parameterlijst staat het
+programma standaard in de buffer <b>*scratch*</b>. Deze buffer is bedoeld als
+kladblok. Het is best mogelijk om iets in deze buffer te gaan typen het
+en het later, als bijvoorbeeld de getypte programmatekst klaar is,
+op te slaan met <b>file-save-as</b>,
+maar dit is niet aan te raden. De <b>*scratch*</b> buffer
+wordt niet ge-autosaved en als het emacs wordt afgesloten met een niet
+opgeslagen <b>*scratch*</b> buffer is de inhoud verloren. Als getypt wordt in
+een buffer met een andere naam wordt er wel ge-autosaved en wordt er
+bij het afsluiten van emacs gevraagd of de gewijzigde buffer niet eerst
+nog even opgeslagen moet worden. Slimmer is dus om eerst file-open met
+een nieuwe filename te doen, of wanneer er al iets getypt is in
+*scratch* zo snel mogelijk <b>file-save-as</b> te doen.<BR>
+Hoewel een en ander ook met menu's te doen is zijn hier een aantal
+handige short-cuts; (^=CTRL)<BR><BR>
+
+<TABLE border>
+  <TR>
+    <TD>^-x ^-s</TD><TD>file-save</TD>
+  </TR><TR>
+    <TD>^-x ^-f</TD><TD>file-open</TD>
+  </TR><TR>
+    <TD>^-x ^-w</TD><TD>file-save-as ...</TD>
+  </TR><TR>
+    <TD>^-x ^-c</TD><TD>exit emacs</TD>
+  </TR><TR>
+    <TD>^-x b</TD><TD>change buffer</TD>
+  </TR><TR>
+    <TD>^-g</TD><TD>quit current action</TD>
+  </TR><TR>
+    <TD>^-SHIFT--</TD><TD>undo</TD>
+  </TR><TR>
+    <TD>^-k</TD><TD>cut line</TD>
+  </TR><TR>
+    <TD>^-y</TD><TD>paste</TD>
+  </TR><TR>
+    <TD>^-SPACE</TD><TD>set mark</TD>
+  </TR><TR>
+    <TD>^-w</TD><TD>cut from mark till cursor</TD>
+  </TR>
+</TABLE>
+
+    (^-x ^-s betekent dat eerst CTRL en x tegelijk ingedrukt moeten worden,
+             daarna moet op CTRL en s tegelijk gedrukt worden)<BR><BR>
+
+Het is handig te weten dat in emacs alles ge-undo't kan worden. Niet
+alleen de cut en paste-acties, maar echt alles. Als er wordt begonnen
+met een lege buffer/file (en dat zal bij de programmeerwedstrijd
+meestal het geval zijn) kan er net zolang ge-undo't worden tot er weer
+een lege buffer is. Natuurlijk kunnen de undo-acties ook weer ge-undo't
+worden.<BR>
+Als een file met filename "file1"
+wordt opgeslagen, en de filenaam bestaat al (de buffer is
+bijvoorbeeld al eerder gesaved) dan maakt emacs een backup-file met
+naam "file1~". Kijk dus niet vreemd op als in de werk-directory files
+een bijna-dubbelganger met een ~ erachter hebben.<BR>
+Wij zullen ervoor zorgen dat emacs zelf overschakelt naar C-mode of
+Pascal-mode wanneer er respectievelijk een ".c"-file en een ".p" file
+in de buffer staat. Deze modes maken het de gebruiker een stuk
+aangenamer met onder andere font-locking en auto-indent.
+Mensen die gewend zijn aan editors die
+in &eacute;&eacute;n of andere ontwikkelomgeving/compiler ingebouwd zitten(deze editors hebben deze feature ook meestal), zullen dit zeker als prettig ervaren.
+
+
+
+<BR><BR><BR><BR>
+<BR><BR><BR><BR>
+
+</BODY>
+</HTML>
+
+
+
+
+

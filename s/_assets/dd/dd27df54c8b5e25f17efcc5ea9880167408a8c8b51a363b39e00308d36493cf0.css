@@ -1,0 +1,207 @@
+@charset "Shift_JIS";
+
+/* =============================  */
+/*                                */
+/*  teu ��� CSS                  */
+/*  last update 061011            */
+/*                                */
+/* =============================  */
+
+/* 
+
+ �X�V061011�F �X�V�u�L�����p�X���v�u�C�x���g���v�u�T�C�g�}�b�v�v�u���m�点�v�u���FGP�v�u�Ώێҁv���̑��̉�ʒǉ�
+ �X�V061002�F �X�V�u�w�������v�u�w���ҏ��v�ǉ�
+ �X�V060925�F �X�V�u�����E���w�ē��v�u�A�E�E���i�x���v�u��w�T�v�v�ǉ�
+ �X�V060818�F �X�V�u��w�E��w�@�ē��v�ǉ�
+ �V�K060728�F �V�K�쐬
+
+ */
+
+
+
+/* ��{���C�A�E�g 
+------------------------------------------- */
+
+body {
+	background: #fff;
+}
+div#wrapper {
+	width: 640px;
+	background: none;
+}
+div#contentsWrapper {
+	width: 640px;
+	background: none;
+	float: none;
+}
+div#navArea {
+	display: none;
+}
+div#headerArea {
+	width: 640px;
+}
+div#bodyArea,
+div#bodyAreaGakubu,
+div#bodyAreaEntrance,
+div#bodyAreaEmployment,
+div#bodyAreaGaiyo,
+div#bodyAreaStudent,
+div#bodyAreaCampus,
+div#bodyAreaGakunai,
+div#bodyAreaEvent,
+div#bodyAreaSitemap,
+div#bodyAreaInfo,
+div#bodyAreaGp,
+div#bodyAreaEtc,
+div#bodyAreaTaisho {
+	width: 640px;
+}
+div#mainArea {
+	width: 640px;
+	float: none;
+}
+div#sidebar {
+	display: none;
+}
+div#footerArea {
+	width: 640px;
+}
+
+
+/* ���� 
+------------------------------------------- */
+
+div#headerArea h1 a {
+  color: #fff;
+  display: list-item;
+  list-style-image: url(https://web.archive.org/web/20071028082614im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/images/img_logo.gif) ;
+  list-style-position: inside;
+  letter-spacing: -1000em;
+  font-size: 1pt;
+}
+div#headerArea div#otherLang {
+	display: none;
+}
+div#headerArea div#assistArea  {
+	display: none;
+}
+div#headerArea div#requestArea  {
+	display: none;
+}
+
+
+/* �y�[�W�g�b�v 
+------------------------------------------- */
+
+div.pagetop {
+	display: none;
+}
+
+
+/* ��w�T�v
+------------------------------------------- */
+
+div#bodyAreaGaiyo div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* ��w�E��w�@�ē�
+------------------------------------------- */
+
+div#bodyAreaGakubu div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �����E���w�ē�
+------------------------------------------- */
+
+div#bodyAreaEntrance div#mainArea {
+	padding-top: 55px;
+}
+
+
+/* �w������
+------------------------------------------- */
+
+div#bodyAreaStudent div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �L�����p�X�ē�
+------------------------------------------- */
+
+div#bodyAreaCampus div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �A�E�E���i�x��
+------------------------------------------- */
+
+div#bodyAreaEmployment div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �w���ҏ��
+------------------------------------------- */
+
+div#bodyAreaGakunai div#mainArea {
+	padding-top: 55px;
+}
+
+
+/* �C�x���g�ē�
+------------------------------------------- */
+
+div#bodyAreaEvent div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �T�C�g�}�b�v
+------------------------------------------- */
+
+div#bodyAreaSitemap div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* ���m�点
+------------------------------------------- */
+
+div#bodyAreaInfo div#mainArea {
+	padding-top: 45px;
+}
+
+
+/* �Ώێ�
+------------------------------------------- */
+
+div#bodyAreaTaisho div#mainArea {
+	padding-top: 45px;
+}
+#bodyAreaTaisho div#bannerArea {
+	float: none;
+}
+
+
+/* ���FGP
+------------------------------------------- */
+
+div#bodyAreaGp div#mainArea {
+	padding-top: 45px;
+}
+
+
+
+/* ���̑�
+------------------------------------------- */
+
+div#bodyAreaEtc div#mainArea {
+	padding-top: 45px;
+}
+

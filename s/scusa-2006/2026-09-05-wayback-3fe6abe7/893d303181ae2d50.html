@@ -1,0 +1,201 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/doc/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>SCUSA Regional Programming Contest Doc Server</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/doc/">https://acm2006.scusa.lsu.edu/doc/ (2019-10-13 22:52)</a> (Wayback snapshot 2019-10-13 22:52; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20191013225231/https://acm2006.scusa.lsu.edu/doc/">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/doc/">live</a></div>
+
+<a name="top"></a>
+<center><h3>SCUSA Regional Programming Contest Doc Server</h3></center>
+<p>
+<ul>
+    <li><b>PC^2</b>
+    <ul>
+        <li><a href="0f83e750736c5102.html">HTML version of PC^2 Team Guide</a>
+        <li><a href="https://web.archive.org/web/20191013225231/https://acm2006.scusa.lsu.edu/doc/PC2TeamGuide.pdf">PDF version of PC^2 Team Guide</a>
+    </ul>
+    <li><b>Java</b>
+    <ul>
+        <li><a href="2e1e53f344ee4661.html">Java 5.0 JDK Documentation</a>
+    </ul>
+    <li><b>C/C++</b>
+    <ul>
+        <li><a href="4c7e1160fe7b4953.html">C/C++ Reference</a>
+        <li><a href="bff3b6e02d44889b.html">Eric Huss's C Library Reference Guide</a>
+        <li><a href="c7646f7d6b7d9844.html">STL (Standard Template Library for C++)</a>
+    </ul>
+    <li><b>Problem Sets</b>
+    <ul>
+	<li><a href="0d45f7dc0930a7f8.html">Friday night</a>
+        <li><a href="ae70fe4903e5a56e.html">Saturday Practice</a>
+        <li><a href="3b737078acca7673.html">Regional Contest</a>
+    </ul>
+    <li><b><a href="a831298071cec930.html">Scoreboard</a></b>
+    <li><a href="#errata">Errata</a>
+    <ul>
+	<li><a href="#errata-global">Contest Wide</a>
+	<li><a href="#errata-acu">ACU</a>
+	<li><a href="#errata-baylor">Baylor</a>
+	<li><a href="#errata-ecu">ECU</a>
+	<li><a href="#errata-lsu">LSU</a>
+	<li><a href="#errata-uta">UTA</a>
+    </ul>
+</ul>
+<p>
+Please use this documentation as you see fit. A best effort has been made to provide
+this info accurately. 
+<p>
+<hr>
+<a name="errata"></a>
+<h2>Errata</h2>
+<p>
+<hr width="75%" align=left>
+<a name="errata-global"></a>
+<h3>Contest Wide Errata</h3>
+<p>
+<p>
+<ol>
+	<li><a href="#global-errata-1">Language Definitions</a>
+	<li><a href="#global-errata-2">Judge info 1</a>
+	<li><a href="#global-errata-3">Contest Areas</a>
+	<li><a href="#global-errata-4">Public Information</a>
+	<li><a href="#global-errata-5">Judge info 2</a>
+	<li><a href="#global-errata-6">Problem Input Output</a>
+</ol>
+<p>
+<hr width="50%" align=left>
+<name="global-errata-1"></a>
+<h3>Language Definitions</h3>
+<p>
+The following 5 language definitions are available
+<p>
+<ol>
+	<li>gcc (GNU C)
+	<li>g++ (GNU C++)
+	<li>Sun Java 1.4.2
+	<li>Sun Java 1.5.0.08
+	<li>Sun Java 1.5.0.09
+</ol>
+<p>
+C/C++ use mostly standard PC^2 language definitions. Because of the need to change PATH and CLASSPATH for Java, the 
+three Java choices have wrapper scipts. Here is the source code for the script <tt>javaexec</tt>:
+<p>
+<pre>
+javaexec
+#!/bin/bash
+# $1 is the java verson
+# $2 is mainfile (full name)
+
+/usr/local/bin/setupJava -jdk ${1}
+javac ${2}
+</pre>
+<p>
+<name="global-errata-2"></a>
+<h3>Judge Info 1</h3>
+<p>
+In the morning practice, programs that crashed after providing the correct answer were judges correct. In the real contest, a crash even with correct
+output will be judged run-time error.
+<p>
+<name="global-errata-3"></a>
+<h3>Contest Area</h3>
+<p>
+Remember - only competing individuals and runners in contest area during real contest. No coaches. Site directors can allow photographers. No verbal 
+interviews during contest of teams. 
+<p>
+<name="global-errata-4"></a>
+<h3>Public Information</h3>
+<p>
+Copies of all information provided to teams during contest can be seen at: <a href="https://web.archive.org/web/20191013225231/http://acm2006.cct.lsu.edu/doc/">doc</a>.<br>
+Current scoreboard is at: <a href="https://web.archive.org/web/20191013225231/http://acm2006.cct.lsu.edu/doc/scoreboard/">scoreboard</a>
+<p>
+<name="global-errata-5"></a>
+<h3>Judge Info 2</h3>
+<p>
+<ol>
+	<li>Whitespace differences within a line or at the end of input
+are not counted against a team unless:
+	<ol>
+		<li>It is integral to the problem
+		<li>It is obviously the result of a team being snarky
+	</ol>
+	<li>Misspellings and capitalization mistakes will be treated
+similarly.
+	<li>Judgments we will use:
+<table border=1>
+<tr><th>Judgement</th><th>Description</th><th>Explanation</th></tr>
+<tr><td>Yes</td><td>submission accepted</td><td>N/A</td></tr>
+<tr><td>No</td><td>Compilation Error</td><td>any error that prevents successful compilation (i.e., cannot run submission)</td></tr>
+<tr><td>No</td><td>Run-time Error</td><td>solution exited with abnormal status</td></tr>
+<tr><td>No</td><td>Time-limit Exceeded</td><td>the run time for the solution exceeded the designated maximum</td></tr>
+<tr><td>No</td><td>Wrong Answer</td><td>everything else</td></tr>
+</table>
+<p>
+</ol>
+Other judgment types will not be rendered.
+<p>
+<name="global-errata-6"></a>
+<h3>Problem Input Output</h3>
+<p>
+All programs will read from standard input and write to standard output. i.e. a program would be run at the command line like this: <tt> ./a.out &lt; infile.txt</tt>
+<p>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-acu"></a>
+<h3>ACU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-baylor"></a>
+<h3>Baylor Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-ecu"></a>
+<h3>ECU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-lsu"></a>
+<h3>LSU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+If during the contest, you get a popup error complaining about an application by the name of eggcups, just hit "restart application" and ignore the error.  
+<p>
+We installed a standard Eclipse release instead of the Fedora specific version. Recent changes in Eclipse require use of some libraries
+not in Fedora Core 5. So, you can not print directly from Eclipse. Please open your file in another editor to print.
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-uta"></a>
+<h3>UTA Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+
+</body>
+</html>

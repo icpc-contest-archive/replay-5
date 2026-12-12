@@ -1,0 +1,33 @@
+body {
+	background-color: #1661a9;
+        font-family:verdana,arial,sans-serif;
+        font-size:12px;
+        text-align:left;
+}
+.style1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold; font-size:12px; color:#ffffff;
+}
+.text {font-family: verdana, Arial, Helvetica, sans-serif, ; font-size: 10px;}
+
+.ct { background-color:#336699;  }
+
+.cth {background-color:#336699;}
+.cthlect {background-color:#FFFF99;}
+
+.clinkth {background-color:#66CCFF;}
+
+
+.ctblue { background-color:#99CCFF; }
+
+.cthblue {background-color:#99CCFF;}
+
+<!-- lecture heading -->
+.th {font-family: verdana, Arial, Helvetica; font-weight: bold; font-size: 10px; color: #000000; text-align:left;}
+
+
+<!-- left align text -->
+
+.divleft {text-align:left;}
+
+

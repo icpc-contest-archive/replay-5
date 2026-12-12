@@ -1,0 +1,27 @@
+.text       { color: black; font-style: normal; font-weight: normal; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+UL  { color: black; font-style: normal; font-weight: normal; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond; list-style-type: disc; list-style-position: outside }
+.textsm  { color: black; font-style: normal; font-weight: normal; font-size: 11.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.dirtext { color: black; font-style: normal; font-weight: normal; font-size: 11.5px; line-height: 20px; font-family: Arial, Verdana, Helvetica, Garamond }
+.menu   { color: black; font-style: normal; font-weight: normal; font-size: 11.5px; line-height: 20px; font-family: Arial, Verdana, Helvetica, Garamond; text-decoration: none }
+.text10px    { color: black; font-style: normal; font-weight: normal; font-size: 10px; font-family: Arial, Verdana, Helvetica, Garamond }
+.caption     { color: black; font-style: italic; font-weight: normal; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.footertxt     { color: black; font-style: normal; font-weight: normal; font-size: 11px; font-family: Arial, Verdana, Helvetica, Garamond }
+.footerhead    { color: black; font-style: normal; font-weight: bold; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.footer9p    { color: black; font-style: normal; font-weight: normal; font-size: 9px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhd12blk    { color: #000; font-style: normal; font-weight: bold; font-size: 12px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdblk  { color: #000; font-style: normal; font-weight: bold; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdsmblk  { color: #000; font-style: normal; font-weight: bold; font-size: 11.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhd11blk   { color: #000; font-style: normal; font-weight: bold; font-size: 11px; font-family: Arial, Verdana, Helvetica, Garamond }
+.padding  { text-align: right; padding: 5px }
+.subhd12blue  { color: #009; font-style: normal; font-weight: bold; font-size: 12px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdblue  { color: #009; font-style: normal; font-weight: bold; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdsmblue  { color: #009; font-style: normal; font-weight: bold; font-size: 11.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhd11blue   { color: #009; font-style: normal; font-weight: bold; font-size: 11px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhd12red  { color: #c00; font-style: normal; font-weight: bold; font-size: 12px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdred  { color: #c00; font-style: normal; font-weight: bold; font-size: 12.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhdsmred  { color: #c00; font-style: normal; font-weight: bold; font-size: 11.5px; font-family: Arial, Verdana, Helvetica, Garamond }
+.subhd11red   { color: #c00; font-style: normal; font-weight: bold; font-size: 11px; font-family: Arial, Verdana, Helvetica, Garamond }
+h1    { color: black; font-style: normal; font-weight: bold; font-size: 24px; line-height: normal; font-family: Arial, Verdana, Helvetica, Garamond }
+h2    { color: black; font-style: normal; font-weight: bold; font-size: 20px; line-height: normal; font-family: Arial, Verdana, Helvetica, Garamond }
+h3       { color: black; font-style: normal; font-weight: bold; font-size: 17px; line-height: normal; font-family: Arial, Verdana, Helvetica, Garamond }
+h4   { color: black; font-style: normal; font-weight: bold; font-size: 15px; line-height: normal; font-family: Arial, Verdana, Helvetica, Garamond }

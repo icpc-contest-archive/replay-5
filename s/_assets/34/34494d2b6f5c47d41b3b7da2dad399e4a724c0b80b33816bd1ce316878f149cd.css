@@ -1,0 +1,352 @@
+body
+{
+	margin: 0px;
+}
+#bannerDiv
+{
+	height:100px;
+	width: 948px;
+	text-align:center;
+}
+
+	
+.headerFirst
+{
+	height:11px;
+	width: 948px;
+	background-image:url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/header-slice.gif);
+	
+}
+
+.headerScond
+{
+	height:89px;
+	width: 948px;
+	background-image:url(../78/784cf16489a837441a7c4d9823c81a7da23fe50eacb5ac7dd1e287133225a03e.jpg);
+}
+
+#cmsDiv
+{
+	height:137px;
+	width: 948px;
+	background-image:url(../50/50842f8a7bfe6272d025726964bca4ec71be97b6bef5d91eb17a0ab3bd2c9e17.jpg);
+	border:none;
+	background-repeat: no-repeat;
+}
+
+#calendarDiv
+{
+	height:137px;
+	width: 948px;
+	background-image:url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/calendar-header.jpg);
+	border:none;
+	background-repeat: no-repeat;
+}
+
+#newsDiv
+{
+	height:137px;
+	width: 948px;
+	background-image:url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/news-header.jpg);
+	border:none;
+	background-repeat: no-repeat;
+}
+
+#staffDiv
+{
+	height:137px;
+	width: 948px;
+	background-image:url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/staff-header.jpg);
+	border:none;
+	background-repeat: no-repeat;
+}
+
+#progDiv
+{
+	height:137px;
+	width: 948px;
+	background-image:url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/prog-header.jpg);
+	border:none;
+	background-repeat: no-repeat;
+}
+
+
+#bodyContainer
+{
+	background: #747d7f;
+	text-align:center;
+	width: 948px;
+	border:none;	
+}
+
+#leftcol 
+{
+	float: left;
+	width: 20px;
+	border:none;
+	background-color:#FFFFFF;
+}
+#content 
+{
+	width: 948px;	
+	float: left;
+	border:none;
+	background-color:#FFFFFF;
+	vertical-align:top;
+}
+#rightcol 
+{
+	float: left;
+	width: 20px;
+	border:none;
+	background-color:#FFFFFF;
+}
+
+#footerDiv 
+{
+	clear:both;
+	height:39px;
+	width: 948px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:10px;
+	color: #FFFFFF;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/footer.png);
+	padding-top: 12px;
+	background-repeat: no-repeat;
+	
+}
+
+#help
+{
+	width: 310px;
+	height:344px;
+	float:left;
+	margin-top: 8px;
+	margin-left:8px;
+	margin-bottom:20px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/help_bg.jpg);
+	background-repeat:no-repeat;
+}
+
+#help table tr td
+{
+	font-family:Tahoma, Geneva, sans-serif;
+	font-size:12px;
+	color:#666a6c;
+	line-height:15px;
+	text-align:justify;	
+	
+}
+.helpDiv
+{
+	background-color: #f8f9fa;
+
+	padding-top:15px;
+	}
+.logBox
+{
+width:620px;
+float:left;
+}
+
+#news_box
+{
+	width: 140px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:20px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/news.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#calendar_box
+{
+	width: 160px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/calendar.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#content_box
+{
+	width: 147px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/content.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#staff_box
+{
+	width: 145px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/staff.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+#achieve_box
+{
+	width: 145px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/achievement.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+#photogallery_box
+{
+	width: 145px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/photogallery.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+#prog_box
+{
+	width: 162px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/prog.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+#training_box
+{
+	width: 162px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/training.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+#schedule_box
+{
+	width: 162px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/schedule.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#success_box
+{
+	width: 145px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/success.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#video_box
+{
+	width: 162px;
+	height:145px;
+	float:left;
+	margin-top: 12px;
+	margin-left:30px;
+	margin-right:10px;
+	margin-bottom:15px;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/videos.jpg);
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#add
+{
+width: 150px;
+margin-top:85px;
+
+}
+.add_confirm p
+{
+	font-family:Tahoma, Geneva, sans-serif;
+	font-size:9px;
+	color:#666a6c;
+	text-align:left;
+	background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/arrow.png);
+	background-repeat: no-repeat;
+	text-indent: 10px;
+	background-position:2px;
+}
+
+.add_confirm p a:link
+{
+
+	color:#666a6c;
+	text-decoration:none;
+}
+
+.add_confirm p a:visited
+{
+
+	color:#666a6c;
+	text-decoration:none;
+
+}
+.add_confirm p a:hover
+{
+	color:#4C98BC;
+	text-decoration:underline;
+}
+
+#success_box {
+    width: 162px;
+    height: 145px;
+    float: left;
+    margin-top: 12px;
+    margin-left: 30px;
+    margin-right: 10px;
+    margin-bottom: 15px;
+    background-image: url(https://web.archive.org/web/20210113013747im_/https://aast.edu/AboutAaSt01/images/success.jpg);
+    background-repeat: no-repeat;
+    background-position: left top;
+}
+.content
+{}

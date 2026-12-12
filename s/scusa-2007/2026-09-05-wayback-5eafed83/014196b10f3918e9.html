@@ -1,0 +1,190 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/7.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;set&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A location is a set of non-duplicate filenames */</font></i>
+<b><font color="#0000FF">typedef</font></b> set<font color="#990000">&lt;</font>string<font color="#990000">&gt;</font> location_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Input file list maps location names to the sets of files they contain */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>string<font color="#990000">,</font> location_t<font color="#990000">&gt;</font> files_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A search path is a list of locations */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>string<font color="#990000">&gt;</font> path_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Input user list maps usernames to search paths */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>string<font color="#990000">,</font> path_t<font color="#990000">&gt;</font> users_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Return true if string "needle" matched "haystack". The "extra" parameter</font></i>
+<i><font color="#9A1900"> * specified how many additional characters are allowed in "haystack" that</font></i>
+<i><font color="#9A1900"> * don't match any in "needle".</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">match</font></b><font color="#990000">(</font>string <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>needle<font color="#990000">,</font> string <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>haystack<font color="#990000">,</font> <font color="#009900">int</font> extra<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> n <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">// Iterates over needle characters</font></i>
+    <font color="#009900">int</font> h <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">// Iterates over haystack characters</font></i>
+
+    <i><font color="#9A1900">/* Iterate over every character in haystack */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>h <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> h <font color="#990000">&lt;</font> haystack<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">&amp;&amp;</font> n <font color="#990000">&lt;</font> needle<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> h<font color="#990000">++)</font> <font color="#FF0000">{</font>
+    
+        <i><font color="#9A1900">/* Count each unmatched character in haystack */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>haystack<font color="#990000">[</font>h<font color="#990000">]</font> <font color="#990000">!=</font> needle<font color="#990000">[</font>n<font color="#990000">])</font> <font color="#FF0000">{</font>
+            extra<font color="#990000">--;</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* If these chars match, then advance to the next needle character */</font></i>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            n<font color="#990000">++;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If haystack longer than needle, count trailing haystack chars */</font></i>
+    extra <font color="#990000">-=</font> <font color="#990000">(</font>haystack<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">-</font> h<font color="#990000">);</font>
+        
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * Return false if there are too many unmatched characters in haystack or</font></i>
+<i><font color="#9A1900">     * if haystack was shorter than needle.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>n <font color="#990000">!=</font> needle<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">||</font> extra <font color="#990000">&lt;</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Otherwise the match is successful */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Search for matching filename in each location of a given path. Filenames</font></i>
+<i><font color="#9A1900"> * and locations are printed out to stdout as they are matched. The "extra"</font></i>
+<i><font color="#9A1900"> * parameter specifies how many extra unmatched characters are allowed.</font></i>
+<i><font color="#9A1900"> * Return true if at least one filename matched somewhere in the path.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">search</font></b><font color="#990000">(</font>string <font color="#990000">&amp;</font>filename<font color="#990000">,</font> path_t <font color="#990000">&amp;</font>path<font color="#990000">,</font> files_t <font color="#990000">&amp;</font>files<font color="#990000">,</font> <font color="#009900">int</font> extra<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Iterate over every location in the search path */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> path<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        location_t <font color="#990000">&amp;</font>location <font color="#990000">=</font> files<font color="#990000">[</font>path<font color="#990000">[</font>i<font color="#990000">]];</font>
+        location_t<font color="#990000">::</font>iterator j<font color="#990000">;</font>
+        path_t result<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Try matching filename against every other file in current location */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>j <font color="#990000">=</font> location<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> j <font color="#990000">!=</font> location<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>j<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <b><font color="#000000">match</font></b><font color="#990000">(</font>filename<font color="#990000">,</font> <font color="#990000">*</font>j<font color="#990000">,</font> extra<font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+                result<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(*</font>j<font color="#990000">);</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* If files matched in current location */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>result<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+            
+            <i><font color="#9A1900">/* Sort the output alphabetically */</font></i>
+            <b><font color="#000000">sort</font></b><font color="#990000">(</font>result<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> result<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+            
+            <i><font color="#9A1900">/* Print out the result set */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> k <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> k <font color="#990000">&lt;</font> result<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> k<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"FOUND "</font> <font color="#990000">&lt;&lt;</font> result<font color="#990000">[</font>k<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" IN "</font> <font color="#990000">&lt;&lt;</font> path<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>                
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Don't search the remaining locations in the path */</font></i>
+            <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Return false since no matching file names were found */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        files_t files<font color="#990000">;</font>
+        users_t users<font color="#990000">;</font>    
+        
+        <i><font color="#9A1900">/* Read in the list of files and their locations */</font></i>
+        <font color="#009900">int</font> file_count<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> file_count<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> file_count<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            string location<font color="#990000">,</font> filename<font color="#990000">;</font>            
+            cin <font color="#990000">&gt;&gt;</font> location <font color="#990000">&gt;&gt;</font> filename<font color="#990000">;</font>
+            files<font color="#990000">[</font>location<font color="#990000">].</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>filename<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Read in the list of users */</font></i>
+        <font color="#009900">int</font> user_count<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> user_count<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> user_count<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            string username<font color="#990000">;</font>
+            cin <font color="#990000">&gt;&gt;</font> username<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Read in the list of locations on this user's search path */</font></i>
+            <font color="#009900">int</font> path_count<font color="#990000">;</font>
+            cin <font color="#990000">&gt;&gt;</font> path_count<font color="#990000">;</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> j <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> j <font color="#990000">&lt;</font> path_count<font color="#990000">;</font> j<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                string location<font color="#990000">;</font>
+                cin <font color="#990000">&gt;&gt;</font> location<font color="#990000">;</font>
+                users<font color="#990000">[</font>username<font color="#990000">].</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>location<font color="#990000">);</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Print dataset header */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>        
+        
+        <i><font color="#9A1900">/* Read in and process each search request */</font></i>
+        <font color="#009900">int</font> search_count<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> search_count<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> search_count<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            string username<font color="#990000">,</font> filename<font color="#990000">;</font>
+            cin <font color="#990000">&gt;&gt;</font> username <font color="#990000">&gt;&gt;</font> filename<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Print search request header */</font></i>
+            cout <font color="#990000">&lt;&lt;</font> username <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" REQUESTED "</font> <font color="#990000">&lt;&lt;</font> filename <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Perform search from most to least exact */</font></i>
+            <b><font color="#000000">search</font></b><font color="#990000">(</font>filename<font color="#990000">,</font> users<font color="#990000">[</font>username<font color="#990000">],</font> files<font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#990000">||</font>
+            <b><font color="#000000">search</font></b><font color="#990000">(</font>filename<font color="#990000">,</font> users<font color="#990000">[</font>username<font color="#990000">],</font> files<font color="#990000">,</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#990000">||</font>
+            <b><font color="#000000">search</font></b><font color="#990000">(</font>filename<font color="#990000">,</font> users<font color="#990000">[</font>username<font color="#990000">],</font> files<font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/7.cpp.html">https://acm2007.scusa.lsu.edu/regional/7.cpp.html (2024-10-13 03:33)</a> (Wayback snapshot 2024-10-13 03:33; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013033310/https://acm2007.scusa.lsu.edu/regional/7.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/7.cpp.html">live</a></div>

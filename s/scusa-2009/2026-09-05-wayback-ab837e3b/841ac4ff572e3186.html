@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=8">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>I'm Attacking the Darkness!</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="../../_assets/6b/6b59eb2acd89ae4d45676d7fc12db2f64313d31ec58fc30801ee556d3e4c0e04.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=8">http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=8 (2022-11-28 15:42)</a> (Wayback snapshot 2022-11-28 15:42; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20221128154222/http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=8">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=8">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20221128154222/http://acm2009.cct.lsu.edu/"><img class="left" src="../../_assets/db/dbb529c3c98809c9d057530ea6386735e117b1d8af31f0c7e55f21272d7dbebe.gif" width=95 height=76 border=0 alt="SCUSA Region"></a>
+<a href="https://web.archive.org/web/20221128154222/http://icpc.baylor.edu/icpc/"><img class="right" src="../../_assets/1f/1f695863a9a9c4e3244a23d2835553216085b713ed299aaf85fa1e9a676149af.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20221128154222/http://acm2009.cct.lsu.edu/"><img src="../../_assets/f3/f3b7ef1cbe080edbb6dbc5473088cf59a64e9aeb15cd05b928da2e5eecc59750.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+2009 ACM ICPC South Central USA Regional Programming Contest</div>
+
+
+
+<div class=""><!-- <h2>Title of page</h2> --><h2 align="center">I'm Attacking the Darkness!</h2><p>
+<b>Introduction:</b>
+<p>
+
+Many tabletop role-playing games (RPGs), such as a rather famous one involving
+dragons and dungeons, require the use of dice to simulate various random events
+in the game. Unlike most regular board games that use six-sided dice, RPGs
+typically require the use of several polyhedral dice with 4, 6, 8, 12, or 20
+sides. Often times the player is required to make a skill check. This involves
+rolling a set of dice, adding the individual dice rolls together, and then
+comparing the sum against a pre-determined <i>target value</i>. If the total
+dice roll is equal to or greater than the target value, then the skill check is
+considered successful. <p>
+
+When a RPG requires a roll of the dice, it will use a <i>dice notation</i> to
+indicate how many and what kind of dice to roll. For example, "1d4+2d8" would
+direct the player to roll three dice, one 4-sided die plus two 8-sided ones, and
+then to add the results of all three dice rolls together. Sometimes the player
+is required to add or subtract a modifier (i.e. a constant integer) to the total
+sum of the dice roll. Using the dice notation, a +3 modifier (i.e. a bonus)
+might be specified as "1d4+2d8+3", while a negative modifier like &minus;5 (i.e.
+a penalty) might be specified as "1d4&minus;5+2d8". Note that the faces of each
+die are numbered starting with 1 and going up to the number of sides, so that
+every face has a unique number. For example, the faces on a 4 sided die would be
+numbered 1, 2, 3, and 4. <p>
+
+Because failing a skill check usually results in something bad happening to the
+player's character, it's important to know what the chances are of a particular
+skill check succeeding. To help in this regard, you decided to write a program
+that reads in a target value along with a dice roll expression, and then prints
+the probability of passing that skill check.
+
+<p>
+<b>Input:</b>
+<p>
+
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 &le; <i>N</i> &le; 100) indicating the number of data sets. Each
+data set consists of a single line of the form "<i>T</i> <i>X</i>", where
+<i>T</i> (0 &le; <i>T</i> &le; 100) is the target value, and <i>X</i> is a
+string containing the dice notation. <i>X</i> will not contain any spaces. <p>
+
+The dice notation <i>X</i> will contain one or more <i>terms</i> separated by
+either a plus "+" or minus "&minus;" sign. Each term can be either an integer
+<i>M</i> (1 &le; <i>M</i> &le; 10) or an expression of the form
+"<i>N</i>d<i>S</i>" where <i>N</i> (1 &le; <i>N</i> &le; 6) and <i>S</i> is an
+integer equal to 4, 6, 8, 12, or 20.  The total number of dice to roll for any
+given expression will not exceed 6.<p>
+
+<p>
+<b>Output:</b>
+<p>
+
+For each data set, print a single line with the probability that the given dice
+roll will be equal to or higher than the target value <i>T</i>. If the target
+value cannot be achieved, then print the number zero (0). If the target value
+can always be achieved with every possible dice roll (e.g. due to modifiers),
+then print the number one (1). Otherwise, print the probability as a fraction
+reduced to its lowest terms.
+
+<p>
+<b>Sample Input:</b>
+<p>
+
+<pre>
+2
+7 1d6
+7 2d4+1
+</pre>
+
+<p>
+<b>Sample Output:</b>
+<p>
+
+<pre>
+0
+3/8
+</pre>
+
+<!-- Content goes here. --></div><div class="footer">The statements and opinions included in these pages are those of the Hosts of the ACM ICPC South Central USA Regional Programming Contest only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009 ACM ICPC South Central USA Regional Programming Contest</div>
+</div>
+
+</body>
+</html>
+
+

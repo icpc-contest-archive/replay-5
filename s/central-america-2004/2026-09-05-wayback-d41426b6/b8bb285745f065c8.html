@@ -1,0 +1,512 @@
+<html>
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://khalo.qro.itesm.mx/~acm/Problems.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Language" content="es-mx">
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Capítulo estudiantil ACM - ITESM CQ</title>
+
+<style>
+<!--
+h1
+	{margin-bottom:.0001pt;
+	text-align:center;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Times New Roman";
+	margin-left:0cm; margin-right:0cm; margin-top:0cm}
+ table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman"}
+span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+h3
+	{margin-bottom:.0001pt;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:Arial;
+	font-style:italic; margin-left:0cm; margin-right:0cm; margin-top:0cm}
+h4
+	{margin-bottom:.0001pt;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:Arial;
+	font-weight:normal;
+	font-style:italic; margin-left:0cm; margin-right:0cm; margin-top:0cm}
+.style1 {font-family: Arial, Helvetica, sans-serif}
+-->
+</style>
+</head>
+
+<body vlink="#0000FF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://khalo.qro.itesm.mx/~acm/Problems.html">http://khalo.qro.itesm.mx/~acm/Problems.html (2004-11-25 09:48)</a> (Wayback snapshot 2004-11-25 09:48; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/central-america-2004.html">central-america-2004</a> &middot; <a href="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx/~acm/Problems.html">wayback</a> &middot; <a href="http://khalo.qro.itesm.mx/~acm/Problems.html">live</a></div>
+
+<p align="center" class="style1"><font color="#FFFFFF" face="Arial"><a name="arriba"></a></font>[<a href="#1">Problema 1</a>] [<a href="#2">Problema 2 </a>] [<a href="#3">Problema 3 </a>] [<a href="#4">Problema 4 </a>] [<a href="#5">Problema 5 </a>] [<a href="#6">Problema 6 </a>] [<a href="#7">Problema 7 </a>] </p>
+<p align="center" class="style1"><a href="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problems.pdf" class="style1">Versi&oacute;n PDF de los problemas</a> <a href="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/ajf.zip">Resultados</a></p>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" id="AutoNumber1">
+  <tr>
+   <td bgcolor="#000080" colspan="2" align="center"><font color="#FFFFFF" face="Arial"> <a name="1" id="1"></a>Problema 1- IP Address </font></td>
+  </tr>
+  <tr>
+    <td width="961">
+    <p align="left">&nbsp;</p>
+    <p align="center" class="style1"><strong>Source Program: </strong>IPAddress.cpp, IPAddress.java, IPAddress.c, IPAddress.pas </p>
+    <h1 class="style1">Input file : IPAddress .in Output file : IPAddress .out </h1>
+    <p>&nbsp; </p>
+    <p class="style1">Suppose you are reading byte streams from any device, representing IP addresses. Your task is to convert a 32 characters long sequence of '1s' and '0s' (bits) to a dotted decimal format. A dotted decimal format for an IP address is form by grouping 8 bits at a time and converting the binary representation to decimal representation. Any 8 bits is a valid part of an IP address. To convert binary numbers to decimal numbers remember that both are positional numerical systems, where the first 8 positions of the binary systems are: </p>
+    <p class="style1">2 7 2 6 2 5 2 4 2 3 2 2 2 1 2 0 </p>
+    <p class="style1">128 64 32 16 8 4 2 1 </p>
+    <p>&nbsp; </p>
+    <h2 class="style1">Input </h2>
+    <span class="style1">The input file, &quot;IPAddress.in&quot;, will have a number N (1&lt;=N&lt;=9) in its first line representing the number of streams to convert. N lines will follow. &nbsp;
+    </span>
+    <h2 class="style1">Output </h2>
+    <span class="style1">The output file &quot;IPAddress.out&quot; must have N lines with a doted decimal IP address. A dotted decimal IP address is formed by grouping 8 bit at the time and converting the binary representation to decimal representation. </span>    <p>&nbsp; </p>
+    <p class="style1"><strong>Input Example </strong>: </p>
+    <p class="style1">4 </p>
+    <p class="style1">00000000000000000000000000000000 </p>
+    <p class="style1">00000011100000001111111111111111 </p>
+    <p class="style1">11001011100001001110010110000000 </p>
+    <p class="style1">01010000000100000000000000000001 </p>
+    <p>&nbsp; </p>
+    <p class="style1"><strong>Output Example </strong>: </p>
+    <p class="style1">0.0.0.0 </p>
+    <p class="style1">3.128.255.255 </p>
+    <p class="style1">203.132.229.128 </p>
+    <p class="style1">80.16.0.1 </p>    <p align="left">&nbsp;</p>    
+    <p align="left">. </p>    </td>
+    <td width="160">
+    <p align="center">
+    <img border="0" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/images/icpc.gif" width="151" height="104">
+    <p align="center">
+    <font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font></td>
+  </tr>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" id="AutoNumber1">
+  <tr>
+    <td bgcolor="#000080" colspan="2" align="center"><span lang="ES-MX"><font size="2" face="Arial"><a name="2" id="2"></a></font>
+    </span><font color="#FFFFFF" face="Arial">Problema 2 - Boolean Expresions </font></td>
+  </tr>
+  <tr>
+    <td width="961">      <div align="center">
+      <p align="center" class="style1">&nbsp;</p>
+      <p align="center" class="style1"><strong>Source Program: </strong>BooleanE.cpp, BooleanE.java, BooleanE.c, BooleanE.pas </p>
+      <h1 class="style1">Input file : BooleanExp .in Output file : BooleanExp .out </h1>
+      <p class="style1"><strong>&nbsp; </strong></p>
+      <p class="style1"><strong>&nbsp; </strong></p>
+      <p class="style1"><strong>Problem Description: </strong>The objective of the program you are going to produce is to evaluate boolean expressions as the one shown next: </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Expression: ( V | V ) &amp; F &amp; ( F | V ) </strong></p>
+      <p>&nbsp; </p>
+      <p align="left" class="style1">where <strong>V </strong> is for True, and <strong>F </strong> is for False. The expressions may include the following operators: <strong>! </strong> for <strong>not </strong>, <strong>&amp; </strong> for <strong>and, | </strong> for <strong>or </strong>, the use of parenthesis for operations grouping is also allowed. </p>
+      <p align="left" class="style1">To perform the evaluation of an expression, it will be considered the priority of the operators, the <strong>not </strong> having the highest, and the <strong>or </strong> the lowest. The program must yield <strong>V </strong> or <strong>F </strong>, as the result for each expression in the input file. </p>
+      <p align="left">&nbsp; </p>
+      <h1 class="style1">Input </h1>
+      <p align="left" class="style1">The expressions are of a variable length, although will never exceed 100 symbols. Symbols may be separated by any number of spaces or no spaces at all, therefore, the total length of an expression, as a number of characters, is unknown. </p>
+      <p align="left" class="style1">The number of expressions in the input file is variable and will never be greater than 20. Each expression is presented in a new line, as shown below. </p>
+      <p align="left">&nbsp; </p>
+      <h1 class="style1">Output </h1>
+      <p align="left" class="style1">For each test expression, print “Expression “ followed by its sequence number, “: ”, and the resulting value of the corresponding test expression. Separate the output for consecutive test expressions with a new line. </p>
+      <p align="left" class="style1">Use the same format as that shown in the sample output shown below. </p>
+      <p align="left">&nbsp; </p>
+      <p align="left">&nbsp; </p>
+      <p align="left" class="style1"><strong>Input Example: </strong></p>
+      <p align="left" class="style1">( V | V ) &amp; F &amp; ( F| V) </p>
+      <p align="left" class="style1">!V | V &amp; V &amp; !F &amp; (F | V ) &amp; (!F | F | !V &amp; V) </p>
+      <p align="left" class="style1">(F&amp;F|V|!V&amp;!F&amp;!(F|F&amp;V)) </p>
+      <p align="left" class="style1"><strong>&nbsp; </strong></p>
+      <p align="left" class="style1"><strong>Output Example: </strong></p>
+      <p align="left" class="style1">Expression 1: F </p>
+      <p align="left" class="style1">Expression 2: V </p>
+      <p align="left" class="style1">Expression 3: V </p>
+</div>    </td>
+    <td width="160">
+    <p align="center">
+    <img border="0" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/images/acmlogo.gif" width="119" height="119"><p align="center">
+    <font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font></td>
+  </tr>
+</table>
+
+<p><font color="#FFFFFF" face="Arial">Procedimiento para realizar pago de inscripci&oacute;n para Alumnos que no pertenecen al ITESM </font></p>
+<table border="0" cellpadding="0" cellspacing="0" bordercolor="#111111" id="AutoNumber1" style="border-collapse: collapse">
+  <tr>
+   <td width="1471" bgcolor="#000080" colspan="2" align="center"><font color="#FFFFFF" face="Arial"> <a name="3" id="3"></a>Problema 3 - Gear Profiles</font></td>
+  </tr>
+  <tr>
+    <td>
+      <p align="left" class="style1" style="margin-bottom: .0001pt">&nbsp; </p>
+      <p align="center" class="style1"><strong>Source Program: </strong>GearP .cpp, GearP .java, GearP .c, GearP .pas </p>
+      <h1 class="style1">Input file : GearP .in Output file : GearP .out </h1>
+      <p>&nbsp; </p>
+      <p align="right" class="style1">The Dynamic Gears Company is developing a new program to manufacture gears based on a master gear. The first step consists on making measurements of the master gear using the T-500 machine. This machine creates a file with coordinates of different points on one of the gear's tooth. </p>
+      <p align="right" class="style1"><img src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image001.gif" width="173" height="219" align="right"> </p>
+      <p class="style1">The T-500 machine finds the coordinates of several points on the surface of one of the tooth's face. These points represent a grid that defines the entire surface (as seen on the image). The T-500 machine measures <em>X </em> points on the tooth from top to bottom, then it moves towards the inside to read again <em>X </em> points. This sweeping is done <em>Y </em> times until the gear is complete. The final result of the T-500 machine is a file with a consecutive list of <em>X&middot;Y </em> points. </p>
+      <p>&nbsp; </p>
+      <p class="style1">The Gear Technology Department has to develop a program capable of calculating the geometry of the tooth based on the grid of points, and generate the instructions for the machine that will cut the gears. After analyzing the problem it was decided that the Normal value of several points has to be calculated so that the cutting machine knows how to generate the gear. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><img src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image002.gif" width="90" height="102" align="right">To be able to calculate the Normal value, 9 points from the grid have to be considered together (as seen on the diagram). For example, if the T-500 machine read 5 points from top to bottom and 3 columns from left to right, points A, D, and G come from the first three points the T-500 machine read. Points B, E, and H come from points 6, 7, and 8. Points C, F, and I come from points 11, 12, and 13. The small 9-points grid contains the required values to calculate the Normal value using the following formula: </p>
+      <p>&nbsp; </p>
+      <p class="style1"><img width="139" height="73" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image004.gif"></p>
+      <p class="style1">Where : </p>
+      <p class="style1"><img width="172" height="51" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image006.gif"><img width="173" height="77" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image008.gif"></p>
+      <p>&nbsp; </p>
+      <p class="style1"><img width="365" height="180" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image010.gif"></p>
+      <p>&nbsp; </p>
+      <p class="style1"><img width="461" height="51" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image012.gif"></p>
+      <p>&nbsp; </p>
+      <p class="style1"><img width="324" height="180" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image014.gif"></p>
+      <p>&nbsp; </p>
+      <p class="style1">The program to develop must go through all points on the grid that the T-500 machine generated, using the 9-points grid, moving from top to bottom first, and then from left to right. The first 9-points grid, therefore, uses points A=1, D=2, G=3, B=6, E=7, H=8, C=11, F=12, and I=13; the second 9-points grid uses points A=2, D=3, G=4, B=7, E=8, H=9, C=12, F=13, and I=14; etc. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Input </strong></p>
+      <p class="style1">The input represents the file generated by the T-500 machine with only one case. The first line contains two positive integers <em>X </em> (3= <em>X </em>=50) and <em>Y </em> (3= <em>Y </em>=50). <em>X </em> is the number of points read from top to bottom, and <em>Y </em> is the number of columns read from left to right. </p>
+      <p>&nbsp; </p>
+      <p class="style1">All the following lines have 3 floating-point numbers: <em>x </em>, <em>y </em>, and <em>z </em>. The three values represent the coordinates of the measured point in the Cartesian plane. Each number has a maximum of 4 decimals. The <em>x </em> values starts at character 1, the <em>y </em> value at character 15, and the <em>z </em> value at character 30. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Output </strong></p>
+      <p class="style1">The output must contain on the first line the total number of points contained on the input. </p>
+      <p class="style1">Starting on the second line, the <em>Norm x </em>, <em>Norm y </em> and <em>Norm z </em> values from all calculated Normal values must be printed, one line for each calculation. The values must be floating-point numbers with a maximum of 4 decimals. The <em>Norm x </em> value must start on the 1st column, the <em>Norm y </em> value on the column 15, and the <em>Norm z </em> value on the column 30. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>&nbsp; </strong></p>
+      <p class="style1"><strong>Input Example </strong></p>
+      <p class="style1">5 3 </p>
+      <p class="style1">-36.9469 225.1665 150 </p>
+      <p class="style1">-36.7819 226.3999 150 </p>
+      <p class="style1">-36.5822 227.7063 150 </p>
+      <p class="style1">-36.3451 229.0841 150 </p>
+      <p class="style1">-36.0678 230.5327 150 </p>
+      <p class="style1">-35.7464 232.0432 150 </p>
+      <p class="style1">-34.3768 237.1574 150 </p>
+      <p class="style1">-33.9837 238.7979 150 </p>
+      <p class="style1">-33.5259 240.2806 150 </p>
+      <p class="style1">-33.0456 241.757 150 </p>
+      <p class="style1">-32.5119 243.3183 150 </p>
+      <p class="style1">-31.9384 244.9173 150 </p>
+      <p class="style1">-32.8032 225.8074 135 </p>
+      <p class="style1">-32.6156 227.0375 135 </p>
+      <p class="style1">-32.392 228.34 135 </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Output Example </strong></p>
+      <p class="style1">15 </p>
+      <p class="style1">0. 0. 1. </p>
+      <p class="style1">0.9423 -0.2594 0.2117 </p>
+      <p class="style1">0.9373 -0.2972 0.1819 </p>
+      <p>&nbsp; </p>
+    <p>&nbsp; </p></td>
+    <td>
+      <p align="center"> <img border="0" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/images/icpc.gif" width="159" height="102">
+    <p align="center"><font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font> </td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table border="0" cellpadding="0" cellspacing="0" bordercolor="#111111" id="AutoNumber1" style="border-collapse: collapse">
+  <tr>
+    <td width="180">&nbsp;</td>
+  </tr>
+</table>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" id="AutoNumber1">
+  <tr>
+    <td bgcolor="#000080" colspan="2" align="center"> <span lang="ES-MX"><font size="2" face="Arial"><a name="4" id="4"></a></font> </span><font face="Arial" color="#FFFFFF">Problema 4 - Lazy Pianist </font></td>
+  </tr>
+  <tr>
+    <td width="961">
+      <p>&nbsp;</p>
+      <p align="center" class="style1"><strong>Source Program: </strong>Pianist.cpp, Pianist.java, Pianist.c, Pianist.pas </p>
+      <h1 class="style1">Input file : Pianist.in Output file : Pianist .out </h1>
+      <p align="center" class="style1"><strong>&nbsp; </strong></p>
+      <p class="style1">Music and mathematics always had a close relationship. Since Pythagoras, it is known that tonal harmony is closely related to the numerical relation of the frequencies. </p>
+      <p>&nbsp; </p>
+      <p class="style1">A lazy pianist, that uses to play VEERY LAARGE melodies composed by Kindermann, has taken advantage of this narrow relationship. However, this pianist commonly plays only the half or a quarter of the total notes. Amazingly, the audience never has realized his trick. The main reason is that this pianist always plays melodies that have a particular characteristic that is better described by the sequence of melody shown in figure 1. </p>
+      <p>&nbsp; </p>
+      <p align="center" class="style1"><a href="https://web.archive.org/web/20041125094853/http://reglos.de/musinum/demo1.mid"><img width="593" height="56" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image002_0000.gif"></a></p>
+      <p align="center" class="style1"><strong>Figure 1. A sequence generated by Kindermann </strong></p>
+      <p>&nbsp; </p>
+      <p class="style1">As you can see, the complete sequence is: </p>
+      <p class="style1">DO DO RE DO RE RE MI DO RE RE MI RE MI MI FA DO </p>
+      <p>&nbsp; </p>
+      <p class="style1">However, if we choose only even notes, we can obtain the following sequence: </p>
+      <p class="style1">DO <strong>DO </strong> RE <strong>DO </strong> RE <strong>RE </strong> MI <strong>DO </strong> RE <strong>RE </strong> MI <strong>RE </strong> MI <strong>MI </strong> FA <strong>DO </strong></p>
+      <p class="style1">DO DO RE DO RE RE MI DO RE RE MI RE MI MI FA DO </p>
+      <p>&nbsp; </p>
+      <p class="style1">This is exactly the same melody. Even more, we can observe that choosing only every fourth note, we obtain: </p>
+      <p class="style1">DO DO RE … </p>
+      <p class="style1">And, this is exactly the same melody. </p>
+      <p>&nbsp; </p>
+      <p class="style1">The lazy pianist would like to continue playing this kind of melodies, but he does not know how to complete the melody shown in figure 1. You must construct an algorithm in order to complete that melody. </p>
+      <p>&nbsp; </p>
+      <p class="style1">A useful tip to do the job would be to assume that every note should be represented by an integer. Thus, DO=1, RE=2, MI=3, etc. Thus, sequence presented earlier could be seen as: </p>
+      <p>
+      <p align="center" class="style1"><img src="../../_assets/07/078c127a7bd0623b0cfea7d3f70e08c8b5ecfea074196fd6433564381de746ab.jpg" width="607" height="107"></p>
+      <p>&nbsp; </p>
+      <p class="style1">A possible algorithm for generating the sequence is shown in table 1. Every decimal number is expressed by its binary representation, and then we add the number of 1's that exist in that representation. This value indicates the note. </p>
+      <p>&nbsp; </p>
+      <span class="style1">decimal binary digits number number sum Tone 2nd 4th 1 <strong>1 </strong>1 DO 2 <strong>1 </strong>0 1 DO DO 3 <strong>11 </strong>2 RE . 4 <strong>1 </strong>00 1 DO DO DO 5 <strong>1 </strong>0 <strong>1 </strong>2 RE . . 6 <strong>11 </strong>0 2 RE RE . 7 <strong>111 </strong>3 MI . . 8 <strong>1 </strong>000 1 DO DO DO 9 <strong>1 </strong>00 <strong>1 </strong>2 RE . . 10 <strong>1 </strong>0 <strong>1 </strong>0 2 RE RE . 11 <strong>1 </strong>0 <strong>11 </strong>3 MI . . 12 <strong>11 </strong>00 2 RE RE RE 13 <strong>11 </strong>0 <strong>1 </strong>3 MI . . 14 <strong>111 </strong>0 3 MI MI . 15 <strong>1111 </strong>4 FA . . 16 <strong>1 </strong>0000 1 DO DO DO ... ... ... ... ... ...
+      </span>      <p class="style1"><strong>Table 1. </strong>Tip for generating the sequence. </p>
+      <h2 class="style1">Input </h2>
+      <p class="style1">Input consists of a list of three positive integers (total, cant, pos), preceded by an integer number that means the total of cases. Where total means total of tones to generate, cant means how many tones should be shown as a result, and pos means the start point. In this way, if cant=2, and pos=1, then this mean that it is needed to generate a sequence of 2 values starting from position number one. It is not allowed that pos has a value greater than total, and obviously neither that </p>
+      <p class="style1">((pos + cant ) -1) &gt; total. </p>
+      <h2>&nbsp; </h2>
+      <h2 class="style1">Output </h2>
+      <p class="style1">A sequence of positive integers separated by a space. Each integer means one note of the melody . </p>
+      <h3>&nbsp; </h3>
+      <h3 class="style1">Input Example </h3>
+      <span class="style1">5 16 3 10 2 2 1 5 5 2 8 1 8 15 15 1 &nbsp;
+      </span>
+      <h3 class="style1">Output Example </h3>
+      <span class="style1">Case 1: 2 3 2 Case 2: 1 1 Case 3: It cannot be solved. Case 4: 1 Case 5: 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4
+      </span>      <p>&nbsp; </p>
+      <h1 style="margin-bottom: 0pt">&nbsp;</h1>
+      <div align="center"></div>
+    <h1 class="style1">&nbsp;</h1></td>
+    <td width="160">
+          <p align="center"> <font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" id="AutoNumber1">
+  <tr>
+    <td bgcolor="#000080" colspan="2" align="center"> <span lang="ES-MX"><font size="2" face="Arial"><a name="5" id="5"></a></font> </span><font face="Arial" color="#FFFFFF">Problema 5 - Grouping Tuples </font></td>
+  </tr>
+  <tr>
+    <td width="960">
+      <p align="center">&nbsp;</p>
+      <p align="center" class="style1"><strong>Source Program: </strong>GTuples.cpp, GTuples.java, GTuples.c, GTuples.pas </p>
+      <h1 class="style1">Input file : GTuples.in Output file : GTuples .out </h1>
+      <p class="style1">The DDB distribution design problem consists of allocating DB-objects, such that the total cost of data transmission for processing all the applications is minimized. A DB-object is an entity of a database, which can be an attribute, a tuples set, a relation or a file. DB-objects are independent units that must be allocated in the sites of a network. A formal definition of the problem is the following: </p>
+      <p>&nbsp; </p>
+      <p align="center" class="style1"><img width="567" height="306" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image002.jpg"></p>
+      <p align="center" class="style1">Distribution design problem </p>
+      <p>&nbsp; </p>
+      <p class="style1">Let us consider a set of DB-objects O = {o 1 , o 2 , ..., o <em>no </em>}, a computer communication network that consists of a set of sites S = {s 1 , s 2 , ..., s <em>ns </em>}, where a set of queries Q = {q 1 , q 2 , ..., q <em>nq </em>} are executed, the DB-objects required by each query, an initial DB-object allocation schema, and the access frequencies of each query from each site in a time period. The problem consists of obtaining a new replicated allocation schema that adapts to a new database usage pattern and minimizes transmission costs. The figure shows the main elements related with this problem. </p>
+      <p>&nbsp; </p>
+      <p class="style1">The distribution design problem consists of determining the location of data so that the access and communication costs are minimized. Like many other real problems, it is a combinatorial NP-Hard problem. Some common situation that we can observe when you solve very large instances of an NP-Hard problem are: large requirements of time and large demands of memory resources. One approach proposed to solve this kind of problems consist of applying a grouping methodology. </p>
+      <p>&nbsp; </p>
+      <p class="style1">For <em>nt </em> tuples and <em>ns </em> sites, the method consist in having the access frequency matrix in the sites F[ <em>nt </em>][ <em>ns </em>] of the objective instance, transform it in an access patterns matrix and to group the tuples with the same pattern. </p>
+      <p>&nbsp; </p>
+      <p class="style1">The pattern of access for a tuple is the binary vector indicating from which site the tuple is accessed. </p>
+      <p class="style1">For example: </p>
+      <p class="style1">From the next access frequency matrix: </p>
+      <p class="style1">2 3 0 4 </p>
+      <p class="style1">0 0 6 3 </p>
+      <p class="style1">3 4 0 2 </p>
+      <p class="style1">1 0 1 5 </p>
+      <p class="style1">0 0 3 1 </p>
+      <p>&nbsp; </p>
+      <p class="style1">Then corresponding access patterns matrix is: </p>
+      <p class="style1">1 1 0 1 </p>
+      <p class="style1">0 0 1 1 </p>
+      <p class="style1">1 1 0 1 </p>
+      <p class="style1">1 0 1 1 </p>
+      <p class="style1">0 0 1 1 </p>
+      <p>&nbsp; </p>
+      <p class="style1">It is observed than the rows 1 and 3 have the same access patterns, so the rows 2 and 5. Then it will be three groups considering the third group formed by the single row 4. The cardinality of a group is defined by the number of tuples included in it. </p>
+      <p>&nbsp; </p>
+      <p class="style1">The reduced access frequency matrix obtained by the sum of the tuples in the group will be: </p>
+      <p class="style1">5 7 0 6 </p>
+      <p class="style1">0 0 9 4 </p>
+      <p class="style1">1 0 1 5 </p>
+      <p>&nbsp; </p>
+      <p class="style1">You must design a program that accept n matrices of access frequency and for each one get the groups formed by the tuples with the same pattern of access. Also you must get the reduced access frequency matrix. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Input </strong></p>
+      <p class="style1">The input will consist of a series of problems separated by a blank row. Each problem will contain in the first line two integers indicating the dimension of the access frequency matrix F[ <em>nt </em>][ <em>ns </em>], where 2 = <em>nt </em>= 50,000 and 3 = <em>ns </em> = 15, the integers are separated by a blank. In the next <em>nt </em> consecutive lines appear the <em>ns </em> integers of the access frequency matrix separated by a blank space. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Output </strong></p>
+      <p class="style1">The solutions of the different problems are separated by a blank line. </p>
+      <p class="style1">For each problem in the input the output will contain: </p>
+      <p class="style1">The first line will contain two integers indicating the number of rows and columns of the reduced frequency matrix, follows by the items of the reduced frequency matrix, a row by line, the next is a blank line, followed by a set of consecutive lines containing pair of integers which represent the group number and the group cardinality ordered by the first occurrence of the pattern. </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>Input Example </strong></p>
+      <p class="style1">15 4 </p>
+      <p class="style1">3 0 1 2 </p>
+      <p class="style1">0 1 1 5 </p>
+      <p class="style1">5 1 0 0 </p>
+      <p class="style1">2 0 5 1 </p>
+      <p class="style1">0 2 2 4 </p>
+      <p class="style1">1 1 0 4 </p>
+      <p class="style1">8 9 10 0 </p>
+      <p class="style1">7 2 0 0 </p>
+      <p class="style1">9 7 0 0 </p>
+      <p class="style1">0 0 4 0 </p>
+      <p class="style1">8 0 3 1 </p>
+      <p class="style1">5 0 7 9 </p>
+      <p class="style1">1 0 1 1 </p>
+      <p class="style1">0 0 0 0 </p>
+      <p class="style1">1 1 1 1 </p>
+      <p>&nbsp; </p>
+      <p class="style1">20 3 </p>
+      <p class="style1">0 3 0 </p>
+      <p class="style1">0 0 6 </p>
+      <p class="style1">3 0 0 </p>
+      <p class="style1">0 0 4 </p>
+      <p class="style1">0 0 6 </p>
+      <p class="style1">0 0 3 </p>
+      <p class="style1">0 0 2 </p>
+      <p class="style1">3 0 0 </p>
+      <p class="style1">0 0 3 </p>
+      <p class="style1">0 0 3 </p>
+      <p class="style1">6 0 0 </p>
+      <p class="style1">3 0 0 </p>
+      <p class="style1">0 0 2 </p>
+      <p class="style1">0 3 0 </p>
+      <p class="style1">0 0 3 </p>
+      <p class="style1">0 3 0 </p>
+      <p class="style1">3 0 0 </p>
+      <p class="style1">0 1 0 </p>
+      <p class="style1">0 0 3 </p>
+      <p class="style1">0 3 0 </p>
+      <p>&nbsp; </p>
+      <p class="style1"><strong>&nbsp; </strong></p>
+      <p class="style1"><strong>Output Example </strong></p>
+      <p class="style1">8 4 </p>
+      <p class="style1">19 0 17 14 </p>
+      <p class="style1">0 3 3 9 </p>
+      <p class="style1">21 10 0 0 </p>
+      <p class="style1">1 1 0 4 </p>
+      <p class="style1">8 9 10 0 </p>
+      <p class="style1">0 0 4 0 </p>
+      <p class="style1">0 0 0 0 </p>
+      <p class="style1">1 1 1 1 </p>
+      <p>&nbsp; </p>
+      <p class="style1">1 5 </p>
+      <p class="style1">2 2 </p>
+      <p class="style1">3 3 </p>
+      <p class="style1">6 1 </p>
+      <p class="style1">7 1 </p>
+      <p class="style1">10 1 </p>
+      <p class="style1">14 1 </p>
+      <p class="style1">15 1 </p>
+      <p>&nbsp; </p>
+      <p class="style1">3 3 </p>
+      <p class="style1">0 13 0 </p>
+      <p class="style1">0 0 35 </p>
+      <p class="style1">18 0 0 </p>
+      <p>&nbsp; </p>
+      <p class="style1">1 5 </p>
+      <p class="style1">2 10 </p>
+      <p class="style1">3 5 </p>
+    </td>
+    <td width="161">
+          <p align="center"><font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font> </td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table border="0" cellpadding="0" cellspacing="0" bordercolor="#111111" id="AutoNumber1" style="border-collapse: collapse">
+  <tr>
+    <td width="1471" bgcolor="#000080" colspan="2" align="center"> <span lang="ES-MX"><span lang="ES-MX"><font size="2" face="Arial"><a name="6" id="6"></a></font></span> </span><font color="#FFFFFF" face="Arial">Problema 6 - 
+
+
+ Power of Cryptography
+
+</font></td>
+  </tr>
+  <tr>
+    <td>
+      <p align="center" class="style1">&nbsp;</p>
+      <p align="center" class="style1"><strong>Source Program: </strong>Crypto.cpp, Crypto.java, Crypto.c, Crypto.pas </p>      <h1 class="style1">Input file : Crypto.in Output file : Crypto .out </h1>
+      <p>&nbsp; </p>
+      <p class="style1">Current work in cryptography involves (among other things) large prime numbers and computing powers of numbers among these primes. Work in this area has resulted in the practical use of results from number theory and other branches of mathematics once considered to be only of theoretical interest. </p>
+      <p>&nbsp; </p>
+      <p class="style1">This problem involves the efficient computation of integer roots of numbers. </p>
+      <h2 class="style1">Problem </h2>
+      <p class="style1">Given an integer n&gt;=1 and an integer p&gt;= 1 you have to write a program that determines the n th positive root of p. In this problem, given such integers n and p, p will always be of the form k to the nth. power, for an integer k (this integer is what your program must find). </p>
+      <p>&nbsp; </p>
+      <h2 class="style1">Input </h2>
+      <p class="style1">The input consists of a sequence of integer pairs n and p with each integer on a line by itself. For all such pairs 1&lt;=n&lt;= 200, 1&lt;=p&lt;10 101 and there exists an integer k, 1&lt;=k&lt;=10 9 such that k n = p. </p>
+      <p>&nbsp; </p>
+      <h2 class="style1">Output </h2>
+      <p class="style1">For each integer pair n and p the value k should be printed, i.e., the number k such that k n =p. </p>
+      <p>&nbsp; </p>
+      <h3 class="style1">Input Example </h3>
+      <p class="style1">2 16 </p>
+      <p class="style1">3 27 </p>
+      <p class="style1">7 4357186184021382204544 </p>
+      <p>&nbsp; </p>
+      <h3 class="style1">Output Example </h3>
+      <p class="style1">4 </p>
+      <p class="style1">3 </p>
+      <p class="style1">1234 </p>
+      <p>&nbsp; </p>
+      <p>&nbsp; </p>
+      <p>&nbsp; </p>
+    <h1 class="style1">&nbsp;</h1>
+    <p class="style1">&nbsp;</p></td>
+    <td>
+    <p align="center"><img border="0" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/images/logo_tec.jpg" width="160" height="138">        <p align="center"> <font face="Arial" size="2"><a href="#arriba">Regresar</a>&#9650;</font></td>
+  </tr>
+</table>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" id="AutoNumber2" width="100%">
+  <tr>
+    <td bgcolor="#000080" colspan="2" align="center"><span lang="ES-MX"><span lang="ES-MX"><font size="2" face="Arial"><a name="7" id="7"></a></font></span> </span><font color="#FFFFFF" face="Arial">Problema 7 - 
+
+
+ Factors in Bin-packing Instances
+
+</font></td>
+  </tr>
+  <tr>
+    <td align="center" class="style1"><p align="left">&nbsp;</p>
+      <p align="center"><strong>Source Program: </strong>Bin.cpp, Bin.java, Bin.c, Bin.pas <strong></strong></p>      <p align="center"><strong>Input file </strong>: Bin.in <strong>Output file </strong>: Bin .out <strong></strong></p>
+      <p align="left">&nbsp; </p>
+      <p align="left">Bin-packing is a classic computer problem that is defined with the parameters <em>c </em>, <em>n </em>, and <em>s i </em>. In this, there is a given sequence of <em>n </em> items <em></em>each one with a given size 0 &lt; <em>s i </em> = <em>c </em>, and an unlimited number of bins each one of capacity <em>c </em>. The question is to determine the smallest number of bins into which the objects can be packed. Two real examples of this problem type are: 1) elaboration of wooden bookcases by making cuts of different lengths from boards of a fixed length , 2) packed of advertisements of different lengths into fixed length commercial breaks on radio or television. Due to Bin-packing complexity, algorithms of approximate solution (meta heuristics) have been developed. In order to analyze the performance of these algorithms, it is needed to generate Bin-packing instances with properties that affect to the algorithms in different ways. With this purpose, the parameter values of the instances are obtained in a random way, and later on they are adjusted to get the wanted property. The property of easy-packing is determined mainly with the index of factors. </p>
+      <p align="left">&nbsp; </p>
+      <p align="left"><em>Index of factors f </em>: expresses the proportion of items whose sizes are factors of the bin capacity; in where is understood that an item <em>i </em>is a factor when its size <em>s i </em> divides from an exact way to the bin capacity <em>c </em>. In general, instances with many factors are considered easy to solve. </p>
+      <p align="left">&nbsp; </p>
+      <p align="center"><img width="128" height="55" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image002_0001.gif"></p>
+      <p align="center">&nbsp; </p>
+      <p align="center">where: </p>
+      <p align="center"><img width="233" height="51" src="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problemas_clip_image004_0001.gif"></p>
+      <p align="left">&nbsp; </p>
+      <p align="left">&nbsp; </p>
+      <p align="left">Develop a program, that given the parameter values <em>c </em>, <em>n </em> and <em>s i </em> for defining a Bin-packing instance, and given a value for the index of factors <em>f </em>, modify the given instance so that its easy-packing property acquires the value specified by <em>f </em>. The modification must be carried out under the next conditions: </p>
+      <p align="left">&nbsp; </p>
+      <p align="left">&#149;&nbsp; Suppose that in the instance given, the number of items that are exact divisors of <em>c </em>, is always smaller than the number indicated by &eacute; <em>f &times; n </em>&ugrave; . Remember that the function &eacute; &ugrave; rounds to the superior integer. </p>
+      <p align="left">&nbsp; </p>
+      <p align="left">&#149;&nbsp; Modify sizes of items, that are not exact divisors, to complete the number of factors indicated by &eacute; <em>f &times; n </em>&ugrave; . Select the items that require smaller adjustment. In matching case, assign bigger priority to the items located in a position smaller. </p>
+      <p align="left">&nbsp; </p>
+      <p align="left">&nbsp; </p>
+      <p align="left"><strong>Input </strong></p>
+      <p align="left">In the first line appears a value among 0 and 1 corresponding to the index of factors <em>f </em>. In the second line appears the number of items <em>n </em> and the bin capacity <em>c </em>; they are separated by coma. The sizes of the <em>n </em> objects appear in consecutive lines, each size in a line. </p>
+      <p align="left">&nbsp; </p>
+      <p align="left"><strong>Output </strong></p>
+      <p align="left">The result is the instance modified in the number of factors. In the first line appears the number of items <em>n </em> and the bin capacity <em>c </em>; they are separated by coma. The sizes of the <em>n </em> objects appear in consecutive lines, each size in a line. </p>
+      <p align="left"><strong>Input Example </strong></p>
+      <p align="left">0.6 </p>
+      <p align="left">5, 50 </p>
+      <p align="left">39 </p>
+      <p align="left">43 </p>
+      <p align="left">10 </p>
+      <p align="left">18 </p>
+      <p align="left">6 </p>
+      <p align="left">&nbsp; </p>
+      <p align="left"><strong>Output Example </strong></p>
+      <p align="left">5, 50 </p>
+      <p align="left">39 </p>
+      <p align="left">50 </p>
+      <p align="left">10 </p>
+      <p align="left">18 </p>
+      <p align="left">5 </p>
+    <p align="left">&nbsp; </p></td>
+  </tr>
+</table>
+
+<p align="center"><a href="https://web.archive.org/web/20041125094853/http://khalo.qro.itesm.mx:80/~acm/problems.pdf" class="style1">Versi&oacute;n PDF de los problemas</a> </p>
+<hr>
+
+<p align="left"><font face="Arial" size="1"> <span style='font-size:7.5pt;font-family:Arial'> Actualizaci&oacute;n: Jos&eacute; Gabriel Hdez. &lt; <a href="mailto:jghs@hotmail.com">jghs@hotmail.com</a></span><br>
+Capítulo Estudiantil ACM . ITESM Campus Qro. </font></p>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML><HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.smsu.edu/~mcpc/errors.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<TITLE>Error Messages</TITLE></HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.smsu.edu/~mcpc/errors.html">http://www.cs.smsu.edu/~mcpc/errors.html (2003-12-22 15:53)</a> (Wayback snapshot 2003-12-22 15:53; website copy, 62 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2003.html">mcpc-2003</a> &middot; <a href="https://web.archive.org/web/20031222155348/http://www.cs.smsu.edu/~mcpc/errors.html">wayback</a> &middot; <a href="http://www.cs.smsu.edu/~mcpc/errors.html">live</a></div>
+
+
+<table width="100%">
+<tr valign="top">
+<td align="left"><font size="+2"><b>Error Messages</b></font>
+<td align="right"><font size="-1"><i>Last modified Sep 24 2003</i></font>
+</table
+
+<p>If a submission is not correct it will be returned with the
+<em>first</em> applicable error message from the following list. A
+20-minute time penalty will be assessed for each incorrect
+submission. The error messages are described below.
+
+<ol>
+<li>Submission Error
+<li>Run-time Error
+<li>Time Limit Exceeded
+<li>Wrong Answer
+<li>Presentation Error
+</ol>
+
+<p><b>Submission Error. </b>
+This indicates a violation of the basic contest rules.  Teams should
+never get a <i>Submission Error</i>, but in the heat of competition
+they sometimes make silly mistakes.  Submission errors include (but
+are not limited to)
+
+<ul>
+<li>compilation errors (warnings are OK)
+<li>submitting the wrong problem
+<li>submitting the executable instead of the source code
+<li>submitting a program consisting of more than one source file
+<li>writing the output only to the screen and not to the output file
+<li>using the wrong source, input or output file name
+<li>including a drive and/or path with a file name
+<li>prompting and waiting for keyboard input (see also <i>Time Limit Exceeded</i>).
+</ul>
+
+<p><b>Run-time Error.</b>
+The program crashed when run.  Examples of run-time errors include (but are
+not limited to)
+
+<ul>
+<li>stack overflows
+<li>I/O errors
+<li>heap overflows
+<li>invalid memory references (<i>e.g.</i>, dereferencing a null pointer)
+<li>bizarre behavior (garbage on screen, beeping, keyboard lockup, ...).
+</ul>
+
+<p><b>Time Limit Exceeded.</b>
+The program ran (without crashing) for more than one minute.  It may
+or may not have produced any output.  This error may indicate that the
+program simply runs too slowly or that it was silently waiting for keyboard
+input, but it usually means that it got stuck in an infinite loop.
+
+<p><b>Wrong Answer.</b>
+The program ran to completion in one minute or less but produced one
+or more incorrect answers. A program that produces unsorted output
+when the problem calls for sorted output will receive this error.
+
+<p><b>Presentation Error.</b>
+The program ran to completion in one minute or less, produced answers
+that appear to contain essentially the same information as the correct
+answers, but formatted the output incorrectly in one or more cases.
+Examples of incorrect formatting include (but are not limited to)
+
+<ul>
+<li>misspelled words or omitted non-essential words
+<li>wrong case (<i>e.g.</i>, uppercase instead of lowercase)
+<li>too few or too many spaces
+<li>wrong number of significant digits in numeric output
+<li>incorrect or missing punctuation
+<li>extra blank lines.
+</ul>
+
+<b>Note:</b> Receiving a <i>Presentation Error</i> guarantees that
+there are one or more formatting errors, and indicates that the judges
+did not see any wrong answers based on a brief visual inspection.
+However, it is not a <em>guarantee</em> that the program produced no
+incorrect answers.
+
+</body></html>

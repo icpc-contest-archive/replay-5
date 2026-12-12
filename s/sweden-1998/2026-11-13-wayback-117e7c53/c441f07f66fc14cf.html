@@ -1,0 +1,81 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/valuta.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <TITLE></TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/valuta.html">https://fileadmin.cs.lth.se/contest/c98/valuta.html (2019-12-08 16:02)</a> (Wayback snapshot 2019-12-08 16:02; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/20191208160253/https://fileadmin.cs.lth.se/contest/c98/valuta.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/valuta.html">live</a></div>
+
+<H1><CENTER>Problem D</CENTER>
+</H1>
+<H2><CENTER>Valuta</CENTER>
+</H2>
+<P><CENTER><BR>
+K&auml;llkod: valuta.c, valuta.cc, valuta.cpp, valuta.p eller valuta.pas</CENTER>
+<P>Sm&aring;l&auml;nningen Ingmar Krampvad trodde sig ha insett hur han
+l&auml;tt kunde tj&auml;na en krona eller tv&aring; p&aring; dagens snabba
+valutafluktuationer. Ingmar v&auml;xlade 300:- till dollar (kurs 8,00) och
+fick d&aring; 37,50 dollar. Dessa 37,50 dollar v&auml;xlade han sedan till
+D-mark (kurs 0,60) och fick d&aring; 62,50 D-mark. Slutligen v&auml;xlade
+Ingmar tillbaka D-marken till kronor (kurs 0,20) och fick d&aring; 312,50:-.
+Ingmar var &ouml;verlycklig &ouml;ver att ha gjort en vinst p&aring; 12,50:-!
+Tyv&auml;rr blev han snabbt nedtagen p&aring; jorden av personalen p&aring;
+Kenobanken n&auml;r de gav honom r&auml;kningen p&aring; v&auml;xlingscourtagen
+p&aring; 60:- (2% p&aring; transaktionsbeloppet, dock minst 20:- per transaktion).
+Ingmars id&eacute; hade dock fungerat om banken inte hade tagit ut n&aring;gon
+v&auml;xlingsavgift (vilket tyv&auml;rr &auml;r en utopi...).<BR>
+<BR>
+Uppgiften &auml;r allts&aring; att skriva ett program som avg&ouml;r om
+det g&aring;r att g&ouml;ra en v&auml;xlingsvinst, eller ej, hos en bank,
+under f&ouml;ruts&auml;ttning att banken inte tar ut n&aring;gra avgifter
+f&ouml;r transaktionerna. Alla ing&aring;ende valutatransaktioner i ett
+v&auml;xlingsf&ouml;rs&ouml;k sker i bankens dator. Detta f&ouml;r att undvika
+de avrundningsfel som kunde uppst&aring;tt om banken hade varit tvungen
+att ge Ingmar riktiga sedlar efter varje deltransaktion.<BR>
+<BR>
+<B>Indata:	</B><BR>
+F&ouml;rsta raden anger antalet testfall programmet skall behandla (N).
+D&auml;refter f&ouml;ljer de N testfallen. F&ouml;rsta raden i varje testfall
+anger antalet v&auml;xlingskurser (M&lt;1000). F&ouml;ljande M rader beskriver
+de m&ouml;jliga v&auml;xlingskurserna, med en kurs per rad. Varje kursrad
+inneh&aring;ller tv&aring; valutor (tre versaler fr&aring;n det engelska
+alfabetet) och kursen mellan dem. Det finns exakt ett blanktecken mellan
+de tre ing&aring;ende delarna. Ex. SEK USD 8.00 betyder att det g&aring;r
+8,00 SEK p&aring; en USD (men det betyder inte att det g&aring;r att v&auml;xla
+USD till SEK!). Varje testfall avslutas med en rad som anger startvalutan
+(=slutvalutan) f&ouml;r v&auml;xlingsf&ouml;rs&ouml;ket.<BR>
+<BR>
+<B>Utdata:	</B><BR>
+Skall best&aring; av N rader, en f&ouml;r varje testfall med texten 'Possible'om
+det &auml;r m&ouml;jligt att v&auml;xla till sig en vinst, eller texten
+'Impossible', om det inte g&aring;r. OBS! Testdata &auml;r valda s&aring;
+att datorns avrundningsfel inte skall st&auml;lla till n&aring;gra tveksamheter.<BR>
+<BR>
+<B>Exempel:	</B>
+<BLOCKQUOTE><B>Indata:</B></BLOCKQUOTE>
+<BLOCKQUOTE>
+<PRE>2
+3
+SEK USD 8.00
+USD DEM 0.60
+DEM SEK 0.20
+SEK
+4
+SEK USD 8.00
+USD DEM 0.60
+SEK DEM 5.00
+DEM USD 1.60
+SEK	</PRE>
+<BR>
+<B>Utdata:	</B></BLOCKQUOTE>
+<BLOCKQUOTE>
+<PRE>Possible
+Impossible</PRE>
+</BLOCKQUOTE>
+</BODY>
+</HTML>

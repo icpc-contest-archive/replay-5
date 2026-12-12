@@ -1,0 +1,161 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/2.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;string&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Structure for storing the definition of a prefix or suffix */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+    string word<font color=#990000>;</font>
+    <font color=#009900>char</font> <font color=#990000>*</font>before<font color=#990000>;</font>
+    <font color=#009900>char</font> <font color=#990000>*</font>after<font color=#990000>;</font>
+<font color=#FF0000>}</font> definition<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Definition list of all prefixes */</font></i>
+definition prefix_list<font color=#990000>[</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font>
+    <font color=#FF0000>{</font> <font color=#FF0000>"pre"</font><font color=#990000>,</font>  <font color=#FF0000>"before "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"post"</font><font color=#990000>,</font> <font color=#FF0000>"after "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"re"</font><font color=#990000>,</font>   <font color=#FF0000>""</font><font color=#990000>,</font> <font color=#FF0000>" again"</font> <font color=#FF0000>}</font><font color=#990000>,</font>  
+    <font color=#FF0000>{</font> <font color=#FF0000>"un"</font><font color=#990000>,</font>   <font color=#FF0000>"not "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"anti"</font><font color=#990000>,</font> <font color=#FF0000>"against "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font>         
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Total number of prefixes defined */</font></i>
+<font color=#009900>int</font> <b><font color=#0000FF>const</font></b> NUMPREFIX <font color=#990000>=</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>prefix_list<font color=#990000>)</font> <font color=#990000>/</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>definition<font color=#990000>)</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Definition list of all prefixes */</font></i>
+definition suffix_list<font color=#990000>[</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>{</font>
+    <font color=#FF0000>{</font> <font color=#FF0000>"ing"</font><font color=#990000>,</font>  <font color=#FF0000>"to actively "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"er"</font><font color=#990000>,</font>   <font color=#FF0000>"one who "</font><font color=#990000>,</font> <font color=#FF0000>"s"</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"tion"</font><font color=#990000>,</font> <font color=#FF0000>"the process of "</font><font color=#990000>,</font> <font color=#FF0000>"ing"</font> <font color=#FF0000>}</font><font color=#990000>,</font>  
+    <font color=#FF0000>{</font> <font color=#FF0000>"s"</font><font color=#990000>,</font>    <font color=#FF0000>"multiple instances of "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font><font color=#990000>,</font>        
+    <font color=#FF0000>{</font> <font color=#FF0000>"ize"</font><font color=#990000>,</font>  <font color=#FF0000>"change into "</font><font color=#990000>,</font> <font color=#FF0000>""</font> <font color=#FF0000>}</font>         
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Total number of suffixes defined */</font></i>
+<font color=#009900>int</font> <b><font color=#0000FF>const</font></b> NUMSUFFIX <font color=#990000>=</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>suffix_list<font color=#990000>)</font> <font color=#990000>/</font> <b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>definition<font color=#990000>)</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Remove a prefix from word and return number of prefix found */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>find_prefix</font></b><font color=#990000>(</font>string <font color=#990000>&amp;</font>word<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <font color=#009900>int</font> i<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Match each prefix against word */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> NUMPREFIX<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string <font color=#990000>&amp;</font>prefix <font color=#990000>=</font> prefix_list<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>word<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Check if a prefix matches at the beginning of the word */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>word<font color=#990000>.</font><b><font color=#000000>find</font></b><font color=#990000>(</font>prefix<font color=#990000>)</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Remove the prefix from the word */</font></i>
+            word<font color=#990000>.</font><b><font color=#000000>erase</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> prefix<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Return index of the prefix */</font></i>
+            <b><font color=#0000FF>return</font></b> i<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* No prefixes/suffixes matched */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Remove a suffix from word and return number of suffix found */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>find_suffix</font></b><font color=#990000>(</font>string <font color=#990000>&amp;</font>word<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <font color=#009900>int</font> i<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Match each prefix against word */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> NUMSUFFIX<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string <font color=#990000>&amp;</font>suffix <font color=#990000>=</font> suffix_list<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font>word<font color=#990000>;</font>
+        <font color=#009900>int</font> match<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Check if a prefix matches at the end of the word */</font></i>
+        match <font color=#990000>=</font> word<font color=#990000>.</font><b><font color=#000000>rfind</font></b><font color=#990000>(</font>suffix<font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>match <font color=#990000>!</font><font color=#990000>=</font> string<font color=#990000>:</font><font color=#990000>:</font>npos <font color=#990000>&amp;</font><font color=#990000>&amp;</font> match <font color=#990000>=</font><font color=#990000>=</font> word<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>-</font> suffix<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Remove the suffix from the word */</font></i>
+            word<font color=#990000>.</font><b><font color=#000000>erase</font></b><font color=#990000>(</font>match<font color=#990000>,</font> suffix<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Return index of the suffix */</font></i>
+            <b><font color=#0000FF>return</font></b> i<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* No prefixes/suffixes matched */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> count<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Throw exceptions on unexpected EOF */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit<font color=#990000>)</font><font color=#990000>;</font>
+       
+    <i><font color=#9A1900>/* Read how many words are to be processed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> count<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each word */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font>count <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string word<font color=#990000>;</font>
+        <font color=#009900>int</font> prefix <font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> suffix <font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Read the word from stdin */</font></i>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> word<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Search word for prefix and suffix */</font></i>
+        prefix <font color=#990000>=</font> <b><font color=#000000>find_prefix</font></b><font color=#990000>(</font>word<font color=#990000>)</font><font color=#990000>;</font>
+        suffix <font color=#990000>=</font> <b><font color=#000000>find_suffix</font></b><font color=#990000>(</font>word<font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Print 1st half of definitions */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>prefix <font color=#990000>!</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> prefix_list<font color=#990000>[</font>prefix<font color=#990000>]</font><font color=#990000>.</font>before<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>suffix <font color=#990000>!</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> suffix_list<font color=#990000>[</font>suffix<font color=#990000>]</font><font color=#990000>.</font>before<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Print out the root stem */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> word<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Print 2nd half of definitions */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>suffix <font color=#990000>!</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> suffix_list<font color=#990000>[</font>suffix<font color=#990000>]</font><font color=#990000>.</font>after<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>prefix <font color=#990000>!</font><font color=#990000>=</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> prefix_list<font color=#990000>[</font>prefix<font color=#990000>]</font><font color=#990000>.</font>after<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Print new line */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        
+        count<font color=#990000>-</font><font color=#990000>-</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF on input */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>ee<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: Unexpected EOF on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/2.cpp.html">https://acm2005.scusa.lsu.edu/problems/2.cpp.html (2024-03-01 16:29)</a> (Wayback snapshot 2024-03-01 16:29; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301162932/https://acm2005.scusa.lsu.edu/problems/2.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/2.cpp.html">live</a></div>

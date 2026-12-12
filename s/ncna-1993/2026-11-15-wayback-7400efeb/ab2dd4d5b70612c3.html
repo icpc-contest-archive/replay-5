@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/ec92/prob_f.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM East-Central Regional, Problem F - Draggin' The Line</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/ec92/prob_f.html">http://karrels.org/Ed/ACM/ec92/prob_f.html (2023-10-03 11:45)</a> (Wayback snapshot 2023-10-03 11:45; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/prob_f.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/ec92/prob_f.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/prob_g.html"> Problem G </a>
+ | <a href="d4581ed62bf9f10c.html">1992 ACM East-Central Regional problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003114513/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center><img src="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/header.gif" alt="1992 ACM East Central Regional Programming Contest" width=561 height=21></center>
+<p>
+
+<center>
+<img src="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/probf.gif" width=233 height=94><br>
+<img src="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/dragginline.gif" width=213 height=90 alt="Draggin' The Line">
+</center>
+<p>
+
+A popular speechwriter has recently decided to offer an additional
+service to her clients.  She will transfer the text of the speeches
+she develops for them onto a series of 3"&#215;5" index cards which
+they can then use during their presentation.  Since she uses a
+12-point monospaced font for visual clarity, she is able to get 18
+lines of 50 characters onto each card.
+<p>
+
+Many of her clients prefer to have some room reserved for notes on the
+top, bottom, or both top and bottom of each index card so that they
+can add last-minute comments or jot down a few related thoughts with
+the text on the front of the card just before delivering the speech.
+Consider the structure of each card as conveyed by the diagram below:
+<p>
+
+<img align=left src="https://web.archive.org/web/20231003114513/http://karrels.org/Ed/ACM/ec92/notecard.gif" width=305 height=171>
+
+The speechwriter is especially concerned about formatting the index
+cards to avoid four potential typographical miscues that can affect
+the number of index cards necessary and, more importantly, their
+readability for the speaker.  These are:
+
+<dl>
+<dt><em>orphans</em>
+<dd>when the last line of a paragraph begun on the previous card
+appears at the top of the current index card
+<dt><em>widows</em>
+<dd>when the first line of a paragraph continued on the next card
+appears at the bottom of the current index card
+<dt><em>leading blank lines</em> and <em>trailing blank lines</em>
+<dd>when a blank line which appears between two paragraphs appears at
+the top or bottom of the current index card
+</dl>
+<p>
+
+Write a program that will assist the speechwriter by accepting a set
+of margin parameters and the text of a speech and output a format
+report detailing which of these typographical miscues will occur if
+the text is transcribed without further modification onto 3"&#215;5"
+index cards.
+<p>
+
+<br clear=all>
+<h3>Input</h3>
+
+The input file will consis of two integers on a single line followed
+by the text to be placed onto the index cards.  The two integers
+(which will be separated by at least one space) respectively denote
+the number of lines which are to be reserved for the top and bottom
+margins on each card.  You may assume that any margin settings given
+will not overlap and that there will always be enough room left over
+for at least two lines of text to appear on each index card.  The
+remainder of the file will consist of an unknown number of lines of
+text from the speechwriter.  Each line of text will have already been
+formatted so that it consists of zero to fifty characters, not
+counting a standard carriage return character which will be used to
+terminate each line.  Paragraphs are delineated by exactly one blank
+line and will always contain at least two lines of text.
+<p>
+
+
+<h3>Output</h3>
+
+Your output will consist of a formatting report detailing the
+formatting errors (if any) which would appear on each index card.
+Each line of the report should indicate the index card number and the
+formatting error (<code>widow</code>, <code>orphan</code>,
+<code>leading blank line</code>, or <code>trailing blank line</code>)
+or the letters <code>OK</code> if none of these formatting errors is
+present.  Should multiple formatting errors occur on a single index
+card, these errors must be indicated across the output line in the
+order in which they occur on the card (top to bottom), with each error
+separated by a comma and a space from the one preceding it.  Refer to
+the example on the next page.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+3 5
+Why multiprocessing? Some computer systems employ
+a uniprocessor approach, in which a single
+processor performs the work. Multiprocessing
+systems (systems that employ two or more
+processors) offer a number of advantages over
+uniprocessors.  The most obvious is speed.
+
+     In theor, if a single processor can solve a
+problem in a given length of time, two identical
+processors working together should be able to
+solve the same problem in half of the time.
+
+     In practice, the nature of the problem of the
+design of the multiprocessing system may not
+provide such an ideal result. But there are many
+applications which show nearly linear speedups in
+processing speed as more processors are provided.
+
+Potential speedups from multiprocessing are even
+more attractive in light of recent developments in
+technology. The preformance of processors is
+increasing, while their price is dropping. System
+performance is being boosted by improvements in
+hardware design and programming techniques.
+
+    Multiprocessing also offers a level of system
+reliability not found in uniprocessor system.  If
+a processor fails, it can be quickly deconfigured
+while the remaining processors pick up its work.
+
+There are two basic approaches to multiprocessing
+evident in commercial systems today. Distributed
+memory multiprocessor systems usually consist of
+from eight to several thousand processors, each
+of which has its own memory. Processors typically
+communicate with each other only to read initial
+code and data, and to write final results. This is
+termed loose-coupling.
+
+The other common approach is called the shared-
+memory approach. These systems typically employ
+2 to 30 processors and use a common memory, all
+linked by a high-speed bus. This design is called
+tightly-coupled, since the processors must all
+coordinate their access to the common memory.
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Index Card #1:     OK
+Index Card #2:     orphan
+Index Card #3:     trailing blank line
+Index Card #4:     widow
+Index Card #5:     OK
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 12, 1999
+</body>
+</html>

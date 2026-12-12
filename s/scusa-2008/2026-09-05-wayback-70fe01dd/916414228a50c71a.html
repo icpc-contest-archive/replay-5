@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday/8.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><title>Another Version of the Truth</title>
+
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20240714035717/https://acm2008.scusa.lsu.edu/localdoc/friday/8_files/main-style.css">
+
+</head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/8.html">https://acm2008.scusa.lsu.edu/localdoc/friday/8.html (2024-07-14 03:57)</a> (Wayback snapshot 2024-07-14 03:57; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240714035717/https://acm2008.scusa.lsu.edu/localdoc/friday/8.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/8.html">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20240714035717/http://acmtst.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20240714035717/https://acm2008.scusa.lsu.edu/localdoc/friday/8_files/scusa.gif" alt="SCUSA Region" border="0" height="76" width="95"></a>
+<a href="https://web.archive.org/web/20240714035717/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20240714035717/https://acm2008.scusa.lsu.edu/localdoc/friday/8_files/acm-contest-logo.gif" alt="ACM Balloon Logo" border="0" height="70" width="115"></a>
+<a href="https://web.archive.org/web/20240714035717/http://acm2008.cct.lsu.edu/"><img src="https://web.archive.org/web/20240714035717/https://acm2008.scusa.lsu.edu/localdoc/friday/8_files/aaa.gif" alt="ICPC Masthead" border="0" height="28" width="351"></a>
+<br>
+2008 South Central USA Regional Programming Contest</div>
+
+
+
+<div class="contentPaper"><!-- <h2>Title of page</h2> --><h2 align="center">Another Version of the Truth</h2><p>
+<b>Introduction:</b>
+</p><p>
+<i>Influence</i> is a board game; while it can be played on almost any layout,
+an interesting layout is a hexagonal NxN grid, such that the layout resembles
+a rhombus.
+</p><p>
+An example 9x9 board is as follows:
+</p><pre>1 2 3 4 5 6 7 8 9
+ \ \ \ \ \ \ \ \ \                
+  * * * * * * * * * — A
+   * * * * * * * * * — B
+    * * * * * * * * * — C
+     * * * * * * * * * — D
+      * * * * * * * * * — E
+       * * * * * * * * * — F
+        * * * * * * * * * — G
+         * * * * * * * * * — H
+          * * * * * * * * * — I
+</pre>
+On the above grid, F5 is adjacent to F4, F6, E5, E6, G4, and G5.  (These
+coordinates are not used in the problem, but are useful for understanding
+the underlying adjacencies.)
+<p>
+The rules of <i>Influence</i> are simple; the pertinent details are as follows:
+</p><ul>
+<li>Players take turns placing Manipulators on the board.  Manipulators
+occupy a single location, and there may be at most one Manipulator at a
+location.  If there is no empty location on the board to place a piece, the
+player must pass their turn.</li>
+<li>Each player has a certain amount of Influence.  A player has a single point
+of Influence for every location on the board that is <i>strictly closer</i> to
+one of their Manipulators than a Manipulator of any other player.  This is not
+"straight-line" distance, but the number of cells in a minimal path to a
+Manipulator.  On the above grid, the cell F5 is 2 steps away from G6, 1 step
+away from G5, and 0 steps away from itself.</li>
+<li>The player with the most Influence at the end of the game wins.</li>
+</ul>
+In the sample input below, the first player (represented by "!" marks) has
+only two Influence, that provided by the locations that his Manipulators are
+on; the second player (represented by "@" signs) has ten Influence, and the
+third player (represented by "#" marks) has four Influence.  There are nine
+locations that provide Influence to no player, as they are equally distant
+from two or more of the players.
+<p>
+Given a particular board layout, answer this question: what would the
+resulting Influence be for each player's optimal move if they were making the
+last move in the game?
+</p><p>
+Moves are to be considered independently; that is, the
+maximum score for the second player should be calculated based on the original
+board layout, <i>not</i> the one after the first player's best move.
+</p><p>
+<b>Input:</b>
+</p><p>
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 ≤ <i>N</i> ≤ 100) indicating the number of data sets.
+Each data set consists of the following components:
+</p><ul>
+<li>A line containing a single integer <i>P</i> (2 ≤ <i>P</i> ≤ 4)
+indicating the number of players in the game;</li>
+<li>A line containing a single integer <i>D</i> (1 ≤ <i>D</i> ≤ 26)
+indicating the board's dimension (9 would represent the 9x9 board above); and
+</li><li>A series of <i>D</i> lines, each representing a row on the board from
+top to bottom. Each location on the row is represented by one of the following
+characters, separated by spaces:
+<ul>
+<li><tt>.</tt> — An empty location;</li>
+<li><tt>!</tt> — A piece for the first player;</li>
+<li><tt>@</tt> — A piece for the second player;</li>
+<li><tt>#</tt> — A piece for the third player (if playing); or</li>
+<li><tt>$</tt> — A piece for the fourth player (if playing).</li>
+</ul>
+<b>Note that there may be extra whitespace on these lines</b> (and only these
+lines).  This is to make the input resemble the layout shown above.</li>
+</ul>
+<p>
+<b>Output:</b>
+</p><p>
+For each data set in the input, output the heading
+"<tt>DATA SET #<i>K</i></tt>" where <i>K</i> is 1 for the first
+data set, 2 for the second, etc.  Then print <i>P</i> lines, each representing
+the maximum score possible for, in order, the first, second, third (if playing),
+and fourth (if playing) player if they were to make a single last move.
+</p><p>
+<b>Sample Input:</b>
+</p><pre>1
+3
+5
+! . . # .
+ . @ . . !
+  . . . . #
+   . . @ . .
+    . . . . .
+</pre>
+<p>
+<b>Sample Output:</b>
+</p><pre>DATA SET #1
+5
+13
+7
+</pre>
+<p>
+<!-- Content goes here. --></p></div><div class="footer">The statements
+and opinions included in these pages are those of the Hosts of the
+South Central USA Regional Programming Contest only. Any statements and
+opinions included in these pages are not those of Louisiana State
+University or the LSU Board of Supervisors.
+<br>© 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 South Central USA Regional Programming Contest</div>
+</div>
+
+</body></html>

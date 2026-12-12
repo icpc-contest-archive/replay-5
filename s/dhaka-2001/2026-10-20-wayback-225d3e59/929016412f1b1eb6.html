@@ -1,0 +1,166 @@
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.buet.ac.bd/acm/problems/d.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Problem D</TITLE>
+<META NAME="Template" CONTENT="C:\PROGRAM FILES\MICROSOFT OFFICE\OFFICE\html.dot">
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.buet.ac.bd/acm/problems/d.html">http://www.buet.ac.bd/acm/problems/d.html (2002-09-19 09:17)</a> (Wayback snapshot 2002-09-19 09:17; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/dhaka-2001.html">dhaka-2001</a> &middot; <a href="https://web.archive.org/web/20020919091759/http://www.buet.ac.bd/acm/problems/d.html">wayback</a> &middot; <a href="http://www.buet.ac.bd/acm/problems/d.html">live</a></div>
+
+
+<B><FONT SIZE=5><P ALIGN="CENTER">Problem D</P>
+</FONT><FONT SIZE=6><P ALIGN="CENTER">Minimal Cover of Prime Implicants</P>
+</FONT><P ALIGN="CENTER">Input: </B>d.in</P>
+<B><P ALIGN="CENTER">Output: </B>standard output</P>
+<P ALIGN="JUSTIFY">In combinational logic design, a Boolean function is classically expressed as sum of minterms. For example, F(x, y, z) = x<FONT FACE="Symbol">¢</FONT> y<FONT FACE="Symbol">¢</FONT> z + x<FONT FACE="Symbol">¢</FONT> yz + xyz<FONT FACE="Symbol">¢</FONT> + xyz is a Boolean function, where x<FONT FACE="Symbol">¢</FONT> y<FONT FACE="Symbol">¢</FONT> z, x<FONT FACE="Symbol">¢</FONT> yz, xyz<FONT FACE="Symbol">¢</FONT> , and xyz are the <I>minterms (MTs)</I> of the function. Usually, minterms are represented using their binary or decimal representation. For example, minterm x<FONT FACE="Symbol">¢</FONT> y<FONT FACE="Symbol">¢</FONT> z can be represented as 001(binary) or simply as 1(decimal) and minterm x<FONT FACE="Symbol">¢</FONT> yz can be represented as 011(binary) or 3(decimal). Using this numeric representation of minterms, the above function can be expressed as F(x, y, z) = <FONT FACE="Symbol">S</FONT> (1, 3, 6, 7) or F(x, y, z) = <FONT FACE="Symbol">S</FONT> (001, 011, 110, 111). Very often, the binary representation of minterms are used for computer based processing of Boolean function.</P>
+<P ALIGN="JUSTIFY">Using the Boolean algebra theorem Ax + Ax<FONT FACE="Symbol">¢</FONT> = A, we can combine two product terms to generate a reduced product term. For example, x<FONT FACE="Symbol">¢</FONT> y<FONT FACE="Symbol">¢</FONT> z + x<FONT FACE="Symbol">¢</FONT> yz = x<FONT FACE="Symbol">¢</FONT> z and xyz<FONT FACE="Symbol">¢</FONT> + xyz = xy. The reduced product terms of a function are called <I>prime implicants (PIs)</I> of the function. Therefore, a Boolean function can be expressed as sum of prime implicants. For example, the above function can be expressed as F(x, y, z) = x<FONT FACE="Symbol">¢</FONT> z + xy. Very often, the prime implicants are represented using binary notation, where a missing variable is represented by <FONT FACE="Symbol">-</FONT> . For example, the prime implicant x<FONT FACE="Symbol">¢</FONT> z is represented as 0<FONT FACE="Symbol">-</FONT> 1 and xy is represented as 11<FONT FACE="Symbol">-</FONT> . Then the above function can be expressed as F(x, y, z) = <FONT FACE="Symbol">S</FONT> ( 0<FONT FACE="Symbol">-</FONT> 1, 11<FONT FACE="Symbol">-</FONT> ).</P>
+<P ALIGN="JUSTIFY">Most of the prime implicant generation algorithms generate more prime implicants than the minimum requirement. For example, for the above function, minterms 001 and 011 generate the prime implicant 0<FONT FACE="Symbol">-</FONT> 1, minterms 110 and 111 generate the prime implicant 11<FONT FACE="Symbol">-</FONT> , and minterms 011 and 111 generate the prime implicant <FONT FACE="Symbol">-</FONT> 11. But the prime implicant <FONT FACE="Symbol">-</FONT> 11 is not required for expressing the function. Therefore, given a set of minterms and a set of prime implicants for a function, it is required to find a minimal subset of the prime implicants that covers all the minterms of the function. The problem is indeed an optimization problem. An algorithm exists for this problem called c<I>over most algorithm</I>, which is discussed below.</P>
+<I><P ALIGN="JUSTIFY">Cost</I> of a prime implicant is the number of 0s and 1s in the prime implicant. For example, the cost of the prime implicant 0<FONT FACE="Symbol">-</FONT> 1 is 2. A prime implicant <I>covers</I> a minterm if and only if the prime implicant can be expanded to produce the minterm. For example, the prime implicant 0<FONT FACE="Symbol">-</FONT> 1 covers the minterms 001 and 011. </P>
+<P ALIGN="JUSTIFY">In cover most algorithm, the <I>first choice</I> is a prime implicant that covers maximum number of minterms. If more than one prime implicant cover the same number of minterms, the choice is the prime implicant with the minimum cost. Tie is broken by selecting the first prime implicant in order. The algorithm is illustrated below for the above function using the following table. A x in the table indicates covering.</P>
+<FONT SIZE=2><P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">&nbsp;</P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=451>
+<TR><TD WIDTH="16%" VALIGN="TOP">
+<FONT FACE="Courier New" SIZE=2><P>    </FONT><FONT FACE="Courier New">&nbsp&nbsp&nbspMT</P>
+<P>PI</FONT></TD>
+<TD WIDTH="10%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>001</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>011</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>110</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>111</FONT></TD>
+<TD WIDTH="14%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>Cost</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>No of minterms covered</FONT></TD>
+</TR>
+<TR><TD WIDTH="16%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">0-1</FONT></TD>
+<TD WIDTH="10%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">X</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">x</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="14%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+</TR>
+<TR><TD WIDTH="16%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">11- </FONT></TD>
+<TD WIDTH="10%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">X</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">x</FONT></TD>
+<TD WIDTH="14%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+</TR>
+<TR><TD WIDTH="16%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">-11</FONT></TD>
+<TD WIDTH="10%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">x</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="11%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">x</FONT></TD>
+<TD WIDTH="14%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<P ALIGN="JUSTIFY">The first choice is the prime implicant 0<FONT FACE="Symbol">-</FONT> 1. Then the problem reduces to the following table.</P>
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=402>
+<TR><TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp&nbsp&nbspMT</P>
+<P>PI</FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>110</FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>111</FONT></TD>
+<TD WIDTH="15%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>Cost</FONT></TD>
+<TD WIDTH="30%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>No of minterms covered</FONT></TD>
+</TR>
+<TR><TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">11- </FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">x</FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">X</FONT></TD>
+<TD WIDTH="15%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+<TD WIDTH="30%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+</TR>
+<TR><TD WIDTH="29%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">-11</FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P>&nbsp;</FONT></TD>
+<TD WIDTH="13%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">X</FONT></TD>
+<TD WIDTH="15%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">2</FONT></TD>
+<TD WIDTH="30%" VALIGN="TOP">
+<FONT FACE="Courier New"><P ALIGN="JUSTIFY">1</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<P ALIGN="JUSTIFY">The next choice is the prime implicant 11<FONT FACE="Symbol">-</FONT> . Then the problem reduces to null and the minimum cover of the given prime implicants is 0<FONT FACE="Symbol">-</FONT> 1 and 11<FONT FACE="Symbol">-</FONT> .</P>
+<P ALIGN="JUSTIFY">You need to write a program to find the minimal cover of prime implicants for a given set of prime implicants and a set of minterms for a function. You also need to identify whether the given set of prime implicants covers all the minterms of the function or not. If the given set of prime implicants does not cover all the minterms, the minimal cover produced by this algorithm will not cover the given function.</P>
+<B><FONT SIZE=4><P ALIGN="JUSTIFY">Input</P>
+</B></FONT><P ALIGN="JUSTIFY">The input may contain multiple test cases. Each test case starts with three integers in a line for <I>number of variables</I>, <I>number of minterms</I>, and <I>number of prime implicants</I> as shown in the sample input. In the next line(s) minterms are listed separated by space or new line as shown in the sample input. In the following line(s) prime implicants are listed separated by space or new line. The range of number of variables is 2 to 20. Number of minterms and number of prime implicants will not exceed 200<FONT SIZE=2>. </FONT>The input terminates with three zeros for number of variables, number of minterms, and number of prime implicants.</P>
+<B><FONT SIZE=4><P ALIGN="JUSTIFY">Output</P>
+</B></FONT><P ALIGN="JUSTIFY">For each test case in the input, print the test case number followed by either <FONT FACE="Courier New">No of required PIs = &lt;<I>value</I>&gt;</FONT> or <FONT FACE="Courier New">PIs don’t cover all MTs</FONT> depending on the input case as shown in the sample output. Print a blank line between two successive test cases.</P>
+<B><FONT SIZE=4><P ALIGN="JUSTIFY">Sample Input</P>
+</B></FONT><FONT FACE="Courier New">
+<pre>
+4 7 5
+0001 0010 0101 0110 1001 1101 1110
+--01 -11- 0-1- 0--1 -1-1
+4 8 5
+0000 0010 0100 1000
+1010 1011 1100 1101
+---0 -10- 101- 01-- 0-0-
+4 9 5
+0000 0010 0011 0100 1000 1010 1011 1100 1101
+---0 -10- 101- 01-- 0-0-
+5 15 6
+00110 00100 01110 01100 11000 11010 11110 11100 10110 10100
+01111 01101 11111 11101 10001
+-11-- --1-0 001-- 11--0 10001 01-11
+0 0 0
+</pre>
+</FONT><B><FONT SIZE=4><P ALIGN="JUSTIFY">Sample Output</P>
+</B></FONT><FONT FACE="Courier New">
+<pre>
+Test #1: No of required PIs = 3
+Test #2: No of required PIs = 3
+Test #3: PIs don’t cover all MTs
+Test #4: No of required PIs = 4
+</pre>
+</FONT><FONT FACE="Courier New" SIZE=2><P ALIGN="JUSTIFY">&nbsp;</P></FONT></BODY>
+</HTML>

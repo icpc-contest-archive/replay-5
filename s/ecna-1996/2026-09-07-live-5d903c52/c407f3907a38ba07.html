@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.karrels.org/Ed/ACM/ec96/prob_5.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Problem 5 - MPI Maelstrom</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.karrels.org/Ed/ACM/ec96/prob_5.html">http://www.karrels.org/Ed/ACM/ec96/prob_5.html</a> (live crawl 2026-09-07; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1996.html">ecna-1996</a> &middot; <a href="https://web.archive.org/web/*/http://www.karrels.org/Ed/ACM/ec96/prob_5.html">wayback</a> &middot; <a href="http://www.karrels.org/Ed/ACM/ec96/prob_5.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="87791aa8ac53cad4.html">Problem 6</a>
+ | <a href="6a3cf9764a3a44d4.html">1996 East-Central problem set</a>
+ | <a href="http://www.karrels.org/Ed/ACM/index.html">My ACM problem archive</a>
+ | <a href="http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h2> ACM East Central Region<br>
+1996 Regional Programming Contest</h2>
+</center>
+
+<h3> Problem 5 - MPI Maelstrom </h3>
+
+BIT has recently taken delivery of their new supercomputer, a 32 processor Apollo Odyssey 
+distributed shared memory machine with a hierarchical communication subsystem. Valentine 
+McKee's research advisor, Jack Swigert, has asked her to benchmark the new system. 
+<p>
+
+"Since the Apollo is a distributed shared memory machine, memory access and communication
+times are not uniform," Valentine told Swigert.  "Communication is fast between processors 
+that share the same memory subsystem, but it is slower between processors that are not on the 
+same subsystem. Communication between the Apollo and machines in our lab is slower yet."
+<p>
+
+"How is Apollo's port of the Message Passing Interface (MPI) working out?" Swigert asked.
+<p>
+
+"Not so well," Valentine replied.  "To do a broadcast of a message from one processor to all 
+the other <em>n</em> - 1 processors, they just do a sequence of <em>n</em> - 1 sends.
+That really serializes things and kills the performance."
+<p>
+
+"Is there anything you can do to fix that?"
+<p>
+
+"Yes," smiled Valentine.  "There is.  One the first processor has sent the message
+to another, those two can then send messages to two other hosts at the same time.
+Then there will be four hosts that can send, and so on."
+<p>
+
+"Ah, so you can do the broadcast as a binary tree!"
+<p>
+
+"Not really a binary tree -- there are some particular features of our network
+that we should exploit.  The interface cards we have allow each processor to
+simultaneously send messages to any number of the other processors connected
+to it.  However, the messages don't necessarily
+arrive at the destinations at the same time --- there is a communication cost involved. In general, 
+we need to take into account the communication costs for each link in our network topologies 
+and plan accordingly to minimize the total time required to do a broadcast."
+<p>
+
+<h3>Input</h3>
+The input will describe the topology of a network connecting n processors. The first line of 
+the input will be <em>n</em>, the number of processors, such that 1 &lt;= <em>n</em> &lt;= 100.
+<p>
+
+The rest of the input defines an adjacency matrix, <em>A</em>. The adjacency matrix is square and 
+of size <em>n</em>&#215;<em>n</em>. Each of its entries will be either an integer or the character <em>x</em>.
+The value of <em>A</em><sub>(<em>i</em>, <em>j</em>)</sub>
+indicates the expense of sending a message directly from node <em>i</em> to node <em>j</em>. A value of <em>x</em> for 
+<em>A</em><sub>(<em>i</em>, <em>j</em>)</sub> indicates that a message cannot be sent directly from node <em>i</em> to node <em>j</em>. 
+<p>
+
+Note that for a node to send a message to itself does not require network communication, 
+so <em>A</em><sub>(<em>i</em>, <em>i</em>)</sub> = 0 for 1 &lt;= <em>i</em> &lt;= <em>n</em>. Also, you may assume that the network is undirected (messages can 
+go in either direction with equal overhead), so that <em>A</em><sub>(<em>i</em>, <em>j</em>)</sub> = <em>A</em><sub>(<em>j</em>, <em>i</em>)</sub>. Thus only the entries on the 
+(strictly) lower triangular portion of A will be supplied.
+<p>
+
+The input to your program will be the lower triangular section of <em>A</em>. That is, the second line 
+of input will contain one entry, <em>A</em><sub>(<em>2</em>, <em>1</em>)</sub>. The next line will contain two entries, <em>A</em><sub>(<em>3</em>, <em>1</em>)</sub> and <em>A</em><sub>(<em>3</em>, <em>2</em>)</sub>, 
+and so on. 
+<p>
+
+<h3>Output</h3>
+Your program should output the minimum communication time required to broadcast a
+message from the first processor to all the other processors. 
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+5 
+50 
+30 5 
+100 20 50 
+10 x x 10 
+</pre>
+
+
+<h3>Output for the Sample Input</h3>
+<pre>
+35 
+</pre>
+
+<h3>Judge's Data</h3>
+Set 1 <a href="http://www.karrels.org/Ed/ACM/ec96/5in1">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/5out1">output</a><br>
+Set 2 <a href="http://www.karrels.org/Ed/ACM/ec96/5in2">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/5out2">output</a><br>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 25, 1997
+</body>
+</html>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="ctl00_head1">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.fzu.edu.cn/acmicpc-2010-fuzhou/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>
+	ACM/ICPC Asia Regional - 2010 FuZhou
+</title><meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+    <!--[if IE]><link rel="stylesheet" type="text/css" media="screen" href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/nav_ie_home.css" /><![endif]--> 
+<link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/0-base.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/1-layout.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/3-default.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/4-pages.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/5-Admin.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/nav.css" type="text/css" rel="stylesheet" /><link href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/App_Themes/Default/nav_ie_home.css" type="text/css" rel="stylesheet" /></head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.fzu.edu.cn/acmicpc-2010-fuzhou/">http://acm.fzu.edu.cn/acmicpc-2010-fuzhou/ (2010-12-08 21:35)</a> (Wayback snapshot 2010-12-08 21:35; website copy, 1 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/fuzhou-2010.html">fuzhou-2010</a> &middot; <a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn/acmicpc-2010-fuzhou/">wayback</a> &middot; <a href="http://acm.fzu.edu.cn/acmicpc-2010-fuzhou/">live</a></div>
+
+    <form name="aspnetForm" method="post" action="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Default.aspx" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTI4NTk5MzU3Nw9kFgJmD2QWAgIDD2QWAgIBD2QWBAIBDxYCHgtfIUl0ZW1Db3VudAIGFgxmD2QWAmYPFQUBIw1VcGxvYWRzLzcuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAIBD2QWAmYPFQUBIw1VcGxvYWRzLzYuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAICD2QWAmYPFQUBIw1VcGxvYWRzLzUuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAIDD2QWAmYPFQUBIw1VcGxvYWRzLzQuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAIED2QWAmYPFQUBIw1VcGxvYWRzLzMuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAIFD2QWAmYPFQUBIw1VcGxvYWRzLzIuanBnDOemj+Wkp+e+juaZrwznpo/lpKfnvo7mma8M56aP5aSn576O5pmvZAIDDxYCHwACCBYQZg9kFgJmDxUFAjQyIeemj+W3nui1m+WMuueOsOWcuui1m+mimOebruS4i+i9vSHnpo/lt57otZvljLrnjrDlnLrotZvpopjnm67kuIvovb00PGltZyBzcmMgPSAnSW1hZ2VzL25ldy5naWYnIGFsdD0nbmV3JyBoZWlnaHQ9JzEyJyAvPgsxMi0wNyAxNjowNGQCAQ9kFgJmDxUFAjQxIeemj+W3nui1m+WMuueOsOWcuui1m+eFp+eJh+S4i+i9vSHnpo/lt57otZvljLrnjrDlnLrotZvnhafniYfkuIvovb0ACzExLTI5IDIxOjEwZAICD2QWAmYPFQUCNDAuQUNNLUlDUEPkuprmtLLljLrpooTpgInotZso56aP5beeKeernui1m+e7k+aenC5BQ00tSUNQQ+S6mua0suWMuumihOmAiei1myjnpo/lt54p56ue6LWb57uT5p6cAAsxMS0yMiAyMjozNWQCAw9kFgJmDxUFAjM4M+emj+W3nui1m+WMuueDrei6q+i1m+WPiueOsOWcuui1m+WcuuWkluaOkuWQjeWcsOWdgDPnpo/lt57otZvljLrng63ouqvotZvlj4rnjrDlnLrotZvlnLrlpJbmjpLlkI3lnLDlnYAACzExLTIwIDEyOjE2ZAIED2QWAmYPFQUCMzcV56aP5bee6LWb5Yy66YKA6K+35Ye9Feemj+W3nui1m+WMuumCgOivt+WHvQALMTEtMDkgMjI6NTBkAgUPZBYCZg8VBQIzNjznpo/lt57otZvljLrphZLlupfkvY/lrr/jgIHov5TnqIvnpajpooTorqLlt6XkvZzlt7Lnu4/lvIDlp4s556aP5bee6LWb5Yy66YWS5bqX5L2P5a6/44CB6L+U56iL56Wo6aKE6K6i5bel5L2c5bey57uPLi4uAAsxMC0yMyAwOToyMGQCBg9kFgJmDxUFAjM1G+emj+W3nueOsOWcuui1m+WQjemineWIhumFjRvnpo/lt57njrDlnLrotZvlkI3pop3liIbphY0ACzEwLTIxIDE4OjMyZAIHD2QWAmYPFQUCMzQh56aP5bee6LWb5Yy6546w5Zy66LWb5pmL57qn6KeE5YiZIeemj+W3nui1m+WMuueOsOWcuui1m+aZi+e6p+inhOWImQALMTAtMTIgMTY6MzBkZHOZeBoioVmfEPIP/dfPoKsrM5GT" />
+
+        <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/banner.jpg" alt=""/>
+        <div id="nav" class="w900">
+            <ul>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Default.aspx">首 页</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=2">竞赛简介</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=3">竞赛机构</a></li>                  
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=18">竞赛规则</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=4">竞赛环境</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=5">竞赛日程</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Login.aspx">竞赛报名</a> </li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=8">竞赛结果</a></li>
+                <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/en/Default.aspx">English</a></li>
+            </ul>
+        </div>        
+        <div id="wrap" class="w900 left">
+            
+        <div class="sidebar">
+            <div class="box side-box">
+                <h3>精彩照片</h3>
+                 <div id="gallery" class="left content">  
+                     
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/7.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                        
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/6.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                        
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/5.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                        
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/4.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                        
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/3.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                        
+                             <a href="#" class="show" target="_blank">
+                                <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Uploads/2.jpg" alt="福大美景"  title="福大美景" rel="福大美景 " />
+                            </a>
+                             
+                    <div class="caption left">
+                        <div class="content1 left">
+                        </div>
+                    </div>
+                </div>  
+            </div>
+            <div class="box side-box" id="contact">
+                <h3>联系我们</h3>
+                <div class="content">
+                    <span>吴老师：yjwu (at) fzu.edu.cn </span><br />
+                    <span>傅老师：fu  (at) fzu.edu.cn </span><br />
+                    <span>FzuACM：acmicpc (at) fzu.edu.cn </span><br />
+                    <span>联系电话：0591-22865176</span><br />
+                </div>                            
+            </div>
+       </div>
+      
+        <div id="news-box" class="box">
+            <h3>最新消息</h3>
+            <div class="content">
+                <ul class="news-list">
+                
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=42" title="福州赛区现场赛题目下载">福州赛区现场赛题目下载</a><img src = "https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/new.gif" alt='new' height='12' /><font class="gray">[12-07 16:04]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=41" title="福州赛区现场赛照片下载">福州赛区现场赛照片下载</a><font class="gray">[11-29 21:10]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=40" title="ACM-ICPC亚洲区预选赛(福州)竞赛结果">ACM-ICPC亚洲区预选赛(福州)竞赛结果</a><font class="gray">[11-22 22:35]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=38" title="福州赛区热身赛及现场赛场外排名地址">福州赛区热身赛及现场赛场外排名地址</a><font class="gray">[11-20 12:16]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=37" title="福州赛区邀请函">福州赛区邀请函</a><font class="gray">[11-09 22:50]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=36" title="福州赛区酒店住宿、返程票预订工作已经开始">福州赛区酒店住宿、返程票预订工作已经...</a><font class="gray">[10-23 09:20]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=35" title="福州现场赛名额分配">福州现场赛名额分配</a><font class="gray">[10-21 18:32]</font></li>
+                    
+                        <li><a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=34" title="福州赛区现场赛晋级规则">福州赛区现场赛晋级规则</a><font class="gray">[10-12 16:30]</font></li>
+                    
+                </ul>  
+            </div>
+        </div>
+        
+        <div class="sidebar" id="important-date">    
+            <div class="box side-box">
+                <h3>重要日期</h3>
+                <div class="content">
+                    <table>                       
+                        <tr><td>网络赛报名开始</td><td>8月27日</td></tr>
+                        <tr><td>网络赛报名截止</td><td>9月30日</td></tr>
+                        <tr><td>网络赛日期</td><td>10月10日</td></tr>
+                        <tr><td>现场赛报名截止</td><td>10月25日 24:00</td></tr>
+                        <tr><td>现场赛注册</td><td>11月19日</td></tr>
+                        <tr><td>现场赛日期</td><td>11-20～11-21</td></tr>
+                    </table>
+
+                </div>
+            </div>
+            
+            <div class="box side-box" id="sponsor-link">
+                <h3>友情链接</h3>
+                <div class="content">
+                    <h4>赞助商</h4>
+                    <a href="https://web.archive.org/web/20101208213524/http://www.ibm.com" target="_blank">
+                        <img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/ibm.gif" alt="IBM" /></a> <a href="#" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/xwyd.gif" alt="虚位以待" /></a>
+                    <h4>相关链接</h4><a href="https://web.archive.org/web/20101208213524/http://www.fzu.edu.cn/" target="_blank">[福州大学]</a><a href="https://web.archive.org/web/20101208213524/http://hi.baidu.com/cjhwang" target="_blank">[黄金雄教授博客(简体中文版)]</a>
+                </div>
+            </div>
+         </div>   
+        <div class="box guide-box">
+            <h3>参赛向导</h3>
+            <div class="content">
+                <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=6" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/ditu.gif" alt="交通指南" /></a>
+                    <span><a href="#" target="_blank">交通指南</a></span>
+                </div>
+                 <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=16" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/jdbg.gif" alt="酒店宾馆" /></a>
+                    <span><a href="#" target="_blank">酒店宾馆</a></span>
+                </div>
+                 <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/ShowArticle.aspx?aid=17" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/gwzn.gif" alt="购物指南" /></a>
+                    <span><a href="#" target="_blank">购物指南</a></span>
+                </div>
+                 <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://www.fzu.edu.cn/zh/xxgl.php" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/fdjj.gif" alt="福大简介" /></a>
+                    <span><a href="https://web.archive.org/web/20101208213524/http://www.fzu.edu.cn/zh/xxgl.php" target="_blank">福大简介</a></span>
+                </div>
+                 <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://www.fuzhou.gov.cn/zfb/xxgk/zjrc/" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/zjrc.gif" alt="走进榕城" /></a>
+                    <span><a href="https://web.archive.org/web/20101208213524/http://www.fuzhou.gov.cn/zfb/xxgk/zjrc/" target="_blank">走进榕城</a></span>
+                </div>
+                 <div class="guide">
+                    <a href="https://web.archive.org/web/20101208213524/http://www.fj.gov.cn/bmdd/" target="_blank"><img src="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Images/bmdd.gif" alt="八闽大地" /></a>
+                    <span><a href="https://web.archive.org/web/20101208213524/http://www.fj.gov.cn/bmdd/" target="_blank">八闽大地</a></span>
+                </div>
+            </div>
+        </div>        
+ 
+        </div>
+        <div id="footer" class="left">
+             <p>Copyright 2010 <a href="https://web.archive.org/web/20101208213524/http://cmcs.fzu.edu.cn/" target="_blank">福州大学数学与计算机科学学院</a> All rights reserved.</p>
+             <p>网站版本:V2.0.0.20100923 &nbsp;技术支持：<a href="https://web.archive.org/web/20101208213524/http://www.zhongsisi.com/" target="_blank">钟思思</a></p>
+             <p>建议使用 1024x768以上分辨率浏览&nbsp;<a href="https://web.archive.org/web/20101208213524/http://acm.fzu.edu.cn:80/acmicpc-2010-fuzhou/Admin/Login.aspx">管理登录</a></p>
+        </div>
+    </form>
+    
+
+    
+        
+</body>
+</html>

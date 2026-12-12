@@ -1,0 +1,423 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/8.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;set&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;stdlib.h&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, the most favorable board layout for each</font></i>
+<i><font color="#9A1900"> * player will be printed to stderr. If compiled -DSTEP, every board position</font></i>
+<i><font color="#9A1900"> * searched will be printed.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* Maximum dimensions of the playing board */</font></i>
+<b><font color="#000080">#define</font></b> MAXDIM <font color="#993399">26</font>
+
+<i><font color="#9A1900">/* Maximum number of players */</font></i>
+<b><font color="#000080">#define</font></b> MAXPLAYER <font color="#993399">4</font>
+
+<i><font color="#9A1900">/* Return the maximum of two numbers */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">max</font></b><font color="#990000">(</font>a<font color="#990000">,</font>b<font color="#990000">)</font> <font color="#990000">((</font>a<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#990000">(</font>b<font color="#990000">)</font> <font color="#990000">?</font> <font color="#990000">(</font>a<font color="#990000">)</font> <font color="#990000">:</font> <font color="#990000">(</font>b<font color="#990000">))</font>
+
+<i><font color="#9A1900">/* A convenient way to represent a single coordinate */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> point_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* List of manipulators for all players in a dataset */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>point_t<font color="#990000">&gt;</font> manip_t<font color="#990000">[</font>MAXPLAYER<font color="#990000">];</font>
+
+<i><font color="#9A1900">/* Set of all manipulators; used to check for occupied cells */</font></i>
+<b><font color="#0000FF">typedef</font></b> set<font color="#990000">&lt;</font>point_t<font color="#990000">&gt;</font> set_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Lookup table mapping player number to their ASCII character in the input */</font></i>
+<b><font color="#0000FF">const</font></b> <font color="#009900">char</font> avatar<font color="#990000">[</font>MAXPLAYER<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <font color="#FF0000">'!'</font><font color="#990000">,</font> <font color="#FF0000">'@'</font><font color="#990000">,</font> <font color="#FF0000">'#'</font><font color="#990000">,</font> <font color="#FF0000">'$'</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Size of the hex grid used in the current dataset */</font></i>
+<font color="#009900">int</font> size<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Number of players in the current dataset */</font></i>
+<font color="#009900">int</font> players<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Optimization: Precompute what the influence of each cell is for the initial</font></i>
+<i><font color="#9A1900"> * board configuration. Each element in init_influence[][] is 0, 1, 2, or 3 if</font></i>
+<i><font color="#9A1900"> * that player has influence over the cell or -1 if this cell is neutral. The</font></i>
+<i><font color="#9A1900"> * distance from each cell to the closest manipulator is also precomputed and</font></i>
+<i><font color="#9A1900"> * stored in init_distance[][]. Precomputing the distances allows us to later</font></i>
+<i><font color="#9A1900"> * recompute the influence of any given cell in O(1) time.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> init_influence<font color="#990000">[</font>MAXDIM<font color="#990000">][</font>MAXDIM<font color="#990000">];</font>
+<font color="#009900">int</font> init_distance<font color="#990000">[</font>MAXDIM<font color="#990000">][</font>MAXDIM<font color="#990000">];</font>
+
+<i><font color="#9A1900">/* Lookup the player number for a given ASCII avatar character */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">find_avatar</font></b><font color="#990000">(</font><font color="#009900">char</font> id<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> i<font color="#990000">;</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> MAXPLAYER<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>avatar<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> id<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* SANITY CHECK: Verify character used is valid for number of players */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>i <font color="#990000">&gt;=</font> players<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unknown character in grid: "</font> <font color="#990000">&lt;&lt;</font> id <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> i<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Calculate the distance in cells between two points in a hex grid */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">length</font></b><font color="#990000">(</font>point_t p1<font color="#990000">,</font> point_t p2<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    point_t <b><font color="#000000">diff</font></b><font color="#990000">(</font>p1<font color="#990000">.</font>first <font color="#990000">-</font> p2<font color="#990000">.</font>first<font color="#990000">,</font> p1<font color="#990000">.</font>second <font color="#990000">-</font> p2<font color="#990000">.</font>second<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* If row and col directions have the same sign (or one is zero) */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>diff<font color="#990000">.</font>first <font color="#990000">*</font> diff<font color="#990000">.</font>second <font color="#990000">&gt;=</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#000000">abs</font></b><font color="#990000">(</font>diff<font color="#990000">.</font>first<font color="#990000">)</font> <font color="#990000">+</font> <b><font color="#000000">abs</font></b><font color="#990000">(</font>diff<font color="#990000">.</font>second<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If the directions have different signs */</font></i>
+    <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#000000">max</font></b><font color="#990000">(</font><b><font color="#000000">abs</font></b><font color="#990000">(</font>diff<font color="#990000">.</font>first<font color="#990000">),</font> <b><font color="#000000">abs</font></b><font color="#990000">(</font>diff<font color="#990000">.</font>second<font color="#990000">));</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Precompute the influence and distance to closest manipulator for the initial</font></i>
+<i><font color="#9A1900"> * board configuration. Tha "manip" argument is a list of all manipulators</font></i>
+<i><font color="#9A1900"> * in this data set.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">precompute</font></b><font color="#990000">(</font>manip_t <font color="#990000">&amp;</font>manip<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Precompute each cell on the board */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> size<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> size<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+            <font color="#009900">int</font> mindist <font color="#990000">=</font> <font color="#993399">9999999</font><font color="#990000">;</font>
+            <font color="#009900">int</font> minplayer <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+            point_t <b><font color="#000000">cell</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">);</font>    
+
+            <i><font color="#9A1900">/* Check the distance to every manipluator of every player */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> player <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> player <font color="#990000">&lt;</font> players<font color="#990000">;</font> player<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> manip<font color="#990000">[</font>player<font color="#990000">].</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+                    <font color="#009900">int</font> dist <font color="#990000">=</font> <b><font color="#000000">length</font></b><font color="#990000">(</font>cell<font color="#990000">,</font> manip<font color="#990000">[</font>player<font color="#990000">][</font>i<font color="#990000">]);</font>
+
+                    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                     * If the cell is equidistant to multiple manipulators</font></i>
+<i><font color="#9A1900">                     * owned by different players, then it may potentially be</font></i>
+<i><font color="#9A1900">                     * neutral if no shorter distance is found to any other</font></i>
+<i><font color="#9A1900">                     * manipulator.</font></i>
+<i><font color="#9A1900">                     */</font></i>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>dist <font color="#990000">==</font> mindist <font color="#990000">&amp;&amp;</font> player <font color="#990000">!=</font> minplayer<font color="#990000">)</font> <font color="#FF0000">{</font>
+                        minplayer <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+                    <font color="#FF0000">}</font>
+
+                    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                     * Otherwise, minimum distance decides the controlling</font></i>
+<i><font color="#9A1900">                     * player.</font></i>
+<i><font color="#9A1900">                     */</font></i>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>dist <font color="#990000">&lt;</font> mindist<font color="#990000">)</font> <font color="#FF0000">{</font>
+                        mindist <font color="#990000">=</font> dist<font color="#990000">;</font>
+                        minplayer <font color="#990000">=</font> player<font color="#990000">;</font>
+                    <font color="#FF0000">}</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Cache the minimum distance and influence that was found */</font></i>
+            init_influence<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> minplayer<font color="#990000">;</font>
+            init_distance<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> mindist<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Compute the new influence for a given "cell" on the hex grid assuming that</font></i>
+<i><font color="#9A1900"> * "current_player" has added a new manipulator at position "manip". Return the</font></i>
+<i><font color="#9A1900"> * player number that would control "cell" with the extra manipulator added or</font></i>
+<i><font color="#9A1900"> * return -1 if "cell" would be neutral. When influence() is called while</font></i>
+<i><font color="#9A1900"> * computing the initial board layout (i.e. before any extra manipulators are</font></i>
+<i><font color="#9A1900"> * added), a dummy value of (-1,-1) is used for "manip".</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If "print" is true, print out a representation of the board with</font></i>
+<i><font color="#9A1900"> * the new manipulator added:  Print a player's avatar character if this cell</font></i>
+<i><font color="#9A1900"> * contains a manipulator, print out a number if this cell is under the</font></i>
+<i><font color="#9A1900"> * player's influence, or print a dot if the cell is neutral.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">influence</font></b><font color="#990000">(</font>point_t cell<font color="#990000">,</font> point_t manip<font color="#990000">,</font> <font color="#009900">int</font> current_player<font color="#990000">,</font> <font color="#009900">bool</font> print<font color="#990000">)</font>
+<font color="#FF0000">{</font>  
+    <font color="#009900">int</font> cache_distance <font color="#990000">=</font> init_distance<font color="#990000">[</font>cell<font color="#990000">.</font>first<font color="#990000">][</font>cell<font color="#990000">.</font>second<font color="#990000">];</font>
+    <font color="#009900">int</font> cache_influence <font color="#990000">=</font> init_influence<font color="#990000">[</font>cell<font color="#990000">.</font>first<font color="#990000">][</font>cell<font color="#990000">.</font>second<font color="#990000">];</font>
+    
+    <font color="#009900">int</font> new_distance <font color="#990000">=</font> <b><font color="#000000">length</font></b><font color="#990000">(</font>cell<font color="#990000">,</font> manip<font color="#990000">);</font>
+    <font color="#009900">int</font> influence_player<font color="#990000">;</font>
+
+    <font color="#009900">bool</font> known <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* If computing the initial score, return only the precomputed influence */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>manip <font color="#990000">==</font> <b><font color="#000000">point_t</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#990000">))</font> <font color="#FF0000">{</font>
+        influence_player <font color="#990000">=</font> cache_influence<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * If the new manipulator at location "manip" is closer than any others</font></i>
+<i><font color="#9A1900">     * on the board, then it takes influence of "cell" and it will be under</font></i>
+<i><font color="#9A1900">     * the control of "current_player".</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>new_distance <font color="#990000">&lt;</font> cache_distance<font color="#990000">)</font> <font color="#FF0000">{</font>
+        influence_player <font color="#990000">=</font> current_player<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * If an existing manipulator is closer to "cell" than the new</font></i>
+<i><font color="#9A1900">     * manipulator, then "manip" cannot possibly influence "cell" in any way</font></i>
+<i><font color="#9A1900">     * and the influence on "cell" remains the same.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>new_distance <font color="#990000">&gt;</font> cache_distance<font color="#990000">)</font> <font color="#FF0000">{</font>
+        influence_player <font color="#990000">=</font> cache_influence<font color="#990000">;</font>        
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * If the new manipulator at location "manip" is the same distance as</font></i>
+<i><font color="#9A1900">     * at least one other existing manipulator, then three possibilities</font></i>
+<i><font color="#9A1900">     * exist based on the previous influence on "cell":</font></i>
+<i><font color="#9A1900">     *</font></i>
+<i><font color="#9A1900">     * 1. If "cell" was under the influence of another player, then adding</font></i>
+<i><font color="#9A1900">     * our own manipulator at the same distance will force the cell to become</font></i>
+<i><font color="#9A1900">     * neutral.</font></i>
+<i><font color="#9A1900">     *</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>current_player <font color="#990000">!=</font> cache_influence <font color="#990000">&amp;&amp;</font> cache_influence <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        influence_player <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * 2. If "cell" was previously neutral, then it had at least two</font></i>
+<i><font color="#9A1900">     * manipulators that are owned by different players and at the same</font></i>
+<i><font color="#9A1900">     * distance away. If a third manipulator is added, the cell will continue</font></i>
+<i><font color="#9A1900">     * to remain neutral.</font></i>
+<i><font color="#9A1900">     *</font></i>
+<i><font color="#9A1900">     * 3. If "cell" was previously under the influence of "current_player"</font></i>
+<i><font color="#9A1900">     * then all of the closest manipulators (if there is more than one) must</font></i>
+<i><font color="#9A1900">     * also be owned by "current_player". Adding an additional manipulator</font></i>
+<i><font color="#9A1900">     * owned by the same player will not change the cell's influence.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+        influence_player <font color="#990000">=</font> cache_influence<font color="#990000">;</font>        
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* DEBUG ONLY */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>print<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>new_distance <font color="#990000">==</font> <font color="#993399">0</font> <font color="#990000">||</font> cache_distance <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> avatar<font color="#990000">[</font>influence_player<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>influence_player <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">". "</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> influence_player <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> influence_player<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Compute and return the total score for the specified "player" if an</font></i>
+<i><font color="#9A1900"> * additional manipulator was added at location "manip". The score is computed</font></i>
+<i><font color="#9A1900"> * by iterating over every cell in the grid and counting how many are under the</font></i>
+<i><font color="#9A1900"> * influence of the given player's manipulators.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If "print" is true, print the hex grid back out using digits to</font></i>
+<i><font color="#9A1900"> * indicate the influence that each cell is under.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">score</font></b><font color="#990000">(</font><font color="#009900">int</font> player<font color="#990000">,</font> point_t manip<font color="#990000">,</font> <font color="#009900">bool</font> print<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> score <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> size<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+        <i><font color="#9A1900">/* DEBUG ONLY: Print leading spaces to make rhombus shape */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>print<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> row<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> size<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+            <i><font color="#9A1900">/* Only count cells with influence belonging to this player */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">influence</font></b><font color="#990000">(</font><b><font color="#000000">point_t</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">),</font> manip<font color="#990000">,</font> player<font color="#990000">,</font> print<font color="#990000">)</font> <font color="#990000">==</font> player<font color="#990000">)</font> <font color="#FF0000">{</font>
+                score<font color="#990000">++;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* DEBUG ONLY */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>print<font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* DEBUG ONLY */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>print<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Player "</font> <font color="#990000">&lt;&lt;</font> player <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" score: "</font> <font color="#990000">&lt;&lt;</font> score <font color="#990000">&lt;&lt;</font> endl <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> score<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Find and return the maximum attainable score for a given "player" by</font></i>
+<i><font color="#9A1900"> * trying to add one extra manipulator for that player at every remaining</font></i>
+<i><font color="#9A1900"> * free position on the board (i.e. any position not in the "occupied" set).</font></i>
+<i><font color="#9A1900"> * If the board is full, simply return the player's score for the initial</font></i>
+<i><font color="#9A1900"> * board configuration.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Print the board leyout for every search step (-DSTEP) or print</font></i>
+<i><font color="#9A1900"> * the board layout for the most valuable board (-DDEBUG)</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">search</font></b><font color="#990000">(</font><font color="#009900">int</font> player<font color="#990000">,</font> manip_t <font color="#990000">&amp;</font>manip<font color="#990000">,</font> set_t <font color="#990000">&amp;</font>occupied<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Compute initial score with no additional manipulators added */</font></i>
+<b><font color="#000080">#ifdef</font></b> STEP
+    <font color="#009900">int</font> maxscore <font color="#990000">=</font> <b><font color="#000000">score</font></b><font color="#990000">(</font>player<font color="#990000">,</font> <b><font color="#000000">point_t</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <b><font color="#0000FF">true</font></b><font color="#990000">);</font>
+<b><font color="#000080">#else</font></b>
+    <font color="#009900">int</font> maxscore <font color="#990000">=</font> <b><font color="#000000">score</font></b><font color="#990000">(</font>player<font color="#990000">,</font> <b><font color="#000000">point_t</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">),</font> <b><font color="#0000FF">false</font></b><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * DEBUG ONLY: Remember the most favorable position found so far for</font></i>
+<i><font color="#9A1900">     * adding a new manipulator. If no additional manipulators could be added</font></i>
+<i><font color="#9A1900">     * to increase the player's score (for example, the board is completely</font></i>
+<i><font color="#9A1900">     * full) then "maxcell" remains set to (-1,-1).</font></i>
+<i><font color="#9A1900">     */</font></i>
+    point_t <b><font color="#000000">maxcell</font></b><font color="#990000">(-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+
+    <i><font color="#9A1900">/* Try every possible board position */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> size<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> size<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            point_t <b><font color="#000000">cell</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">);</font>
+
+            <i><font color="#9A1900">/* Skip cells already occupied by another manipulator */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>occupied<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>cell<font color="#990000">)</font> <font color="#990000">!=</font> occupied<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Calculate maximum possible score for this configuration */</font></i>
+<b><font color="#000080">#ifdef</font></b> STEP
+            <font color="#009900">int</font> curscore <font color="#990000">=</font> <b><font color="#000000">score</font></b><font color="#990000">(</font>player<font color="#990000">,</font> cell<font color="#990000">,</font> <b><font color="#0000FF">true</font></b><font color="#990000">);</font>
+<b><font color="#000080">#else</font></b>
+            <font color="#009900">int</font> curscore <font color="#990000">=</font> <b><font color="#000000">score</font></b><font color="#990000">(</font>player<font color="#990000">,</font> cell<font color="#990000">,</font> <b><font color="#0000FF">false</font></b><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>curscore <font color="#990000">&gt;</font> maxscore<font color="#990000">)</font> <font color="#FF0000">{</font>
+                maxscore <font color="#990000">=</font> curscore<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                maxcell <font color="#990000">=</font> cell<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+        
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/* DEBUG ONLY: Print most favorable board configuration */</font></i>
+    <b><font color="#000000">score</font></b><font color="#990000">(</font>player<font color="#990000">,</font> maxcell<font color="#990000">,</font> <b><font color="#0000FF">true</font></b><font color="#990000">);</font>        
+<b><font color="#000080">#endif</font></b>
+
+    <b><font color="#0000FF">return</font></b> maxscore<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            
+        <i><font color="#9A1900">/* Read in the number of players and board size for this data set */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> players <font color="#990000">&gt;&gt;</font> size<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* SANITY CHECK: Verify board size and number of players */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>players <font color="#990000">&lt;</font> <font color="#993399">2</font> <font color="#990000">||</font> players <font color="#990000">&gt;</font> MAXPLAYER <font color="#990000">||</font> size <font color="#990000">&lt;</font> <font color="#993399">1</font> <font color="#990000">||</font> size <font color="#990000">&gt;</font> MAXDIM<font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Invalid board size or number of players"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Lists/set of manipulators for all possible players */</font></i>
+        manip_t manip<font color="#990000">;</font>
+        set_t occupied<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in the initial board layout */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> size<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> size<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> c<font color="#990000">;</font>                
+                cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Skip over blank grid space and only record manipulators */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>c <font color="#990000">!=</font> <font color="#FF0000">'.'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    <font color="#009900">int</font> player <font color="#990000">=</font> <b><font color="#000000">find_avatar</font></b><font color="#990000">(</font>c<font color="#990000">);</font>                    
+                    point_t pos <font color="#990000">=</font> <b><font color="#000000">point_t</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">);</font>
+
+                    manip<font color="#990000">[</font>player<font color="#990000">].</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>pos<font color="#990000">);</font>
+                    occupied<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>pos<font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Print output heading */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+        
+        <i><font color="#9A1900">/* Compute the initial influences and manipulator distances */</font></i>
+        <b><font color="#000000">precompute</font></b><font color="#990000">(</font>manip<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Print maximum attainable score by each player's last move */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> players<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>        
+            cout <font color="#990000">&lt;&lt;</font> <b><font color="#000000">search</font></b><font color="#990000">(</font>i<font color="#990000">,</font> manip<font color="#990000">,</font> occupied<font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/8.cpp.html">https://acm2007.scusa.lsu.edu/regional/8.cpp.html (2024-10-13 04:20)</a> (Wayback snapshot 2024-10-13 04:20; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013042037/https://acm2007.scusa.lsu.edu/regional/8.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/8.cpp.html">live</a></div>

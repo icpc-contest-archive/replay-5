@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem A: Kaninkanon</TITLE>
+<META NAME="description" CONTENT="Problem A: Kaninkanon">
+<META NAME="keywords" CONTENT="kanon">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.css">
+</HEAD>
+<BODY LANG="EN">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.html">https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.html (2019-12-08 16:04)</a> (Wayback snapshot 2019-12-08 16:04; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1997.html">sweden-1997</a> &middot; <a href="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c97/kanon/kanon.html">live</a></div>
+
+ <A NAME="tex2html1" HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/node1.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/next_motif.gif"></A> <IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/up_motif_gr.gif"> <IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/previous_motif_gr.gif">   <BR>
+<B> Next:</B> <A NAME="tex2html2" HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/node1.html">  About this document </A>
+<BR> <P>
+<P>
+<H1 ALIGN=CENTER>Problem A: Kaninkanon</H1>
+<P ALIGN=CENTER><STRONG></STRONG></P><P>
+<P ALIGN=CENTER><STRONG></STRONG></P><P>
+<P>
+Jordbruksforskningsprojektet <em>Pizza Terra</em> har problem.
+En speciell art av kaniner som rymt från det genetiska laboratoriet strax
+intill har tagit sig in på experimentåkern och skadar forskningen
+genom att stjäla nötter och mandariner.
+<P>
+Kaninerna är i det närmaste omöjliga att fånga eftersom de har grävt
+ett komplicerat tunnelsystem under åkern, och vid minsta tecken på
+fara sticker de ner i ett hål. Dock gillar de inte att fly under
+jorden i onödan, i synnerhet verkar det som om de tycker illa om att
+passera förgreningar i systemet. Därför kommer de alltid upp till ytan
+ur ett annat hål efter att ha passerat minsta möjliga antal
+förgreningar.  Tunnelsystemet är så beskaffat att detta alltid unikt
+bestämmer hålet att komma upp ur.
+<P>
+För att utrota kaninerna installerar man en kanon med tillhörande
+optisk detektor som registrerar vilket hål en kanin springer ner i.
+Därefter kan kanonen riktas mot hålet där kaninen snart kommer att
+dyka upp, och ge eld så snart den visar sig.
+<P>
+Skriv ett program som kan användas för att styra kanonen. Givet
+specifikation av tunnelsystem och hål där en kanin springer ner ska
+programmet mata ut vilket hål kaninen kommer upp ur.
+<P>
+<H2><A NAME="SECTION00001000000000000000">Indata</A></H2>
+<P>
+Första raden innehåller antalet förgreningar, <I>n</I>, i tunnelsystemet -
+ett tal i området 4 till 1000.
+<P>
+De följande <I>n</I> raderna specificerar förgreningarna i ordning, från 1
+till <I>n</I>. Varje rad har följande delar skilda åt av blanksteg:
+<P>
+<OL><LI> <tt>1</tt> eller <tt>0</tt>, där <tt>1</tt> betyder att förgreningen
+  har kontakt med ytan genom ett hål, <tt>0</tt> att den inte har det.<LI> Numren på de förgreningar som ligger intill denna (minst tre,
+  högst tio).<LI> <tt>-1</tt> för att avsluta listan av intilliggande förgreningar.
+<P>
+</OL>
+<P>
+Därefter följer en rad med nummer på hål som kaniner springer ner i.
+Numren motsvarar numren på förgreningarna. Endast tal som motsvarar en
+förgrening som har kontakt med ytan kan alltså förekomma. Också denna
+rad avslutas med <tt>-1</tt>.
+<P>
+<H2><A NAME="SECTION00002000000000000000">Utdata</A></H2>
+<P>
+Utdata ska vara en rad med numren på hålen där kaninerna dyker upp,
+motsvarande begynnelsehålen i indata.
+<P>
+<H2><A NAME="SECTION00003000000000000000">Indataexempel</A></H2>
+<P>
+<PRE>9
+0 2 3 6 -1
+1 3 1 5 4 -1
+0 9 1 2 7 -1
+0 6 5 2 -1
+1 2 7 4 6 -1
+0 4 5 7 8 1 -1
+0 9 3 5 6 8 -1
+1 7 9 6 -1
+0 3 7 8 -1
+5 8 8 -1</PRE>
+<P>
+<H2><A NAME="SECTION00004000000000000000">Utdataexempel</A></H2>
+<P>
+<PRE>2 5 5</PRE>
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME="tex2html3" HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/node1.html#SECTION00010000000000000000">  About this document ... </A>
+</UL>
+<HR><A NAME="tex2html1" HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/node1.html"><IMG WIDTH=37 HEIGHT=24 ALIGN=BOTTOM ALT="next" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/next_motif.gif"></A> <IMG WIDTH=26 HEIGHT=24 ALIGN=BOTTOM ALT="up" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/up_motif_gr.gif"> <IMG WIDTH=63 HEIGHT=24 ALIGN=BOTTOM ALT="previous" SRC="https://web.archive.org/web/20191208160422/http://www.dna.lth.se/latex2html.icons/previous_motif_gr.gif">   <BR>
+<B> Next:</B> <A NAME="tex2html2" HREF="https://web.archive.org/web/20191208160422/https://fileadmin.cs.lth.se/contest/c97/kanon/node1.html">  About this document </A>
+<P><ADDRESS>
+<I>Jesper Larsson <BR>
+Sun Sep 28 17:29:17 MET DST 1997</I>
+</ADDRESS>
+</BODY>
+</HTML>

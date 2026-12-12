@@ -1,0 +1,282 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/1.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iomanip&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Total number of columns in board (including blank spaces) */</font></i>
+<b><font color=#000080>#define</font></b> COLS <font color=#993399>9</font>
+
+<i><font color=#9A1900>/* Total number of rows in board (actually rows of pegs) */</font></i>
+<b><font color=#000080>#define</font></b> ROWS <font color=#993399>4</font>
+
+<i><font color=#9A1900>/* Class to represent fractions and allow operations on them */</font></i>
+<b><font color=#0000FF>class</font></b> fract <font color=#FF0000>{</font>
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <font color=#009900>int</font> numer<font color=#990000>,</font> denom<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Constructors */</font></i>
+        <b><font color=#000000>fract</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>numer</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>denom</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+        <b><font color=#000000>fract</font></b><font color=#990000>(</font><font color=#009900>int</font> n<font color=#990000>,</font> <font color=#009900>int</font> d<font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>numer</font></b><font color=#990000>(</font>n<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>denom</font></b><font color=#990000>(</font>d<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Convert fraction to decimal */</font></i>
+        <b><font color=#0000FF>inline</font></b> <font color=#009900>double</font> <b><font color=#000000>value</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> <font color=#990000>(</font><font color=#990000>(</font><font color=#009900>double</font><font color=#990000>)</font> numer<font color=#990000>)</font> <font color=#990000>/</font> denom<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Extraction operator for parsing fractions */</font></i>
+istream <font color=#990000>&amp;</font><b><font color=#0000FF>operator</font></b><font color=#990000>&gt;</font><font color=#990000>&gt;</font><font color=#990000>(</font>istream <font color=#990000>&amp;</font>s<font color=#990000>,</font> fract <font color=#990000>&amp;</font>f<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>char</font> c<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Parse entire fraction; c variable parses the "/" character */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> f<font color=#990000>.</font>numer <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c <font color=#990000>&gt;</font><font color=#990000>&gt;</font> f<font color=#990000>.</font>denom<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Check denominator */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>f<font color=#990000>.</font>denom <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid denominator"</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Compute least common multiple for two numbers */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>lcm</font></b><font color=#990000>(</font><font color=#009900>int</font> n1<font color=#990000>,</font> <font color=#009900>int</font> n2<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> a <font color=#990000>=</font> n1<font color=#990000>,</font> b <font color=#990000>=</font> n2<font color=#990000>,</font> r<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Use Euclid's algorithm to find greatest common divisor */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font>b <font color=#990000>!</font><font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        r <font color=#990000>=</font> a <font color=#990000>%</font> b<font color=#990000>;</font>
+        a <font color=#990000>=</font> b<font color=#990000>;</font>
+        b <font color=#990000>=</font> r<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Compute least common multiple (a is now the gcd) */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>n1 <font color=#990000>/</font> a<font color=#990000>)</font> <font color=#990000>*</font> n2<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Fraction multiplication */</font></i>
+fract <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font>fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    fract f<font color=#990000>;</font>
+    
+    f<font color=#990000>.</font>numer <font color=#990000>=</font> a<font color=#990000>.</font>numer <font color=#990000>*</font> b<font color=#990000>.</font>numer<font color=#990000>;</font>
+    f<font color=#990000>.</font>denom <font color=#990000>=</font> a<font color=#990000>.</font>denom <font color=#990000>*</font> b<font color=#990000>.</font>denom<font color=#990000>;</font>
+    
+    <b><font color=#0000FF>return</font></b> f<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Fraction addition */</font></i>
+fract <b><font color=#0000FF>operator</font></b><font color=#990000>+</font><font color=#990000>(</font>fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    fract f<font color=#990000>;</font>
+    <font color=#009900>int</font> m <font color=#990000>=</font> <b><font color=#000000>lcm</font></b><font color=#990000>(</font>a<font color=#990000>.</font>denom<font color=#990000>,</font> b<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>;</font>
+    
+    f<font color=#990000>.</font>numer <font color=#990000>=</font> <font color=#990000>(</font>a<font color=#990000>.</font>numer <font color=#990000>*</font> <font color=#990000>(</font>m <font color=#990000>/</font> a<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>+</font> <font color=#990000>(</font>b<font color=#990000>.</font>numer <font color=#990000>*</font> <font color=#990000>(</font>m <font color=#990000>/</font> b<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+    f<font color=#990000>.</font>denom <font color=#990000>=</font> m<font color=#990000>;</font>
+    
+    <b><font color=#0000FF>return</font></b> f<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+        
+<i><font color=#9A1900>/* Fraction subtraction */</font></i>
+fract <b><font color=#0000FF>operator</font></b><font color=#990000>-</font><font color=#990000>(</font>fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> fract <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    fract f<font color=#990000>;</font>
+    <font color=#009900>int</font> m <font color=#990000>=</font> <b><font color=#000000>lcm</font></b><font color=#990000>(</font>a<font color=#990000>.</font>denom<font color=#990000>,</font> b<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>;</font>
+    
+    f<font color=#990000>.</font>numer <font color=#990000>=</font> <font color=#990000>(</font>a<font color=#990000>.</font>numer <font color=#990000>*</font> <font color=#990000>(</font>m <font color=#990000>/</font> a<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>-</font> <font color=#990000>(</font>b<font color=#990000>.</font>numer <font color=#990000>*</font> <font color=#990000>(</font>m <font color=#990000>/</font> b<font color=#990000>.</font>denom<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+    f<font color=#990000>.</font>denom <font color=#990000>=</font> m<font color=#990000>;</font>
+    
+    <b><font color=#0000FF>return</font></b> f<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Holds probabilities for each peg. The array actually represents the</font></i>
+<i><font color=#9A1900> * entire board with pegs and spaces combined. Array cells representing</font></i>
+<i><font color=#9A1900> * spaces are just wasted, since they will never be accessed by the</font></i>
+<i><font color=#9A1900> * program. However, representing the board in this manner makes the</font></i>
+<i><font color=#9A1900> * overall program logic simpler.</font></i>
+<i><font color=#9A1900> */</font></i>
+fract board<font color=#990000>[</font>ROWS<font color=#990000>]</font><font color=#990000>[</font>COLS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Accumulated number of paths reaching the current ending column */</font></i>
+<font color=#009900>int</font> total_paths<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Accumulated probability of reaching the current ending column */</font></i>
+fract total_prob<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Read in all the probabilities and initialize board array */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+    	<i><font color=#9A1900>/* Odd numbered rows start in column 1, even in column 0 */</font></i>
+    	<b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#990000>(</font>row <font color=#990000>&amp;</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>?</font> <font color=#993399>1</font> <font color=#990000>:</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col <font color=#990000>+</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+	    fract prob<font color=#990000>;</font>
+	    
+	    <i><font color=#9A1900>/* Parse entire fraction */</font></i>
+	    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> prob<font color=#990000>;</font>
+	    
+	    <i><font color=#9A1900>/* Probability of leftmost pegs on even rows must be 1 */</font></i>
+	    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>0</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> <b><font color=#000000>abs</font></b><font color=#990000>(</font><font color=#993399>1.0</font> <font color=#990000>-</font> prob<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>&gt;</font> <font color=#993399>0.00001</font><font color=#990000>)</font>
+	    	<b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid probability for left peg"</font><font color=#990000>;</font>
+
+	    <i><font color=#9A1900>/* Probability of rightmost pegs on even rows must be 0 */</font></i>
+	    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>=</font><font color=#990000>=</font> <font color=#990000>(</font>COLS <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> <b><font color=#000000>abs</font></b><font color=#990000>(</font>prob<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>&gt;</font> <font color=#993399>0.00001</font><font color=#990000>)</font>
+	    	<b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid probability for right peg"</font><font color=#990000>;</font>
+
+    	    <i><font color=#9A1900>/* Assign probability to board location */</font></i>		
+	    board<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> prob<font color=#990000>;</font>
+	<font color=#FF0000>}</font>	
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Recursively explore all possible paths the chip can take.</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * row - starts of with 0 and is incremented by one for each recursive</font></i>
+<i><font color=#9A1900> * call as the chip fall down. The recursion stops when row == ROWS.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * col - starts with the column number into which the chip is first dropped.</font></i>
+<i><font color=#9A1900> * It gets incremented or decremented by one for each recursive to keep track</font></i>
+<i><font color=#9A1900> * of the chip as it falls either to the left or right of each peg.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * end - ending column for which we want to compute probability. If the peg</font></i>
+<i><font color=#9A1900> * reaches the bottom (row == ROWS) and (col == end) then we add "prob"</font></i>
+<i><font color=#9A1900> * to the running total probability.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * prob - probability of reaching the currently computed path</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>traverse</font></b><font color=#990000>(</font><font color=#009900>int</font> row<font color=#990000>,</font> <font color=#009900>int</font> col<font color=#990000>,</font> <font color=#009900>int</font> end<font color=#990000>,</font> fract prob<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Stop recursing if the probability of the current path is zero */</font></i>
+    <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>prob<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>&lt;</font> <font color=#993399>0.00001</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Stop recursing if the chip has reached the exiting row */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>=</font><font color=#990000>=</font> ROWS<font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Accumulate results if ending column is the one we need */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>=</font><font color=#990000>=</font> end<font color=#990000>)</font> <font color=#FF0000>{</font>
+            total_paths<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            total_prob <font color=#990000>=</font> total_prob <font color=#990000>+</font> prob<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>     * The boundry checks below are technically unnecessary since the</font></i>
+<i><font color=#9A1900>     * probability for moving off the edge of the board is 0, therefore the</font></i>
+<i><font color=#9A1900>     * boundry condition would be caught by the (prob &lt; 0.00001) check in the</font></i>
+<i><font color=#9A1900>     * recursive call.</font></i>
+<i><font color=#9A1900>     */</font></i>
+
+    <i><font color=#9A1900>/* If not in the leftmost column, recurse left */</font></i>
+    <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col <font color=#990000>&gt;</font> <font color=#993399>0</font><font color=#990000>)</font>
+    	<b><font color=#000000>traverse</font></b><font color=#990000>(</font>row <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> col <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>,</font> end<font color=#990000>,</font> prob <font color=#990000>*</font> <font color=#990000>(</font><b><font color=#000000>fract</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>1</font><font color=#990000>)</font> <font color=#990000>-</font> board<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* If not in the rightmost column, recurse right */</font></i>
+    <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col <font color=#990000>&lt;</font> <font color=#990000>(</font>COLS <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font>
+    	<b><font color=#000000>traverse</font></b><font color=#990000>(</font>row <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> col <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>,</font> end<font color=#990000>,</font> prob <font color=#990000>*</font> board<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Parse a single capital letter and return 0 for A, 2 for B, 4 for C, etc */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>parse_col</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>char</font> c<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Read the letter from stdin */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Verify the column name is valid */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>&lt;</font> <font color=#FF0000>'A'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>&gt;</font> <font color=#FF0000>'E'</font><font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid column name"</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Convert letter to even column number */</font></i>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>c <font color=#990000>-</font> <font color=#FF0000>'A'</font><font color=#990000>)</font> <font color=#990000>*</font> <font color=#993399>2</font><font color=#990000>;</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Parse the path name and calculate probabilities */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process_path</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> start<font color=#990000>,</font> end<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read the starting/ending column number */</font></i>
+    start <font color=#990000>=</font> <b><font color=#000000>parse_col</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    end <font color=#990000>=</font> <b><font color=#000000>parse_col</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>    
+
+    <i><font color=#9A1900>/* Initialize global variables used for accumulating results */</font></i>
+    total_paths <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+    total_prob <font color=#990000>=</font> <b><font color=#000000>fract</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Print out the name of the path about to be computer */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> <font color=#990000>(</font>start <font color=#990000>/</font> <font color=#993399>2</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"-&gt;"</font><font color=#990000>;</font>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>char</font><font color=#990000>)</font> <font color=#990000>(</font><font color=#FF0000>'A'</font> <font color=#990000>+</font> <font color=#990000>(</font>end <font color=#990000>/</font> <font color=#993399>2</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> flush<font color=#990000>;</font>
+            
+    <i><font color=#9A1900>/* Calculate the probabilities */</font></i>
+    <b><font color=#000000>traverse</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> start<font color=#990000>,</font> end<font color=#990000>,</font> <b><font color=#000000>fract</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Print out the results (the &lt;&lt; automatically rounds numbers) */</font></i>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> total_paths <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" paths, "</font><font color=#990000>;</font>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> <font color=#990000>(</font>total_prob<font color=#990000>.</font><b><font color=#000000>value</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>*</font> <font color=#993399>100</font><font color=#990000>)</font><font color=#990000>;</font>
+    cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"% chance"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> board_num<font color=#990000>,</font> board_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Throw exceptions on unexpected EOF */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit<font color=#990000>)</font><font color=#990000>;</font>
+       
+    <i><font color=#9A1900>/* Read how many boards are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> board_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each board separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>board_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> board_idx <font color=#990000>&lt;</font> board_num<font color=#990000>;</font> board_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    	<font color=#009900>int</font> i<font color=#990000>;</font>
+
+    	<i><font color=#9A1900>/* Initialize probabilities */</font></i>
+	cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"data set #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> board_idx <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+	<b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    	<i><font color=#9A1900>/* Parse the column names and compute the results */</font></i>
+	<b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>3</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+	    <b><font color=#000000>process_path</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>	    
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+    	<b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+    	cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF on input */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>ee<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: Unexpected EOF on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/1.cpp.html">https://acm2005.scusa.lsu.edu/problems/1.cpp.html (2024-03-01 18:23)</a> (Wayback snapshot 2024-03-01 18:23; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301182300/https://acm2005.scusa.lsu.edu/problems/1.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/1.cpp.html">live</a></div>

@@ -1,0 +1,28 @@
+@charset "Shift_JIS";
+
+/* =============================  */
+/*                                */
+/*  teu import CSS                */
+/*  last update 061011            */
+/*                                */
+/* =============================  */
+
+
+/* IMPORT
+-------------------------------------------------------------*/
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/base.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/common.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/template.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/top.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/entrance.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/gakubu.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/employment.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/gaiyou.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/student.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/gakunai.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/campus.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/taisho.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/event.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/info.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/gp.css");
+@import url("https://web.archive.org/web/20071028082739im_/http://www.teu.ac.jp/dbps_data/_template_/_user_/_SITE_/renew/_res/css/etc.css");

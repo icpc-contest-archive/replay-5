@@ -1,0 +1,84 @@
+body {
+    background-color: transparent;	
+}
+#container {
+    width: auto;
+    backround-color: transparent;	
+    padding: 0;
+    margin: 0;
+}
+#header {
+    background-image: none;
+    
+}
+#header a.home-link,
+#header a.home-link:visited,
+#header a.home-link:active {
+	display: block;
+	white-space: nowrap;
+    text-indent: 0;
+    background-image: none;
+    font-size: 47px;
+    font-family: Weiss LT, Times New Roman;
+    font-weight: normal;
+    color: black;	
+    text-decoration: none;
+    text-transform: uppercase;
+}
+#quick-finder,
+#top-menu,
+#quick-search,
+#global-links,
+#banner,
+#left-column,
+#collapsed-alert,
+#alert,
+.addthis_toolbox,
+#home-feature ul.home-feature-slides,
+#news-list-module ul.nav {
+    display: none !important;	
+}
+
+#right-column {
+    float: none;
+    margin-left: 0;
+    width: auto;
+}
+#right-column a:link,
+#right-column a:visited {
+	color: inherit;
+	text-decoration: underline;
+}
+#right-column a:link:after, #right-column a:visited:after {
+   content: " (" attr(href) ") ";
+   font-size: 90%;
+}
+h1 {
+    float: none;
+    width: auto;
+}
+#content {
+    float: none;
+    width: auto;
+}
+#sidebar {
+    display: none;
+}
+#right-column {
+    overflow: visible;	
+}
+#right-column.with-sidebar #content {
+    width: auto;
+    float: left;
+}
+#right-column.with-sidebar #sidebar {
+	display: block;
+	page-break-before: always;
+	width: auto;
+}
+#footer {
+	page-break-before: always;
+    margin: 0;
+    margin-top: 20px;
+    padding: 0;
+}

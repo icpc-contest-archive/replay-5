@@ -1,0 +1,50 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/7.java.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> Jason Kincl</font></i>
+<i><font color="#9A1900"> Textiles</font></i>
+<i><font color="#9A1900">*/</font></i>
+
+<b><font color="#000080">import</font></b> java<font color="#990000">.</font>util<font color="#990000">.</font>Scanner<font color="#990000">;</font>
+
+<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">class</font></b> textiles <font color="#FF0000">{</font>
+
+	<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <b><font color="#0000FF">final</font></b> <font color="#009900">int</font> ONESQYRD <font color="#990000">=</font> <font color="#993399">1296</font><font color="#990000">;</font>
+	<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <b><font color="#0000FF">final</font></b> <font color="#009900">int</font> TWOSQYRD <font color="#990000">=</font> <font color="#993399">2592</font><font color="#990000">;</font>
+	<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <b><font color="#0000FF">final</font></b> <font color="#009900">int</font> THREESQYRD <font color="#990000">=</font> <font color="#993399">3888</font><font color="#990000">;</font>
+	
+	<b><font color="#0000FF">public</font></b> <b><font color="#0000FF">static</font></b> <font color="#009900">void</font> <b><font color="#000000">main</font></b><font color="#990000">(</font>String<font color="#990000">[]</font> args<font color="#990000">)</font>
+	<font color="#FF0000">{</font>
+		Scanner in <font color="#990000">=</font> <b><font color="#0000FF">new</font></b> <b><font color="#000000">Scanner</font></b><font color="#990000">(</font>System<font color="#990000">.</font>in<font color="#990000">);</font>
+		
+		<font color="#009900">int</font> dataSets <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font>
+		<i><font color="#9A1900">// for each data set</font></i>
+		<b><font color="#0000FF">for</font></b> <font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> dataSets<font color="#990000">;</font> i<font color="#990000">++)</font>
+		<font color="#FF0000">{</font>
+			<font color="#009900">int</font> images <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font>
+			<i><font color="#9A1900">// for each image</font></i>
+			<font color="#009900">int</font> fullSet <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+			<b><font color="#0000FF">for</font></b> <font color="#990000">(</font><font color="#009900">int</font> c <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> c <font color="#990000">&lt;</font> images<font color="#990000">;</font> c<font color="#990000">++)</font>
+			<font color="#FF0000">{</font>
+				<font color="#009900">int</font> sqInchImg <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font>
+				<font color="#009900">int</font> count <font color="#990000">=</font> in<font color="#990000">.</font><b><font color="#000000">nextInt</font></b><font color="#990000">();</font>
+				
+				fullSet <font color="#990000">+=</font> sqInchImg <font color="#990000">*</font> count<font color="#990000">;</font>
+			<font color="#FF0000">}</font>
+			
+			System<font color="#990000">.</font>out<font color="#990000">.</font><b><font color="#000000">printf</font></b><font color="#990000">(</font><font color="#FF0000">"%d %d %d%n"</font><font color="#990000">,(</font>ONESQYRD <font color="#990000">/</font> fullSet<font color="#990000">),</font> <font color="#990000">(</font>TWOSQYRD <font color="#990000">/</font> fullSet<font color="#990000">),</font> <font color="#990000">(</font>THREESQYRD <font color="#990000">/</font> fullSet<font color="#990000">));</font>
+		<font color="#FF0000">}</font>
+		
+	<font color="#FF0000">}</font>
+	
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/7.java.html">https://acm2008.scusa.lsu.edu/results/problems/7.java.html (2024-06-20 11:09)</a> (Wayback snapshot 2024-06-20 11:09; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620110906/https://acm2008.scusa.lsu.edu/results/problems/7.java.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/7.java.html">live</a></div>

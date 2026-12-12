@@ -1,0 +1,277 @@
+Table.en-MainTable		/*Table default properties*/
+	 {
+	font-family:arial;
+	border-collapse:collapse; /*merge borders of adjoining cells*/
+	font-size:10pt;
+	/* width:95%; */
+	border-style:solid;
+	border-color:black;
+	border-width:1px;
+	color:#333333; 
+	background-color: #CCCCCC;
+	
+	}
+
+table.en-MainTable Caption   /*Table caption properties*/
+  	{
+	font-family:arial;
+	font-size:11pt;
+	font-weight:bold;
+	background-color:#B3C27A;
+	color:#3F3F3F;
+	border-style:solid;
+	border-width:1px;
+	border-color:white;
+	text-align: center;
+  	}
+
+
+table.en-MainTable th		/*Table Header properties**/
+  	{
+     font-size:10pt;
+     color:#FFFFFF;
+     border-style:solid;
+     border-width:2px;
+     border-color:white;
+	 text-align:center;
+	 background-color:#7BBED1;
+  	}
+
+table.en-MainTable tr	/*Table Row properties*/
+	{
+	height:20px;
+	background-color: #6C9DAE;
+	border-style:solid;
+	border-width:2px;
+	border-color:white;
+	background-color:#D4DDB4;
+	margin: 2px;
+	}
+
+
+table.en-MainTable td	/*Table Row properties*/
+	{
+	height:20px;
+	width:auto;
+	background-color: #6C9DAE;
+	border-style:solid;
+	border-width:2px;
+	border-color:white;
+	background-color:#E6EBD3;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	}
+
+/*table.en-MainTable td:hover 
+	{
+   background-color: #ACACAC;
+	}*/
+
+table.en-MainTable col
+	{
+	height:20px;
+	width:auto;
+	background-color: #6C9DAE;
+	border-style:solid;
+	border-width:2px;
+	border-color:white;
+	background-color:#333333;
+	padding-top: 2px;
+	padding-right: 4px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	}
+/**********************************************/
+
+table.Alternating {
+	border: 1px solid #ffffff;
+	border-collapse: collapse;
+	padding: 2px;
+	
+}
+
+table.Alternating caption {
+	border: 1px solid #ffffff;
+	font-family: Verdana, Arial, Helvetica, sans-serifarial;
+	font-size:11pt;
+	font-weight:bold;
+	/*background-color:#F1ECE2;*/
+    color:#C10000;
+	padding: 5px;
+	
+  
+}
+
+table.Alternating th {
+	
+	border: 1px solid #ffffff;
+	/*border-top:hidden;*/
+	font-family:Verdana, Arial, Helvetica, sans-serifarial;
+    font-size:9pt;
+	font-weight:bold;
+	background-color:#6699CC;
+    color:#FFFFFF;
+	padding: 4px;
+	text-transform:capitalize;
+  
+}
+
+
+table.Alternating th a:link
+{
+	color:#FFFFFF;
+	text-decoration:none;
+ }
+
+table.Alternating th a:visited
+{
+	color:#FFFFFF;
+
+ }
+ table.Alternating th a:hover
+{
+	color:#FFFFFF;
+	text-decoration:underline;
+ }
+
+
+table.Alternating td {
+	border: 1px solid #ffffff;
+	color: white;
+	font-family:Verdana, Arial, Helvetica, sans-serifarial;
+    font-size:9pt;
+	font-weight:100;
+	background-color:#dae6f2;
+    color:#333333;
+	padding-top: 4px;
+	padding-right: 4px;
+	padding-bottom: 4px;
+	padding-left: 4px;
+	height:35px;
+}
+
+table.Alternating tr {
+	border: 1px solid #ffffff;
+	color: white;
+	width:auto;
+	font-family:Verdana, Arial, Helvetica, sans-serifarial;
+    font-size:9pt;
+	font-weight:100;
+	background-color:#dae6f2;
+    color:#333333;
+	padding-top: 4px;
+	padding-right: 4px;
+	padding-bottom: 4px;
+	padding-left: 4px;
+}
+
+table.Alternating tr.d1 td {
+	background-color: #eff4f9;
+	color:#333333;
+	font-family:Verdana, Arial, Helvetica, sans-serifarial;
+    font-size:9pt;
+	font-weight:100;
+}
+
+#footerDiv 
+{
+	clear:both;
+	height:39px;
+	width: 948px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:10px;
+	color: #FFFFFF;
+	background-image: url(../65/65122a8988520b3623b98467dbc77f4c0ec3f4bd81895fb2a1a29bcafe8b7e56.jpg);
+	background-repeat: no-repeat;
+	padding-top: 12px;
+	background-color: #747D7F;
+	text-align:center;
+}
+
+/***************/
+/*body{ 	
+    color: #222;
+    font-family: Verdana, Tahoma, Arial, Trebuchet MS, Sans-Serif, Georgia, Courier, Times New Roman, Serif;
+    font-size: 10px;
+    line-height: 135%;
+	margin: 10px 10px 10px 10px;
+}*/
+
+td{
+	font-family: Verdana, Tahoma, Arial, Trebuchet MS, Sans-Serif, Georgia, Courier, Times New Roman, Serif;
+    font-size: 12px;
+}
+td.tableprop{
+	background-color: #E4EFFF; 
+	padding: 1px; 
+	FONT-SIZE: 10pt; 
+	FONT-FAMILY: Verdana;
+	text-align: center;
+}
+td.tableheadprop{
+	background-color: #83A2D0; 
+	padding: 1px; 
+	FONT-SIZE: 10pt; 
+	FONT-FAMILY: Verdana; 
+	color: #FFFFFF; 
+	font-weight: bold; 
+	text-align: center;
+}
+
+ h2 {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 24px;
+	font-weight: bold;
+	font-style:normal;
+	color:#165382;
+	text-decoration: none;
+	text-align: left;
+	text-transform:capitalize; /* to capitalize each word*/
+	padding-left:10px;
+}
+
+ h3 {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	font-style:normal;
+	color:#666666;
+	text-decoration: none;
+	text-align: left;
+	text-transform:capitalize; /* to capitalize each word*/
+	padding-left:10px;
+}
+
+ h3 a:link {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	font-style:normal;
+	color:#207BBF;
+	text-decoration: none;
+	text-align: left;
+	text-transform:capitalize; /* to capitalize each word*/
+}
+
+ h3 a:hover {
+	font-family: "Trebuchet MS", Helvetica, sans-serif;
+	font-size: 15px;
+	color:#207BBF;
+
+}
+
+/*
+a{
+	FONT-SIZE: 10pt; 
+	FONT-FAMILY: Verdana; 
+	COLOR: #3E84C3;
+}*/
+
+.wcs {
+	font-family: Comic Sans ms, Arial, Helvetica, sans-serif; 
+	COLOR: #929292;
+	font-size: 12px;
+	font-weight: bold;
+}

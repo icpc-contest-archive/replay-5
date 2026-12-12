@@ -1,0 +1,117 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94g.c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Problem G sample solution</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94g.c">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94g.c (2008-05-08 03:21)</a> (Wayback snapshot 2008-05-08 03:21; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1994.html">ncna-1994</a> &middot; <a href="https://web.archive.org/web/20080508032151/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94g.c">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94g.c">live</a></div>
+
+
+<PRE>
+/*
+   ACM North Central Region, 1994-95
+   Problem G, Interpreting Control Sequences
+
+   Ed Karrels, May 1996
+*/
+
+#include &lt;stdio.h&gt;
+
+void Put(char sc[10][10], int *x, int *y, int ovr, char c) {
+   int i;
+   if (!ovr) {
+      for (i=8; i &gt;= *x; i--) sc[i + 1][*y] = sc[i][*y];
+   }
+   sc[*x][*y] = c;
+   if (*x &lt; 9) ++*x;
+}
+
+
+int main() {
+   char sc[10][10];
+   int x, y, l, nl, ovr=1, i, j, cs=1;
+   char c;
+
+   while (scanf(&quot;%d &quot;, &amp;nl), nl) {
+
+      for (i=0; i&lt;10; i++)
+	 for (j=0; j&lt;10; j++)
+	    sc[i][j] = ' ';
+
+      x = y = 0;
+      while (nl) {
+	 c = getchar();
+	 if (c == '^') {
+	    c = getchar();
+	    switch (c) {
+	     case 'b':
+	       x = 0;
+	       break;
+	     case 'c':
+	       for (i=0; i&lt;10; i++)
+		  for (j=0; j&lt;10; j++)
+		     sc[i][j] = ' ';
+	       break;
+	     case 'd':
+	       if (y&lt;9) y++;
+	       break;
+	     case 'e':
+	       for (i=x; i&lt;10; i++) sc[i][y] = ' ';
+	       break;
+	     case 'h':
+	       x = y = 0;
+	       break;
+	     case 'i':
+	       ovr = 0;
+	       break;
+	     case 'l':
+	       if (x&gt;0) x--;
+	       break;
+	     case 'o':
+	       ovr = 1;
+	       break;
+	     case 'r':
+	       if (x&lt;9) x++;
+	       break;
+	     case 'u':
+	       if (y&gt;0) y--;
+	       break;
+	     case '^':
+	       Put(sc, &amp;x, &amp;y, ovr, '^');
+	       break;
+	    }
+	    if (isdigit(c)) {
+	       y = c - '0';
+	       x = getchar() - '0';
+	    }
+	 } else if (c != '\n') {
+	    Put(sc, &amp;x, &amp;y, ovr, c);
+	 } else {
+	    nl--;
+	 }
+      }  /* while */
+      
+      printf(&quot;Case %d\n&quot;, cs++);
+      printf(&quot;+----------+\n&quot;);
+      for (i=0; i&lt;10; i++) {
+	 putchar('|');
+	 for (j=0; j&lt;10; j++) {
+	    putchar(sc[j][i]);
+	 }
+	 putchar('|');
+	 putchar('\n');
+      }
+      printf(&quot;+----------+\n&quot;);
+	 
+   }
+
+   return 0;
+}</PRE>
+</BODY>
+</HTML>

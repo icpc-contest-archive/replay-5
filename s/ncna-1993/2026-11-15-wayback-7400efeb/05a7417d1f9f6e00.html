@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/92/prob_f.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM Finals, Problem F - Othello</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/92/prob_f.html">http://karrels.org/Ed/ACM/92/prob_f.html (2023-10-02 12:05)</a> (Wayback snapshot 2023-10-02 12:05; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002120507/http://karrels.org/Ed/ACM/92/prob_f.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/92/prob_f.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="85d0e61cb0e82cc8.html">Problem G</a>
+ | <a href="a05c807c8712c077.html">1992 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002120507/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1992 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem F
+<br>
+Othello
+</h2>
+</center>
+
+Othello is a game played by two people on an 8 x 8 board, using disks
+that are white on one side and black on the other. One player places
+disks with the white side up and the other player places disks with
+the black side up.  The players alternate placing one disk on an
+unoccupied space on the board.  In placing a disk, the player
+<strong>must</strong> bracket at least one of the other color
+disks. Disks are bracketed if they are in a straight line
+horizontally, vertically, or diagonally, with a disk of the current
+player's color at each end of the line. When a move is made,
+<strong>all</strong> the disks that were bracketed are changed to the
+color of the player making the move. (It is possible that disks will
+be bracketed across more than one line in a single move.)
+<p>
+<center><img alt="Board Diagram" src="https://web.archive.org/web/20231002120507/http://karrels.org/Ed/ACM/92/othello.gif"></center><p>
+ 
+Write a program to read a series of Othello games. The first line of the
+input is the number of games to be processed. Each game consists of a
+board configuration followed by a list of commands. The board configuration
+consists of 9 lines. The first 8 specify the current state of the board.
+Each of these 8 lines contains 8 characters, and each of these characters
+will be one of the following:
+<blockquote>
+	<code>'-'</code> indicating an unoccupied square<br>
+	<code>'B'</code> indicating a square occupied by a black disk<br>
+	<code>'W'</code> indicating a square occupied by a white disk<br>
+</blockquote>
+
+The ninth line is either a 'B' or a 'W' to indicate which is the current
+player. You may assume that the data is legally formatted.
+<p>
+
+The commands are to list all possible moves for the current player, make
+a move, or quit the current game. There is one command per line with no
+blanks in the input. Commands are formatted as follows:
+<dl>
+<dt><strong>List all possible moves for the current player.</strong>
+<dd>The command is an 'L' in the first column of the line.  The program should
+go through the board and print all legal moves for the current player in the
+format (<em>x</em>,<em>y</em>) where <em>x</em> represents the row of the
+legal move and <em>y</em> represents its column. These moves should be
+printed in row major order which means:
+<ol>
+<li>all legal moves in row number <em>i</em> will be printed before any legal
+  move in row number <em>j</em> if <em>j</em> is greater than <em>i</em>
+<li>if there is more than one legal move in row number <em>i</em>, the
+  moves will be printed in ascending order based on column number.
+</ol>
+
+All legal moves should be put on one line. If there is no legal move because
+it is impossible for the current player to bracket any pieces, the program
+should print the message "<code>No legal move.</code>"
+
+<dt><strong>Make a move.</strong>
+<dd>The command is an 'M' in the first column of the line, followed by
+2 digits in the second and third column of the line.  The digits are
+the row and the column of the space to place the piece of the current
+player's color, <em>unless the current player has no legal
+move</em>. If the current player has no legal move, the current player
+is first changed to the other player and the move will be the move of
+the new current player. You may assume that the move is then
+legal. You should record the changes to the board, including adding
+the new piece and changing the color of all bracketed pieces. At the
+end of the move, print the number of pieces of each color on the board
+in the format "<code>Black - xx White - yy</code>" where
+<code>xx</code> is the number of black pieces on the board and
+<code>yy</code> is the number of white pieces on the board. After a
+move, the current player will be changed to the player that did not
+move.
+
+<dt><strong>Quit the current game.</strong>
+<dd>The command will be a 'Q' in the first column of the line. At this
+point, print the final board configuration using the same format as was used
+in the input. This terminates input for the current game.
+</dl>
+
+You may assume that the commands will be syntactically correct. Put one
+blank line between output from separate games and no blank lines anywhere
+else in the output.
+<p>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+2
+--------
+--------
+--------
+---WB---
+---BW---
+--------
+--------
+--------
+W
+L
+M35
+L
+Q
+WWWWB---
+WWWB----
+WWB-----
+WB------
+--------
+--------
+--------
+--------
+B
+L
+M25
+L
+Q
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+(3,5) (4,6) (5,3) (6,4)
+Black -  1 White -  4
+(3,4) (3,6) (5,6)
+--------
+--------
+----W---
+---WW---
+---BW---
+--------
+--------
+--------
+
+No legal move.
+Black -  3 White - 12
+(3,5)
+WWWWB---
+WWWWW---
+WWB-----
+WB------
+--------
+--------
+--------
+--------
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

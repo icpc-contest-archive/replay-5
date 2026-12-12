@@ -1,0 +1,82 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob3.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #3: &quot;Repeating Decimals&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob3.html">http://mcpc.cs.rockhurst.edu/potw/prob3.html (2006-09-12 04:42)</a> (Wayback snapshot 2006-09-12 04:42; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044250/http://mcpc.cs.rockhurst.edu/potw/prob3.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob3.html">live</a></div>
+
+<H1>Programming Problem #3<BR>
+&quot;Repeating Decimals&quot;</H1>
+
+A rational number is of the form <I>n/d</I>, where <I>n</I> and <I>d</I>
+are both integers and <I>d</I> is greater than 0.  Every rational number
+has either a finite or repeating decimal representation.  For example,
+3/8 = 0.375, and 22/7 = 3.<B>142857</B>, where the sequence of digits
+in boldface repeats forever. <P>
+
+The input consists of one or more lines, each containing a pair of
+positive integers less than 32768, separated by a space.  The first number
+is the numerator <I>n</I> and the second is the denominator <I>d</I>.  For each
+line of input, display the decimal equivalent of <I>n/d</I> exactly as shown
+below, identifying the repeating digits in the fractional part of <I>n/d</I>,
+if any.  Note that <I>n</I>, <I>d</I> and the integer part of <I>n/d</I> are each
+right-justified in a field of width 5, the equals sign is surrounded by
+exactly one space, the decimal point must be preceded and followed by at
+least one digit, and the outputs are separated by a blank line.
+You must identify the minimal, leftmost sequence of repeating fractional
+digits if the decimal representation does in fact repeat. If the
+fractional part is longer than 50 digits and there is no repeating
+sequence contained within the first 50 digits, output the first 50 digits
+followed by &quot;<CODE>...</CODE>&quot;.  <P>
+
+<EM>Note:</EM> To identify a repeating sequence of length
+50 will require you to calculate 100 fractional digits
+(to verify the repetition). <P>
+
+Input must be read from the file &quot;<CODE>prob3.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob3.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+27836 462
+1315 227
+1 252
+30003 16
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+27836         ------
+----- =    60.251082
+&#32; 462
+
+&#32;1315
+----- =     5.79295154185022026431718061674008810572687224669603...
+&#32; 227
+
+&#32;   1           ------
+----- =     0.00396825
+&#32; 252
+
+30003
+----- =  1875.1875
+&#32;  16
+</PRE>
+<HR>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

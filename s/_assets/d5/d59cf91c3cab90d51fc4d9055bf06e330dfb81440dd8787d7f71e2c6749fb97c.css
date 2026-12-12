@@ -1,0 +1,47 @@
+
+BODY {
+	background-color:	#FFFFCC;
+	background-image:	url(https://web.archive.org/web/20020716112404im_/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/estilos/icons/Fundo.gif);
+
+	font-family: 		"Helvetica, sans-serif";
+}
+
+TD TH {
+	font-family: 		"Helvetica, sans-serif";
+}
+
+#Titulo {
+	background-color:	#999999;
+}
+
+#Dados {
+	background-color:	#FFCCCC;
+	background-color:	#CC9999;
+}
+
+#Juri {
+	background-color:	#99FFFF;
+	background-color:	#9999CC;
+}
+
+#Controlo {
+	background-color:	#99CC99;
+}
+
+#Base {
+	background-color:	#CCFFFF;
+	background-color:	#CCCCFF;
+	background-image:	url(https://web.archive.org/web/20020716112404im_/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/estilos/icons/Base.gif);
+	font-family: 		"Helvetica, sans-serif";
+}
+
+#BaseForte {
+	background-color:	#CCCCFF;
+	background-color:	#AAAAFF;
+	background-image:	url(https://web.archive.org/web/20020716112404im_/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/estilos/icons/BaseForte.gif);
+}
+
+#Botao {
+	width:	100px;
+}
+

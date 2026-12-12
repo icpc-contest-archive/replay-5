@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.ida.liu.se/projects/progcontest/progsm/2003/kommentarer.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>Oppgavekommentarer (NM i programmering 2003)</title>
+</head>
+
+<!--#config timefmt="%d.%m.%Y"-->
+
+<body bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://www.ida.liu.se/projects/progcontest/progsm/2003/kommentarer.html">https://www.ida.liu.se/projects/progcontest/progsm/2003/kommentarer.html</a> (live crawl 2026-09-04; website copy, 4 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nordic-2003.html">nordic-2003</a> &middot; <a href="https://web.archive.org/web/*/https://www.ida.liu.se/projects/progcontest/progsm/2003/kommentarer.html">wayback</a> &middot; <a href="https://www.ida.liu.se/projects/progcontest/progsm/2003/kommentarer.html">live</a></div>
+
+
+
+<h1>Kommentarer til oppgavene</h1>
+
+<h2><a name="A">A. Hardware</a></h2>
+En vanlig registreringsuppgift på grundkursnivå som löses
+på valfritt sätt. Brute Force.
+
+<h2><a name="B">B. Budget</a></h2>
+Kan reduceras till en maxflow-algoritm. Bipartit graf, ett
+hörn ui till vänster per rad, ett hörn vj till höger per
+kolumn. Dessutom källa <em>s</em> och utlopp <em>t</em>. 
+Källa <em>s</em> har kant till varje
+radhörn med kapacitet = radsumma för den raden. 
+Utlopp <em>t</em> har kant från
+varje kolumnhörn med kapacitet = kolumnsumman för den kolumnen. För
+varje ruta <em>(i,j)</em> i budget-matrisen så finns 
+kanterna <em>(ui,vj)</em> och
+<em>(vj,ui)</em>. 
+
+<p>
+Om villkoret är att talet i rutan ska vara <em>a <= talet <= b</em> så
+sätter vi kapacitet <em>b</em> på kanten <em>(ui,vj)</em> 
+och kapacitet <em>-a</em> på kanten
+<em>(vj,ui)</em>. 
+
+<p>
+Finn sedan maxflöde (med t.ex. Ford-Fulkerson) och kolla att
+kanterna från <em>s</em> och kanterna till <em>t</em> är mättade. 
+Då har vi en tillåten
+lösning på budgetproblemet. 
+
+<p>
+En komplikation är att man måste hitta ett
+tillåtet startflöde. Det är inte säkert att noll-flödet är tillåtet
+eftersom vi har villkor som säger att <em>flöde[vi,uj] >= a</em> för vissa
+<em>(i,j)</em>.
+
+
+<h2><a name="C">C. Frogger</a></h2>
+Frogger Løses med bredde først-søk. For hver runde må man flytte på
+alle bilene slik at man ser hvor frosken (grodan) kan hoppe. Det
+letteste(?) er å holde alle posisjonene frosken kan nå i en runde i
+en 2D-tabell av samme størrelse som den «fysiske» verden. Da vet man
+at man i neste runde kan nå alle de samme rutene + alle naboruter -
+alle ruter hvor det er en bil. Så snart man har merket av målruten er
+problemet løst.
+
+
+<h2><a name="D">D. Gallup</a></h2>
+Løses med «brute force». Prøv først med 1 person, så 2
+osv. Hver gang: Regn ut hvor mange personer som har valgt hvert
+alternativ og regn tilbake prosentsatsen og sjekk om det
+stemmer. Sjekk også summen av antall personer. 
+
+<p>
+Komplikasjon: Pga
+avrunding kan det være flere antall personer som passer til
+prosentsatsen. Finn største og minste antall og summer disse for å
+sjekke antallet personer. 
+
+<p>Komplikasjon: <kbd>sprintf</kbd> i C avrunder ikke slik man kanskje
+forventer. 
+
+
+<h2><a name="E">E. Jackpot</a></h2>
+Perioden mellan förekomster av «Jackpot» är det minsta
+heltal som är delbart med periodiciteten för varje enskilt hjul,
+dvs. hjulperiodiciteternas minsta gemensamma multipel (<em>least common
+multiple</em>, LCM på Engelska). 
+
+<p>
+En enkel implementation av LCM kan
+utnyttja att 
+<blockquote><em>
+  LCM(x<sub>0</sub>,x<sub>1</sub>,x<sub>2</sub>,...) = 
+  LCM(x<sub>0</sub>,LCM(x<sub>1</sub>,LCM(x<sub>2</sub>,...)))
+</em></blockquote>
+och att <em>LCM(x,y) = x*y / GCD(x,y)</em>. 
+(<em>GCD(x,y)</em> beräknas som bekant
+m.h.a. Euklides algoritm.)
+
+<p>
+En alternativ, men lite mer krävande
+lösningsmetod är att primtalsfaktorisera varje hjulperiod, och bygga
+upp LCM som en faktor av maximala antalet förekomster av varje
+primtalsfaktor. 
+
+
+<h2><a name="F">F. Spiderman</a></h2>
+Standard dynamisk programmering. 
+
+<p>
+Bra att beräkna minheight <em>[i,h]</em> =
+minsta höjd på bygnad som medger att vi befinner oss på höjd <em>h</em> efter
+de <em>i</em> första etapperna. 
+
+
+<h2><a name="G">G. Subway</a></h2>
+Börja med att plocka bort de punkter som ligger <=<em>d</em> från
+origo. För de återstående punkterna, beräkna vinkel (<kbd>atan2</kbd>) 
+från origo
+till punkten samt inom vilket vinkelintervall (trigonometri) en linje
+från origo kan ha för att punkten ska vara <= <em>d</em> från linje. Sortera
+alla intervall så att en cirkulär lista uppstår. Bryt upp listan på
+alla möjliga ställen så att den blir linjär, applicera därefter en
+greedy-lösning för varje linjär lista. 
+
+<p>
+Vid sortering kan det krävas
+att man är noga med flyttalsjämförelser. Det går förvisso att lösa
+endast med heltal, men om man använder ett litet epsilon vid alla
+flyttalsjämförelser går det bra. Möjliga värden på epsilon som
+fungerar på min lösning är 1e-5 till 1e-18 (eller nåt sånt).
+
+
+<h2><a name="H">H. CPU</a></h2>
+Denna uppgift blir ganska lätt om man bara angriper den från
+rätt håll. Ett Zeisel-nummer (vilket det egentligen rör sig om) är en
+produkt av minst tre primtal, och kan i uppgiften aldrig vara större
+än 2e9. Detta sätter klara begränsningar på de två lägsta av
+primtalen. Det räcker således att loopa över alla tillräckligt små
+unika par av primtal och se om de utgör början av en
+Zeisel-sekvens. Om de gör det, så lägger man till alla Zeisel-nummer
+som har det primtalsparet som lägsta faktorer i en lista. 
+
+<p>
+När detta är
+klart har man en lista över samtliga 243 «explosiva» nummer som finns
+i intervallet. Efter detta är det bara att söka i den listan för att
+se hur många som finns inom det givna intervallet.
+
+<p>
+Mer om <a
+href="http://mathworld.wolfram.com/ZeiselNumber.html">Zeisel-nummer</a>. 
+
+<hr>
+<address>
+  Sist oppdatert <!--#echo var="LAST_MODIFIED"--> av
+  <a href="https://www.ida.liu.se/~dag/">Dag Langmyhr</a>.
+</address>
+</body>
+</html>

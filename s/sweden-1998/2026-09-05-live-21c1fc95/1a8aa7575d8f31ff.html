@@ -1,0 +1,94 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/meme.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <TITLE></TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/meme.html">https://fileadmin.cs.lth.se/contest/c98/meme.html</a> (live crawl 2026-09-05; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c98/meme.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/meme.html">live</a></div>
+
+<H1><CENTER>Problem C</CENTER>
+</H1>
+<H2><CENTER>MEME</CENTER>
+</H2>
+<P><CENTER><BR>
+K&auml;llkod: meme.c, meme.cc, meme.cpp, meme.p eller meme.pas</CENTER>
+<P>I digitala konstruktioner f&ouml;rekommer det ofta olika typer av logiska
+uttryck, t ex<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/MEME = /AS + A5 + /A6 + /A7<BR>
+vilket betyder att signalen MEME blir aktiv d&aring; signalerna AS,A6 och
+A7 &auml;r logiskt l&aring;ga (noll) och A5 &auml;r logiskt h&ouml;g (ett).
+Att det st&aring;r '/' framf&ouml;r betyder allts&aring; att aktiv &auml;r
+noll och inaktiv &auml;r ett.<BR>
+<BR>
+Ovanst&aring;ende formel &auml;r ganska l&auml;tt f&ouml;r oss m&auml;nniskor
+att f&ouml;rst&aring;, men om man skall implementera den i ett chip &auml;r
+det inte helt sj&auml;lvklart hur man skall g&aring; till v&auml;ga. Ett
+s&auml;tt &auml;r att anv&auml;nda programmerbar logik, t ex sk FPGA:er.
+F&ouml;r att de skall vara s&aring; flexibla som m&ouml;jligt s&aring; brukar
+man konstruera dem med hj&auml;lp av sk lookup-tabeller. Det betyder att
+man tar antalet insignaler och konstruerar en tabell som har 2(antalet signaler)
+celler. Sedan placerar man en 0:a eller 1:a i cellerna och p&aring; s&aring;
+s&auml;tt kan man best&auml;mma utsignalen f&ouml;r varje insignalkombination.
+Det finns m&aring;nga s&auml;tt att beskriva en s&aring;dan tabell. Ett
+s&auml;tt &auml;r att skriva upp den som sk mintermer. D&aring; skriver
+man upp alla insignaler som ger 1 p&aring; formen: aBCdE etc. Att bokstaven
+&auml;r stor betyder att signalen m&aring;ste vara h&ouml;g (1) och att
+bokstaven &auml;r liten betyder att signalen m&aring;ste vara l&aring;g
+(0). I detta exempel betyder det allts&aring; att om signalerna a och d
+&auml;r 0 medan b, c och e &auml;r 1 s&aring; blir utsignalen 1. Om det
+finns flera kombinationer som ger en 1:a ut s&aring; skriver man upp dem
+efter varandra, t ex: aB|Ab betyder att b&aring;de a=0,b=1 och a=1,b=0 ger
+utsignalen 1 medan resten av kombinationerna (a=0,b=0 och a=1,b=1) ger utsignalen
+0.<BR>
+<BR>
+Er uppgift blir ett skriva ett program som l&auml;ser in ett logiskt uttryck
+och skriver ut det min-termuttryck som beskriver det inl&auml;sta uttrycket.
+De logiska uttrycken best&aring;r av bokst&auml;verna a-e samt tecknen &amp;
+| ( ) ! d&auml;r &amp; betyder logiskt och, | betyder logiskt eller och
+! betyder logiskt icke. En begr&auml;nsning finns vad g&auml;ller de logiska
+uttrycken &shyp; ! f&aring;r endast vara un&auml;r operator till en bokstav,
+dvs !(a&amp;b) &auml;r ett otill&aring;tet logiskt uttryck. Mintermuttrycket
+skall endast best&aring; av samma bokst&auml;ver som fanns i det inl&auml;sta
+logiska uttrycket. Bokst&auml;verna i ett deluttryck (av ett mintermuttryck)
+skrivs i bokstavsordning (d&auml;r b&aring;de A och a anses vara mindre
+&auml;n B osv). Om uttrycket skulle visa sig reduceras till ett konstant
+v&auml;rde s&aring; skall dock bara resultatet skrivas ut (dvs 0 eller 1).<BR>
+<BR>
+<B>Indata:	</B><BR>
+F&ouml;rsta raden anger antalet testfall programmet skall behandla (N).
+D&auml;refter f&ouml;ljer de N testfallen med ett testfall (logiskt uttryck)
+per rad. Det finns inget logiskt uttryck som best&aring;r av mer &auml;n
+80 tecken, samt s&aring; f&ouml;rekommer det inga blanktecken i de logiska
+uttrycken.<BR>
+<BR>
+<B>Utdata:	</B><BR>
+Skall best&aring; av N rader, en f&ouml;r varje testfall i form av ett mintermuttryck.
+Det f&aring;r inte f&ouml;rekomma n&aring;gra blanktecken i mintermuttrycken,
+och de ing&aring;ende deluttrycken i ett mintermuttryck skall sinsemellan
+vara sorterade i v&auml;xande (ASCII-)ordning.<BR>																						 <BR>
+<B>Exempel:	</B>
+<BLOCKQUOTE><B>Indata:</B></BLOCKQUOTE>
+<BLOCKQUOTE>
+<PRE>5
+a|b|c
+a&amp;b&amp;c
+a&amp;(b|c)
+(a|!a)&amp;(b|!b)
+a&amp;(b|!b)</PRE>
+<BR>
+<B>Utdata:</B></BLOCKQUOTE>
+<BLOCKQUOTE>
+<PRE>ABC|ABc|AbC|Abc|aBC|aBc|abC
+ABC
+ABC|ABc|AbC
+1
+AB|Ab</PRE>
+</BLOCKQUOTE>
+<BR>
+</BODY>
+</HTML>

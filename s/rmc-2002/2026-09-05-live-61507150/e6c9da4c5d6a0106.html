@@ -1,0 +1,146 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob8/prob8.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>PROB8: SPAM</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob8/prob8.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob8/prob8.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob8/prob8.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/contest/problems/prob8/prob8.html">live</a></div>
+
+<h4>PROB8: <font color="blue">SPAM</font>
+</h4>
+<ul>
+        
+<p>Be hated by the free world.</p>
+     
+</ul>
+<h4>DESCRIPTION</h4>
+<ul>
+        
+<p>You never had any friends, and don't really want any anyways, and so you have decided to collect email addresses from web pages for direct e-mail advertising.</p>
+
+        
+<p>The text delivered to a web browser is usually marked up HTML, which may contain email addresses of the form:
+        <ul>
+        
+<br>
+<tt>user@server</tt>
+        
+<br>
+        
+<br>
+        
+</ul>
+        
+<ul>
+        
+<li>Both <tt>user</tt> and <tt>server</tt> are of the form <tt>alpha.numeric.with.dots</tt>.
+        By <tt>alpha.numeric.with.dots</tt>, we mean a sequence of one or more characters which are alphabetic (A-Z,a-z), numeric (0-9), hyphens (-), underbars (_) and/or periods (.), with the following restrictions on periods:
+        <ul>
+        
+<li>The sequence neither starts nor ends with a period.</li>
+        
+<li>No periods are adjacent. </li>
+        
+</ul>
+        
+</li>
+        
+<li>Email addresses are preceded by the beginning of the file, or some character other than a letter (A-Z,a-z), digit (0-9), hyphen (-), or underbar (_).</li>
+        
+<li>Email addresses are succeeded by the end of the file, or some character other than a letter (A-Z,a-z), digit (0-9), hyphen (-), or underbar (_).</li>
+
+        
+<li>If the scanned text contains a sequence of the form
+        <ul>
+        
+<br>
+<tt>first@second@third</tt>
+        
+<br>
+        
+<br>
+        
+</ul>
+        Then the output should contain <tt>first@second</tt> and <tt>second@third</tt> as email addresses.  In a longer run, each pair split by an @-sign should appear as an email address in the output.</li>
+        
+</ul>
+        
+</p>
+        
+<p>The point of this problem is to extract and record the email addresses embedded in other text.</p>
+
+</ul>
+<h4>
+    INPUT: <font color="blue"><tt>prob8.dat</tt></font>
+  
+</h4>
+<ul>
+
+<p>The input file will contain zero or more lines of ASCII text, for example:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223333333333444444444455555555556</font>
+<font color="red">       123456789012345678901234567890123456789012345678901234567890</font>
+<font color="red">line 1:</font><a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e0828f82a082818e8b93ce838f8d">[email&#160;protected]</a> wrote:<font color="red">[EOL]</font>
+<font color="red">     2:</font>&gt;&gt; What does &lt;tt&gt;x=7&lt;/tt&gt; mean for this problem?  For<font color="red">[EOL]</font>
+<font color="red">     3:</font>&gt;&gt; example,<font color="red">[EOL]</font>
+<font color="red">     4:</font>&gt;&gt;<font color="red">[EOL]</font>
+<font color="red">     5:</font>&gt;&gt;   ..a@a@aa@<a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="73121212331212125d5d12">[email&#160;protected]</a>@a@aa@<a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="63020202230202024d4d02">[email&#160;protected]</a>@<a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="16773838567738383877">[email&#160;protected]</a>@..@..<font color="red">[EOL]</font>
+<font color="red">     6:</font>&gt;&gt;<font color="red">[EOL]</font>
+<font color="red">     7:</font>&gt;&gt; this scrolling @-example from <a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fd979490bd979293988ed39e9290">[email&#160;protected]</a>.<font color="red">[EOL]</font>
+<font color="red">     8:</font>&gt;&gt;<font color="red">[EOL]</font>
+<font color="red">     9:</font>&gt;&gt; &lt;a href="mailto:<a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dc9eb3bebea59cb1bdb5b0f2beb3beafbebdb2b7aff2bfb3b1">[email&#160;protected]</a>"&gt;Bob&lt;/a&gt;<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+<h4>
+    OUTPUT: <font color="blue"><tt>prob8.out</tt></font>
+
+</h4>
+<ul>
+
+<p>Other than the standard leader and trailer, the output file has each email address found in the input file in the order it was found (duplicates not removed).</p>
+
+
+<p>The correct output corresponding to the example input file would be:
+<ul>
+<tt>
+<pre>
+
+<font color="red">       column   111111111122222222223</font>
+<font color="red">       123456789012345678901234567890</font>
+<font color="red">line 1:</font>Program 8 by team 0<font color="red">[EOL]</font>
+<font color="red">     2:</font><a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3c1ccc1e3c1c2cdc8d08dc0ccce">[email&#160;protected]</a><font color="red">[EOL]</font>
+<font color="red">     3:</font>a@a<font color="red">[EOL]</font>
+<font color="red">     4:</font>a@aa<font color="red">[EOL]</font>
+<font color="red">     5:</font>aa@aaa<font color="red">[EOL]</font>
+<font color="red">     6:</font>aaa@aaa<font color="red">[EOL]</font>
+<font color="red">     7:</font>a@a<font color="red">[EOL]</font>
+<font color="red">     8:</font>a@aa<font color="red">[EOL]</font>
+<font color="red">     9:</font>aa@aaa<font color="red">[EOL]</font>
+<font color="red">    10:</font>aaa@aaa<font color="red">[EOL]</font>
+<font color="red">    11:</font>a@a<font color="red">[EOL]</font>
+<font color="red">    12:</font><a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fd979490bd979293988ed39e9290">[email&#160;protected]</a><font color="red">[EOL]</font>
+<font color="red">    13:</font><a href="https://org.coloradomesa.edu/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b8fad7dadac1f8d5d9d1d496dad7dacbdad9d6d3cb96dbd7d5">[email&#160;protected]</a><font color="red">[EOL]</font>
+<font color="red">    14:</font>End of program 8 by team 0<font color="red">[EOL]</font>
+<font color="red">      :</font><font color="red">[EOF]</font>
+
+</pre>
+</tt>
+</ul>
+
+</p>
+
+</ul>
+</body>
+</html>

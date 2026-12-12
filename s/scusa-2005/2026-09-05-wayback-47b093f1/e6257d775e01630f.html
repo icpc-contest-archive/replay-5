@@ -1,0 +1,178 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/6.c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdlib.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+
+<b><font color=#000080>#define</font></b> MAX_PATTERNS <font color=#993399>20</font><font color=#990000>-</font><font color=#993399>1</font>
+
+<b><font color=#000080>#define</font></b> B <font color=#993399>0</font>
+<b><font color=#000080>#define</font></b> I <font color=#993399>1</font>
+<b><font color=#000080>#define</font></b> N <font color=#993399>2</font>
+<b><font color=#000080>#define</font></b> G <font color=#993399>3</font>
+<b><font color=#000080>#define</font></b> O <font color=#993399>4</font>
+
+<b><font color=#0000FF>typedef</font></b> <b><font color=#0000FF>struct</font></b> <font color=#FF0000>{</font>
+   <font color=#009900>char</font> square<font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>;</font>   <i><font color=#9A1900>/* row, col */</font></i>
+<font color=#FF0000>}</font> bingo_card_t<font color=#990000>;</font>
+
+<font color=#009900>int</font> num<font color=#990000>[</font><font color=#993399>5</font><font color=#990000>]</font><font color=#990000>,</font> num_patterns<font color=#990000>,</font> num_combinations<font color=#990000>;</font>
+bingo_card_t pattern<font color=#990000>[</font>MAX_PATTERNS<font color=#990000>]</font><font color=#990000>;</font>
+<font color=#009900>int</font> active_patterns<font color=#990000>[</font>MAX_PATTERNS<font color=#990000>]</font><font color=#990000>;</font>
+<font color=#009900>int</font> active_pattern_count<font color=#990000>;</font>
+<font color=#009900>int</font> least_remaining_calls<font color=#990000>;</font>
+
+<font color=#009900>void</font> <b><font color=#000000>check_combination</font></b><font color=#990000>(</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>    * Ok, the active_patterns array tells us which cards to combine.</font></i>
+<i><font color=#9A1900>    * Let's see how far this combination is from winning...</font></i>
+<i><font color=#9A1900>    * We do this by counting how many calls we need in each column</font></i>
+<i><font color=#9A1900>    * and then subtracting the already called count for that column.</font></i>
+<i><font color=#9A1900>    * Finally, we total that count for each column and compare to</font></i>
+<i><font color=#9A1900>    * our best case so far.</font></i>
+<i><font color=#9A1900>    */</font></i>
+   <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>,</font> card<font color=#990000>;</font>
+   <font color=#009900>int</font> total_count<font color=#990000>;</font>
+
+   total_count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <font color=#009900>int</font> col_count<font color=#990000>;</font>
+      col_count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <font color=#009900>int</font> found<font color=#990000>;</font>
+         found <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>card <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> card <font color=#990000>&lt;</font> num_patterns<font color=#990000>;</font> card<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>    <font color=#990000>(</font>active_patterns<font color=#990000>[</font>card<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font>
+                 <font color=#990000>&amp;</font><font color=#990000>&amp;</font> <font color=#990000>(</font>pattern<font color=#990000>[</font>card<font color=#990000>]</font><font color=#990000>.</font>square<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'X'</font><font color=#990000>)</font> <font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               found <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+               <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+         <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>found<font color=#990000>)</font> <font color=#FF0000>{</font> <font color=#990000>+</font><font color=#990000>+</font>col_count<font color=#990000>;</font> <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+      <i><font color=#9A1900>/* done counting this column */</font></i>
+      <i><font color=#9A1900>/* printf ("col %d = %d\n", col, col_count); */</font></i>
+      <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col_count <font color=#990000>&gt;</font> num<font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         total_count <font color=#990000>+</font><font color=#990000>=</font> <font color=#990000>(</font> col_count <font color=#990000>-</font> num<font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>)</font><font color=#990000>;</font>
+      <font color=#FF0000>}</font>
+   <font color=#FF0000>}</font>
+   <i><font color=#9A1900>/* done processing this combination */</font></i>
+
+   <i><font color=#9A1900>/* check to see if this combination is the best so far */</font></i>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>total_count <font color=#990000>&lt;</font>  least_remaining_calls<font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      least_remaining_calls <font color=#990000>=</font> total_count<font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+
+<font color=#FF0000>}</font> <i><font color=#9A1900>/* end check_combination */</font></i>
+
+<font color=#009900>void</font> <b><font color=#000000>calculate_next_card</font></b> <font color=#990000>(</font><font color=#009900>int</font> mycard<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>    * We get called only in two situtations:</font></i>
+<i><font color=#9A1900>    * #1 - our card is the last one needed before testing</font></i>
+<i><font color=#9A1900>    * #2 - more than one card is needed</font></i>
+<i><font color=#9A1900>    * In either case, we need to make the next</font></i>
+<i><font color=#9A1900>    * level call with ourselves both on and off</font></i>
+<i><font color=#9A1900>    *</font></i>
+<i><font color=#9A1900>    * Of course, we could also be the last card, in</font></i>
+<i><font color=#9A1900>    * which case 'on' is the only choice that makes sense</font></i>
+<i><font color=#9A1900>    */</font></i>
+
+   <i><font color=#9A1900>/* activate this card &amp; check */</font></i>
+   active_patterns<font color=#990000>[</font>mycard<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+   active_pattern_count<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font> active_pattern_count <font color=#990000>=</font><font color=#990000>=</font> num_combinations <font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#000000>check_combination</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+   <b><font color=#0000FF>else</font></b>
+   <font color=#FF0000>{</font>
+      <b><font color=#000000>calculate_next_card</font></b> <font color=#990000>(</font>mycard<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+   <i><font color=#9A1900>/* deactivate this card before returning */</font></i>
+   active_patterns<font color=#990000>[</font>mycard<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+   active_patterns<font color=#990000>[</font>mycard<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+   active_pattern_count<font color=#990000>-</font><font color=#990000>-</font><font color=#990000>;</font>
+
+   <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>    * If there are enough inactive cards remaining</font></i>
+<i><font color=#9A1900>    * to absorb the remaining cards required to </font></i>
+<i><font color=#9A1900>    * meet the combination criteria without us,</font></i>
+<i><font color=#9A1900>    * go ahead and try that too.</font></i>
+<i><font color=#9A1900>    */</font></i>
+   <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>    <font color=#990000>(</font>num_combinations <font color=#990000>-</font> active_pattern_count<font color=#990000>)</font>
+        <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#990000>(</font>num_patterns <font color=#990000>-</font> <font color=#990000>(</font>mycard <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <b><font color=#000000>calculate_next_card</font></b> <font color=#990000>(</font>mycard<font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+   <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<font color=#009900>int</font> <b><font color=#000000>main</font></b> <font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+   <font color=#009900>int</font> datasets<font color=#990000>,</font> i<font color=#990000>;</font>
+
+   <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %d "</font><font color=#990000>,</font> <font color=#990000>&amp;</font>datasets<font color=#990000>)</font><font color=#990000>;</font>
+
+   <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> datasets<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+   <font color=#FF0000>{</font>
+      <font color=#009900>int</font> card<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* read in the header line */</font></i>
+      <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %d %d %d %d %d %d %d "</font><font color=#990000>,</font>
+              <font color=#990000>&amp;</font>num<font color=#990000>[</font>B<font color=#990000>]</font><font color=#990000>,</font>
+                 <font color=#990000>&amp;</font>num<font color=#990000>[</font>I<font color=#990000>]</font><font color=#990000>,</font>
+                    <font color=#990000>&amp;</font>num<font color=#990000>[</font>N<font color=#990000>]</font><font color=#990000>,</font>
+                       <font color=#990000>&amp;</font>num<font color=#990000>[</font>G<font color=#990000>]</font><font color=#990000>,</font>
+                          <font color=#990000>&amp;</font>num<font color=#990000>[</font>O<font color=#990000>]</font><font color=#990000>,</font>
+                             <font color=#990000>&amp;</font>num_patterns<font color=#990000>,</font> 
+                                <font color=#990000>&amp;</font>num_combinations<font color=#990000>)</font><font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* read in the patterns */</font></i>
+      <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+      <font color=#FF0000>{</font>
+         <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>card <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> card <font color=#990000>&lt;</font> num_patterns<font color=#990000>;</font> card<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+         <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> <font color=#993399>5</font><font color=#990000>;</font> col <font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               <b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %c "</font><font color=#990000>,</font> <font color=#990000>&amp;</font>pattern<font color=#990000>[</font>card<font color=#990000>]</font><font color=#990000>.</font>square<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+
+            <i><font color=#9A1900>/* unmark free square */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>row <font color=#990000>=</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font>
+            <font color=#FF0000>{</font>
+               pattern<font color=#990000>[</font>card<font color=#990000>]</font><font color=#990000>.</font>square<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font><font color=#993399>2</font><font color=#990000>]</font> <font color=#990000>=</font> <font color=#FF0000>'O'</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+         <font color=#FF0000>}</font>
+      <font color=#FF0000>}</font>
+
+      <i><font color=#9A1900>/* reset all patterns to inactive */</font></i>
+      <b><font color=#000000>memset</font></b><font color=#990000>(</font>active_patterns<font color=#990000>,</font><font color=#993399>0</font><font color=#990000>,</font><b><font color=#0000FF>sizeof</font></b><font color=#990000>(</font>active_patterns<font color=#990000>[</font><font color=#993399>0</font><font color=#990000>]</font><font color=#990000>)</font> <font color=#990000>*</font> MAX_PATTERNS<font color=#990000>)</font><font color=#990000>;</font>
+      active_pattern_count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+      least_remaining_calls <font color=#990000>=</font> <font color=#993399>24</font><font color=#990000>;</font>
+
+      <i><font color=#9A1900>/* do calculations */</font></i>
+      <b><font color=#000000>calculate_next_card</font></b> <font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font> <i><font color=#9A1900>/* start w/first card */</font></i>
+
+      <i><font color=#9A1900>/* display results */</font></i>
+
+      <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"%d\n"</font><font color=#990000>,</font>least_remaining_calls<font color=#990000>)</font><font color=#990000>;</font>
+
+   <font color=#FF0000>}</font>
+
+   <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/6.c.html">https://acm2005.scusa.lsu.edu/problems/6.c.html (2024-03-01 17:21)</a> (Wayback snapshot 2024-03-01 17:21; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301172109/https://acm2005.scusa.lsu.edu/problems/6.c.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/6.c.html">live</a></div>

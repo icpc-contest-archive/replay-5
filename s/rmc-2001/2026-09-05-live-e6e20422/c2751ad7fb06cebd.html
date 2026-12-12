@@ -1,0 +1,119 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob4/prob4.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+TELEPHONE ALPHABETICS
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob4/prob4.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob4/prob4.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob4/prob4.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob4/prob4.html">live</a></div>
+
+<h4>PROB4: <font color=blue>TELEPHONE ALPHABETICS</font></h4>
+
+
+<ul>
+<p>Using the telephone pad for alphabetic input.
+</ul>
+
+A telephone set has 12 buttons, as shown  in the figure below (and some additional buttons, which are not relevant to this problem).  On certain occasions (for example, when the user wishes to add a new name to the  private phone directory stored in the telephone set) the telephone set is in alphabetical entry mode.  In alphabetical entry mode, the user can enter a certain letter by pressing the corresponding digit key as many times as the position (in left-to-right order) of the desired letter on that particular key.
+For example, pressing the key 7 once means a 'P', whereas pressing the same key four times means an 'S'.
+The # key is used to separate successive letters. However, as shown by the examples to be given, pressing the # key between two letters may be omitted when it is clear where one letter ends and the next one begins.
+
+<ul>
+<br><b>Telephone Keypad</b>
+<tt>
+<font size=1>
+<table columns=3 rows=4 border=2>
+<tr>
+   <td align=center>
+      <br>&nbsp;1&nbsp;
+      <br>&nbsp;&nbsp;&nbsp;&nbsp;
+   </td>
+
+   <td align=center>
+      <br>&nbsp;2&nbsp;
+      <br>ABC&nbsp;
+   </td>
+
+   <td align=center>
+      <br>&nbsp;3&nbsp;
+      <br>DEF&nbsp;
+   </td>
+</tr>
+<tr>
+   <td align=center>
+      <br>&nbsp;4&nbsp;
+      <br>GHI&nbsp;
+   </td>
+
+   <td align=center>
+      <br>&nbsp;5&nbsp;
+      <br>JKL&nbsp;
+   </td>
+
+   <td align=center>
+      <br>&nbsp;6&nbsp;
+      <br>MNO&nbsp;
+   </td>
+</tr>
+<tr>
+   <td align=center>
+      <br>&nbsp;7&nbsp;
+      <br>PQRS
+   </td>
+
+   <td align=center>
+      <br>&nbsp;8&nbsp;
+      <br>TUV&nbsp;
+   </td>
+
+   <td align=center>
+      <br>&nbsp;9&nbsp;
+      <br>WXYZ
+   </td>
+</tr>
+</table></font></tt>
+</ul>
+
+An example input, in <font color=blue><tt>prob4.dat</tt></font>, is
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>2#2226<font color=red>[EOL]</font>
+<font color=red>     2:</font>777666222559996#6668866#8244466<font color=red>[EOL]</font>
+<font color=red>     3:</font>777334#444666662555<font color=red>[EOL]</font>
+<font color=red>     4:</font>7#777666477726#6444664222666#6683377778<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+With this example input, your program should create a file <font color=blue><tt>prob4.out</tt></font> with the following contents:
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 4 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>ACM<font color=red>[EOL]</font>
+<font color=red>     3:</font>ROCKYMOUNTAIN<font color=red>[EOL]</font>
+<font color=red>     4:</font>REGIONAL<font color=red>[EOL]</font>
+<font color=red>     5:</font>PROGRAMMINGCONTEST<font color=red>[EOL]</font>
+<font color=red>     6:</font>End of program 4 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+<ul>
+<li> The input, <font color=blue><tt>prob4.dat</tt></font>, contains one or more lines, and each line contains one or more characters.
+<li> The only characters (in addition to end-of-line and end-of-file)
+that may appear in the input are the digits 2 through 9 and the pound character #. There will not be leading or trailing blank spaces or tabs in the input.
+<li> The first character of every line will be a digit. The last character (except for end-of-line) of every line will also be a digit.
+<li> The last line of the input will be terminated by end-of-line.
+<li> Each digit or # in the input will be interpreted by your program as a keystroke on the above telephone set in alphabetical entry mode.
+<li> Every line of input will produce one line of output, consisting of the alphabetical interpretation of the input line (in upper case letters).
+<li> The end-of-line (in addition to the # character) will also be interpreted by your program as a separator between letters. In other words, the encoding of a letter will not cross a line boundary in the input.
+<li> The separator # between letters may be omitted between two digits that are different. For example, in the first line of the above input, the separator between 222 and 6 has been omitted, inserting a separator at this point would not affect the output. On the other hand, in the second line of input, you see a redundant separator between 66 and 8. Removing this separator will not affect the output.
+<li> The separator # between letters may also be omitted in the case of a "long" stream of the same digit: a stream of more than four occurrences of 7, more than four occurrences of 9, or a stream of more than three occurrences of one of the other digits. For example, in  the third line of the above input, there is a stream of five 6's. Inserting a separator after the first three 6's would not affect the output. Similarly, in the fourth line of the above input, removing the separator between the three 6's and the two 6's would not affect the output. More generally, in case of a long stream of 6's (or of any other digit other than 7 or 9) a separator could be inserted after every third 6 (starting from the left), without affecting the output. For example, 99996666666666666666 is equivalent to 9999666#666#666#666#666#6, which would produce the output ZOOOOOM. The same rule applies to long streams of 7's or 9's, with "three" replaced by "four."
+<li> The input will not contain two or more consecutive separators.
+<li> The output will not contain blank lines. Each line of output will contain only upper case letters.
+</ul>
+
+</body>
+</html>

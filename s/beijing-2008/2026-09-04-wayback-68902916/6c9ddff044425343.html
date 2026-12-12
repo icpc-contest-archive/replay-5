@@ -1,0 +1,170 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1004">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BJTU OnlineJudge -- ACM/ICPC Contest version 2008</title>
+<link href="https://web.archive.org/web/20081003205059/http://acm.bjtu.edu.cn:80/OnlineJudge/style.css" rel="stylesheet" type="text/css" />
+<style>
+#problem
+{
+	background:#eee;
+} 
+h4
+{
+	padding-left:5px;
+}
+h2
+{
+	text-align:center;
+	margin-bottom:5px;
+	margin-top:0px;
+}
+p.center
+{
+	margin-top:0.2em;
+	margin-bottom:0.2em;
+	text-align:center;
+	color:green;
+	font-weight:bold;
+}
+
+.p_sub
+{
+	text-align:center;
+}
+
+.p_sub a
+{
+	border:1px solid #ddd;
+	text-decoration:none;
+	color:#000;
+	padding:8px;
+	
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:hover
+{
+	background:#ff0;
+}
+
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1004">http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1004 (2008-10-03 20:50)</a> (Wayback snapshot 2008-10-03 20:50; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20081003205059/http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1004">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1004">live</a></div>
+
+	ï»¿
+	<!--Barner: Fify -->
+    <div id="head">
+    </div> 
+    <!-- -->
+
+<h3 style="text-align:right;float:right;">ACM/ICPC 2008 Asia Beijing Regional Contest Online<BR></h3>
+
+
+<!-- if the user hasn't logged in -->
+<form id="login" method="post" action="https://web.archive.org/web/20081003205059/http://acm.bjtu.edu.cn:80/OnlineJudge/Login?action=submit" >
+      <p><label> Team : </label> <input class="text" type="text" name="user" id="user" /></p>
+      <p><label> Pass : </label> <input class="text" type="password" name="pass" id="pass" /><input name="" type="submit" value="Login" id="btn" /></p>
+</form>
+
+<!-- end if -->
+
+    <!-- -->
+    <ul id="nav">
+    	<li><a href="b606f28726e64258.html">News</a></li>
+        <li><a href="3fb94307f2a3de9c.html">Problem</a></li>
+        <li><a href="2eba4c6a8114e69b.html">Status</a></li>
+        <li><a href="1d49d5ed0682a054.html">My Status</a></li>
+        <li><a href="389386ca43f38d4f.html" target="_blank">Team Rank</a></li>
+        <li><a href="05ef2f82fa80e661.html">FAQ</a></li>
+        <li>2008-10-04 04:50:58</li>
+    </ul>
+
+    
+    <h3>Problem&nbsp;&nbsp;1004</h3>
+    
+    <h2>Striking Ball
+</h2>
+    
+    
+    <p class="center">Time Limit : 1000MS&nbsp;&nbsp;&nbsp;Memory Limit : 65536Kb
+</p>
+    <p class="center">Accepted : 46&nbsp;&nbsp;&nbsp;Submit : 172
+</p>
+ 	
+ 	<div id="problem">
+<h4>Description</h4>
+<p>Little Tom loves playing games. One day he downloads a computer game called 'Striking Ball', which makes him very excited. The game field is a rectangular window, and there are many rectangular bricks of the same size in it. A 'striking ball' is bouncing in that window. Every brick is placed parallel to the window's bottom line. At the beginning of the game, little Tom may put the ball at any position on the bottom line of the window and launch it in any direction upwards. Then the striking ball will change its direction only when it hits the bricks or the border of the window. The ball changes its direction according to the light reflection rule. A brick will disappear immediately when hit by the ball. Every striking at the brick brings little Tom the amount of points which the brick owns. Once the striking ball touches the bottom line, the game ends. <br>
+<br>
+Given the launching position and direction of the striking ball, little Tom wants to know how many points in total he will get during the game.<br>
+<br>
+You may ignore the volume of the ball and just regard it as a point.<br>
+<br>
+This is a picture showing that a ball is launched from coordinate X on the bottom line of the window, and the launch angle is α 。<br>
+<br>
+</p>
+<div align="center"><img src="https://web.archive.org/web/20081003205059/http://acm.bjtu.edu.cn:80/OnlineJudge/images/1004.jpg"/></div>
+<br/>
+
+<h4>Input</h4>
+<p>Input contains multiple test cases. Each test case means one game.<br>
+It starts with five numbers: W, H, w, h, n (0 &lt; W, H = 1000, 0 &lt; w &lt; W, 0 &lt; h &lt; H, n &lt;= 500) which stands for the width and height of the window, the width and height of the bricks and the number of bricks in the window.(The input ends by a line with five zeros)<br>
+The next n lines shows the information of n bricks in the following format: xi, yi, pi (0 &lt;= xi &lt;= W - w, 0 &lt;= yi &lt;= H - h, 0 &lt; pi &lt;= 100). The first two float numbers stand for the coordinates of the lower left corner of the brick and the last integer stands for the points the brick owns.<br>
+The last line contains two float number X, α (0 &lt;= X &lt;= W, 0 &lt; α &lt; 180), which stand for the launch X-coordinate and launch angle (in degrees) of the striking ball.<br>
+It's guaranteed that at any time, the distances between the ball and any corners of the bricks are always larger than 0.000001. Also, the distances between the ball and the window corners are always larger than 0.000001.<br>
+<br>
+</p>
+
+<h4>Output</h4>
+<p>For each test cases output one line with the total points that little Tom will get.
+
+</p>
+
+<h4>Sample Input</h4>
+<p>
+3 3 2 1 1<br>
+0.5 1 100<br>
+0 42<br>
+5 5 0.7 1 6<br>
+0.4 2.5 1<br>
+1.1 2.5 2<br>
+1.8 2.5 4<br>
+2.5 2.5 8<br>
+3.2 2.5 16<br>
+3.9 2.5 32<br>
+2.55 45<br>
+0 0 0 0 0<br>
+
+</p>
+
+<h4>Sample Output</h4>
+<p>
+100<br>
+38<br>
+</div>
+ 	<p class="p_sub"><a href="https://web.archive.org/web/20081003205059/http://acm.bjtu.edu.cn:80/OnlineJudge/submit?pid=1004">Submit</a></p>
+    <div id="bottom">
+    <p>BJTU Online Judge For ACM/ICPC 2008 Special version 0.2</p>
+    </div> 
+</body>
+
+</html>

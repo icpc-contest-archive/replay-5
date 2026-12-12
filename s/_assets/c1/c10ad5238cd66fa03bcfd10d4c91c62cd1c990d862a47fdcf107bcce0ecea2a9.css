@@ -1,0 +1,81 @@
+BODY {
+font-family: arial;
+text-align: justify;
+}
+UL { padding-left: 5px; text-align: left;}
+LI.text {font-size: 11pt; padding-left: 5px;}
+LI.common {font-size: 11pt; text-align: justify;}
+LI {font-size: 10pt;}
+DIV.copy {font-size: 10pt; color: "#003333";}
+P.h2 {font-size: 10pt; color: "#003333"; font-weight: 600;}
+P.head {font-size: 10pt; color: "#003333"; font-weight: 600;}
+H2 {font-family: arial;}
+A {COLOR: #003333; TEXT-DECORATION: underline}
+A:active {COLOR: #003333}
+A:visited {COLOR:#003333}
+A:hover {COLOR: #669999}
+P.common {font-size: 11pt; text-align: justify;}
+DIV.centered {font-size: 12pt; text-align: center;}
+P.signature {font-size: 11pt; text-align: right;}
+P.item {font-style: italic; font-weight: 600;}
+P.ejudge_copyright { font-size: 9pt; text-align: justify }
+A.menu {COLOR: #003333; TEXT-DECORATION: none}
+A.menu:active {COLOR: #003333}
+A.menu:visited {COLOR:#003333}
+A.menu:hover {COLOR: #669999}
+A.lang {COLOR: #ffffff; TEXT-DECORATION: none; font-size: 10pt;}
+A.lang:active {COLOR: #ffffff}
+A.lang:visited {COLOR:#ffffff}
+A.lang:hover {COLOR: #669999}
+
+TABLE.plan{font-size: 13;}
+TABLE.standings { border-style: none; border-collapse: collapse; }
+
+TH.st_team{font-size: 11; border: solid; border-width: 1px; border-color: #000000; margin: 1px; font-weight: 600;}
+TD.st_team{font-size: 11; border: solid; border-width: 1px; border-color: #000000; margin: 1px; }
+
+TH.st_extra{font-size: 11; border: solid; border-width: 1px; border-color: #000000; margin: 1px; font-weight: 600;}
+TD.st_extra{font-size: 11; border: solid; border-width: 1px; border-color: #000000; margin: 1px; }
+
+TH.st_place{font-size: 10; border: solid; border-width: 1px; border-color: #000000; margin: 1px; }
+TD.st_place{font-size: 12; border: solid; border-width: 1px; border-color: #000000; margin: 1px; }
+
+TH.st_prob{font-size: 12; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+TD.st_prob{font-size: 12; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+
+TH.st_pen{font-size: 10; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+TD.st_pen{font-size: 12; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+
+TH.st_total{font-size: 10; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+TD.st_total{font-size: 12; border: solid; border-width: 1px; border-color: #000000; margin: 0px; }
+
+TH.reg{font-size: 13; font-weight: 600;}
+TD.reg{font-size: 13;}
+
+TD.reg_verb{font-size: 13;}
+
+#TR {background: "#99CCCC"}
+
+DIV.st_time {font-size: 10; color: "#669999";}
+
+table.b1 /* table for problem summary and logs */
+{
+        border-style: none;
+        border-collapse: collapse;
+}
+
+td.b1 /* for summary tables */
+{
+        border: solid;
+        border-width: 1px;
+        border-color: #000000;
+        margin: 1px;
+}
+
+th.b1 /* for summary tables */
+{
+        border: solid;
+        border-width: 1px;
+        border-color: #000000;
+        margin: 1px;
+}

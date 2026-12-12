@@ -1,0 +1,291 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+  <head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://seusa.vanb.org/ser2009/environment.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <title>Contest Environment</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" type="images/gif" href="../../_assets/62/622ab5d061795d4995facb0235ef5e81ba3e8d1fdcbc7007d1c7521f5f27bde4.gif">
+
+  </head>
+
+  <!--  style elements -->
+  <!-- top, right, bottom, left -->
+  <!-- clip only words with absolute positioning!? -->
+  <style type="text/css">
+      body      {font-family: sans-serif; margin-top:0; margin-left:5%; margin-right:5% }
+      pre       {font-family: monospace }  /* some browsers forget */
+      .new     {color: darkblue; font-weight: bold; font-style: italic }
+      .hilite  {background-color: yellow}
+      .float   {float:right}
+      block.insert {float:left; text-align:center; width:160px}
+      p.item       {clear:left}
+      .flowing {       float:  right;  margin-left:10px}
+      .alt { 
+         float:  right;
+         margin: 0px 0px -40px 0px;
+         position: relative;
+        clip:   rect(auto 10px 10px auto);
+      }
+  </style>
+
+
+  
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://seusa.vanb.org/ser2009/environment.html">http://seusa.vanb.org/ser2009/environment.html (2021-06-18 11:25)</a> (Wayback snapshot 2021-06-18 11:25; website copy, 80 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/seusa-1994.html">seusa-1994</a> &middot; <a href="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/ser2009/environment.html">wayback</a> &middot; <a href="http://seusa.vanb.org/ser2009/environment.html">live</a></div>
+
+
+
+
+
+
+<div id="dump">
+<img width="50%" class="flowing" alt="three ballons" src="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/graphics/screenshot.png">
+
+
+<p>
+We have created a "live" CD with the contest environment on it.
+The CD is based on the October 2008 release of Ubuntu 8.10 (Intrepid Ibex).
+You don't have to reformat your hard drive to give it a try;
+booting from it won't effect your computer's OS or data at all.
+</p>
+
+</div>
+
+
+<h2>GNU/Linux</h2>
+
+The contest will be run on a GNU/Linux operating system.
+This makes it easy to practice with the actual contest environment.
+And it will make it faster and easier to ensure all programming teams
+will have the same environment.  The world finals will also be
+conducted using a GNU/Linux operating system.
+
+You can explore the contest environment by simply booting from the CD.
+When you exit the system and remove the CD, the computer is unchanged.
+If it is possible to install Ubuntu 8.10 on a computer,
+then the contest environment mostly likely can be installed on it.
+The CD could be used "live" in a contest,
+but the performance will naturally be worse.
+<!--
+The CD contains a lot of freely available
+software useful for developing Java and C++ programs.
+-->
+
+<p>
+Please download and try out the contest CD.
+A <a href="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/iso/current/">CD ISO image</a> is available.
+Simply burn the image to a CD.
+And boot from it.
+
+<h2><span style="color:red;font-weight:bold">Compiler Options</span></h2>
+
+These are excatly the compiler options used by the judges for each of the compilers:
+<ul>
+    <li>Sun Java: <tt>javac <span style="color:blue; font-style: italic">file</span></tt>
+    <li>GNU C: <tt>gcc -lm <span style="color:blue; font-style: italic">file</span></tt>
+    <li>GNU C++: <tt>g++ -lm <span style="color:blue; font-style: italic">file</span></tt>
+    <li>Python [runtime]: <tt>python <span style="color:blue; font-style: italic">file</span></tt>
+    <li>Haskell: <tt>ghc -W <span style="color:blue; font-style: italic">file</span></tt>
+    <li>C# Mono: <tt>mcs -warn 0 <span style="color:blue; font-style: italic">file</span></tt>
+    <li>Ada: <tt>gnatmake -gnatwA <span style="color:blue; font-style: italic">file</span></tt>
+    <li>Pascal: <tt>fpc -v0 <span style="color:blue; font-style: italic">file</span></tt>        
+  </ul>
+
+
+<h2>Software on the Contest Environment</h2>
+
+<ul>
+    <li><a href="https://web.archive.org/web/20210618112503/http://www.eclipse.org/">Eclipse</a>, version 3.2.2, (with the C++ and Python plug-ins)
+    <li><a href="https://web.archive.org/web/20210618112503/http://www.gnu.org/software/emacs/emacs.html">Emacs</a>, version 22.1.1
+    <li>gedit, version 2.20.1
+    <li>nano, version 2.0.6
+    <li>vim, version 7.1
+    <li>C, <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/">GNU gcc</a>, version 4.1.3
+    <li>C++, <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/">GNU g++</a>, version 4.1.3
+<!--    <li>C#, <a href="https://web.archive.org/web/20210618112503/http://www.mono-project.com/about/index.html">Mono</a>, version 1.2.4 -->
+<!--    <li>Java, <a href="https://web.archive.org/web/20210618112503/http://java.sun.com/javase">Sun's Java Platform, Standard Edition</a> version 1.5.0_13-b05 -->
+    <li>Java, <a href="https://web.archive.org/web/20210618112503/http://java.sun.com/javase">Sun's Java Platform, Standard Edition</a> version 1.6.0_03-b05
+    <li>Python, <a href="https://web.archive.org/web/20210618112503/http://www.python.org">Python</a>, version 2.5.1
+    <li><a href="https://web.archive.org/web/20210618112503/http://www.haskell.org">Haskell</a>, <a href="https://web.archive.org/web/20210618112503/http://www.haskell.org/ghc/">Glasgow Haskell Compiler</a>, version 6.6.1
+</ul>
+
+<!--
+<ul>
+  <li>Ada, <a href="https://web.archive.org/web/20210618112503/http://www.gnat.com/">GNAT</a>
+      <p>
+      <pre>
+      /usr/bin/gnat
+      GNAT 3.15p (2002023) Copyright 1996-2002 Free Software Foundation, Inc.
+      </pre>
+      </p>
+
+  <li>C, <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/">GNU gcc</a>
+      <p>
+      <pre>
+      /usr/bin/gcc --version
+      gcc (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      
+      </p>
+
+  <li>C++, <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/">GNU g++</a>
+      <p>
+      <pre>
+      /usr/bin/g++ --version
+      g++ (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+
+      <p>
+      API documentation (<a href="file:///usr/doc/stl-manual/html/index.html">Local CD</a>,
+      <a href="https://web.archive.org/web/20210618112503/http://www.sgi.com/tech/stl/index.html">Extern WWW</a>)
+
+  <li>C#, <a href="https://web.archive.org/web/20210618112503/http://www.mono-project.com/about/index.html">Mono</a>
+      <p>
+      <pre>/usr/bin/mcs --version
+      Mono C# compiler version 1.1.8.0
+      </pre>
+      </p>
+
+  <li><a href="https://web.archive.org/web/20210618112503/http://www.haskell.org">Haskell</a>, <a href="https://web.archive.org/web/20210618112503/http://www.haskell.org/ghc/">Glasgow Haskell Compiler</a>
+      <p>
+      <pre>
+      /usr/bin/ghc --version
+      The Glorious Glasgow Haskell Compilation System, version 6.2.2
+      </pre>
+      </p>
+
+
+  <li>Java, Sun Microsystem's <a href="https://web.archive.org/web/20210618112503/http://java.sun.com/j2se/1.5.0/">Java 2 Standard Development Kit (SDK)</a> version 1.5
+
+      <p>
+      <pre>
+      /usr/java/bin/java -version
+      java version "1.5.0_02"
+      </pre>
+      </p>
+
+      <p>
+      API documentation (<a href="file:///usr/doc/j2/api/index.html">Local CD</a>,
+      <a href="https://web.archive.org/web/20210618112503/http://java.sun.com/j2se/1.4.2/docs/api/index.html">Extern WWW</a>)
+
+  <li>Java, Free Software Foundation <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/java/">GCJ</a>
+      <p>
+      <pre>
+      /usr/bin/gcj --version
+      gcj (GCC) 3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+      
+      <p>
+      <a href="https://web.archive.org/web/20210618112503/http://gcc.gnu.org/onlinedocs/gcj/">Guid to GNU gcj</a>
+      
+  <li>Pascal
+
+      <p>
+      <pre>
+      /usr/bin/gpc --version
+      gpc 20040516, based on gcc-3.3.5 (Debian 1:3.3.5-13)
+      </pre>
+      </p>
+
+  <li>Python, <a href="https://web.archive.org/web/20210618112503/http://www.python.org">Python</a>
+
+      <p>
+      <pre>
+      /usr/bin/python -V
+      Python 2.3.5
+      </pre>
+      </p>
+</ul>
+
+<h2>Development Tools</h2>
+<ul>
+  <li><a href="https://web.archive.org/web/20210618112503/http://www.eclipse.org/">Eclipse</a>
+  <li><a href="https://web.archive.org/web/20210618112503/http://www.kdevelop.org/">KDevelop</a>
+  <li><a href="https://web.archive.org/web/20210618112503/http://www.gnu.org/software/emacs/emacs.html">Emacs</a>
+</ul>
+
+-->
+
+<h2>Contest Administration</h2>
+
+
+Submitting and judging problem solutions will be performed using
+<a href="https://web.archive.org/web/20210618112503/http://www.ecs.csus.edu/pc2">PC<sup>2</sup></a>.
+Version 9 is installed on the contest CD.
+The use of PC<sup>2</sup> by a team is pretty self-explanatory
+and is very much that same a version 8.
+The use of PC<sup>2</sup> version 8 by a team is
+described in the <a href="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/pc2/doc/PC2TeamGuide.pdf">Team Guide</a> <img src="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/graphics/pdf_link2.png">.
+An annoying pop-up window will report the judges' judgement of the submission.
+Most judgements are made within minutes of submission, but some judgements
+may take much longer.
+It is not predictable.
+Please plan accordingly.
+
+<p>
+A team should start the PC<sup>2</sup> software by
+clicking on the
+<img align=center alt="pc2 icon" src="https://web.archive.org/web/20210618112503/http://seusa.vanb.org/graphics/pc2-32x32.png">
+PC<sup>2</sup> icon on the desktop.
+A team needs to know their name: <tt>team103</tt>, <tt>team327</tt> or whatever,
+and their password.
+The password is the same as the team name.
+
+
+<h2>Printing</h2>
+
+The printing of program listings will be supported at the programming contest.
+Listings will be delivered to the teams (contestants may <em>not</em> pick-up their own output).
+It is not possible to guarantee that receiving printouts will always be fast.
+Please plan accordingly.
+
+<p>
+To print a file (to the default printer or class of printers), invoke the command:
+<pre>
+pcpr filename
+</pre>
+at the command line.
+Only files printed this way, will be delivered to the team.
+
+<p>
+By the way, printing is administered by CUPS.
+<ul>
+  <li><a href="https://web.archive.org/web/20210618112503/http://localhost:631">CUPS administration (<tt>http://localhost:631</tt>)</a>
+</ul>
+
+<p>
+<pre>
+lpstat -a     # a list of all printers
+lpstat -d     # the name of the default printer
+lpstat -c     # a list of printer classes
+lpstat -o     # list all active print jobs
+lpstat -t     # all printer information
+lprm &lt;job-id&gt;
+
+lpadmin -p hplj1 -v socket://192.168.0.6:9100/ -E  # add & enable a network printer
+lpadmin -p hlplj -L "FIT: in the backroom" -D "The first of two printers for the contest"
+lpadmin -p hplj2 -v socket://192.168.0.17:9100/ -E  # add & enable a network printer
+lpadmin -p hplj1 -c contest      # create class 'contest' and add printer to it
+lpadmin -p hplj2 -c contest      # add printer to class 'contest'
+</pre>
+
+</pre>
+<!--
+<h2>Floppy</h2>
+
+Reading and writing to a floppy is possible by first mounting the device
+by clicking on the floppy icon on the desktop of the contest environment.
+
+-->
+
+
+
+</body>
+</html>

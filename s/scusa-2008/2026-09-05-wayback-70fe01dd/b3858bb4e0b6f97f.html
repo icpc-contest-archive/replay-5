@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday/1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><title>One is an Interesting Number</title>
+
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20240714054649/https://acm2008.scusa.lsu.edu/localdoc/friday/1_files/main-style.css">
+
+</head><body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/1.html">https://acm2008.scusa.lsu.edu/localdoc/friday/1.html (2024-07-14 05:46)</a> (Wayback snapshot 2024-07-14 05:46; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240714054649/https://acm2008.scusa.lsu.edu/localdoc/friday/1.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday/1.html">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20240714054649/http://acmtst.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20240714054649/https://acm2008.scusa.lsu.edu/localdoc/friday/1_files/scusa.gif" alt="SCUSA Region" border="0" height="76" width="95"></a>
+<a href="https://web.archive.org/web/20240714054649/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20240714054649/https://acm2008.scusa.lsu.edu/localdoc/friday/1_files/acm-contest-logo.gif" alt="ACM Balloon Logo" border="0" height="70" width="115"></a>
+<a href="https://web.archive.org/web/20240714054649/http://acm2008.cct.lsu.edu/"><img src="https://web.archive.org/web/20240714054649/https://acm2008.scusa.lsu.edu/localdoc/friday/1_files/aaa.gif" alt="ICPC Masthead" border="0" height="28" width="351"></a>
+<br>
+2008 South Central USA Regional Programming Contest</div>
+
+
+
+<div class="contentPaper"><!-- <h2>Title of page</h2> --><h2 align="center">One is an Interesting Number</h2><p>
+<b>Introduction:</b>
+</p><p>
+Numbers are interesting, but some are inherently more interesting than others,
+by various criteria.  Given a collection of numbers, you are to find the most
+interesting ones.
+</p><p>
+A number <i>X</i> is more interesting than another number <i>Y</i> if it has
+more <i>attributes</i> than <i>Y</i>.  For the purposes of this problem, the
+attributes that are interesting are:
+</p><p>
+</p><table align="center" border="1">
+<tbody><tr>
+   <td><b>Attribute Name</b></td>
+   <td><b>Description</b></td>
+   <td><b>Example Numbers</b></td>
+</tr>
+<tr>
+   <td><i>prime</i></td>
+   <td>The number is prime (not divisible by numbers other than itself and 1).</td>
+   <td>2, 113, 2<sup>32582657</sup> − 1</td>
+</tr>
+<tr>
+   <td><i>square</i></td>
+   <td>The number is the second power of an integer.</td>
+   <td>4, 225, 1089</td>
+</tr>
+<tr>
+   <td><i>cube</i></td>
+   <td>The number is the third power of an integer.</td>
+   <td>8, 3375, 35937</td>
+</tr>
+<tr>
+   <td><i>quad</i></td>
+   <td>The number is the fourth power of an integer.</td>
+   <td>16, 50625, 1185921</td>
+</tr>
+<tr>
+   <td><i>sum-multiple</i></td>
+   <td>The number is a multiple of the sum of its digits.</td>
+   <td>1, 24, 100</td>
+</tr>
+<tr>
+   <td><i>multiple-multiple</i></td>
+   <td>The number is a multiple of the number made when multiplying its digits together.</td>
+   <td>1, 24, 315</td>
+</tr>
+</tbody></table>
+<p>
+Note that 0 has no multiples other than itself, and 1 is not prime.
+</p><p>
+In addition to the above attributes, there are also those which depend on the
+other numbers in a given collection:
+</p><p>
+</p><table align="center" border="1">
+<tbody><tr>
+   <td><b>Attribute Name</b></td>
+   <td><b>Description</b></td>
+</tr>
+<tr>
+   <td><i>factor</i></td>
+   <td>The number is a factor of another number in the collection.</td>
+</tr>
+<tr>
+   <td><i>multiple</i></td>
+   <td>The number is a multiple of another number in the collection.</td>
+</tr>
+<tr>
+   <td><i>other-square</i></td>
+   <td>The number is the second power of another number in the collection.</td>
+</tr>
+<tr>
+   <td><i>other-cube</i></td>
+   <td>The number is the third power of another number in the collection.</td>
+</tr>
+<tr>
+   <td><i>other-quad</i></td>
+   <td>The number is the fourth power of another number in the collection.</td>
+</tr>
+<tr>
+   <td><i>other-sum-multiple</i></td>
+   <td>The number is a multiple of the sum of digits of another number in the
+       collection.</td>
+</tr>
+<tr>
+   <td><i>other-multiple-multiple</i></td>
+   <td>The number is a multiple of the number made when multiplying the
+       digits of another number in the collection together.</td>
+</tr>
+</tbody></table>
+<p>
+This makes for a total of thirteen possible attributes.  Note that meeting the
+criteria for a particular attribute in multiple ways (1 is the factor of all
+other numbers, for example) still only counts as a single instance of an
+attribute.
+</p><p>
+Given a collection of numbers, you are to determine which numbers in that
+collection are most interesting.
+</p><p>
+<b>Input:</b>
+</p><p>
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 ≤ <i>N</i> ≤ 100) indicating the number of data sets.
+Each data set consists of the following components:
+</p><ul>
+<li>A line containing a single integer <i>M</i> (1 ≤ <i>M</i> ≤ 100)
+indicating how many numbers are in the collection;</li>
+<li>A series of <i>M</i> lines, each with a single integer <i>X</i> (1 ≤
+ <i>X</i> ≤ 1000000). There will be no duplicate integers <i>X</i>
+ within the same data set.</li>
+</ul>
+<p>
+<b>Output:</b>
+</p><p>
+For each data set in the input, output the heading
+"<tt>DATA SET #<i>k</i></tt>" where <i>k</i> is 1 for the first
+data set, 2 for the second, and so on.  For each data set, print the number
+or numbers that are most interesting in the collection.  If more than one
+number ties for "most interesting," print them in ascending order, one to
+a line.
+</p><p>
+<b>Sample Input:</b>
+</p><pre>2
+2
+1
+100
+3
+2
+3
+4
+</pre>
+<p>
+<b>Sample Output:</b>
+</p><pre>DATA SET #1
+1
+DATA SET #2
+4
+</pre>
+<p>
+<!-- Content goes here. --></p></div><div class="footer">The statements
+and opinions included in these pages are those of the Hosts of the
+South Central USA Regional Programming Contest only. Any statements and
+opinions included in these pages are not those of Louisiana State
+University or the LSU Board of Supervisors.
+<br>© 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 South Central USA Regional Programming Contest</div>
+</div>
+
+</body></html>

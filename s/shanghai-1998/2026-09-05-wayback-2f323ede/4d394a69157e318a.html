@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.shu.edu.cn/ProblemSet/ICPCFinals/1998/problemc.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<TITLE>Problem C</TITLE>
+<META content="text/html; charset=utf-8" http-equiv=Content-Type>
+<STYLE><!--
+A:link {text-decoration: none;}       
+.95V         {font-size:9.5pt}
+.80V         {font-size:8.0pt}
+A:hover	     {color:red;}
+A.bb   {text-decoration: underline;}
+A.cc {color:black;}
+A.cc:hover {color:white;}
+.LeftNavOff
+{
+    BACKGROUND-COLOR: white;
+    BORDER-BOTTOM: white solid 2px;
+    BORDER-LEFT: white solid 2px;
+    BORDER-RIGHT: white solid 2px;
+    BORDER-TOP: white solid 2px;
+    COLOR: black;
+    CURSOR: hand;
+    FONT-FAMILY:verdana;
+    FONT-SIZE: 11px;
+    FONT-WEIGHT: bold;
+    LETTER-SPACING: -0.5pt;
+    LINE-HEIGHT: 10pt;
+    MARGIN: 2px 0px;
+    PADDING: 0px 3px;
+    TEXT-DECORATION: none;
+}
+.LeftNavUp
+{
+    BACKGROUND-COLOR: #0099ff;
+    BORDER-BOTTOM: #003399 solid 2px;
+    BORDER-LEFT: #99ccff solid 2px;
+    BORDER-RIGHT: #003399 solid 2px;
+    BORDER-TOP: #99ccff solid 2px;
+    COLOR: white;
+    CURSOR: hand;
+    FONT-FAMILY: verdana;
+    FONT-SIZE: 11px;
+    FONT-WEIGHT: bold;
+    HEIGHT: 0pt;
+    LETTER-SPACING: -0.5pt;
+    LINE-HEIGHT: 10pt;
+    MARGIN: 2px 0px;
+    PADDING: 0px 3px;
+    TEXT-DECORATION: none;
+    WIDTH: 10px
+}
+-->
+</STYLE>
+
+</HEAD>
+<BODY aLink=#003399 bgColor=#ffffff leftMargin=0 link=#003399 text=#000000 
+topMargin=0 vLink=#003399 marginwidth="0" marginheight="0">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.shu.edu.cn/ProblemSet/ICPCFinals/1998/problemc.html">http://acm.shu.edu.cn/ProblemSet/ICPCFinals/1998/problemc.html (2001-04-29 21:00)</a> (Wayback snapshot 2001-04-29 21:00; website copy, 53 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/shanghai-1998.html">shanghai-1998</a> &middot; <a href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn/ProblemSet/ICPCFinals/1998/problemc.html">wayback</a> &middot; <a href="http://acm.shu.edu.cn/ProblemSet/ICPCFinals/1998/problemc.html">live</a></div>
+
+<!-- Start: ToolBar V2.0-->
+
+
+<!-- Start: ToolBar for down-level browsers-->
+<DIV id=TBDownLevelDiv>
+<TABLE bgColor=#ffffff border=0 cellPadding=0 cellSpacing=0 width="100%">
+  <TBODY>
+  <TR>
+    <TD height=60 rowSpan=2 vAlign=top><A 
+      href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/index.html" target=_top><IMG alt="" 
+      border=0 height=60 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/banner.gif" width=400></A></TD>
+    <TD align=right height=20 vAlign=top></TD>
+    <TD align=right bgColor=#ffffff height=20 noWrap vAlign=center></TD></TR>
+  <TR>
+    <TD height=40 vAlign=top width=19></TD>
+    <TD align=right height=40 noWrap vAlign=top></TD></TR>
+  <TR><!-- Start: Local menus -->
+    <TD bgColor=#33adff colSpan=3 height=20 noWrap vAlign=center><FONT 
+      class="80v" color=#ffffff face=Arial><B>&nbsp;&nbsp;<A 
+      href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Home</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>What's New</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A 
+      href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/Pastyears/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Past Years</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/ProblemSet/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Problems</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/Registration/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Registration</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/Software/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Software</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT> 
+      &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/Links/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>Links</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT>            &nbsp;&nbsp;<A href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/About/index.html" 
+      style="COLOR: #ffffff; TEXT-DECORATION: none" target=_top><FONT 
+      color=#ffffff>About</FONT></A>&nbsp;&nbsp;<FONT color=#ffffff>|</FONT></B></FONT></TD><!-- End: Local menus --></TR></TBODY></TABLE></DIV><!-- End: ToolBar For down-level browsers-->
+
+<!-- End: ToolBar V2.0-->
+<TABLE border=0 cellPadding=0 cellSpacing=0 width="100%">
+  <TBODY>
+  <TR>
+    <TD vAlign=top width=200>
+      <TABLE border=0 width="100%">
+        <TBODY>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item1 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/index.html">Homepage</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item2 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/ProblemSet/index.html">Problem Archive</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item3 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/ProblemSet/ICPCFinals/index.html">ACM ICPC Finals</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item4 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="bee437ec1abc5cdd.html">World Finals 1998</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item5 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/ProblemSet/ICPCFinals/1998/vchallenge.pdf">VC Problem</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item7 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="c437fcf50ebea2ce.html">Problem A</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item8 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="522829286e393911.html">Problem B</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item9 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v" color=#FF0000>Problem C</font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item10 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="552b73b9818ae5c1.html">Problem D</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item11 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="b980f157530b26d6.html">Problem E</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item12 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="3978c57142b0e80c.html">Problem F</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item13 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="4cbd2deb1844667e.html">Problem G</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left class=LeftNavOff id=item14 language=JScript 
+          onmouseout="this.className='LeftNavOff'" 
+          onmouseover="this.className='LeftNavUp'"><font class="80v"><A class=cc 
+            href="08a0008e4d2d1426.html">Problem H</A></font></TD></TR>
+        <TR>
+          <TD align=middle width=10></TD>
+          <TD align=left><IMG height=1 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/1pbw.gif" 
+          width=185></TD></TR>
+        <TR>
+          <TD align=middle width=58 height=58></TD>
+          <TD align=left><A href="https://web.archive.org/web/20010429210043/http://www.ibm.com/"><IMG border=0 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/ibmsp.gif"></A></TD></TR>
+        <TR>
+          <TD align=middle width=58 height=58></TD>
+          <TD align=left><A href="https://web.archive.org/web/20010429210043/http://www.shu.edu.cn/"><IMG border=0 src="https://web.archive.org/web/20010429210043/http://acm.shu.edu.cn:80/img/shulogo.gif"></A></TD></TR></TBODY></TABLE></TD>
+    <TD width=1 bgcolor="#FF0000"></td>
+    <TD vAlign=top>
+      <TABLE border=0 width=420>
+        <TBODY>
+        <TR>
+<TD><font class="95v">
+
+
+
+<P ALIGN="CENTER"><B>ACM Internation Collegiate Programming Contest<BR>
+<BIG><BIG>World Finals 1998</BIG></BIG></B></P>
+
+<font face="Arial"><B><center><BIG><BIG><BIG>PROBLEM C</BIG></BIG></BIG></center></B></font>
+<font face="Arial"><center><BIG><BIG><BIG>Lead or Gold</BIG></BIG></BIG></center></font>
+<font face="Arial"><center><BIG>Input file: leadgold.in</BIG></center></font>
+
+<P>How to make gold from lead has baffled alchemists for centuries. At the last Alchemists Club Meeting (ACM), a sensational breakthrough was announced. By mixing the three chemicals Algolene, Basicine and Cobolase in the correct ratio, one can create a mixture that transforms lead into gold. Since Algolene, Basicine and Cobolase (or A, B, C for short) are generally not sold individually, but rather mixed into solutions, this may not be easy as it seems.</P>
+
+<P>Consider the following example. Two mixtures of Algolene, Basicine and Cobolase are available, in ratios of 1:2:3 and 3:7:1, respectively. By mixing these solutions in a ratio of 1:2 we obtain a solution of A, B, C with ratio 7:16:5. But there is no way to combine these mixtures into a new one with ratio 3:4:5. If we additionally had a solution of ratio 2:1:2, then a 3:4:5 mixture would be possible by combining eight parts of 1:2:3, one part of 3:7:1 and five parts of 2:1:2.</P>
+
+<P>Determining which mixing ratios we can obtain from a given set of solutions is no trivial task. But, as the ACM has shown, it is possibly a very profitable one. You must write a program to find mixing ratios.</P>
+
+<font face="Arial"><B><BIG>Input</BIG></B></font>
+
+<P>The input file contains several test cases. The first line of each test case contains an integer n (0&lt;=n&lt;100) that represents the number of mixtures in the test case. The next n lines each contain three non-negative integers a<sub>i</sub> , b<sub>i</sub> , c<sub>i</sub> , specifying the ratio a<sub>i</sub> : b<sub>i</sub> : c<sub>i</sub> in which A, B, C occur in the i<sup>th</sup> mixture. At least one of these integers is positive for each mixture.</P>
+
+<p>Finally, there is one line containing three non-negative integers a, b, c, which specify the ratio a:b:c in the desired solution. At least one of these integers is positive.</P>
+
+<P>The input file is terminated with the integer 0 on a line by itself following the last test case.</P>
+
+<font face="Arial"><B><BIG>Output</BIG></B></font>
+
+<P>For each test case, output the word "Mixture", followed by the ordinal number of the test case. On the next line, if it is possible to obtain the desired solution by mixing the input solutions, output the word "Possible". Otherwise, output the word "Impossible".</P>
+
+<font face="Arial"><B><BIG>Sample Input</BIG></B></font>
+
+<font face="Courier New"><PRE>
+2 
+1 2 3 
+3 7 1 
+3 4 5 
+3 
+1 2 3 
+3 7 1 
+2 1 2 
+3 4 5 
+0</PRE></font>
+
+<font face="Arial"><B><BIG>Output for the Sample Input</BIG></B></font>
+
+<font face="Courier New"><PRE>
+Mixture 1 
+Impossible 
+Mixture 2 
+Possible</PRE></font>
+
+
+</font></TD></TR>
+   <TR VALIGN="top" ALIGN="left">
+	<TD WIDTH=580 HEIGHT =30 COLSPAN=2 VALIGN="middle"><HR id="HRRule6" width=580 size=1 ></TD>
+   </TR>
+   <TR VALIGN="top" ALIGN="left">
+	<TD WIDTH=580 COLSPAN=2>
+<font class="95v"><P><I>Last updated July 8, 1999<BR>Please send comment to </I><A HREF="mailto:webmaster@acm.shu.edu.cn"><I>webmaster</I></A></font>
+</TR></TBODY></TABLE>
+</TD></TR></TBODY></TABLE></BODY></HTML>

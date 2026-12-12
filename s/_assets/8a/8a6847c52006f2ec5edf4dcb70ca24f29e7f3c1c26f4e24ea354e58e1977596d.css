@@ -1,0 +1,97 @@
+
+/* Anchors */
+A:link.globals {
+	font-family: arial;
+	font-size: 9pt;
+	COLOR: #ffffff;
+	text-decoration: none
+}
+A:visited.globals {
+	COLOR: #cccccc;
+	font-family: arial;
+	font-size: 9pt;
+	text-decoration: none
+}
+A:hover.globals {
+	COLOR: #ffffff; 
+	font-family: arial;
+	font-size: 9pt;
+	TEXT-DECORATION: underline 
+
+}
+a:link.top{
+font-family: arial;
+font-size: 9pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+a:hover.top{
+font-family: arial;
+font-size: 9pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+a:visited.top{
+font-family: arial;
+font-size: 9pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+td.text {
+	font-family: arial;
+	font-size: 12pt;
+	COLOR: #333366; 
+}
+td.dimmed{
+
+}
+a:link.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+a:hover.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+a:visited.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+.desinger    { font-size: 9pt; color: #FFFFFF }
+
+.side-menu   { color: #000041; font-family: Arial; font-weight: bold; font-size:12 }
+
+a.client     { color: #333366; font-family: Arial; text-decoration: none }
+a:hover.client     { color: #4F4F9D; font-family: Arial; text-decoration: underline }
+a:visited.client     { color: #4F4F9D; font-family: Arial; text-decoration: none }
+
+.map        { font-size: 10; font-family: arial; color: #2F2F5E }
+a.map        { font-size: 10; font-family: arial; color: #2F2F5E }
+a:hover.map       { font-size: 10; font-family: arial; color: #2F2F5E }
+a:visited.map        { font-size: 10; font-family: arial; color: #2F2F5E }
+
+td.client    { margins: 6 }
+.side-menu-sub { text-decoration: none; color: #5050A0; font-size:12; font-weight:bold }
+.side-menu-sub2 { text-decoration: none; color: #5050A0 }
+
+a.side-menu-sub { text-decoration: none; color: #5050A0; font-family:Arial; font-size:12 }
+a:hover.side-menu-sub { text-decoration: underline; color: #2F2F5E; font-family:Arial; font-size:12 }
+a:visited.side-menu-sub { color: #9292C9; font-family:Arial; font-size:12 }

@@ -1,0 +1,303 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/pA.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001 (Practice): Problem A</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/pA.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/pA.html (2002-06-28 00:26)</a> (Wayback snapshot 2002-06-28 00:26; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628002659/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/pA.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/pA.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;A: The Six-Letter Cipher</h1>
+</font>
+
+<P align="justify">
+The Six-Letter Cipher is a method of encoding a secret message that
+involves both substitution and transposition.
+The encryption starts by randomly filling 
+a <IMG
+ WIDTH="43" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/2f/2f4f5907c18f680e68a78c8af91aac8d91bf941559d87e477048b20d5c868574.gif"
+ ALT="$6\times 6$"> grid with the alphabet letters from A to Z and
+the digits from 0 to 9 (36 symbols in total). 
+This grid must be known to both
+the sender and receiver of the message.
+The rows and columns of the grid are labeled with the letters
+A, B, C, D, E, F, as in the following example:
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR><TD ALIGN="LEFT">&nbsp;</TD>
+<TH ALIGN="LEFT"><B>A</B></TH>
+<TH ALIGN="LEFT"><B>B</B></TH>
+<TH ALIGN="LEFT"><B>C</B></TH>
+<TH ALIGN="LEFT"><B>D</B></TH>
+<TH ALIGN="LEFT"><B>E</B></TH>
+<TH ALIGN="LEFT"><B>F</B></TH>
+</TR>
+<TR><TH ALIGN="LEFT"><B>A</B></TH>
+<TD ALIGN="LEFT">8</TD>
+<TD ALIGN="LEFT">P</TD>
+<TD ALIGN="LEFT">3</TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">1</TD>
+<TD ALIGN="LEFT">N</TD>
+</TR>
+<TR><TH ALIGN="LEFT"><B>B</B></TH>
+<TD ALIGN="LEFT">L</TD>
+<TD ALIGN="LEFT">T</TD>
+<TD ALIGN="LEFT">4</TD>
+<TD ALIGN="LEFT">O</TD>
+<TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT">H</TD>
+</TR>
+<TR><TH ALIGN="LEFT"><B>C</B></TH>
+<TD ALIGN="LEFT">7</TD>
+<TD ALIGN="LEFT">K</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">C</TD>
+<TD ALIGN="LEFT">5</TD>
+<TD ALIGN="LEFT">Z</TD>
+</TR>
+<TR><TH ALIGN="LEFT"><B>D</B></TH>
+<TD ALIGN="LEFT">J</TD>
+<TD ALIGN="LEFT">U</TD>
+<TD ALIGN="LEFT">6</TD>
+<TD ALIGN="LEFT">W</TD>
+<TD ALIGN="LEFT">G</TD>
+<TD ALIGN="LEFT">M</TD>
+</TR>
+<TR><TH ALIGN="LEFT"><B>E</B></TH>
+<TD ALIGN="LEFT">X</TD>
+<TD ALIGN="LEFT">S</TD>
+<TD ALIGN="LEFT">V</TD>
+<TD ALIGN="LEFT">I</TD>
+<TD ALIGN="LEFT">R</TD>
+<TD ALIGN="LEFT">2</TD>
+</TR>
+<TR><TH ALIGN="LEFT"><B>F</B></TH>
+<TD ALIGN="LEFT">9</TD>
+<TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">Y</TD>
+<TD ALIGN="LEFT">0</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">Q</TD>
+</TR>
+</TABLE>
+</DIV>
+
+<P align="justify">
+The first stage of encryption is to take each letter of the message
+(ignoring spaces and punctuation signs),
+locate it in the grid and replace it with the row/column letters
+that label its' position. For the example, `8' is replaced by 
+`AA' and `E' is replaced by `FB'.
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR><TD ALIGN="RIGHT">Message:</TD>
+<TD ALIGN="CENTER">M</TD>
+<TD ALIGN="CENTER">E</TD>
+<TD ALIGN="CENTER">E</TD>
+<TD ALIGN="CENTER">T</TD>
+<TD ALIGN="CENTER">I</TD>
+<TD ALIGN="CENTER">N</TD>
+<TD ALIGN="CENTER">G</TD>
+<TD ALIGN="CENTER">A</TD>
+<TD ALIGN="CENTER">T</TD>
+<TD ALIGN="CENTER">9</TD>
+<TD ALIGN="CENTER">P</TD>
+<TD ALIGN="CENTER">M</TD>
+<TD ALIGN="CENTER">&nbsp;</TD>
+</TR>
+<TR><TD ALIGN="RIGHT">Stage 1 ciphertext:</TD>
+<TD ALIGN="CENTER">DF</TD>
+<TD ALIGN="CENTER">FB</TD>
+<TD ALIGN="CENTER">FB</TD>
+<TD ALIGN="CENTER">BB</TD>
+<TD ALIGN="CENTER">ED</TD>
+<TD ALIGN="CENTER">AF</TD>
+<TD ALIGN="CENTER">DE</TD>
+<TD ALIGN="CENTER">BE</TD>
+<TD ALIGN="CENTER">BB</TD>
+<TD ALIGN="CENTER">FA</TD>
+<TD ALIGN="CENTER">AB</TD>
+<TD ALIGN="CENTER">DF</TD>
+<TD ALIGN="CENTER">&nbsp;</TD>
+</TR>
+</TABLE>
+</DIV>
+
+<P align="justify">
+The second stage involves a secret keyword, also known to both sender and
+receiver, for example ``<B>MARK</B>''.
+The letters of this keyword are written on top of a fresh grid. Next,
+the text from the first stage is written underneath it, in row-wise order.
+Then we re-arrange the columns of the grid 
+so that the letters of the keyword are in alphabetical order.
+The final ciphertext is obtained by reading the sorted grid
+column-wise from left to right.
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR><TD ALIGN="LEFT"><TABLE CELLPADDING=3 BORDER="1">
+<TR><TH ALIGN="LEFT"><B>M</B></TH>
+<TH ALIGN="LEFT"><B>A</B></TH>
+<TH ALIGN="LEFT"><B>R</B></TH>
+<TH ALIGN="LEFT"><B>K</B></TH>
+</TR>
+<TR><TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">B</TD>
+</TR>
+<TR><TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">B</TD>
+</TR>
+<TR><TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT">F</TD>
+</TR>
+<TR><TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">E</TD>
+</TR>
+<TR><TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">A</TD>
+</TR>
+<TR><TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">F</TD>
+</TR>
+</TABLE></TD>
+<TD ALIGN="LEFT"><!-- MATH
+ $\stackrel{\mbox{sort columns}}{\longrightarrow}$
+ -->
+<IMG
+ WIDTH="101" HEIGHT="28" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/98/98b4fea0a17275c9c01a6443d72acb1ed91587bdb23508602c5fb64458302eba.gif"
+ ALT="$\stackrel{\mbox{sort columns}}{\longrightarrow}$"></TD>
+<TD ALIGN="LEFT"><TABLE CELLPADDING=3 BORDER="1">
+<TR><TH ALIGN="LEFT"><B>A</B></TH>
+<TH ALIGN="LEFT"><B>K</B></TH>
+<TH ALIGN="LEFT"><B>M</B></TH>
+<TH ALIGN="LEFT"><B>R</B></TH>
+</TR>
+<TR><TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">F</TD>
+</TR>
+<TR><TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">B</TD>
+</TR>
+<TR><TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">A</TD>
+</TR>
+<TR><TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT">B</TD>
+</TR>
+<TR><TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">F</TD>
+</TR>
+<TR><TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT">D</TD>
+</TR>
+</TABLE></TD>
+</TR>
+</TABLE>
+</DIV>
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR><TD ALIGN="RIGHT">Final ciphertext:</TD>
+<TD ALIGN="LEFT">FBDEBBBBFEAFDFEDBAFBABFD</TD>
+</TR>
+</TABLE>
+</DIV>
+
+<P align="justify">
+The final ciphertext contains only six different letters A, B, C, D, E, F
+(the grid labels), hence the name for this cipher.
+
+<P align="justify">
+Notice that in order to avoid ambiguity
+in the second stage transposition, the keyword 
+should have no letters repeated.
+Also, the keyword length must divide the double of
+the message length so that we fill the grid completely.
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that reads the grid, the keyword and a 
+plaintext message and outputs the ciphertext.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The input consists of the grid, keyword and message text, separated by
+newlines.
+The grid consists of six lines of six alphanumeric 
+upper-case characters each.
+The keyword consists of upper-case alphanumeric characters without repetitions.
+The message text consists of upper-case alphanumeric characters.
+
+<P align="justify">
+You can assume that the keyword contains no repetitions
+and is of an acceptable length for the encryption process.
+You can also assume that the message text is at most 
+1000 characters length and the
+keyword is at most 80 characters length.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output should be the characters for the ciphertext, ended
+by a newline.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+8P3D1N
+LT4OAH
+7KBC5Z
+JU6WGM
+XSVIR2
+9EY0FQ
+MARK
+MEETINGAT9PM
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+FBDEBBBBFEAFDFEDBAFBABFD
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 practice-session -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

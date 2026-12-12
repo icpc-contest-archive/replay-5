@@ -1,0 +1,73 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob0/prob0.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+PROB0: TOWERS OF HANOI
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob0/prob0.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob0/prob0.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob0/prob0.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob0/prob0.html">live</a></div>
+
+<h4>PROB0: <font color=blue>TOWERS OF HANOI</font></h4>
+
+<ul>
+<p>Determine when the world will end
+</ul>
+
+The Towers of Hanoi is a classic recursion problem:
+<p>N disks, of size N through 1, are stacked in order on the left post of three posts, so the largest disk is on the bottom.
+<p>The game is to move the stack of disks from the first post to the third post under the following constraints:
+<ul>
+<li> You may only move one disk at a time.
+<li> The disks on each post remain sorted from large (bottom) to small (top).
+</ul>
+<p>This can be accomplished recursively: to move K disks from post A to post C, first move K-1 disks to the remaining post, B, then move the one remaining disk from post A to post C.  Moving the K-1 disks from post B to C is a reduced version of the original problem where the posts have been relabeled.
+
+<p>Legend has it that the Order of the Andes-Chilean Monks, also known as the Order of the ACM, have started the work of moving a 60-disk tower.   When they finish, the world will end.  Using the above recursive algorithm, this will take 1,152,921,504,606,846,975 moves.
+
+<p>You are to determine, to within a year, when the world will end.
+
+<h4>INPUT: <font color=blue><tt>prob0.dat</tt></font></h4>
+
+<ul>
+<p>The input file will contain a sequence of starting times and rates in the format:
+<ul>
+<br><tt>YYYY MM DD TMOVE</tt>
+</ul>
+<p>Here <tt>YYYY MM DD</tt> is the year, month, and day, using the Gregorian calendar, when the tower game began.  <tt>TMOVE</tt> is the number of seconds it takes to move one disk, and is an integer value in the range
+0 &lt; <tt>TMOVE</tt> &lt; 60.
+
+Since the Gregorian calendar system would introduce a significant phase error over this time span, use the following convention:
+<ul>
+<li>Use Gregorian calendar conventions to convert the starting date to decimal year.
+<li>Use the estimate that there are 365.242199 days in a year to determine the ending date of the world.
+<li>Report your result using decimal year notation with one digit of precision after the decimal point.
+</ul>
+
+
+<p>An example input file would be
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>1721 10 19 23<font color=red>[EOL]</font>
+<font color=red>     2:</font>2001 11 17 59<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+<p>The output should be in decimal year format, with one digit of precision after the the decimal point.  The answer must be correct to with a year.
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 0 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>840297140021.6<font color=red>[EOL]</font>
+<font color=red>     3:</font>2192079493218.6<font color=red>[EOL]</font>
+<font color=red>     4:</font>End of program 0 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+</body>
+</html>

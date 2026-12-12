@@ -1,0 +1,162 @@
+h1, h2 ,h3, h4, h5, h6, h7 {
+	padding: 0px;
+	color: #1A5CC8;
+}
+img {
+	padding:0px;
+}
+h1, h2, h3, h4{
+	margin:0px;
+}
+br {
+	clear: both;
+}
+b {
+	font-size:14px;
+}
+pre {
+	width:100%;
+	text-align:left;
+	padding:5px;
+	text-align:14px;
+	font-family:Arial;
+	text-overflow:ellipsis;
+	white-space: pre-wrap;       /* css-3 */
+  white-space: -moz-pre-wrap !important;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
+ul li{
+		padding: 0px;
+		margin: 0px auto;
+	}
+ul {
+	margin:0px auto;
+}
+.spannumber{
+	color:#6589D1;
+	font-size:x-small;
+	font-weight:bold;
+}
+#ulframe{
+	width:895px;
+}
+#dismain {
+	width: 100%;
+	text-align: center;
+	font-family: Arial;
+}
+#distitle {
+	width: 950px;
+	margin: auto;
+	padding: 1px 0px;
+	overflow:hidden;
+}
+#disposttitle {
+	width: 650px;
+	height: 22px;
+	background-color:transparent;
+	border:1px dashed #879BFF;
+	font-size:14px;
+	vertical-align:middle;
+}
+#dissearch {
+	width: auto;
+	text-align: left!important;
+	height:22px;
+	overflow:hidden;
+	padding: 0px;
+	margin:0px;
+}
+#disshow {
+	width:925px;
+	background-color:transparent;
+	font-family:Courier New,Courier;
+	font-size:12px;
+	padding:10px;
+	text-align:left;
+	word-wrap:break-word;
+	overflow:hidden;
+}
+
+#dispostcontent {
+	width: 650px;
+	height: 300px;
+	background-color:#F4FBFF;
+	border:1px dashed #B7CBFF;
+	font-family:Courier New,Courier;
+	font-size:12px;
+	padding:10px;
+	text-align:left;
+	word-wrap:break-word;
+	overflow:auto;
+}
+hr {
+	border-top: 1px solid #333333;
+	padding:0px;
+	filter:alpha(opacity=78);
+}
+#dislist {
+	width:100%;
+	overflow:hidden;
+}
+#dislist td{
+	color:#111111;
+	font-size:14px;
+}
+#disbottom {
+	width:50%;
+	margin:auto;
+	font-size:14px;
+	
+}
+$disfollow {
+	width:97%;
+	overflow:hidden;
+}
+$disreply {
+	width: 97%;
+	clear: both;
+}
+.distext150 {
+	width: 150px;
+	height: 22px;
+	background-color:transparent;
+	border:1px dashed #879BFF;
+	font-size:14px;
+	vertical-align:middle;
+}
+.v {
+	overflow:hidden;
+}
+.v_header {
+	width: 950px;
+	overflow:hidden;
+}
+
+.dispanel_content {
+	height:100%;
+ 	background: url(https://web.archive.org/web/20130731213449im_/http://acm.hdu.edu.cn/discuss/images/panel-content.png) left repeat-y;
+	margin: 0;
+	padding: 0 20px;
+	font-size: 14px;
+	font-family: Times New Roman;
+	text-align: left;
+	overflow:auto;
+}
+
+
+.dispanel_title {
+	height: 20px;
+	background: transparent url(https://web.archive.org/web/20130731213449im_/http://acm.hdu.edu.cn/discuss/images/panel-title.png) left bottom no-repeat;
+	padding: 0 14px;
+	margin-top: 0px;
+	color: #7CA9ED;
+}
+.dispanel_bottom {
+	height: 14px;
+	margin: 0;
+	background: url(https://web.archive.org/web/20130731213449im_/http://acm.hdu.edu.cn/discuss/images/panel-bottom.png) left top no-repeat
+}

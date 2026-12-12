@@ -1,0 +1,64 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob7.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #7: &quot;Bob's Bees&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob7.html">http://mcpc.cs.rockhurst.edu/potw/prob7.html (2006-09-12 04:49)</a> (Wayback snapshot 2006-09-12 04:49; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044912/http://mcpc.cs.rockhurst.edu/potw/prob7.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob7.html">live</a></div>
+
+<H1>Programming Problem #7<BR>
+&quot;Bob's Bees&quot;</H1>
+
+Bob has just bred a new hybrid species of bee.  A hive is only inhabited
+by two kinds of bees: queens and workers.  Only queens can reproduce, and
+only workers can produce honey.  When a new hive is started, it contains a
+new-born queen bee and 20 grams of honey. <P>
+
+A queen lives for seven days.  On the first day she consumes 0.5 grams of
+honey, on the second through sixth days she consumes 1.5 times as much honey
+as she did the previous day, and on the seventh day she consumes no honey at
+all.  She produces five new workers per day beginning with the third day.
+On the seventh day she also produces a new queen.  Bees are born at the
+beginning of the day, so the day of their birth is their first day of life. <P>
+
+A worker lives for 20 days.  For the first two days of its life its net honey
+production is zero.  For each of the remaining 18 days of its life it
+produces <I>N</I> net <EM>centigrams</EM> of honey. <P>
+
+The input consists of one or more lines.  Each line contains a single integer
+<I>N</I>, 0 &lt; <I>N</I> &lt; 1000. For each value of <I>N</I>, compute the
+number of days it will take for a new hive to produce a net 100 <EM>kilograms</EM> of
+honey (measured at the end of the day).  Your output must appear exactly
+as shown in the examples below, including spacing, case and punctuation. <P>
+
+Input must be read from the file &quot;<CODE>prob7.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob7.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+900
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+It will take 161 day(s) to produce 100 kilograms of honey.
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1983 North Central Regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

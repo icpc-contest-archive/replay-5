@@ -1,0 +1,113 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1091">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>看Dota视频的V8</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/submitpage.php?id=1091">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1091">http://acm.xidian.edu.cn/problem.php?id=1091 (2019-08-22 12:26)</a> (Wayback snapshot 2019-08-22 12:26; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/problem.php?id=1091">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1091">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1091. -- 看Dota视频的V8</title><center><h2>1091: 看Dota视频的V8</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>158&nbsp;&nbsp;<span class=green>解决: </span>74<br>[<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/submitpage.php?id=1091">提交</a>][<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/problemstatus.php?id=1091">状态</a>][<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1091">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>V8作为一个Dota lover，因为在某次和小伙伴开黑对战&ldquo;简单的电脑&rdquo;时被电脑血虐，V8痛定思痛之后，发现是时候学一发Dota教学视频了。现在，V8在网上找到了n个Dota直播教学视频，并且知道每个视频的开始时间和结束时间，现在V8想知道他作出合理安排之后他最多看多少个完整的Dota视频。</p>
+<p></p></div><h2>输入</h2><div class=content><p>多组数据，n==0时文件结束。每组数据第一行一个数字n（1&lt;=n&lt;=10^3）,接下来n行每行两个数字li，ri，表示视频的开始时间和结束时间（0&lt;=li&lt;=ri&lt;=2*10^4）。</p>
+<p></p></div><h2>输出</h2><div class=content><p>每组数据一行输出，表示V8最多能看到的完整教学视频的数量。</p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>3
+1 2
+1 3
+2 3
+2
+1 20
+0 19
+0</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>2
+1</span></pre><h2>提示</h2>
+			<div class=content><p><p>我们可以认为如果某个视频的结束时间和某个视频的开始时间相等的话，V8可以看完前者马上无时间损耗地看下一个教学视频。如第一个样例。</p><br />
+<p></p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/problemset.php?search=暑期集训-2015B">暑期集训-2015B</a></p></div><center>[<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/submitpage.php?id=1091">提交</a>][<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/problemstatus.php?id=1091">状态</a>][<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1091">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190822122609/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190822122609/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

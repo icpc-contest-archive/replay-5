@@ -1,0 +1,23 @@
+BODY { background: white;
+       color: black
+     }
+
+SPAN.heading { color: white;
+	       font-family: Lucida, Verdana, Helvetica, Arial;
+	       font-weight: bold;
+	       font-size: large
+             }
+
+TD.heading { background: black }
+
+SPAN.mheading { color: black;
+	       font-family: Lucida, Verdana, Helvetica, Arial;
+	       font-weight: bold;
+	       font-size: large
+             }
+
+TD.mheading { background: #aaffaa }
+
+TR.one { background: #aaffaa }
+TR.two { background: white }
+TABLE.def { frame: void; rules: none}

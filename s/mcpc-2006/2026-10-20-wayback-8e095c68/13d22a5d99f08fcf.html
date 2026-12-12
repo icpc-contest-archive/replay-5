@@ -1,0 +1,83 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob6.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #6: &quot;Rubik's Cube&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob6.html">http://mcpc.cs.rockhurst.edu/potw/prob6.html (2006-09-12 04:43)</a> (Wayback snapshot 2006-09-12 04:43; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044321/http://mcpc.cs.rockhurst.edu/potw/prob6.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob6.html">live</a></div>
+
+<H1>Programming Problem #6<BR>
+&quot;Rubik's Cube&quot;</H1>
+
+A Rubik's Cube is a 3x3 cube consisting of 27 smaller cubes designed
+so that any 3x3x1 outer face can be rotated.  Initally, each of
+the nine squares on a face is painted the same color.  Unfolded, the cube
+initially looks like this:
+
+<PRE>
+&#32;              *----------------*
+&#32;              | Up (Red)       |
+*--------------+----------------+---------------*-------------*
+|Left (Orange) | Front (Yellow) | Right (Green) | Back (Blue) |
+*--------------+----------------+---------------*-------------*
+&#32;              | Down (Indigo)  |
+&#32;              *----------------*
+</PRE>
+
+Any possible transformation of the cube can be described in terms of a
+series of 90-degree clockwise rotations. &quot;Clockwise&quot; means the usual
+clockwise direction while looking at the face to be rotated. <P>
+
+The input consists of one or more lines.  Each line describes a sequence
+of rotations, each of which is denoted by a face letter (one of U, D,
+L, R, F, and B).  For example, B denotes a 90-degree clockwise
+rotation of the back face.  The letters are consecutive, with no
+intervening whitespace.  For each line of input, start with the cube in
+the initial configuration shown above, apply the designated sequence of
+rotations, then output a picture of the up, front and right faces as shown
+in the example below.  Each letter in the picture represents the color of
+the corresponding square.  In a picture, the uppermost face is the &quot;Up&quot; face,
+the leftmost face is the &quot;Front&quot; face and the rightmost face is the
+&quot;Right&quot; face. <P>
+
+Input must be read from the file &quot;<CODE>prob6.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob6.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+RUFD
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+&#32;        R
+&#32;     R     R
+&#32;  O     R     R
+&#32;     O     R
+Y        I        B
+&#32;  Y           B
+Y     G     Y     G
+&#32;  Y           G
+O     G     Y     G
+&#32;  O           I
+&#32;     B     I
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1982 North Central Regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

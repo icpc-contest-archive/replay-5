@@ -1,0 +1,408 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/3.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;vector&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;algorithm&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* For debug only: assertion macro for verifying input data */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>e<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><font color=#990000>(</font>e<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>throw</font></b> <b><font color=#000080>#e;</font></b> <font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Maximum number of columns in crossword puzzle */</font></i>
+<b><font color=#000080>#define</font></b> MAXCOLS <font color=#993399>40</font>
+
+<i><font color=#9A1900>/* Maximum number of rows in crossword puzzle */</font></i>
+<b><font color=#000080>#define</font></b> MAXROWS <font color=#993399>40</font>
+
+<i><font color=#9A1900>/* A temporary array used when reading input and producing formatted output */</font></i>
+<font color=#009900>char</font> puzzle<font color=#990000>[</font>MAXCOLS<font color=#990000>]</font><font color=#990000>[</font>MAXROWS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Size of the current puzzle as read in from the input */</font></i>
+<font color=#009900>int</font> row_size<font color=#990000>,</font> col_size<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Representation of a blank word space in the puzzle */</font></i>
+<b><font color=#0000FF>class</font></b> edge<font color=#990000>;</font>
+<b><font color=#0000FF>class</font></b> blank <font color=#FF0000>{</font>
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>    <i><font color=#9A1900>/* Start position within puzzle[] for this blank */</font></i>
+        <font color=#009900>int</font> length<font color=#990000>;</font>      <i><font color=#9A1900>/* Length of the blank space */</font></i>
+        <font color=#009900>bool</font> vert<font color=#990000>;</font>       <i><font color=#9A1900>/* True = vertical; false = horizontal */</font></i>
+        string <font color=#990000>*</font>word<font color=#990000>;</font>    <i><font color=#9A1900>/* Word tentatively assigned to this space */</font></i>
+        vector<font color=#FF0000>&lt;edge&gt;</font> edges<font color=#990000>;</font> <i><font color=#9A1900>/* Other word spaces intersecting this one */</font></i>
+
+        <i><font color=#9A1900>/* Constructor used in parse_input() */</font></i>
+        <b><font color=#000000>blank</font></b><font color=#990000>(</font><font color=#009900>int</font> r<font color=#990000>,</font> <font color=#009900>int</font> c<font color=#990000>,</font> <font color=#009900>int</font> l<font color=#990000>,</font> <font color=#009900>bool</font> b<font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>row</font></b><font color=#990000>(</font>r<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>col</font></b><font color=#990000>(</font>c<font color=#990000>)</font><font color=#990000>,</font> 
+            <b><font color=#000000>length</font></b><font color=#990000>(</font>l<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>vert</font></b><font color=#990000>(</font>b<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>word</font></b><font color=#990000>(</font>NULL<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A constraint representing the intersection of two word spaces */</font></i>
+<b><font color=#0000FF>class</font></b> edge <font color=#FF0000>{</font>
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <font color=#009900>int</font> selfpos<font color=#990000>;</font>    <i><font color=#9A1900>/* Intersection position within this word space */</font></i>
+        <font color=#009900>int</font> otherpos<font color=#990000>;</font>   <i><font color=#9A1900>/* Intersection position within other word space */</font></i>
+        blank <font color=#990000>*</font>other<font color=#990000>;</font>   <i><font color=#9A1900>/* The other word space we intersect with */</font></i>
+        
+        <i><font color=#9A1900>/* Constructor required by vector&lt;edge&gt; */</font></i>
+        <b><font color=#000000>edge</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>selfpos</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>otherpos</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>other</font></b><font color=#990000>(</font>NULL<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Constructor used in find_constraints() */</font></i>
+        <b><font color=#000000>edge</font></b><font color=#990000>(</font><font color=#009900>int</font> sp<font color=#990000>,</font> <font color=#009900>int</font> op<font color=#990000>,</font> blank <font color=#990000>&amp;</font>o<font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>selfpos</font></b><font color=#990000>(</font>sp<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>otherpos</font></b><font color=#990000>(</font>op<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>other</font></b><font color=#990000>(</font><font color=#990000>&amp;</font>o<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Predicate functions used with the find_if() STL algorithm */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>pred_horiz</font></b><font color=#990000>(</font>blank <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>!</font>b<font color=#990000>.</font>vert<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+<font color=#009900>bool</font> <b><font color=#000000>pred_vert</font></b><font color=#990000>(</font>blank <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> b<font color=#990000>.</font>vert<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* List of puzzle blanks discovered from parsing the input */</font></i>
+vector<font color=#FF0000>&lt;blank&gt;</font> blanks<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Holds the complete lists of words for a data set */</font></i>
+vector<font color=#FF0000>&lt;string&gt;</font> words<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Used by solve() to keep track of which words are currently allocated */</font></i>
+vector<font color=#FF0000>&lt;bool&gt;</font> usedwords<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Read in one data set. First we read in the puzzle into the puzzle[] array</font></i>
+<i><font color=#9A1900> * which makes it easier to analyze, and we read in the entire word list.</font></i>
+<i><font color=#9A1900> * Second, we loop over puzzle[], detect the locations of all word spaces, and</font></i>
+<i><font color=#9A1900> * fill in the blanks[] vector.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>,</font> count<font color=#990000>,</font> i<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Iterate over all rows and columns and read input into puzzle[] array */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> <font color=#990000>&amp;</font>c <font color=#990000>=</font> puzzle<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>;</font>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+            <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'.'</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Get the number of words in the input */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> count<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read in the word list */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> count<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        string s<font color=#990000>;</font>
+        cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> s<font color=#990000>;</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>s<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font><font color=#990000>;</font>
+        words<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font>s<font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* The usedwords flag vector must be same size as words list */</font></i>
+    usedwords<font color=#990000>.</font><b><font color=#000000>resize</font></b><font color=#990000>(</font>words<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Scan across rows looking for horizontal blanks */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>int</font> start <font color=#990000>=</font> col<font color=#990000>;</font>
+
+            <i><font color=#9A1900>/* Loop over # signs; two or more is a word space */</font></i>
+            <b><font color=#0000FF>while</font></b><font color=#990000>(</font>puzzle<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>)</font> <font color=#FF0000>{</font>
+                col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>-</font> start <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                blanks<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font> <b><font color=#000000>blank</font></b><font color=#990000>(</font>row<font color=#990000>,</font> start<font color=#990000>,</font> col <font color=#990000>-</font> start<font color=#990000>,</font> <b><font color=#0000FF>false</font></b><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>    
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Scan across columns looking for vertical blanks */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>int</font> start <font color=#990000>=</font> row<font color=#990000>;</font>
+
+            <i><font color=#9A1900>/* Loop over # signs; two or more is a word space */</font></i>
+            <b><font color=#0000FF>while</font></b><font color=#990000>(</font>puzzle<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>)</font> <font color=#FF0000>{</font>
+                row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>-</font> start <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                blanks<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font> <b><font color=#000000>blank</font></b><font color=#990000>(</font>start<font color=#990000>,</font> col<font color=#990000>,</font> row <font color=#990000>-</font> start<font color=#990000>,</font> <b><font color=#0000FF>true</font></b><font color=#990000>)</font> <font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>    
+    <font color=#FF0000>}</font>
+
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>words<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>1</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> words<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>100</font><font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Once the puzzle is solved, all blanks[].word fields are filled in with the</font></i>
+<i><font color=#9A1900> * appropriate strings. This function iterates over blanks[], lays out</font></i>
+<i><font color=#9A1900> * the assigned words within the puzzle[] char array, and then prints puzzle[]</font></i>
+<i><font color=#9A1900> * on stdout.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_puzzle</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Fill in the puzzle[] array with actual words allocations in blanks[] */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> blanks<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        blank <font color=#990000>&amp;</font>b <font color=#990000>=</font> blanks<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>;</font>        
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>b<font color=#990000>.</font>word<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Fill in vertical blanks */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>b<font color=#990000>.</font>vert<font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> j <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> j <font color=#990000>&lt;</font> b<font color=#990000>.</font>length<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                puzzle<font color=#990000>[</font>b<font color=#990000>.</font>row <font color=#990000>+</font> j<font color=#990000>]</font><font color=#990000>[</font>b<font color=#990000>.</font>col<font color=#990000>]</font> <font color=#990000>=</font> <font color=#990000>(</font><font color=#990000>*</font>b<font color=#990000>.</font>word<font color=#990000>)</font><font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Fill in horizontal blanks */</font></i>
+        <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> j <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> j <font color=#990000>&lt;</font> b<font color=#990000>.</font>length<font color=#990000>;</font> j<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                puzzle<font color=#990000>[</font>b<font color=#990000>.</font>row<font color=#990000>]</font><font color=#990000>[</font>b<font color=#990000>.</font>col <font color=#990000>+</font> j<font color=#990000>]</font> <font color=#990000>=</font> <font color=#990000>(</font><font color=#990000>*</font>b<font color=#990000>.</font>word<font color=#990000>)</font><font color=#990000>[</font>j<font color=#990000>]</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Print out the filled in puzzle[] array */</font></i>    
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> puzzle<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Scan through the blanks and find all intersections between horizontal and</font></i>
+<i><font color=#9A1900> * vertical blanks. Precomputing all constraints avoids wasting any time during</font></i>
+<i><font color=#9A1900> * the recursive backtracking search. This runs in O(N^2) time by checking each</font></i>
+<i><font color=#9A1900> * word space against all other word spaces.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>find_constraints</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    vector<font color=#FF0000>&lt;blank&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator i <font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Loop over all horizontal word spaces */</font></i>    
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#990000>;</font> <font color=#990000>(</font>i <font color=#990000>=</font> <b><font color=#000000>find_if</font></b><font color=#990000>(</font>i<font color=#990000>,</font> blanks<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>,</font> pred_horiz<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>i<font color=#990000>)</font> <font color=#FF0000>{</font>
+        vector<font color=#FF0000>&lt;blank&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator j <font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Loop over all vertical words spaces */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#990000>;</font> <font color=#990000>(</font>j <font color=#990000>=</font> <b><font color=#000000>find_if</font></b><font color=#990000>(</font>j<font color=#990000>,</font> blanks<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>,</font> pred_vert<font color=#990000>)</font> <font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>j<font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Skip if words don't overlap horizontally */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>j<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>&lt;</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>|</font><font color=#990000>|</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>&gt;</font><font color=#990000>=</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>+</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>length<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Skip if words don't overlap vertically */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>i<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>&lt;</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>|</font><font color=#990000>|</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>&gt;</font><font color=#990000>=</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>+</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>length<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            
+            <i><font color=#9A1900>/* Record the intersection offset within both word spaces */</font></i>
+            i<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font><b><font color=#000000>edge</font></b><font color=#990000>(</font>j<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>-</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>col<font color=#990000>,</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>-</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>row<font color=#990000>,</font> <font color=#990000>*</font>j<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+            j<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>push_back</font></b><font color=#990000>(</font><b><font color=#000000>edge</font></b><font color=#990000>(</font>i<font color=#990000>-</font><font color=#990000>&gt;</font>row <font color=#990000>-</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>row<font color=#990000>,</font> j<font color=#990000>-</font><font color=#990000>&gt;</font>col <font color=#990000>-</font> i<font color=#990000>-</font><font color=#990000>&gt;</font>col<font color=#990000>,</font> <font color=#990000>*</font>i<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Check if the candidate "word" for the blank space "b" satisfies all</font></i>
+<i><font color=#9A1900> * constraints between "b" and all other spaces it intersects (assuming those</font></i>
+<i><font color=#9A1900> * spaces already have a tentative word allocated to them).  Returns true if</font></i>
+<i><font color=#9A1900> * all constraints are satisfied.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>check_constraints</font></b><font color=#990000>(</font>string <font color=#990000>&amp;</font>word<font color=#990000>,</font> blank <font color=#990000>*</font>b<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Loop over all constraints */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> b<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        edge <font color=#990000>&amp;</font>e <font color=#990000>=</font> b<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Return false if "word" does not meet this constraint */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>e<font color=#990000>.</font>other<font color=#990000>-</font><font color=#990000>&gt;</font>word <font color=#990000>&amp;</font><font color=#990000>&amp;</font> word<font color=#990000>[</font>e<font color=#990000>.</font>selfpos<font color=#990000>]</font> <font color=#990000>!</font><font color=#990000>=</font> <font color=#990000>(</font><font color=#990000>*</font>e<font color=#990000>.</font>other<font color=#990000>-</font><font color=#990000>&gt;</font>word<font color=#990000>)</font><font color=#990000>[</font>e<font color=#990000>.</font>otherpos<font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Return true if "word" meets all constraints */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Called from solve() to find the next empty blank that will be assigned.</font></i>
+<i><font color=#9A1900> * Optimization: we find the next empty blank that intersects with the most</font></i>
+<i><font color=#9A1900> * other already assigned blanks. This reduces the number of possible</font></i>
+<i><font color=#9A1900> * assignments allowed to this blank, and therefore reduces the total search</font></i>
+<i><font color=#9A1900> * space.</font></i>
+<i><font color=#9A1900> */</font></i>
+blank <font color=#990000>*</font><b><font color=#000000>next_blank</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    vector<font color=#FF0000>&lt;blank&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator b<font color=#990000>;</font>
+    blank <font color=#990000>*</font>candidate <font color=#990000>=</font> NULL<font color=#990000>;</font>
+    <font color=#009900>int</font> max <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Search through all blanks for the best one to assign next */</font></i>    
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>b <font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> b <font color=#990000>!</font><font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+
+        <i><font color=#9A1900>/* Only consider blanks not yet assigned a word */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>b<font color=#990000>-</font><font color=#990000>&gt;</font>word <font color=#990000>=</font><font color=#990000>=</font> NULL<font color=#990000>)</font> <font color=#FF0000>{</font>
+            vector<font color=#FF0000>&lt;edge&gt;</font><font color=#990000>:</font><font color=#990000>:</font>iterator e<font color=#990000>;</font>
+            <font color=#009900>int</font> count <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+                  
+            <i><font color=#9A1900>/* Count how many other assigned blanks this one intersects with */</font></i>
+            <b><font color=#0000FF>for</font></b><font color=#990000>(</font>e <font color=#990000>=</font> b<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>begin</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> e <font color=#990000>!</font><font color=#990000>=</font> b<font color=#990000>-</font><font color=#990000>&gt;</font>edges<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> <font color=#990000>+</font><font color=#990000>+</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>e<font color=#990000>-</font><font color=#990000>&gt;</font>other<font color=#990000>-</font><font color=#990000>&gt;</font>word<font color=#990000>)</font> <font color=#FF0000>{</font>
+                    count<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+                <font color=#FF0000>}</font>
+            <font color=#FF0000>}</font>
+
+            <i><font color=#9A1900>/* Look for blank that intersects the most others */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>count <font color=#990000>&gt;</font><font color=#990000>=</font> max<font color=#990000>)</font> <font color=#FF0000>{</font>
+                candidate <font color=#990000>=</font> <font color=#990000>&amp;</font><font color=#990000>(</font><font color=#990000>*</font>b<font color=#990000>)</font><font color=#990000>;</font>
+                max <font color=#990000>=</font> count<font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>candidate<font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#0000FF>return</font></b> candidate<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Solve the crossword puzzle using a recursive backtracking search. Count is</font></i>
+<i><font color=#9A1900> * an index into blanks[] and keeps track of which blank space will be assigned</font></i>
+<i><font color=#9A1900> * next. If count reaches blanks.size(), then all the blanks were successfuly</font></i>
+<i><font color=#9A1900> * filled in and the puzzle was solved. This runs in O(N!) since we explore all</font></i>
+<i><font color=#9A1900> * permutations of N choose N.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * While searching for a solution, the usedwords[] (which corresponds one to</font></i>
+<i><font color=#9A1900> * one with words[]) keeps track of which words have already been assigned. As</font></i>
+<i><font color=#9A1900> * solve() recursively descends, it sets elements in usedwords[] to true as</font></i>
+<i><font color=#9A1900> * the words are allocated. When backtracking, it sets them back to false so</font></i>
+<i><font color=#9A1900> * those words can be reused again in another part of the search.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * While descending, blanks[].word is set to the tentative word being assigned</font></i>
+<i><font color=#9A1900> * to this blank. When backtracking, blanks[].word is set back to NULL.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Returns true if the puzzle was solved. Note that after finding a solution</font></i>
+<i><font color=#9A1900> * this function keeps searching to verify that only one solution exists</font></i>
+<i><font color=#9A1900> * and to measure the program's maximum running time.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Optimization: We always try to assign the longest blank first, since</font></i>
+<i><font color=#9A1900> * assigning the longest blank early on tends to impose the most constraints</font></i>
+<i><font color=#9A1900> * on later assignments. This in turn helps to reduce the search space.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>solve</font></b><font color=#990000>(</font><font color=#009900>int</font> count<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>bool</font> result <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* If all blanks are allocated then the crossword is solved */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>count <font color=#990000>=</font><font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#000000>print_puzzle</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Find the next blank to assign */</font></i>
+    blank <font color=#990000>*</font>b <font color=#990000>=</font> <b><font color=#000000>next_blank</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Attempt to allocate an unused word from word list to blanks[pos] */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> words<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Skip words currently allocated by solve()s above us */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>usedwords<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Skip words that will not fit in the current blank space */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>words<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> b<font color=#990000>-</font><font color=#990000>&gt;</font>length<font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Skip words that do not satisfy all constraints of this blank */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>check_constraints</font></b><font color=#990000>(</font>words<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>,</font> b<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font> 
+        
+        <i><font color=#9A1900>/* Tentatively allocate current word into blank */</font></i>
+        b<font color=#990000>-</font><font color=#990000>&gt;</font>word <font color=#990000>=</font> <font color=#990000>&amp;</font>words<font color=#990000>[</font>i<font color=#990000>]</font><font color=#990000>;</font>
+        usedwords<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Recursively solve the rest of the puzzle with current assignment */</font></i>
+        result <font color=#990000>|</font><font color=#990000>=</font> <b><font color=#000000>solve</font></b><font color=#990000>(</font>count <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Deallocate the word from this blank so we can use it again */</font></i>
+        b<font color=#990000>-</font><font color=#990000>&gt;</font>word <font color=#990000>=</font> NULL<font color=#990000>;</font>
+        usedwords<font color=#990000>[</font>i<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Backtrack; crossword cannot be solved with current allocations */</font></i>
+    <b><font color=#0000FF>return</font></b> result<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> puzzle_num<font color=#990000>,</font> puzzle_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read how many puzzles are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> puzzle_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each puzzle separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>puzzle_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> puzzle_idx <font color=#990000>&lt;</font> puzzle_num<font color=#990000>;</font> puzzle_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+	<i><font color=#9A1900>/* Read in the puzzle size */</font></i>
+	cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> col_size <font color=#990000>&gt;</font><font color=#990000>&gt;</font> row_size<font color=#990000>;</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>col_size <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> col_size <font color=#990000>&lt;</font><font color=#990000>=</font> MAXCOLS<font color=#990000>)</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>row_size <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> row_size <font color=#990000>&lt;</font><font color=#990000>=</font> MAXROWS<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Read in the puzzle and word list */</font></i>
+        <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Find all word space intersections in puzzle */</font></i>
+        <b><font color=#000000>find_constraints</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* A crossword is only solvable if every word is used */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Puzzle #"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> puzzle_idx <font color=#990000>+</font> <font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>words<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> blanks<font color=#990000>.</font><b><font color=#000000>size</font></b><font color=#990000>(</font><font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> <font color=#990000>!</font><b><font color=#000000>solve</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"I cannot generate this puzzle."</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Clear out all lists in preparation for next data set */</font></i>
+        words<font color=#990000>.</font><b><font color=#000000>clear</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        blanks<font color=#990000>.</font><b><font color=#000000>clear</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        usedwords<font color=#990000>.</font><b><font color=#000000>clear</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit <font color=#990000>|</font> ios<font color=#990000>:</font><font color=#990000>:</font>failbit<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unexpected EOF or data type mismatch on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/3.cpp.html">https://acm2006.scusa.lsu.edu/problems/3.cpp.html (2021-09-19 14:40)</a> (Wayback snapshot 2021-09-19 14:40; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919144035/https://acm2006.scusa.lsu.edu/problems/3.cpp.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/3.cpp.html">live</a></div>

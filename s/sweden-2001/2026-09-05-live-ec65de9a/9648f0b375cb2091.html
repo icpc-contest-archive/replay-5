@@ -1,0 +1,94 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c01/html01/ecoins.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <title>ecoins</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c01/html01/ecoins.html">https://fileadmin.cs.lth.se/contest/c01/html01/ecoins.html</a> (live crawl 2026-09-05; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-2001.html">sweden-2001</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c01/html01/ecoins.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c01/html01/ecoins.html">live</a></div>
+
+
+<center>
+<h2>Problem B</h2>
+e-Coins<br>
+<i>Source code: ecoins.*</i></center><p>
+At the Department for Bills and Coins, an extension of today's monetary
+system has newly been proposed, in order to make it fit the new economy
+better. A number of new so called e-coins will be produced, which, in addition
+to having a value in the normal sense of today, also have an InfoTechnological
+value. The goal of this reform is, of course, to make justice to the economy
+of numerous dotcom companies which, despite the fact that they are low
+on money surely have a lot of IT inside. All money of the old kind will
+keep its conventional value and get zero InfoTechnological value.</tt>
+<p>To successfully make value comparisions in the new system, something
+called the e-modulus is introduced. This is calculated as SQRT(X*X+Y*Y),
+where X and Y hold the sums of the conventional and InfoTechnological values
+respectively. For instance, money with a conventional value of $3 altogether
+and an InfoTechnological value of $4 will get an e-modulus of $5. Bear
+in mind that you have to calculate the sums of the conventional and InfoTechnological
+values separately before you calculate the e-modulus of the money.</tt>
+<p>To simplify the move to e-currency, you are assigned to write a
+program that, given the e-modulus that shall be reached and a list of the
+different types of e-coins that are available, calculates the smallest
+amount of e-coins that are needed to exactly match the e-modulus. There
+is no limit on how many e-coins of each type that may be used to match
+the given e-modulus.
+<h4>Input</h4>
+A line with the number of problems n (0&lt;n&lt;=100), followed by
+n times:
+<ul>
+<li>
+A line with the integers m (0&lt;m&lt;=40) and S (0&lt;S&lt;=300),
+where m indicates the number of different e-coin types that exist in the
+problem, and S states the value of the e-modulus that shall be matched
+exactly.</li>
+
+<li>
+m lines, each consisting of one pair of non-negative integers describing
+the value of an e-coin. The first number in the pair states the conventional
+value, and the second number holds the InfoTechnological value of the coin.</li>
+</ul>
+When more than one number are present on a line, they will be separated
+by a space. Between each problem, there will be one blank line.
+<h4>
+Output</h4>
+The output consists of n lines. Each line contains either a single
+integer holding the number of coins necessary to reach the specified e-modulus S
+or, if S cannot be reached, the string "not possible".<p>
+<table COLS=2 WIDTH="80%" >
+<tr VALIGN=TOP>
+<td>
+<h4>Sample Input</h4>
+<tt>3</tt>
+<br><tt>2 5</tt>
+<br><tt>0 2</tt>
+<br><tt>2 0</tt>
+<p><tt>3 20</tt>
+<br><tt>0 2</tt>
+<br><tt>2 0</tt>
+<br><tt>2 1</tt>
+<p><tt>3 5</tt>
+<br><tt>3 0</tt>
+<br><tt>0 4</tt>
+<br><tt>5 5</tt>
+</td>
+<td>
+<h4>Sample Output</h4>
+<tt>not possible</tt>
+<br><tt>10</tt>
+<br><tt>2</tt><p>
+</td>
+</tr>
+</table>
+
+
+<img SRC="../../_assets/20/20bb78b03f9ba1c2c2fcb828f212c8c1ba590883d6babb61941930d01638171d.gif" BORDER=0>
+<p>The illustration examplifies adding 8 coins of conventional value
+2 and InfoTechnological value 1, and 2 coins with pure InfoTechnological
+value 2. The e-modulus is of course 20 as SQRT((8*2+2*0)^2+(8*1+2*2)^2)=SQRT(16^2+12^2)=20
+</body>
+</html>

@@ -1,0 +1,242 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/1.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Interesting Numbers solution by Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> math
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<i><font color="#9A1900"># Debug?</font></i>
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">isprime</font></b><font color="#990000">(</font>n<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># One isn't prime.</font></i>
+   <b><font color="#0000FF">if</font></b> n <font color="#990000">==</font> <font color="#993399">1</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># Even numbers aren't prime unless they're 2.</font></i>
+   <b><font color="#0000FF">if</font></b> n <font color="#990000">==</font> <font color="#993399">2</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">True</font>
+   <b><font color="#0000FF">elif</font></b> n <font color="#990000">%</font> <font color="#993399">2</font> <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># Okay; loop through all numbers less than or equal to the square root</font></i>
+   <i><font color="#9A1900"># the number to find factors.  Assume primality; if it's not prime,</font></i>
+   <i><font color="#9A1900"># break out cos we're done.</font></i>
+   is<font color="#009900">_</font>prime <font color="#990000">=</font> <font color="#009900">True</font>
+   highest<font color="#009900">_</font>factor <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>math<font color="#990000">.</font><b><font color="#000000">sqrt</font></b><font color="#990000">(</font>n<font color="#990000">))</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#993399">3</font><font color="#990000">,</font> highest<font color="#009900">_</font>factor <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">if</font></b> n <font color="#990000">%</font> i <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+         is<font color="#009900">_</font>prime <font color="#990000">=</font> <font color="#009900">False</font>
+         <b><font color="#0000FF">break</font></b>
+
+   <b><font color="#0000FF">return</font></b> is<font color="#009900">_</font>prime
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">ispower</font></b><font color="#990000">(</font>n<font color="#990000">,</font> power<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Find the 1/powerth root of n; this is a real number.</font></i>
+   real<font color="#009900">_</font>root <font color="#990000">=</font> math<font color="#990000">.</font><b><font color="#000000">pow</font></b><font color="#990000">(</font>n<font color="#990000">,</font> <font color="#993399">1.0</font><font color="#990000">/</font>power<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Find if its integer component is precisely n.  We do this by multiplying</font></i>
+   <i><font color="#9A1900"># back up.  The problem is that the int() cast may put us not at the</font></i>
+   <i><font color="#9A1900"># precise root, thanks to the imprecision of floating point.  So we cheat</font></i>
+   <i><font color="#9A1900"># by testing the number returned by int() along with the one above it;</font></i>
+   <i><font color="#9A1900"># since int() rounds towards zero, it could potentially be one higher.</font></i>
+   int<font color="#009900">_</font>root <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>real<font color="#009900">_</font>root<font color="#990000">)</font>
+   <b><font color="#0000FF">for</font></b> test<font color="#009900">_</font>value <b><font color="#0000FF">in</font></b> <font color="#990000">(</font>int<font color="#009900">_</font>root<font color="#990000">,</font> int<font color="#009900">_</font>root <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      curr<font color="#009900">_</font>val <font color="#990000">=</font> test<font color="#009900">_</font>value
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>power <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">):</font>
+         curr<font color="#009900">_</font>val <font color="#990000">*=</font> test<font color="#009900">_</font>value
+
+      <i><font color="#9A1900"># Return whether or not that got us back to n.</font></i>
+      <b><font color="#0000FF">if</font></b> curr<font color="#009900">_</font>val <font color="#990000">==</font> n<font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Yup.  Return the root.</font></i>
+         <b><font color="#0000FF">return</font></b> test<font color="#009900">_</font>value
+
+   <i><font color="#9A1900"># No, this is not an exact power.  Return 0.</font></i>
+   <b><font color="#0000FF">return</font></b> <font color="#993399">0</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">digit_sum</font></b><font color="#990000">(</font>n<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This simple little function calculates the sum of the digits of a number.</font></i>
+   curr<font color="#009900">_</font>num <font color="#990000">=</font> n
+   sum <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>num <font color="#990000">&gt;=</font> <font color="#993399">1</font><font color="#990000">:</font>
+      digit <font color="#990000">=</font> curr<font color="#009900">_</font>num <font color="#990000">%</font> <font color="#993399">10</font>
+      sum <font color="#990000">+=</font> digit
+      curr<font color="#009900">_</font>num <font color="#990000">/=</font> <font color="#993399">10</font>
+
+   <b><font color="#0000FF">return</font></b> sum
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">digit_mult</font></b><font color="#990000">(</font>n<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This function calculates the multiplication of the digits.</font></i>
+   curr<font color="#009900">_</font>num <font color="#990000">=</font> n
+   mult <font color="#990000">=</font> <font color="#993399">1</font>
+   <b><font color="#0000FF">while</font></b> curr<font color="#009900">_</font>num <font color="#990000">&gt;=</font> <font color="#993399">1</font><font color="#990000">:</font>
+      digit <font color="#990000">=</font> curr<font color="#009900">_</font>num <font color="#990000">%</font> <font color="#993399">10</font>
+      mult <font color="#990000">*=</font> digit
+      curr<font color="#009900">_</font>num <font color="#990000">/=</font> <font color="#993399">10</font>
+
+   <b><font color="#0000FF">return</font></b> mult
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+
+   <i><font color="#9A1900"># Instead of duplicating work, we're going to track the data that is</font></i>
+   <i><font color="#9A1900"># not collection-sensitive in a dictionary for later reuse.  This</font></i>
+   <i><font color="#9A1900"># makes the program get more efficient, not less, across data sets.</font></i>
+   num<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b> <font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Load the elements into the list.</font></i>
+      data<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+      list<font color="#009900">_</font>len <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>list<font color="#009900">_</font>len<font color="#990000">):</font>
+         data<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">()))</font>
+
+      <i><font color="#9A1900"># Sort the list ...</font></i>
+      data<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Now go through them and count the pertinent elements.  Keep</font></i>
+      <i><font color="#9A1900"># track of the most attributes found so far.</font></i>
+      most<font color="#009900">_</font>attributes <font color="#990000">=</font> <font color="#993399">0</font>
+      attribute<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <i><font color="#9A1900"># First pass; calculate values for numbers we haven't seen before.</font></i>
+      <b><font color="#0000FF">for</font></b> entry <b><font color="#0000FF">in</font></b> data<font color="#009900">_</font>list<font color="#990000">:</font>
+
+         <b><font color="#0000FF">if</font></b> entry <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> num<font color="#009900">_</font>dict<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># All right.  We will now calculate various "static" values,</font></i>
+            <i><font color="#9A1900"># which do not depend on what numbers are in a given collection.</font></i>
+            <i><font color="#9A1900"># These are things like primality, whether the number is a</font></i>
+            <i><font color="#9A1900"># square, cube, or quad, and what the sum and multiplication of</font></i>
+            <i><font color="#9A1900"># its digits are (and whether it is a multiple of those).</font></i>
+            this<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+            count <font color="#990000">=</font> <font color="#993399">0</font>
+
+            <i><font color="#9A1900"># Primality doesn't need to be tracked, just counted.</font></i>
+            <b><font color="#0000FF">if</font></b> <b><font color="#000000">isprime</font></b><font color="#990000">(</font>entry<font color="#990000">):</font>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is prime!"</font> <font color="#990000">%</font> entry
+               count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+            <i><font color="#9A1900"># Powers, on the other hand, are worth tracking, as we can use</font></i>
+            <i><font color="#9A1900"># the roots in the later per-collection phase.</font></i>
+            <b><font color="#0000FF">for</font></b> power <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#993399">3</font><font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">):</font>
+               power<font color="#009900">_</font>result <font color="#990000">=</font> <b><font color="#000000">ispower</font></b><font color="#990000">(</font>entry<font color="#990000">,</font> power<font color="#990000">)</font>
+               <b><font color="#0000FF">if</font></b> power<font color="#009900">_</font>result<font color="#990000">:</font>
+                  <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                     <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is power %d of an integer!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> power<font color="#990000">)</font>
+                  count <font color="#990000">+=</font> <font color="#993399">1</font>
+                  this<font color="#009900">_</font>dict<font color="#990000">[</font>power<font color="#990000">]</font> <font color="#990000">=</font> power<font color="#009900">_</font>result
+
+            <i><font color="#9A1900"># The value of the sum and multiply bits is also worth saving.</font></i>
+            sum <font color="#990000">=</font> <b><font color="#000000">digit_sum</font></b><font color="#990000">(</font>entry<font color="#990000">)</font>
+            <b><font color="#0000FF">if</font></b> entry <font color="#990000">%</font> sum <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is a multiple of its digit sum %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> sum<font color="#990000">)</font>
+               count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+            <i><font color="#9A1900"># Whether or not it's a multiple of its own sum, we need to store</font></i>
+            <i><font color="#9A1900"># it, so we can see if other numbers are a multiple of its sum in</font></i>
+            <i><font color="#9A1900"># the per-collection phase.</font></i>
+            this<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"sum"</font><font color="#990000">]</font> <font color="#990000">=</font> sum
+
+            mult <font color="#990000">=</font> <b><font color="#000000">digit_mult</font></b><font color="#990000">(</font>entry<font color="#990000">)</font>
+            <b><font color="#0000FF">if</font></b> mult <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> entry <font color="#990000">%</font> mult <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is a multiple of its digit multiple %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> mult<font color="#990000">)</font>
+               count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+            <i><font color="#9A1900"># Much like the sum above, we need to store this value for the</font></i>
+            <i><font color="#9A1900"># per-collection phase.</font></i>
+            this<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"mult"</font><font color="#990000">]</font> <font color="#990000">=</font> mult
+
+            <i><font color="#9A1900"># Done calculating all of the "static" values.  Store!</font></i>
+            this<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"count"</font><font color="#990000">]</font> <font color="#990000">=</font> count
+            num<font color="#009900">_</font>dict<font color="#990000">[</font>entry<font color="#990000">]</font> <font color="#990000">=</font> this<font color="#009900">_</font>dict
+
+      <i><font color="#9A1900"># Now that we've precalculated various things, loop over the values again.</font></i>
+      <b><font color="#0000FF">for</font></b> entry <b><font color="#0000FF">in</font></b> data<font color="#009900">_</font>list<font color="#990000">:</font>
+
+         this<font color="#009900">_</font>dict <font color="#990000">=</font> num<font color="#009900">_</font>dict<font color="#990000">[</font>entry<font color="#990000">]</font>
+
+         <i><font color="#9A1900"># Start with the count of the default (non-list-dependent) attributes.</font></i>
+         attribute<font color="#009900">_</font>count <font color="#990000">=</font> this<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"count"</font><font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d starts with %d attributes!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> attribute<font color="#009900">_</font>count<font color="#990000">)</font>
+
+         <i><font color="#9A1900"># Other-square, -cube, and -quad are trivial.  If this number</font></i>
+         <i><font color="#9A1900"># /is/ a square, cube, or quad, we recorded which number it is</font></i>
+         <i><font color="#9A1900"># the s/c/q of.</font></i>
+         <b><font color="#0000FF">for</font></b> attribute <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#993399">2</font><font color="#990000">,</font> <font color="#993399">3</font><font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">):</font>
+            <b><font color="#0000FF">if</font></b> attribute <b><font color="#0000FF">in</font></b> this<font color="#009900">_</font>dict <b><font color="#0000FF">and</font></b> this<font color="#009900">_</font>dict<font color="#990000">[</font>attribute<font color="#990000">]</font> <b><font color="#0000FF">in</font></b> data<font color="#009900">_</font>list<font color="#990000">:</font>
+               <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is the %dth power of %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> attribute<font color="#990000">,</font> this<font color="#009900">_</font>dict<font color="#990000">[</font>attribute<font color="#990000">])</font>
+               attribute<font color="#009900">_</font>count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+         <i><font color="#9A1900"># Now we have to loop through the /other/ numbers in the list for</font></i>
+         <i><font color="#9A1900"># the other attributes.</font></i>
+         <b><font color="#0000FF">for</font></b> other<font color="#009900">_</font>entry <b><font color="#0000FF">in</font></b> data<font color="#009900">_</font>list<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> other<font color="#009900">_</font>entry <font color="#990000">!=</font> entry<font color="#990000">:</font>
+
+               other<font color="#009900">_</font>dict <font color="#990000">=</font> num<font color="#009900">_</font>dict<font color="#990000">[</font>other<font color="#009900">_</font>entry<font color="#990000">]</font>
+
+               <i><font color="#9A1900"># Other-sum-multiple and other-multiple-multiple are similar</font></i>
+               <i><font color="#9A1900"># to other-square/cube/quad, although there's a mod involved.</font></i>
+               <b><font color="#0000FF">for</font></b> attribute <b><font color="#0000FF">in</font></b> <font color="#990000">(</font><font color="#FF0000">"sum"</font><font color="#990000">,</font> <font color="#FF0000">"mult"</font><font color="#990000">):</font>
+                  <b><font color="#0000FF">if</font></b> attribute <b><font color="#0000FF">in</font></b> other<font color="#009900">_</font>dict<font color="#990000">:</font>
+                     val <font color="#990000">=</font> other<font color="#009900">_</font>dict<font color="#990000">[</font>attribute<font color="#990000">]</font>
+
+                     <i><font color="#9A1900"># If the value isn't zero (which only occurs for the</font></i>
+                     <i><font color="#9A1900"># multiplier, and is meant to be ignored), see if this</font></i>
+                     <i><font color="#9A1900"># is a factor of the entry.</font></i>
+                     <b><font color="#0000FF">if</font></b> val <font color="#990000">&gt;</font> <font color="#993399">0</font> <b><font color="#0000FF">and</font></b> entry <font color="#990000">%</font> val <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+                        <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                           <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is a multiple of the %s of %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> attribute<font color="#990000">,</font> other<font color="#009900">_</font>entry<font color="#990000">)</font>
+                        attribute<font color="#009900">_</font>count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+               <i><font color="#9A1900"># Lastly, we have factor and multiple.</font></i>
+               <b><font color="#0000FF">if</font></b> other<font color="#009900">_</font>entry <font color="#990000">&lt;</font> entry <b><font color="#0000FF">and</font></b> entry <font color="#990000">%</font> other<font color="#009900">_</font>entry <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                     <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is a multiple of %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> other<font color="#009900">_</font>entry<font color="#990000">)</font>
+                  attribute<font color="#009900">_</font>count <font color="#990000">+=</font> <font color="#993399">1</font>
+               <b><font color="#0000FF">elif</font></b> other<font color="#009900">_</font>entry <font color="#990000">&gt;</font> entry <b><font color="#0000FF">and</font></b> other<font color="#009900">_</font>entry <font color="#990000">%</font> entry <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+                  <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+                     <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d is a factor of %d!"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> other<font color="#009900">_</font>entry<font color="#990000">)</font>
+                  attribute<font color="#009900">_</font>count <font color="#990000">+=</font> <font color="#993399">1</font>
+
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"Total attribute count for %d: %d"</font> <font color="#990000">%</font> <font color="#990000">(</font>entry<font color="#990000">,</font> attribute<font color="#009900">_</font>count<font color="#990000">)</font>
+
+         <i><font color="#9A1900"># Record the highest attribute count so far ...</font></i>
+         <b><font color="#0000FF">if</font></b> attribute<font color="#009900">_</font>count <font color="#990000">&gt;</font> most<font color="#009900">_</font>attributes<font color="#990000">:</font>
+            most<font color="#009900">_</font>attributes <font color="#990000">=</font> attribute<font color="#009900">_</font>count
+
+         <i><font color="#9A1900"># ... and record /this/ attribute count.</font></i>
+         attribute<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>attribute<font color="#009900">_</font>count<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Phew.  Done.  Print out the numbers with the highest attribute count;</font></i>
+      <i><font color="#9A1900"># there may be more than one, which is why we kept them all around.</font></i>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>list<font color="#009900">_</font>len<font color="#990000">):</font>
+         <b><font color="#0000FF">if</font></b> attribute<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">==</font> most<font color="#009900">_</font>attributes<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <b><font color="#000000">repr</font></b><font color="#990000">(</font>data<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">])</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/1.python.html">https://acm2007.scusa.lsu.edu/regional/1.python.html (2024-10-13 05:23)</a> (Wayback snapshot 2024-10-13 05:23; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013052334/https://acm2007.scusa.lsu.edu/regional/1.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/1.python.html">live</a></div>

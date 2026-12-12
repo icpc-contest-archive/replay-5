@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/97/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1997 ACM Finals, Problem B - Jill Rides Again</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/97/prob_b.html">http://karrels.org/Ed/ACM/97/prob_b.html (2023-10-02 12:21)</a> (Wayback snapshot 2023-10-02 12:21; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002122115/http://karrels.org/Ed/ACM/97/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/97/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="374986d9953a36de.html">Problem C</a>
+ | <a href="89d00c4c2488ab9a.html">1997 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002122115/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h3>The Twenty-first Annual ACM International Collegiate</h3>
+<h1>Programming Contest Finals</h1>
+<h4>sponsored by</h4>
+<img src="https://web.archive.org/web/20231002122115/http://karrels.org/Ed/ACM/97/microsoft.gif">
+<p>
+<font face="Arial,Helvetica" size=+3>Problem B<br>
+<font size=+2>Jill Rides Again
+</font></font></h2>
+</center>
+
+Jill likes to ride her bicycle, but since the pretty city of
+Greenhills where she lives has grown, Jill often uses the excellent
+public bus system for part of her journey. She has a folding bicycle
+which she carries with her when she uses the bus for the first part of
+her trip. When the bus reaches some pleasant part of the city, Jill
+gets off and rides her bicycle. She follows the bus route until she
+reaches her destination or she comes to a part of the city she does
+not like. In the latter event she will board the bus to finish her
+trip.
+<p>
+
+Through years of experience, Jill has rated each road on an integer
+scale of "niceness". Positive niceness values indicate roads
+Jill likes; negative values are used for roads she does not like. Jill
+plans where to leave the bus and start bicycling, as well as where to
+stop bicycling and re-join the bus, so that the sum of niceness values
+of the roads she bicycles on is maximized. This means that she will
+sometimes cycle along a road she does not like, provided that it joins
+up two other parts of her journey involving roads she likes enough to
+compensate. It may be that no part of the route is suitable for
+cycling so that Jill takes the bus for its entire route. Conversely,
+it may be that the whole route is so nice Jill will not use the bus at
+all.
+<p>
+
+Since there are many different bus routes, each with several stops at
+which Jill could leave or enter the bus, she feels that a computer
+program could help her identify the best part to cycle for each bus
+route.
+
+<h3>Input</h3> The input file contains information on several bus
+routes. The first line of the file is a single integer <em>b</em>
+representing the number of route descriptions in the file. The
+identifier for each route (<em>r</em>) is the sequence number within
+the data file, 1&lt;= <em>r</em>&lt;=<em>b</em>.  Each route
+description begins with the number of stops on the route: an integer
+<em>s</em>, 2 &lt;= <em>s</em> &lt;= 20,000 on a line by itself.  The
+number of stops is followed by <em>s</em>-1 lines, each line
+<em>i</em> (1 &lt;= <em>i</em> &lt; <em>s</em>) is an integer
+<em>n<sub>i</sub></em> representing Jill&#146;s assessment of the
+niceness of the road between the two stops <em>i</em> and
+<em>i</em>+1.
+
+<h3>Output</h3>
+For each route <em>r</em> in the input file, your program should
+identify the beginning bus stop <em>i</em> and the ending bus stop
+<em>j</em> that identify the segment of the route which yields the
+maximal sum of niceness, <em>m</em> = <em>n<sub>i</sub></em> +
+<em>n<sub>i</sub></em><sub>+1</sub>
++...+<em>n<sub>j</sub></em><sub>-1</sub>.  If more than one segment is
+maximally nice, choose the one with the longest cycle ride (largest
+<em>j-i</em>).  To break ties in longest maximal segments, choose the
+segment that begins with the earliest stop (lowest <em>i</em>). For
+each route <em>r</em> in the input file, print a line in the form:
+
+<pre>The nicest part of route r is between stops i and j.</pre>
+
+However, if the maximal sum is not positive, your program should
+print:
+
+<pre>Route r has no nice parts.</pre>
+
+<h3>Sample Input</h3>
+<pre>
+3
+3
+  -1
+   6
+10
+   4
+  -5
+   4
+  -3
+   4
+   4
+  -4
+   4
+  -5
+4
+  -2
+  -3
+  -4
+</pre>
+
+<h3>Output for the Sample Output</h3>
+<pre>
+The nicest part of route 1 is between stops 2 and 3
+The nicest part of route 2 is between stops 3 and 9
+Route 3 has no nice parts
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 6, 1997
+</body>
+</html>

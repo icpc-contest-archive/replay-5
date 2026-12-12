@@ -1,0 +1,339 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/4.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;limits&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;ext/hash_map&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * NOTE: hash_map is not in the C++ standard so it's anybody's guess which</font></i>
+<i><font color=#9A1900> * include file and namespace it might be located in at the moment.</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> __gnu_cxx<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Total number of columns in board (including blank spaces) */</font></i>
+<b><font color=#000080>#define</font></b> COLS <font color=#993399>5</font>
+
+<i><font color=#9A1900>/* Total number of rows in board (actually rows of pegs) */</font></i>
+<b><font color=#000080>#define</font></b> ROWS <font color=#993399>5</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Since solving this problem may require moderately deep recusrion, using a</font></i>
+<i><font color=#9A1900> * bit vector to represent the board helps conserve stack space to avoid any</font></i>
+<i><font color=#9A1900> * overflows. Each space on the board is represented with a single bit, where</font></i>
+<i><font color=#9A1900> * a one bit indicates a peg is in place. The board is layed out in the vector</font></i>
+<i><font color=#9A1900> * in row major order, with location [0][0] being the LSb in the vector. A bit</font></i>
+<i><font color=#9A1900> * vector also makes a convenient hashing key since the value of the bit vector</font></i>
+<i><font color=#9A1900> * as an integer can be used as the hash for caching.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> global_board<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Since the board is cross shaped, this vector defines those areas on the</font></i>
+<i><font color=#9A1900> * board that a peg can or cannot move to (i.e. those represented by a '#' in</font></i>
+<i><font color=#9A1900> * the input). A 1 bit indicates a valid square that pegs can move to.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> valid<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Since many different search paths can lead to the same board configuration</font></i>
+<i><font color=#9A1900> * the search can be optimized by caching already explored boards and not</font></i>
+<i><font color=#9A1900> * having to search them again. The hash table is indexed by the board</font></i>
+<i><font color=#9A1900> * configuraton itself which can be conviniently represented as a single</font></i>
+<i><font color=#9A1900> * integer.</font></i>
+<i><font color=#9A1900> */</font></i>
+hash_map<font color=#990000>&lt;</font><font color=#009900>int</font><font color=#990000>,</font> <font color=#009900>bool</font><font color=#990000>&gt;</font> cache<font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * This object is thrown as an exception in the main algorithm code if the</font></i>
+<i><font color=#9A1900> * most possible optimal solution of only 1 peg ramaining is found. This</font></i>
+<i><font color=#9A1900> * avoids wasting time searching for a more optimal solution if the most</font></i>
+<i><font color=#9A1900> * optimally possible one was already found.</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#0000FF>class</font></b> traverse_exit <font color=#FF0000>{</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Helper macro for computing bit position in the bit vector */</font></i> 
+<b><font color=#000080>#define</font></b> <b><font color=#000000>MASK</font></b><font color=#990000>(</font>row<font color=#990000>,</font> col<font color=#990000>)</font> <font color=#990000>(</font><font color=#993399>1</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#990000>(</font><font color=#990000>(</font><font color=#990000>(</font>row<font color=#990000>)</font> <font color=#990000>*</font> COLS<font color=#990000>)</font> <font color=#990000>+</font> <font color=#990000>(</font>col<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>)</font>
+
+<i><font color=#9A1900>/* Helper macro for testing/setting/clearing bit vector values */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>TST</font></b><font color=#990000>(</font>vector<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font> <font color=#990000>(</font><font color=#990000>(</font>vector<font color=#990000>)</font> <font color=#990000>&amp;</font> <b><font color=#000000>MASK</font></b><font color=#990000>(</font><font color=#990000>(</font>row<font color=#990000>)</font><font color=#990000>,</font> <font color=#990000>(</font>col<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>)</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>SET</font></b><font color=#990000>(</font>vector<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font> <font color=#990000>(</font><font color=#990000>(</font>vector<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>=</font> <b><font color=#000000>MASK</font></b><font color=#990000>(</font><font color=#990000>(</font>row<font color=#990000>)</font><font color=#990000>,</font> <font color=#990000>(</font>col<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>)</font>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>CLR</font></b><font color=#990000>(</font>vector<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font> <font color=#990000>(</font><font color=#990000>(</font>vector<font color=#990000>)</font> <font color=#990000>&amp;</font><font color=#990000>=</font> <font color=#990000>~</font><b><font color=#000000>MASK</font></b><font color=#990000>(</font><font color=#990000>(</font>row<font color=#990000>)</font><font color=#990000>,</font> <font color=#990000>(</font>col<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>)</font>
+
+<i><font color=#9A1900>/* The total number of pegs remaining for the best case computed so far */</font></i>
+<font color=#009900>int</font> global_total<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Copy of board layout for an optimal solution (for debug only) */</font></i>
+<font color=#009900>int</font> optimal_board<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Initialize board layout from the input */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> c<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Parse the next input character */</font></i>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+            <b><font color=#0000FF>switch</font></b><font color=#990000>(</font>c<font color=#990000>)</font> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/* A hash denotes invalid spaces where no peg can go */</font></i>
+                <b><font color=#0000FF>case</font></b> <font color=#FF0000>'#'</font><font color=#990000>:</font>
+                    <b><font color=#000000>CLR</font></b><font color=#990000>(</font>valid<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#000000>CLR</font></b><font color=#990000>(</font>global_board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+                    
+                <i><font color=#9A1900>/* A period indicates a valid space but with no peg on it */</font></i>
+                <b><font color=#0000FF>case</font></b> <font color=#FF0000>'.'</font><font color=#990000>:</font> 
+                    <b><font color=#000000>SET</font></b><font color=#990000>(</font>valid<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#000000>CLR</font></b><font color=#990000>(</font>global_board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+
+                <i><font color=#9A1900>/* A lowercase o indicates a valid space with a peg on it */</font></i>
+                <b><font color=#0000FF>case</font></b> <font color=#FF0000>'o'</font><font color=#990000>:</font>
+                    <b><font color=#000000>SET</font></b><font color=#990000>(</font>valid<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#000000>SET</font></b><font color=#990000>(</font>global_board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+                    <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+                
+                <i><font color=#9A1900>/* Any other character is invalid */</font></i>
+                <b><font color=#0000FF>default</font></b><font color=#990000>:</font>
+                    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid input character"</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>       
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<b><font color=#000080>#ifdef</font></b> DEBUG
+<i><font color=#9A1900>/* Print out a given board solution (for debugging purposes only) */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>print_board</font></b><font color=#990000>(</font><font color=#009900>int</font> board<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+            <i><font color=#9A1900>/* Print out a '#' for invalid spaces */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>valid<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>)</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>'#'</font><font color=#990000>;</font>
+                
+            <i><font color=#9A1900>/* Print out a 'o' for spaces with a peg in them */</font></i>
+            <b><font color=#0000FF>else</font></b> <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>)</font>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>'o'</font><font color=#990000>;</font>
+                
+            <i><font color=#9A1900>/* Print out a '.' for empty spaces */</font></i>
+            <b><font color=#0000FF>else</font></b>
+                cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>'.'</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+<b><font color=#000080>#endif</font></b>
+
+<font color=#009900>void</font> <b><font color=#000000>traverse</font></b><font color=#990000>(</font><font color=#009900>int</font> board<font color=#990000>,</font> <font color=#009900>int</font> total<font color=#990000>)</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Given a peg location on the board and a direction to move it in, attempt</font></i>
+<i><font color=#9A1900> * the move, calling traverse() with a new copy of the board if the move</font></i>
+<i><font color=#9A1900> * is possible.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * A peg can be moved under these circuimstances:</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * 1. Not too close to the edge (already checked for in traverse())</font></i>
+<i><font color=#9A1900> * 2. Not trying to move into an invalid square</font></i>
+<i><font color=#9A1900> * 3. The next space over has a peg in it which this peg will jump</font></i>
+<i><font color=#9A1900> * 4. The 2nd space over is empty for the current peg to jump into</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * board - current instance of the board being considered</font></i>
+<i><font color=#9A1900> * total - number of pegs in "board" (optimization to keep from recounting)</font></i>
+<i><font color=#9A1900> * row - row number of peg to be moved</font></i>
+<i><font color=#9A1900> * col - column number of peg to be moved</font></i>
+<i><font color=#9A1900> * drow - +1/-1/0 if the peg is to move down/up/remain in same row</font></i>
+<i><font color=#9A1900> * dcol - +1/-1/0 if the peg is to move right/left/remain in the same column</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>move</font></b><font color=#990000>(</font><font color=#009900>int</font> board<font color=#990000>,</font> <font color=#009900>int</font> total<font color=#990000>,</font> <font color=#009900>int</font> row<font color=#990000>,</font> <font color=#009900>int</font> col<font color=#990000>,</font> <font color=#009900>int</font> drow<font color=#990000>,</font> <font color=#009900>int</font> dcol<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> drow2 <font color=#990000>=</font> drow <font color=#990000>*</font> <font color=#993399>2</font><font color=#990000>;</font>
+    <font color=#009900>int</font> dcol2 <font color=#990000>=</font> dcol <font color=#990000>*</font> <font color=#993399>2</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Cannot move if the next space over has no peg to jump */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row <font color=#990000>+</font> drow<font color=#990000>,</font> col <font color=#990000>+</font> dcol<font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Cannot move into an invalid square */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>valid<font color=#990000>,</font> row <font color=#990000>+</font> drow2<font color=#990000>,</font> col <font color=#990000>+</font> dcol2<font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Cannot move into an already occupied square */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row <font color=#990000>+</font> drow2<font color=#990000>,</font> col <font color=#990000>+</font> dcol2<font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+                
+    <i><font color=#9A1900>/* Update peg positions on the new board */</font></i>
+    <b><font color=#000000>CLR</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>CLR</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row <font color=#990000>+</font> drow<font color=#990000>,</font> col <font color=#990000>+</font> dcol<font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>SET</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row <font color=#990000>+</font> drow2<font color=#990000>,</font> col <font color=#990000>+</font> dcol2<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Call traverse() recursively with the new board */</font></i>
+    <b><font color=#000000>traverse</font></b><font color=#990000>(</font>board<font color=#990000>,</font> total <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Given some board layout, try moving every peg on the board in all four</font></i>
+<i><font color=#9A1900> * cardinal directions. If a move is successful, traverse() is called</font></i>
+<i><font color=#9A1900> * recursively with a new copy of the board to compute possible moves from</font></i>
+<i><font color=#9A1900> * that new layout, and so on. Recursion stops once no more pegs on the</font></i>
+<i><font color=#9A1900> * board can be moved.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * board - current instance of the board being considered</font></i>
+<i><font color=#9A1900> * total - number of pegs in "board" (optimization to keep from recounting)</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>traverse</font></b><font color=#990000>(</font><font color=#009900>int</font> board<font color=#990000>,</font> <font color=#009900>int</font> total<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Record the current total if it is smaller than the best found so far */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>total <font color=#990000>&lt;</font> global_total<font color=#990000>)</font> <font color=#FF0000>{</font>
+        global_total <font color=#990000>=</font> total<font color=#990000>;</font>
+        optimal_board <font color=#990000>=</font> board<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+   
+    <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>     * 1 or 0 (if the board had no pegs to begin with) pegs remaining is</font></i>
+<i><font color=#9A1900>     * the most possible optimal solution, therefore the search is aborted</font></i>
+<i><font color=#9A1900>     * to not waste any more time.</font></i>
+<i><font color=#9A1900>     */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>global_total <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <b><font color=#000000>traverse_exit</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>     * If this board configuration has already been fully searched, do</font></i>
+<i><font color=#9A1900>     * not search it again.</font></i>
+<i><font color=#9A1900>     */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>cache<font color=#990000>.</font><b><font color=#000000>find</font></b><font color=#990000>(</font>board<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> cache<font color=#990000>.</font><b><font color=#000000>end</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b><font color=#990000>;</font>
+   
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900>             * Look for any position with a peg in it, and then try moving the</font></i>
+<i><font color=#9A1900>             * peg in the four cardinal directions if it is not too close to</font></i>
+<i><font color=#9A1900>             * the edge of the board. The peg must be at least 2 spaces away</font></i>
+<i><font color=#9A1900>             * from the edge toward which it is moving.</font></i>
+<i><font color=#9A1900>             */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            
+                <i><font color=#9A1900>/* Move left */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font>
+                    <b><font color=#000000>move</font></b><font color=#990000>(</font>board<font color=#990000>,</font> total<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+                   
+                <i><font color=#9A1900>/* Move right */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>col <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#990000>(</font>COLS <font color=#990000>-</font> <font color=#993399>3</font><font color=#990000>)</font><font color=#990000>)</font>
+                    <b><font color=#000000>move</font></b><font color=#990000>(</font>board<font color=#990000>,</font> total<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#990000>+</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+
+                <i><font color=#9A1900>/* Move up */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>2</font><font color=#990000>)</font>
+                    <b><font color=#000000>move</font></b><font color=#990000>(</font>board<font color=#990000>,</font> total<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+                   
+                <i><font color=#9A1900>/* Move down */</font></i>
+                <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>&lt;</font><font color=#990000>=</font> <font color=#990000>(</font>ROWS <font color=#990000>-</font> <font color=#993399>3</font><font color=#990000>)</font><font color=#990000>)</font>
+                    <b><font color=#000000>move</font></b><font color=#990000>(</font>board<font color=#990000>,</font> total<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>,</font> <font color=#990000>+</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>    
+    
+    <i><font color=#9A1900>/* Mark this board configuration as having been fully explored */</font></i>
+    cache<font color=#990000>[</font>board<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Count how many pegs are present on the board */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>count_pegs</font></b><font color=#990000>(</font><font color=#009900>int</font> board<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>,</font> total <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        
+            <i><font color=#9A1900>/* Invalid spaces are always initialized to have no pegs */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>TST</font></b><font color=#990000>(</font>board<font color=#990000>,</font> row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>)</font>
+                total<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> total<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> board_num<font color=#990000>,</font> board_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Throw exceptions on unexpected EOF */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit<font color=#990000>)</font><font color=#990000>;</font>
+       
+    <i><font color=#9A1900>/* Read how many boards are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> board_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each board separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>board_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> board_idx <font color=#990000>&lt;</font> board_num<font color=#990000>;</font> board_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Initialize bit vectors from input */</font></i>
+        <b><font color=#000000>parse_board</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Initialize global total to least optimal value (i.e. INTMAX) */</font></i>
+        global_total <font color=#990000>=</font> std<font color=#990000>:</font><font color=#990000>:</font>numeric_limits<font color=#FF0000>&lt;int&gt;</font><font color=#990000>:</font><font color=#990000>:</font><b><font color=#000000>max</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Clear out all previously cached results */</font></i>
+        cache<font color=#990000>.</font><b><font color=#000000>clear</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Recursively explore all possible moves */</font></i>
+	<b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+	    <b><font color=#000000>traverse</font></b><font color=#990000>(</font>global_board<font color=#990000>,</font> <b><font color=#000000>count_pegs</font></b><font color=#990000>(</font>global_board<font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>traverse_exit <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Prinout out the results */</font></i>
+<b><font color=#000080>#ifdef</font></b> DEBUG
+        <b><font color=#000000>print_board</font></b><font color=#990000>(</font>optimal_board<font color=#990000>)</font><font color=#990000>;</font>
+<b><font color=#000080>#endif</font></b>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"The best case ends with "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> global_total <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" pegs."</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF on input */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>ee<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: Unexpected EOF on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/4.cpp.html">https://acm2005.scusa.lsu.edu/problems/4.cpp.html (2024-03-01 18:26)</a> (Wayback snapshot 2024-03-01 18:26; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301182632/https://acm2005.scusa.lsu.edu/problems/4.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/4.cpp.html">live</a></div>

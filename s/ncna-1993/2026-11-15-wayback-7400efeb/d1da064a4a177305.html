@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/95/prob_g.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1995 ACM Finals, Problem G - Train Time</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/95/prob_g.html">http://karrels.org/Ed/ACM/95/prob_g.html (2023-10-02 12:37)</a> (Wayback snapshot 2023-10-02 12:37; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002123728/http://karrels.org/Ed/ACM/95/prob_g.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/95/prob_g.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="9e80a75b07c82192.html">Problem H</a>
+ | <a href="eb3cb915b92f2a67.html">1995 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002123728/http://www.karrels.org/Ed/">my home page</a>]
+<br>
+<hr>
+
+<center>
+<em>
+<h2>1995 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by Microsoft &#174;</h4>
+</em>
+<p>
+
+<h2>
+Problem G
+<br>
+Train Time
+</h2>
+</center>
+City transportation planners are developing a light rail transit
+system to carry commuters between the suburbs and the downtown
+area. Part of their task includes scheduling trains on different
+routes between the outermost stations and the metro center hub.
+<p>
+
+Part of the planning process consists of a simple simulation of train
+travel. A simulation consists of a series of scenarios in which two
+trains, one starting at the metro center and one starting at the
+outermost station of the same route, travel toward each other along
+the route. The transportation planners want to find out where and when
+the two trains meet. You are to write a program to determine those
+results.
+<p>
+
+This model of train travel is necessarily simplified. All scenarios
+are based on the following assumptions.
+
+<ol>
+<li> All trains spend a fixed amount of time at each station.
+<li> All trains accelerate and decelerate at the same constant
+rate. All trains have the same maximum possible velocity.
+<li> When a train leaves a station, it accelerates (at a constant
+rate) until it reaches its maximum velocity. It remains at that
+maximum velocity until it begins to decelerate (at the same constant
+rate) as it approaches the next station. Trains leave stations with an
+initial velocity of zero (0.0) and they arrive at stations with
+terminal velocity zero. Adjacent stations on each route are far enough
+apart to allow a train to accelerate to its maximum velocity before
+beginning to decelerate.
+<li> Both trains in each scenario make their initial departure at the
+same time.
+<li> There are at most 30 stations along any route.
+</ol>
+
+<p>
+
+<h3>Input</h3>
+All input values are real numbers. Data for each scenario are in the
+following format.
+
+<blockquote><dl>
+<dt><code>d<sub>1</sub> d<sub>2</sub> ... d<sub>n</sub> 0.0</code>
+<dd>For a single route, the list of distances (in miles--there are
+5,280 feet in a mile) from each station to the metro center hub,
+separated by one or more spaces.  Stations are listed in ascending
+order, starting with the station closest to the metro center hub
+(station 1) and continuing to the outermost station. All distances are
+greater than zero. The list is terminated by the sentinel value 0.0.
+
+<dt><code>v</code><dd>The maximum train velocity, in feet/minute.
+<dt><code>s</code><dd>The constant train acceleration rate in
+feet/minute&#178;.
+<dt><code>m</code><dd>The number of minutes a train stays in a station.
+</dl></blockquote>
+
+The series of runs is terminated by a data set which begins with the
+number -1.0.
+<p>
+
+<h3>Output</h3>
+For each scenario, output consists of the following labeled data.
+<ol>
+<li>The number of the scenario (numbered consecutively, starting with
+scenario #1).
+<li>The time when the two trains meet in terms of minutes from
+starting time. All times must be displayed to one decimal place. Also,
+if the trains meet in a station, output the station number where they
+meet.
+<li>The distance in miles between the metro center hub and the place
+where the two trains meet. Distances must be displayed to three
+decimal places.
+</ol>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+15.0 0.0
+5280.0
+10560.0
+5.0
+3.5 7.0 0.0
+5280.0
+10560.0
+2.0
+3.4 7.0 0.0
+5280.0
+10560.0
+2.0
+-1.0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Scenario #1:
+   Meeting time: 7.8 minutes
+   Meeting distance: 7.500 miles from metro center hub
+
+Scenario #2:
+   Meeting time: 4.0 minutes
+   Meeting distance: 3.500 miles from metro center hub, in station 1
+
+Scenario #3:
+   Meeting time: 4.1 minutes
+   Meeting distance: 3.400 miles from metro center hub, in station 1
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

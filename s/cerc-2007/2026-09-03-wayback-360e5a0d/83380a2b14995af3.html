@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/r/?M=A">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:8px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:normal;font-size:12px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/r/?M=A">http://contest.felk.cvut.cz/07cerc/solved/r/?M=A (2007-11-18 22:12)</a> (Wayback snapshot 2007-11-18 22:12; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118221231/http://contest.felk.cvut.cz/07cerc/solved/r/?M=A">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/r/?M=A">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118221231/http://contest.felk.cvut.cz:80/07cerc/solved/r/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:306"><span class="ft2">Reaux! Sham! Beaux!</span></div>
+<div style="position:absolute;top:183;left:208"><span class="ft0">roshambo.c | roshambo.C | roshambo.java | roshambo.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">Roshambo - this simple game is known all around the world. In German, it is called &quot;Schnick,</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">Schnack, Schnuck&quot;, in Japanese &quot;Janken&quot;, in Spanish &quot;Cachipún&quot;,</span></div>
+<div style="position:absolute;top:241;left:485"><span class="ft0">in Polish &quot;Papier, kamień, nożyce&quot;.</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">The Czechs call it &quot;Kámen, nůžky, papír&quot;.</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft0">Whatever is the name of the game, its principles remain the same. Two players simultaneously</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft0">form their hand into one of three possible shapes (symbols): Rock (closed fist), Paper (open</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft0">hand), or Scissors (two fingers extended). If both of them show the same symbol, it is a tie</span></div>
+<div style="position:absolute;top:344;left:100"><span class="ft0">and no points are given. Otherwise, one of the symbols wins: Rock blunts Scissors, Scissors cut</span></div>
+<div style="position:absolute;top:363;left:100"><span class="ft0">Paper, and Paper covers Rock.</span></div>
+<div style="position:absolute;top:390;left:100"><span class="ft0">Czech Technical University students also know the game very well and use it to resolve small</span></div>
+<div style="position:absolute;top:408;left:100"><span class="ft0">disputes. Imagine, for example, two students living together in one room. Yesterday evening,</span></div>
+<div style="position:absolute;top:427;left:100"><span class="ft0">there was a small celebration, and in the morning, no one wants to go to the lectures. They</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft0">agreed that one person would be enough to take notices for both, but who will be the poor one.</span></div>
+<div style="position:absolute;top:465;left:100"><span class="ft0">Roshambo is a very effective way to decide.</span></div>
+<div style="position:absolute;top:492;left:100"><span class="ft0">Did you know there are even the World Series of Roshambo. Our organizing team would like</span></div>
+<div style="position:absolute;top:511;left:100"><span class="ft0">to host the World Championships in 2009.</span></div>
+<div style="position:absolute;top:509;left:383"><span class="ft3">1</span></div>
+<div style="position:absolute;top:511;left:397"><span class="ft0"> Your task is to help us in developing a Roshambo</span></div>
+<div style="position:absolute;top:530;left:100"><span class="ft0">scoring system and write a program that evaluates one game between two players.</span></div>
+<div style="position:absolute;top:557;left:100"><span class="ft0">Since the participants will come from different countries, the system must accept input in various</span></div>
+<div style="position:absolute;top:576;left:100"><span class="ft0">languages. The following table shows names of three Roshambo symbols. Note that in some</span></div>
+<div style="position:absolute;top:594;left:100"><span class="ft0">languages, there may be two different words for the same symbol.</span></div>
+<div style="position:absolute;top:629;left:171"><span class="ft1">Language</span></div>
+<div style="position:absolute;top:629;left:268"><span class="ft1"> Code</span></div>
+<div style="position:absolute;top:629;left:324"><span class="ft1"> Rock</span></div>
+<div style="position:absolute;top:629;left:452"><span class="ft1"> Scissors</span></div>
+<div style="position:absolute;top:629;left:564"><span class="ft1"> Paper</span></div>
+<div style="position:absolute;top:648;left:171"><span class="ft1">Czech</span></div>
+<div style="position:absolute;top:648;left:280"><span class="ft0"> cs</span></div>
+<div style="position:absolute;top:648;left:324"><span class="ft0"> Kamen</span></div>
+<div style="position:absolute;top:648;left:452"><span class="ft0"> Nuzky</span></div>
+<div style="position:absolute;top:648;left:564"><span class="ft0"> Papir</span></div>
+<div style="position:absolute;top:667;left:171"><span class="ft1">English</span></div>
+<div style="position:absolute;top:667;left:280"><span class="ft0"> en</span></div>
+<div style="position:absolute;top:667;left:324"><span class="ft0"> Rock</span></div>
+<div style="position:absolute;top:667;left:452"><span class="ft0"> Scissors</span></div>
+<div style="position:absolute;top:667;left:564"><span class="ft0"> Paper</span></div>
+<div style="position:absolute;top:686;left:171"><span class="ft1">French</span></div>
+<div style="position:absolute;top:686;left:280"><span class="ft0"> fr</span></div>
+<div style="position:absolute;top:686;left:324"><span class="ft0"> Pierre</span></div>
+<div style="position:absolute;top:686;left:452"><span class="ft0"> Ciseaux</span></div>
+<div style="position:absolute;top:686;left:564"><span class="ft0"> Feuille</span></div>
+<div style="position:absolute;top:705;left:171"><span class="ft1">German</span></div>
+<div style="position:absolute;top:705;left:280"><span class="ft0"> de</span></div>
+<div style="position:absolute;top:705;left:324"><span class="ft0"> Stein</span></div>
+<div style="position:absolute;top:705;left:452"><span class="ft0"> Schere</span></div>
+<div style="position:absolute;top:705;left:564"><span class="ft0"> Papier</span></div>
+<div style="position:absolute;top:724;left:171"><span class="ft1">Hungarian</span></div>
+<div style="position:absolute;top:724;left:280"><span class="ft0"> hu</span></div>
+<div style="position:absolute;top:724;left:324"><span class="ft0"> Ko | Koe</span></div>
+<div style="position:absolute;top:724;left:452"><span class="ft0"> Ollo | Olloo</span></div>
+<div style="position:absolute;top:724;left:564"><span class="ft0"> Papir</span></div>
+<div style="position:absolute;top:743;left:171"><span class="ft1">Italian</span></div>
+<div style="position:absolute;top:743;left:280"><span class="ft0"> it</span></div>
+<div style="position:absolute;top:743;left:324"><span class="ft0"> Sasso | Roccia</span></div>
+<div style="position:absolute;top:743;left:452"><span class="ft0"> Forbice</span></div>
+<div style="position:absolute;top:743;left:564"><span class="ft0"> Carta | Rete</span></div>
+<div style="position:absolute;top:761;left:171"><span class="ft1">Japanese</span></div>
+<div style="position:absolute;top:761;left:280"><span class="ft0"> jp</span></div>
+<div style="position:absolute;top:761;left:324"><span class="ft0"> Guu</span></div>
+<div style="position:absolute;top:761;left:452"><span class="ft0"> Choki</span></div>
+<div style="position:absolute;top:761;left:564"><span class="ft0"> Paa</span></div>
+<div style="position:absolute;top:780;left:171"><span class="ft1">Polish</span></div>
+<div style="position:absolute;top:780;left:280"><span class="ft0"> pl</span></div>
+<div style="position:absolute;top:780;left:324"><span class="ft0"> Kamien</span></div>
+<div style="position:absolute;top:780;left:452"><span class="ft0"> Nozyce</span></div>
+<div style="position:absolute;top:780;left:564"><span class="ft0"> Papier</span></div>
+<div style="position:absolute;top:799;left:171"><span class="ft1">Spanish</span></div>
+<div style="position:absolute;top:799;left:280"><span class="ft0"> es</span></div>
+<div style="position:absolute;top:799;left:324"><span class="ft0"> Piedra</span></div>
+<div style="position:absolute;top:799;left:452"><span class="ft0"> Tijera</span></div>
+<div style="position:absolute;top:799;left:564"><span class="ft0"> Papel</span></div>
+<div style="position:absolute;top:863;left:100"><span class="ft4">Input Specification</span></div>
+<div style="position:absolute;top:901;left:100"><span class="ft0">The input contains several games. Each game starts with two lines describing players. Each of</span></div>
+<div style="position:absolute;top:920;left:100"><span class="ft0">these two lines contains two lowercase letters specifying the language used by the player (see the</span></div>
+<div style="position:absolute;top:939;left:100"><span class="ft0">language code in the table above), one space, and a player name. The name will consist from</span></div>
+<div style="position:absolute;top:958;left:100"><span class="ft0">at most twenty upper- or lower-case letters.</span></div>
+<div style="position:absolute;top:987;left:117"><span class="ft5">1</span></div>
+<div style="position:absolute;top:988;left:123"><span class="ft6">As you know, the Regional Contest will move to Poland for the next year and we want some other international</span></div>
+<div style="position:absolute;top:1003;left:100"><span class="ft6">competition at the Czech Technical University.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:normal;font-weight:normal;font-size:11px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:normal;font-size:8px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:normal;font-size:12px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118221231/http://contest.felk.cvut.cz:80/07cerc/solved/r/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1126;left:100"><span class="ft0">After the players description, there are at most 100 lines containing individual rounds. Each</span></div>
+<div style="position:absolute;top:1145;left:100"><span class="ft0">round is described by two words separated with one space. The words name the symbol shown</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">by the first and second player, respectively. All symbols are named in the mother tongue of the</span></div>
+<div style="position:absolute;top:1182;left:100"><span class="ft0">concerned player. All allowed words are shown in the table above, the first letter will be always</span></div>
+<div style="position:absolute;top:1201;left:100"><span class="ft0">in uppercase, all other letters in lowercase.</span></div>
+<div style="position:absolute;top:1228;left:100"><span class="ft0">The last round is followed by a line containing one single dash character (&quot;-&quot;) and then the next</span></div>
+<div style="position:absolute;top:1247;left:100"><span class="ft0">game begins. The only exception is the last game in the input, which is terminated by a dot</span></div>
+<div style="position:absolute;top:1266;left:100"><span class="ft0">(&quot;.&quot;) instead of the dash.</span></div>
+<div style="position:absolute;top:1314;left:100"><span class="ft4">Output Specification</span></div>
+<div style="position:absolute;top:1352;left:100"><span class="ft0">For each game, print five lines of output. The first line should contain the string &quot;Game #G:&quot;,</span></div>
+<div style="position:absolute;top:1370;left:100"><span class="ft0">where G is the number of the game, starting with one.</span></div>
+<div style="position:absolute;top:1397;left:100"><span class="ft0">The second line will contain the first player name followed by a colon (&quot;:&quot;), one space and the</span></div>
+<div style="position:absolute;top:1416;left:100"><span class="ft0">number of rounds won by that player. The number should be followed by one space and the</span></div>
+<div style="position:absolute;top:1435;left:100"><span class="ft0">word &quot;points&quot;. Use the singular form &quot;point&quot; if (and only if) the number of points of the</span></div>
+<div style="position:absolute;top:1454;left:100"><span class="ft0">player equals one.</span></div>
+<div style="position:absolute;top:1481;left:100"><span class="ft0">The third line has the same format and shows the second player's name and points.</span></div>
+<div style="position:absolute;top:1508;left:100"><span class="ft0">The fourth line displays the outcome of the game. It must contain the word &quot;WINNER&quot; followed</span></div>
+<div style="position:absolute;top:1527;left:100"><span class="ft0">by a colon, space and the name of the player who gained more points. If both players have the</span></div>
+<div style="position:absolute;top:1546;left:100"><span class="ft0">same number of points, the fourth line will contain words &quot;TIED GAME&quot; instead.</span></div>
+<div style="position:absolute;top:1573;left:100"><span class="ft0">The fifth line is left empty to visually separate individual games.</span></div>
+<div style="position:absolute;top:1627;left:100"><span class="ft4">Sample Input</span></div>
+<div style="position:absolute;top:1657;left:100"><span class="ft0">cs Pepik</span></div>
+<div style="position:absolute;top:1676;left:100"><span class="ft0">en Johnny</span></div>
+<div style="position:absolute;top:1694;left:100"><span class="ft0">Nuzky Scissors</span></div>
+<div style="position:absolute;top:1713;left:100"><span class="ft0">Papir Rock</span></div>
+<div style="position:absolute;top:1732;left:100"><span class="ft0">Papir Scissors</span></div>
+<div style="position:absolute;top:1751;left:100"><span class="ft0">-</span></div>
+<div style="position:absolute;top:1770;left:100"><span class="ft0">de Gertruda</span></div>
+<div style="position:absolute;top:1789;left:100"><span class="ft0">cs Lenka</span></div>
+<div style="position:absolute;top:1807;left:100"><span class="ft0">Stein Papir</span></div>
+<div style="position:absolute;top:1826;left:100"><span class="ft0">Schere Kamen</span></div>
+<div style="position:absolute;top:1845;left:100"><span class="ft0">.</span></div>
+<div style="position:absolute;top:1627;left:387"><span class="ft4"> Output for Sample Input</span></div>
+<div style="position:absolute;top:1657;left:387"><span class="ft0">Game #1:</span></div>
+<div style="position:absolute;top:1676;left:387"><span class="ft0">Pepik: 1 point</span></div>
+<div style="position:absolute;top:1694;left:387"><span class="ft0">Johnny: 1 point</span></div>
+<div style="position:absolute;top:1713;left:387"><span class="ft0">TIED GAME</span></div>
+<div style="position:absolute;top:1751;left:387"><span class="ft0">Game #2:</span></div>
+<div style="position:absolute;top:1770;left:387"><span class="ft0">Gertruda: 0 points</span></div>
+<div style="position:absolute;top:1789;left:387"><span class="ft0">Lenka: 2 points</span></div>
+<div style="position:absolute;top:1807;left:387"><span class="ft0">WINNER: Lenka</span></div>
+<div style="position:absolute;top:1905;left:100"><span class="ft7">Acknowledgements to Wikipedia, the free encyclopedia, for providing background information</span></div>
+<div style="position:absolute;top:1923;left:100"><span class="ft7">and symbol names in various languages. If your own language is missing, it may be because it</span></div>
+<div style="position:absolute;top:1942;left:100"><span class="ft7">has no article on Roshambo in Wikipedia.</span></div>
+</body>
+</html>

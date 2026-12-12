@@ -1,0 +1,289 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/3.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+
+<i><font color=#9A1900>/* Size of city in columns */</font></i>
+<b><font color=#000080>#define</font></b> COLS <font color=#993399>10</font>
+
+<i><font color=#9A1900>/* Size of city in rows */</font></i>
+<b><font color=#000080>#define</font></b> ROWS <font color=#993399>10</font>
+
+<i><font color=#9A1900>/* Maximum height of any building/point */</font></i>
+<b><font color=#000080>#define</font></b> MAXHEIGHT <font color=#993399>10</font>
+
+<i><font color=#9A1900>/* Holds the heights for all city blocks */</font></i>
+<font color=#009900>int</font> height<font color=#990000>[</font>ROWS<font color=#990000>]</font><font color=#990000>[</font>COLS<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* A 3 dimenstional vector (in the math sense) used for computations */</font></i>
+<b><font color=#0000FF>class</font></b> point <font color=#FF0000>{</font>
+
+    <b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+        <font color=#009900>double</font> x<font color=#990000>,</font> y<font color=#990000>,</font> z<font color=#990000>;</font>
+
+    <b><font color=#0000FF>inline</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>x</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>y</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>z</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+    <b><font color=#0000FF>inline</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font><font color=#009900>double</font> x<font color=#990000>,</font> <font color=#009900>double</font> y<font color=#990000>,</font> <font color=#009900>double</font> z<font color=#990000>)</font> <font color=#990000>:</font> <b><font color=#000000>x</font></b><font color=#990000>(</font>x<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>y</font></b><font color=#990000>(</font>y<font color=#990000>)</font><font color=#990000>,</font> <b><font color=#000000>z</font></b><font color=#990000>(</font>z<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Adding/subtracting vectors together adds/subtracts individual dimensions */</font></i>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>const</font></b> <b><font color=#0000FF>operator</font></b><font color=#990000>+</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>a<font color=#990000>.</font>x <font color=#990000>+</font> b<font color=#990000>.</font>x<font color=#990000>,</font> a<font color=#990000>.</font>y <font color=#990000>+</font> b<font color=#990000>.</font>y<font color=#990000>,</font> a<font color=#990000>.</font>z <font color=#990000>+</font> b<font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>const</font></b> <b><font color=#0000FF>operator</font></b><font color=#990000>-</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>a<font color=#990000>.</font>x <font color=#990000>-</font> b<font color=#990000>.</font>x<font color=#990000>,</font> a<font color=#990000>.</font>y <font color=#990000>-</font> b<font color=#990000>.</font>y<font color=#990000>,</font> a<font color=#990000>.</font>z <font color=#990000>-</font> b<font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Multiplying by a scalar, simply scales length of the vector */</font></i>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>const</font></b> <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> o<font color=#990000>,</font> <font color=#009900>double</font> i<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>i <font color=#990000>*</font> o<font color=#990000>.</font>x<font color=#990000>,</font> i <font color=#990000>*</font> o<font color=#990000>.</font>y<font color=#990000>,</font> i <font color=#990000>*</font> o<font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+<b><font color=#0000FF>inline</font></b> point <b><font color=#0000FF>const</font></b> <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font><font color=#009900>double</font> i<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> o<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>i <font color=#990000>*</font> o<font color=#990000>.</font>x<font color=#990000>,</font> i <font color=#990000>*</font> o<font color=#990000>.</font>y<font color=#990000>,</font> i <font color=#990000>*</font> o<font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Multiplying vectors together computes dot product */</font></i>
+<b><font color=#0000FF>inline</font></b> <font color=#009900>double</font> <b><font color=#0000FF>operator</font></b><font color=#990000>*</font><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <font color=#990000>(</font>a<font color=#990000>.</font>x <font color=#990000>*</font> b<font color=#990000>.</font>x<font color=#990000>)</font> <font color=#990000>+</font> <font color=#990000>(</font>a<font color=#990000>.</font>y <font color=#990000>*</font> b<font color=#990000>.</font>y<font color=#990000>)</font> <font color=#990000>+</font> <font color=#990000>(</font>a<font color=#990000>.</font>z <font color=#990000>*</font> b<font color=#990000>.</font>z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Initialize board layout from the input */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>parse_city</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Iterate over all rows and columns */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> ROWS<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> COLS<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <font color=#009900>char</font> c<font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Parse the next input character */</font></i>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font><b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %c"</font><font color=#990000>,</font> <font color=#990000>&amp;</font>c<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font>
+                <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Error parsing building height"</font><font color=#990000>;</font>
+            
+            <i><font color=#9A1900>/* Check for invalid input */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>&lt;</font> <font color=#FF0000>'0'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>&gt;</font> <font color=#FF0000>'9'</font><font color=#990000>)</font>
+                <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid input height"</font><font color=#990000>;</font>
+                
+            <i><font color=#9A1900>/* Convert to number and assign to array */</font></i>
+            height<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> c <font color=#990000>-</font> <font color=#FF0000>'0'</font><font color=#990000>;</font>	    
+        <font color=#FF0000>}</font>       
+    <font color=#FF0000>}</font>    
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Parse a 3D coordinate of the form "(x, y, z)" and return as a point object */</font></i>
+point <b><font color=#000000>parse_point</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>double</font> x<font color=#990000>,</font> y<font color=#990000>,</font> z<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Parse the floating point numbers */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" ( %lf , %lf , %lf )"</font><font color=#990000>,</font> <font color=#990000>&amp;</font>x<font color=#990000>,</font> <font color=#990000>&amp;</font>y<font color=#990000>,</font> <font color=#990000>&amp;</font>z<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> <font color=#993399>3</font><font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Error parsing point"</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check for invalid coordinate points */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>x <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> y <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> z <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> x <font color=#990000>&gt;</font> COLS <font color=#990000>|</font><font color=#990000>|</font> y <font color=#990000>&gt;</font> ROWS <font color=#990000>|</font><font color=#990000>|</font> z <font color=#990000>&gt;</font> MAXHEIGHT<font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Invalid coordinate"</font><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Return newly constructed point object */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>point</font></b><font color=#990000>(</font>x<font color=#990000>,</font> y<font color=#990000>,</font> z<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Compute intersections with all vertical planes */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>process_cols</font></b><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>start<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>end<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Normal vector to all planes running vertically on city grid */</font></i>
+    point <b><font color=#000000>normal</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Denominator for the intersection equation */</font></i>
+    <font color=#009900>double</font> denom <font color=#990000>=</font> normal <font color=#990000>*</font> <font color=#990000>(</font>end <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* If denom is 0, line is parallel to planes and they cannot obscure sight */</font></i>
+    <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>denom <font color=#990000>&lt;</font> <font color=#993399>0.00001</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> denom <font color=#990000>&gt;</font> <font color=#990000>-</font><font color=#993399>0.00001</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Intersect with each vertical column */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>double</font> x <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> x <font color=#990000>&lt;</font><font color=#990000>=</font> COLS<font color=#990000>;</font> x <font color=#990000>+</font><font color=#990000>=</font> <font color=#993399>1.0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        point intersect<font color=#990000>;</font>
+        <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+        <font color=#009900>double</font> u<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* A single point on the plane */</font></i>
+        point <b><font color=#000000>plane</font></b><font color=#990000>(</font>x<font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute paramter u at point of intersection */</font></i>
+        u <font color=#990000>=</font> <font color=#990000>(</font>normal <font color=#990000>*</font> <font color=#990000>(</font>plane <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>/</font> denom<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Compute exact point of intersection */</font></i>
+        intersect <font color=#990000>=</font> start <font color=#990000>+</font> u <font color=#990000>*</font> <font color=#990000>(</font>end <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>;</font>
+                
+        <i><font color=#9A1900>/* Ignore intersections outside the start/end line segment */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>u <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> u <font color=#990000>&gt;</font> <font color=#993399>1</font><font color=#990000>)</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Compute the row on the city grid where intersection occurs */</font></i>
+        row <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> intersect<font color=#990000>.</font>y<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>row <font color=#990000>=</font><font color=#990000>=</font> ROWS<font color=#990000>)</font>
+            row <font color=#990000>=</font> ROWS<font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Check height of the building to the right of the plane */</font></i>
+        col <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> <font color=#990000>(</font>x <font color=#990000>&lt;</font> COLS <font color=#990000>?</font> x <font color=#990000>:</font> COLS <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersect<font color=#990000>.</font>z <font color=#990000>&lt;</font> height<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Check height of the building to the left of the plane */</font></i>
+        col <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> <font color=#990000>(</font>x <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>1</font> <font color=#990000>?</font> x <font color=#990000>-</font> <font color=#993399>1</font> <font color=#990000>:</font> x<font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersect<font color=#990000>.</font>z <font color=#990000>&lt;</font> height<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If no intersections were inside a building, player may be visible */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Compute intersections with all horizontal planes */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>process_rows</font></b><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>start<font color=#990000>,</font> point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>end<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Normal vector to all planes running horizontally on city grid */</font></i>
+    point <b><font color=#000000>normal</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> <font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Denominator for the intersection equation */</font></i>
+    <font color=#009900>double</font> denom <font color=#990000>=</font> normal <font color=#990000>*</font> <font color=#990000>(</font>end <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* If denom is 0, line is parallel to planes and they cannot obscure sight */</font></i>
+    <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>denom <font color=#990000>&lt;</font> <font color=#993399>0.00001</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> denom <font color=#990000>&gt;</font> <font color=#990000>-</font><font color=#993399>0.00001</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Intersect with each vertical column */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>double</font> y <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> y <font color=#990000>&lt;</font><font color=#990000>=</font> ROWS<font color=#990000>;</font> y <font color=#990000>+</font><font color=#990000>=</font> <font color=#993399>1.0</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        point intersect<font color=#990000>;</font>
+        <font color=#009900>int</font> row<font color=#990000>,</font> col<font color=#990000>;</font>
+        <font color=#009900>double</font> u<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* A single point on the plane */</font></i>
+        point <b><font color=#000000>plane</font></b><font color=#990000>(</font><font color=#993399>0</font><font color=#990000>,</font> y<font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute paramter u at point of intersection */</font></i>
+        u <font color=#990000>=</font> <font color=#990000>(</font>normal <font color=#990000>*</font> <font color=#990000>(</font>plane <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>/</font> denom<font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Ignore intersections outside the start/end line segment */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>u <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> u <font color=#990000>&gt;</font> <font color=#993399>1</font><font color=#990000>)</font>
+            <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Compute exact point of intersection */</font></i>
+        intersect <font color=#990000>=</font> start <font color=#990000>+</font> u <font color=#990000>*</font> <font color=#990000>(</font>end <font color=#990000>-</font> start<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute the column on the city grid where intersection occurs */</font></i>
+        col <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> intersect<font color=#990000>.</font>x<font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>col <font color=#990000>=</font><font color=#990000>=</font> COLS<font color=#990000>)</font>
+            col <font color=#990000>=</font> COLS<font color=#990000>;</font>
+            
+        <i><font color=#9A1900>/* Check height of the building south of the plane */</font></i>
+        row <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> <font color=#990000>(</font>y <font color=#990000>&lt;</font> ROWS <font color=#990000>?</font> y <font color=#990000>:</font> ROWS <font color=#990000>-</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersect<font color=#990000>.</font>z <font color=#990000>&lt;</font> height<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Check height of the building north of the plane */</font></i>
+        row <font color=#990000>=</font> <font color=#990000>(</font><font color=#009900>int</font><font color=#990000>)</font> <font color=#990000>(</font>y <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>1</font> <font color=#990000>?</font> y <font color=#990000>-</font> <font color=#993399>1</font> <font color=#990000>:</font> y<font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>intersect<font color=#990000>.</font>z <font color=#990000>&lt;</font> height<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font><font color=#990000>)</font>
+            <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If no intersections were inside a building, player may be visible */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Compute the visibility between "start" point and another point read in</font></i>
+<i><font color=#9A1900> * from the input. A line segment can be expressed using the following</font></i>
+<i><font color=#9A1900> * parametric vector equation:</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * P = P0 + u(P1 - P0)</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * Where "P0" is the starting point, "P1" is the ending point, "u" is the</font></i>
+<i><font color=#9A1900> * parameter which ranges between 0.0 and 1.0 inclusive, and "P" is some point</font></i>
+<i><font color=#9A1900> * along the line.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * A plane may also be expressed using the following vector equation:</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * N dot (P - P2) = 0</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * Where "N" is the normal vector (i.e. perpendicular) to the plane, "P2" is</font></i>
+<i><font color=#9A1900> * a point on the plane itself, and "P" is any other point on the plane.</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * The intersection between line and plane occurs at point "P" and solving</font></i>
+<i><font color=#9A1900> * for parameter "u" gives:</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * u = ( N dot (P2 - P0)) / (N dot (P1 - P0))</font></i>
+<i><font color=#9A1900> *</font></i>
+<i><font color=#9A1900> * The city can be divided into 11 horizontal and vertical planes (2 planes</font></i>
+<i><font color=#9A1900> * on the edges and 9 planes between blocks). The line is intersected with</font></i>
+<i><font color=#9A1900> * each of these planes, and the height of intersection is compared to the</font></i>
+<i><font color=#9A1900> * appropriate building height.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>bool</font> <b><font color=#000000>process_point</font></b><font color=#990000>(</font>point <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>start<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Parse the other player's position */</font></i>
+    point end <font color=#990000>=</font> <b><font color=#000000>parse_point</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Check visibility against vertical planes */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>process_cols</font></b><font color=#990000>(</font>start<font color=#990000>,</font> end<font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Check visibility against horizontal planes */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>process_rows</font></b><font color=#990000>(</font>start<font color=#990000>,</font> end<font color=#990000>)</font><font color=#990000>)</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* If line intersects no buildings, then the player is visible */</font></i>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> city_num<font color=#990000>,</font> city_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read how many boards are to be analyzed */</font></i>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>scanf</font></b><font color=#990000>(</font><font color=#FF0000>" %d"</font><font color=#990000>,</font> <font color=#990000>&amp;</font>city_num<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>)</font>
+        <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"Error parsing number of cities"</font><font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each board separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>city_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> city_idx <font color=#990000>&lt;</font> city_num<font color=#990000>;</font> city_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> i<font color=#990000>;</font>
+
+        <i><font color=#9A1900>/* Initialize building heights from input */</font></i>
+        <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"Fragfest City #%d\n"</font><font color=#990000>,</font> city_idx <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#000000>parse_city</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Parse starting position */</font></i>
+        point start <font color=#990000>=</font> <b><font color=#000000>parse_point</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute for each player separately */</font></i>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font>i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>3</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"Player %c is %s\n"</font><font color=#990000>,</font> i <font color=#990000>+</font> <font color=#FF0000>'A'</font><font color=#990000>,</font>
+                <b><font color=#000000>process_point</font></b><font color=#990000>(</font>start<font color=#990000>)</font> <font color=#990000>?</font> <font color=#FF0000>"in sight"</font> <font color=#990000>:</font> <font color=#FF0000>"hiding"</font><font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>       
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#000000>fprintf</font></b><font color=#990000>(</font>stderr<font color=#990000>,</font> <font color=#FF0000>"%s\n"</font><font color=#990000>,</font> e<font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/3.cpp.html">https://acm2005.scusa.lsu.edu/problems/3.cpp.html (2024-03-01 17:33)</a> (Wayback snapshot 2024-03-01 17:33; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20240301173322/https://acm2005.scusa.lsu.edu/problems/3.cpp.html">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/3.cpp.html">live</a></div>

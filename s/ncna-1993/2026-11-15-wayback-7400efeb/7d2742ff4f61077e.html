@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_f.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem F - Robot </title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_f.html">http://karrels.org/Ed/ACM/99/prob_f.html (2023-10-03 10:26)</a> (Wayback snapshot 2023-10-03 10:26; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003102615/http://karrels.org/Ed/ACM/99/prob_f.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_f.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="234e3ecc4d311a3f.html"> Problem G </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003102615/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003102615/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem F <br>
+Robot
+</h2>
+</center>
+<br>
+
+A robot arm used in an automated factory consists of <em>N</em>
+connected links: <em>link</em><sub>1</sub> which is connected to
+<em>link</em><sub>2</sub>, ..., and
+<em>link</em><sub><em>N</em>-1</sub> which is connected to
+<em>link</em><sub>N</sub>. Each link is a straight rod of a specified
+length, <em>len</em><sub>1</sub>, <em>len</em><sub>2</sub>, ...,
+<em>len</em><sub>N</sub>. Between each pair of connected links is a
+servo, <em>servo</em><sub>2</sub> (between
+<em>link</em><sub>1</sub> and <em>link</em><sub>2</sub>), ..., and
+<em>servo</em><sub>N</sub> (between
+<em>link</em><sub><em>N</em>-1</sub> and <em>link</em><sub>N</sub>)
+that can be activated to adjust the angle between the connected
+links. <em>Link</em><sub>1</sub> is also connected by a servo,
+<em>servo</em><sub>1</sub>, to the factory floor (at the point
+<em>x</em>=0, <em>y</em>=0, <em>z</em>=0 in a Cartesian coordinate
+system). At the free (unconnected) end of the last link
+(<em>link</em><sub>N</sub>) is a "hand" that can be used to grasp
+objects.
+<p>
+
+In the initial setting of the robot arm, each servo is set to no
+rotation (0 degrees), and the links in the robot arm coincide with the
+<em>z</em>-axis. The <em>xy</em> plane is horizontal (the factory
+floor), and the entire robot arm is initially pointing up,
+vertically. From this initial setting, each servo can effect a
+rotation of up to 90 degrees in either of two
+directions. <em>Servo</em><sub>1</sub> moves the entire robot arm in
+the <em>xz</em> plane by rotation about the
+<em>y</em>-axis. <em>Servo</em><sub>2</sub> moves the arm (except
+<em>link</em><sub>1</sub>) in the (perhaps rotated) <em>yz</em> plane
+by rotation about the <em>x</em>-axis. In a similar manner, each
+odd-numbered servo can rotate the remaining part of the arm in the
+(perhaps rotated) <em>xz</em> plane, and each even-numbered servo can
+rotate the remaining part of the arm in the (perhaps rotated)
+<em>yz</em> plane. In effect, the servos rotate the links about the
+<em>y</em> and <em>x</em>-axes of coordinate systems fixed to the end
+of each link. Counterclockwise rotations about a coordinate axis are
+produced with positive rotation angles, if we are looking along the
+positive half of the axis toward the coordinate origin. The sample
+data has been carefully chosen to illustrate the effects of these
+rotations.
+<p>
+
+There are two restrictions on the final positioning of the robot's
+arm. No part of the arm can be below the factory floor, and the links
+in the robot's arm cannot intersect with each other (except where they
+are connected by the servos).
+<p>
+
+You should check only the final position of the arm.
+<p>
+
+Given the number of links in a robot's arm, their lengths, and the
+proposed settings of the servos, first determine if the proposed
+positioning of the arm is allowable. If the arm can be positioned as
+proposed, then determine the coordinates of the robot's hand, accurate
+to three fractional digits. Otherwise identify the first (smallest
+numbered) servo that has an inappropriate setting, and why that
+setting is inappropriate. Links are assumed to intersect if they come
+within 0.001 length units of each other.
+<p>
+
+<h3>Input</h3>
+
+The input data will contain multiple test cases. Each test case
+includes, in order, the number of links, <em>N</em>, their lengths,
+<em>len</em><sub>1</sub>, ..., <em>len</em><sub><em>N</em></sub>, and the
+proposed angles to which the servos (starting with
+<em>servo</em><sub>1</sub>) are to be set. The lengths and servo
+angles are real numbers, and the number of links is an integer. There
+will be no more than 10 links in any robot arm. The last test case is
+followed by a negative integer.
+<p>
+
+<h3>Output</h3>
+
+For each test case, display the test case number (starting with
+1). Then, if the proposed setting is allowable, display the position
+of the robot's hand in the original (factory floor) coordinate system
+(with three fractional digits). Otherwise display the identity of the
+first servo with an inappropriate setting and why that setting is
+inappropriate. An output format similar to that shown below is
+acceptable.
+
+<h3>Sample Input</h3>
+<pre>
+2 25 15 0 90.0
+1 1.0 45.0
+2 1 1 0 45
+4 1 2 3 4 90 0 0 0
+3 1 1 1 0 90 90
+2 1 1 45.0 45
+4 1 1 1 2 0 90 0 90
+8 10 1 1 1 1 1 1 2
+   0 0 90 0 90 0 90 0
+-1
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Case 1: robot's hand is at (0.000,-15.000,25.000)
+Case 2: robot's hand is at (0.707,0.000,0.707)
+Case 3: robot's hand is at (0.000,-0.707,1.707)
+Case 4: robot's hand is at (10.000,0.000,0.000)
+Case 5: robot's hand is at (1.000,-1.000,1.000)
+Case 6: robot's hand is at (1.207,-0.707,1.207)
+Case 7: servo 4 attempts to move arm below floor
+Case 8: servo 8 causes link collision
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

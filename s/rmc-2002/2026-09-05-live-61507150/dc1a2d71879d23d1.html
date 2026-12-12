@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_cc.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>prob0.cc</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_cc.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_cc.html</a> (live crawl 2026-09-05; website copy, 23 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2002.html">rmc-2002</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_cc.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2002/prob0_cc.html">live</a></div>
+
+<listing>
+#define PROBLEM 0   /* The problem # here */
+#define TEAM    0   /* Your team # here */
+
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;stdio.h&gt;
+
+using namespace std;
+
+ifstream in;
+ofstream out;
+
+void solve_problem();
+
+int main(int argc, char *argv[])
+{
+    char filename[64];
+    sprintf(filename, "prob%d.dat", PROBLEM);
+    in.open(filename, ios::in);
+    if (!in) {
+	cout &lt;&lt; "could not open input file " &lt;&lt; filename &lt;&lt; endl;
+	exit(1);
+    }
+
+    sprintf(filename, "prob%d.out", PROBLEM);
+    out.open(filename, ios::out);
+    if (!out) {
+	cout &lt;&lt; "could not open output file " &lt;&lt; filename &lt;&lt; endl;
+	exit(1);
+    }
+
+    out &lt;&lt; "Program " &lt;&lt; PROBLEM &lt;&lt; " by team " &lt;&lt; TEAM &lt;&lt; endl;
+
+    solve_problem();
+
+    out &lt;&lt; "End of program " &lt;&lt; PROBLEM &lt;&lt; " by team " &lt;&lt; TEAM &lt;&lt; endl;
+
+    return 0;
+}
+
+void solve_problem()
+{
+// TODO: solve the problem!
+}
+</listing>
+</body>
+</html>

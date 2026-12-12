@@ -1,0 +1,7 @@
+.linktop {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 7pt; text-transform: capitalize; color: #0000CC; text-decoration: none}
+a.linktop {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 7pt; text-transform: capitalize; text-decoration: none; color: #666666}
+a.linktop:hover {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 7pt; text-transform: capitalize; text-decoration: underline; }
+.ql {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10pt; color: #0000CC; text-decoration: none}
+a.ql, a.ql:visited: {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10pt; text-decoration: none; color: #666666}
+a.ql:hover {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10pt; text-decoration: underline; }
+a.basic {  font-family: Arial, Helvetica, sans-serif; color: #006699; text-decoration: underline}

@@ -1,0 +1,49 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/virus.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem B, Virus</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/virus.html">https://fileadmin.cs.lth.se/contest/c99/problems/virus.html (2019-12-08 16:03)</a> (Wayback snapshot 2019-12-08 16:03; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/20191208160313/https://fileadmin.cs.lth.se/contest/c99/problems/virus.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/virus.html">live</a></div>
+
+<CENTER>
+<FONT SIZE="+2">
+Problem B
+<P>
+Virus
+</FONT>
+<P><I>Källkod: virus.*</I>
+</CENTER>
+<P>
+Läkarkåren står lamslagen sedan upptäckten av RMO-viruset (Rapidly Mutating Organisms) för en knapp månad sedan. Ingen har hittat ett effektivt botemedel trots otaliga försök och nu börjar det bli bråttom. Det mänskliga immunförsvaret har helt enkelt inte en chans att lära sig att känna igen viruset eftersom det muterar så fort. Vid universitetssjukhuset i Stanford har expertisen i biokemi samlats för att i ett sista desperat försök hitta en substans som bromsar mutationshastigheten. Ett mått på hur pass väl man lyckas anses kvoten mellan antalet olika RMO-celler och totala antalet RMO-celler per volymsenhet blod vara: ju lägre kvot, desto lägre mutationshastighet. För att kunna mäta denna kvot har man utvecklat ett enkelt datorsystem där ett tvärsnitt av en bloddroppe polariseras och fotograferas varvid bilden analyseras i en dator. Denna process inleds med att en markörsubstans tillsätts blodet så att cellerna skall synas väl på den fotograferade bilden. Därefter sätts blodprovet i en elektrisk polarisator så att likadana celler får samma orientering. Detta görs dels för att det skall bli enklare med bildbehandlingen och dels för att celler annars kan se likadana ut trots att de egentligen är olika pga olika laddningsfördelningar. Tyvärr har alla sjukhusets programmerare insjuknat varför de ber er om hjälp med att analysera bilden. Den digitala bilden är en rektangulär matris där varje element är en '0':a eller '1':a. Ett element (x,y) angränsar till de fyra elementen (x+1,y),(x-1,y),(x,y-1),(x,y+1) utom naturligtvis när (x,y) är ett element på randen av matrisen då ett eller två av de fyra grannelementen inte finns. Låt <B>U</B> vara mängden av alla element som är lika med '1'. En <I>klustersamling</I> av '1':or är en icketom delmängd <B>S</B> av <B>U</B> sådan att inget element i <B>U\S</B> (mängden av de element som finns i <B>U</B> men inte i <B>S</B>) angränsar till något element i <B>S</B>. Ett <I>sammanhängande område</I> av 1:or är en klustersamling <B>S</B> sådan att ingen äkta delmängd av <B>S</B> (varje delmängd av <B>S</B> utom hela <B>S</B>) är en klustersamling. Varje sammanhängande område av '1':or i bilden utgör en RMO-cell. Två RMO-celler är lika om och endast om de är identiska på bilden.
+<P>
+<B>Indata</B><BR>
+Indata består av flera testfall. Varje testfall inleds med två positiva heltal <I>m</I> och <I>n</I> båda mindre än eller lika med <I>50</I> som anger bildens storlek. Därefter följer <I>m</I> stycken rader om vardera <I>n</I> stycken tecken (endast '<I>1</I>':or och '<I>0</I>':or) utan åtskiljande mellanslag som beskriver bilden. Indata avslutas med ett tomt testfall där <I>m=n=0</I> för vilket ingen utdata skall produceras.
+<P>
+<B>Utdata</B><BR>
+Utdata består för varje testfall av en rad med två heltal <I>x</I> och <I>y</I> där <I>x</I> beskriver totala antalet sammanhängande områden och <I>y</I> antalet olika sammanhängande områden i bilden.
+<P>
+<B>Exempel</B>
+<PRE>
+indata:               utdata:
+4 10                  6 2
+1111100001            4 3
+1000100100
+1000101010
+1111100001
+3 12
+000100000010
+010110110110
+011000010000
+0 0
+</PRE>
+<P>
+</BODY>
+</HTML>
+
+

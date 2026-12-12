@@ -1,0 +1,166 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/96/ftrellis.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+1996 ACM Finals, Problem F - Nondeterministic Trellis Automata
+</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/96/ftrellis.html">http://karrels.org/Ed/ACM/96/ftrellis.html (2023-10-03 10:35)</a> (Wayback snapshot 2023-10-03 10:35; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003103544/http://karrels.org/Ed/ACM/96/ftrellis.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/96/ftrellis.html">live</a></div>
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="https://web.archive.org/web/20231003103544/http://karrels.org/Ed/ACM/96/gtrucking.html">Problem G</a>
+ | <a href="ff30f6b535af4ab7.html">1996 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003103544/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<h1>1996 ACM Scholastic Programming Contest Finals</h1>
+<h4>sponsored by Microsoft &#174;</h4>
+<h1>
+	Problem F
+</h1>
+<h2>
+	Nondeterministic Trellis Automata
+</h2>
+<h3>
+	Input file: trellis.in
+</h3>
+</center>
+<p>
+A <em>nondeterministic trellis automaton</em> (NTA) is a kind of parallel machine
+composed of identical finite-state processors arranged in an infinite
+triangular trellis. The top, or apex, of the triangle is a single processor.
+The next row has two processors and each successive row of an NTA has one more
+processor than the row above it. Each processor in an NTA is connected to two
+children in the row below it. Computation in an NTA occurs bottom up; the state
+of each processor in a row is based on the state of the processor's children
+and a transition table. The input to an NTA is the initial configuration of one
+row of processors. The input is specified by a string that gives the initial
+state of each processor in a row so that an <i>n</i>-character string specifies
+the initial configuration for a row of <i>n</i> processors. Computation
+proceeds up the NTA to the apex by nondeterministically calculating the state
+of each processor in a row based on the transition table and the state of the
+processor's children in the row below.<p>
+<p>
+Some states are identified as accepting states. Some transitions are computed
+nondeterministically. An input is <i>accepted</i> if some computation puts the
+apex processor into an accepting state. An input is <i>rejected</i> if no
+computation puts the apex processor into an accepting state. For example, the
+table below shows transitions for a 3-state NTA. States are labeled by
+characters &quot;a&quot;, &quot;b&quot;, and &quot;c&quot;; the only accepting state is &quot;c&quot;.<p>
+<blockquote>
+<img src="https://web.archive.org/web/20231003103544/http://karrels.org/Ed/ACM/96/trellis1.gif">
+</blockquote>
+<p>
+The diagram below shows two computations for the input &quot;bba&quot;. The computation
+on the left rejects the input since the state of the apex is &quot;a&quot;; but the
+computation on the right accepts the input since the state of the apex is &quot;c&quot;.
+Since some computation results in an accepting state for the apex, the input
+&quot;bba&quot; is accepted by the NTA. The input &quot;bbb&quot; would be rejected by this NTA
+since the only computation results in the state &quot;a&quot; for the apex.<p>
+<center>
+<img src="https://web.archive.org/web/20231003103544/http://karrels.org/Ed/ACM/96/trellis2.gif">
+</center>
+<h3>
+<hr>
+Input
+</h3>
+<p>
+The states (and inputs) of an NTA are consecutive lowercase letters. Thus the
+states for a 5-state NTA are &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, and &quot;e&quot;. Accepting states are
+grouped at the end of the letters so that if a 5-state NTA has two accepting
+states, the accepting states are &quot;d&quot; and &quot;e&quot;.<p>
+<p>
+The input for your program is a sequence of NTA descriptions and initial
+configurations. An NTA description is given by the number of states <i>n</i>
+followed by the number of accepting states on one line separated by whitespace.
+The <i>n</i> &#215; <i>n</i> transition table follows in row-major order; each
+transition string is given on a separate line. Each NTA description is followed
+by a sequence of initial configurations, one per line. A line of &quot;#&quot; terminates
+the sequence of initial configurations for that NTA. An NTA description in
+which the number of states is zero terminates the input for your program. <p>
+<p>
+NTAs will have at most 15 states, initial configuration will be at most 15
+characters.
+<h3>
+<hr>
+Output
+</h3>
+<p>
+For each NTA description, print the number of the NTA (NTA 1, NTA 2, etc. ).
+For each initial configuration of an NTA print the word &quot;accept&quot; or
+&quot;reject&quot; followed by a copy of the initial configuration.
+<h3>
+<hr>
+Sample Input
+</h3> 
+<pre>3 1
+a
+a
+c
+ca
+a
+b
+c
+b
+a
+bba
+aaaaa
+abab
+babbba
+a
+baaab
+abbbaba
+baba
+bcbab
+#
+3 2
+ab
+a
+c
+a
+ab
+b
+c
+b
+ab
+abc
+cbc
+#
+0 0
+</pre>
+<h3>
+<hr>
+Output for the Sample Input
+</h3>
+<pre>NTA 1
+accept  bba
+reject  abab
+accept  babbba
+reject  a
+reject  aaaaa
+accept  baaab
+accept  abbbaba
+accept  baba
+reject  bcbab  
+
+NTA 2
+reject  abc
+accept  cbc
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

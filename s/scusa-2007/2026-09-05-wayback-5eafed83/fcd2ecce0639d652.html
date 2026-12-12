@@ -1,0 +1,273 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/5.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Slitherlink</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># Two defines for switching between state during the reading process.</font></i>
+<font color="#009900">LINK</font> <font color="#990000">=</font> <font color="#993399">1</font>
+<font color="#009900">GRID</font> <font color="#990000">=</font> <font color="#993399">2</font>
+
+<i><font color="#9A1900"># A define for the ? character that means 'dunno.'</font></i>
+<font color="#009900">UNKNOWN</font> <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font>
+
+<i><font color="#9A1900"># A very boring Container class, to make .foo easy to use.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Container</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">readPuzzle</font></b><font color="#990000">():</font>
+
+   puzzle <font color="#990000">=</font> <b><font color="#000000">Container</font></b><font color="#990000">()</font>
+   puzzle<font color="#990000">.</font>links <font color="#990000">=</font> <font color="#990000">[]</font>
+   puzzle<font color="#990000">.</font>grid <font color="#990000">=</font> <font color="#990000">{}</font>
+
+   <i><font color="#9A1900"># Read in the height and width.</font></i>
+   height<font color="#990000">,</font> width <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+   puzzle<font color="#990000">.</font>height <font color="#990000">=</font> height
+   puzzle<font color="#990000">.</font>width <font color="#990000">=</font> width
+
+   <i><font color="#9A1900"># The representation of a puzzle toggles between lines that consist of</font></i>
+   <i><font color="#9A1900"># links and nodes and lines that consist of links and values.  We will</font></i>
+   <i><font color="#9A1900"># use a very basic state machine that switches between those two</font></i>
+   <i><font color="#9A1900"># states to handle each "type" of input.</font></i>
+
+   <i><font color="#9A1900"># The first row in the puzzle is links and nodes.</font></i>
+   row<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">LINK</font>
+
+   <i><font color="#9A1900"># Loop through all N*2+1 rows of the grid.</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>height <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+      line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+
+      <b><font color="#0000FF">if</font></b> row<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">LINK</font><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Use another state machine to go between the 'grid' (the # signs we</font></i>
+         <i><font color="#9A1900"># don't care about) and the links.</font></i>
+         char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">GRID</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>width <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+            
+            <b><font color="#0000FF">if</font></b> char<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">GRID</font><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Skip this character; switch to the other state for the next.</font></i>
+               char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">LINK</font> 
+
+            <b><font color="#0000FF">elif</font></b> char<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">LINK</font><font color="#990000">:</font>
+
+               <b><font color="#0000FF">if</font></b> line<font color="#990000">[</font>j<font color="#990000">]</font> <font color="#990000">==</font> <font color="#FF0000">"-"</font><font color="#990000">:</font>
+                  puzzle<font color="#990000">.</font>links<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font> j<font color="#990000">))</font>
+
+               <i><font color="#9A1900"># Switch back to the 'skip' state for the next character.</font></i>
+               char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">GRID</font>
+         
+         <i><font color="#9A1900"># Switch state for the next line to values-and-links.</font></i>
+         row<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">GRID</font>
+
+      <b><font color="#0000FF">elif</font></b> row<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">GRID</font><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Once again, we need state, so we reuse 'link' and 'grid'.</font></i>
+         char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">LINK</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>width <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+
+            character <font color="#990000">=</font> line<font color="#990000">[</font>j<font color="#990000">]</font>
+
+            <b><font color="#0000FF">if</font></b> char<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">LINK</font><font color="#990000">:</font>
+               <b><font color="#0000FF">if</font></b> character <font color="#990000">==</font> <font color="#FF0000">"|"</font><font color="#990000">:</font>
+
+                  <i><font color="#9A1900"># Add the link to the list.</font></i>
+                  puzzle<font color="#990000">.</font>links<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font> j<font color="#990000">))</font>
+
+               <i><font color="#9A1900"># Switch to the 'value' state for the next character.</font></i>
+               char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">GRID</font>
+
+            <b><font color="#0000FF">elif</font></b> char<font color="#009900">_</font>state <font color="#990000">==</font> <font color="#009900">GRID</font><font color="#990000">:</font>
+
+               <i><font color="#9A1900"># It should be one of 0, 1, 2, 3, or ?.  Handle these cases.</font></i>
+               <b><font color="#0000FF">if</font></b> character<font color="#990000">.</font><b><font color="#000000">isdigit</font></b><font color="#990000">():</font>
+
+                  <b><font color="#0000FF">if</font></b> <b><font color="#000000">int</font></b><font color="#990000">(</font>character<font color="#990000">)</font> <font color="#990000">&lt;</font> <font color="#993399">0</font> <b><font color="#0000FF">or</font></b> <b><font color="#000000">int</font></b><font color="#990000">(</font>character<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">3</font><font color="#990000">:</font>
+                     sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid number %s in row '%s'!"</font> <font color="#990000">%</font> <font color="#990000">(</font>character<font color="#990000">,</font> line<font color="#990000">))</font>
+
+                  puzzle<font color="#990000">.</font>grid<font color="#990000">[(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font> <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>character<font color="#990000">)</font>
+               <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+                  puzzle<font color="#990000">.</font>grid<font color="#990000">[(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#009900">UNKNOWN</font>
+
+               <i><font color="#9A1900"># Switch to the 'link' state for the next character.</font></i>
+               char<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">LINK</font>
+
+         <i><font color="#9A1900"># Switch state for the next line to nodes-and-links.</font></i>
+         row<font color="#009900">_</font>state <font color="#990000">=</font> <font color="#009900">LINK</font>
+
+   <b><font color="#0000FF">return</font></b> puzzle
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">linkListAtSpot</font></b><font color="#990000">(</font>location<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># The list of possible links at a location.  Although technically</font></i>
+   <i><font color="#9A1900"># you can't go further left or right or up or down than the limits</font></i>
+   <i><font color="#9A1900"># of the board size, because of our representation we can cheat and</font></i>
+   <i><font color="#9A1900"># not special-case those values, as they won't show up in the link</font></i>
+   <i><font color="#9A1900"># list.  I like lazy.  (Of course, I spent lots of space here /explaining/</font></i>
+   <i><font color="#9A1900"># it ...)  Interestingly, this actually works for both nodes and</font></i>
+   <i><font color="#9A1900"># number squares, due to the way that the board is laid out:</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900">#  |                       -</font></i>
+   <i><font color="#9A1900"># -#-  is equivalent to   |?| ... from a certain point of view.</font></i>
+   <i><font color="#9A1900">#  |                       -</font></i>
+
+   loc<font color="#009900">_</font>x<font color="#990000">,</font> loc<font color="#009900">_</font>y <font color="#990000">=</font> location
+
+   <b><font color="#0000FF">return</font></b> <font color="#990000">[(</font>loc<font color="#009900">_</font>x <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> loc<font color="#009900">_</font>y<font color="#990000">),</font> <font color="#990000">(</font>loc<font color="#009900">_</font>x <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> loc<font color="#009900">_</font>y<font color="#990000">),</font>
+           <font color="#990000">(</font>loc<font color="#009900">_</font>x<font color="#990000">,</font> loc<font color="#009900">_</font>y <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font>loc<font color="#009900">_</font>x<font color="#990000">,</font> loc<font color="#009900">_</font>y <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)]</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">nodeListAtLink</font></b><font color="#990000">(</font>link<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># If the link is vertical, it will have an even Y component; if it is</font></i>
+   <i><font color="#9A1900"># horizontal, it will have an even X component.  We use that information</font></i>
+   <i><font color="#9A1900"># to determine where the nodes that connect to a particular link are.</font></i>
+
+   link<font color="#009900">_</font>x<font color="#990000">,</font> link<font color="#009900">_</font>y <font color="#990000">=</font> link
+   <b><font color="#0000FF">if</font></b> link<font color="#009900">_</font>x <font color="#990000">%</font> <font color="#993399">2</font> <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#990000">[(</font>link<font color="#009900">_</font>x<font color="#990000">,</font> link<font color="#009900">_</font>y <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">),</font> <font color="#990000">(</font>link<font color="#009900">_</font>x<font color="#990000">,</font> link<font color="#009900">_</font>y <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)]</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#990000">[(</font>link<font color="#009900">_</font>x <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> link<font color="#009900">_</font>y<font color="#990000">),</font> <font color="#990000">(</font>link<font color="#009900">_</font>x <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> link<font color="#009900">_</font>y<font color="#990000">)]</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">oneAndOnlyOneLoop</font></b><font color="#990000">(</font>puzzle<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># As the name implies, this function verifies that there is one and only</font></i>
+   <i><font color="#9A1900"># one complete loop in the puzzle.</font></i>
+
+   <i><font color="#9A1900"># First, the easiest test: All valid loops have at least four segments.</font></i>
+   <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>puzzle<font color="#990000">.</font>links<font color="#990000">)</font> <font color="#990000">&lt;</font> <font color="#993399">4</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># Get a copy of the list of all links, as we're going to be removing</font></i>
+   <i><font color="#9A1900"># elements from it as we make sure there's only one loop.</font></i>
+   link<font color="#009900">_</font>list <font color="#990000">=</font> puzzle<font color="#990000">.</font>links<font color="#990000">[:]</font>
+
+   <i><font color="#9A1900"># Pick an arbitrary link; remove it from the list.</font></i>
+   curr<font color="#009900">_</font>link <font color="#990000">=</font> link<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+   link<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">remove</font></b><font color="#990000">(</font>curr<font color="#009900">_</font>link<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Find both of its ends.  With the link removed from the list, our</font></i>
+   <i><font color="#9A1900"># goal is to return to the other end having consumed every link.  Think</font></i>
+   <i><font color="#9A1900"># of the loop as a (hopefully) continuous chain; we're removing one link</font></i>
+   <i><font color="#9A1900"># and nosing our way down the chain in the hopes that we return to the</font></i>
+   <i><font color="#9A1900"># "other side" of the removed link.</font></i>
+
+   curr<font color="#009900">_</font>node<font color="#990000">,</font> final<font color="#009900">_</font>node <font color="#990000">=</font> <b><font color="#000000">nodeListAtLink</font></b><font color="#990000">(</font>curr<font color="#009900">_</font>link<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Put this link in the list of used links.</font></i>
+   used<font color="#009900">_</font>links <font color="#990000">=</font> <font color="#990000">[</font>curr<font color="#009900">_</font>link<font color="#990000">]</font>
+
+   <i><font color="#9A1900"># Now, time to loop through all the links, marking them off as we encounter</font></i>
+   <i><font color="#9A1900"># them.</font></i>
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Find all unused links at the current node.</font></i>
+      potential<font color="#009900">_</font>links<font color="#009900">_</font>here <font color="#990000">=</font> <b><font color="#000000">linkListAtSpot</font></b><font color="#990000">(</font>curr<font color="#009900">_</font>node<font color="#990000">)</font>
+      links<font color="#009900">_</font>here <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> link<font color="#009900">_</font>list <b><font color="#0000FF">if</font></b> x <b><font color="#0000FF">in</font></b> potential<font color="#009900">_</font>links<font color="#009900">_</font>here<font color="#990000">]</font>
+      
+      <i><font color="#9A1900"># There had damn well only be one, otherwise there are too many</font></i>
+      <i><font color="#9A1900"># links at this node (as we've already tossed away the /other/ link</font></i>
+      <i><font color="#9A1900"># that got us here).</font></i>
+      <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>links<font color="#009900">_</font>here<font color="#990000">)</font> <font color="#990000">!=</font> <font color="#993399">1</font><font color="#990000">:</font>
+         <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+      <i><font color="#9A1900"># Okay, we've got a link to use.  Pull it from the link_list ...</font></i>
+      link<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">remove</font></b><font color="#990000">(</font>links<font color="#009900">_</font>here<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])</font>
+
+      <i><font color="#9A1900"># ... and move to the node at the other end.  We abuse the nodeListAtLink</font></i>
+      <i><font color="#9A1900"># function; I used to have a custom one that did fancy if/then stuff to</font></i>
+      <i><font color="#9A1900"># get the other end of a node-plus-link combo, but this is easier.</font></i>
+      <i><font color="#9A1900"># Please forgive the rather scary abuse of a list comprehension to do so.</font></i>
+      curr<font color="#009900">_</font>node <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> <b><font color="#000000">nodeListAtLink</font></b><font color="#990000">(</font>links<font color="#009900">_</font>here<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])</font> <b><font color="#0000FF">if</font></b> x <font color="#990000">!=</font> curr<font color="#009900">_</font>node<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font>
+
+      <i><font color="#9A1900"># If we're at the final_node, we can quit.  There may be extra links</font></i>
+      <i><font color="#9A1900"># here (which is an invalid puzzle), but we'll check that outside the</font></i>
+      <i><font color="#9A1900"># loop.</font></i>
+      <b><font color="#0000FF">if</font></b> curr<font color="#009900">_</font>node <font color="#990000">==</font> final<font color="#009900">_</font>node<font color="#990000">:</font>
+         done <font color="#990000">=</font> <font color="#009900">True</font>
+
+   <i><font color="#9A1900"># Okay, we've made a loop in the puzzle.  If there are /any/ segments left,</font></i>
+   <i><font color="#9A1900"># the puzzle is invalid.  Otherwise, it's got one and only one loop.</font></i>
+   <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>link<font color="#009900">_</font>list<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+      <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+   <b><font color="#0000FF">return</font></b> <font color="#009900">True</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">checkNumbers</font></b><font color="#990000">(</font>puzzle<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This function makes sure that any non-UNKNOWN ("?") number in the puzzle</font></i>
+   <i><font color="#9A1900"># has the proper number of links around it.</font></i>
+
+   <i><font color="#9A1900"># Loop through the size of the puzzle.  Note that the values are at</font></i>
+   <i><font color="#9A1900"># odd-valued locations on the grid, assuming indices that start at 0:</font></i>
+   <i><font color="#9A1900">#</font></i>
+   <i><font color="#9A1900">#    01234</font></i>
+   <i><font color="#9A1900">#    #-#-# 0</font></i>
+   <i><font color="#9A1900">#    |?|?| 1</font></i>
+   <i><font color="#9A1900">#    #-#-# 2</font></i>
+   <i><font color="#9A1900">#    |?|?| 3</font></i>
+   <i><font color="#9A1900">#    #-#-# 4</font></i>
+   <i><font color="#9A1900">#    </font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>puzzle<font color="#990000">.</font>height<font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>puzzle<font color="#990000">.</font>width<font color="#990000">):</font>
+
+         <i><font color="#9A1900"># Convert the loop numbers to actual grid-number locations.</font></i>
+         num<font color="#009900">_</font>x <font color="#990000">=</font> i <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font>
+         num<font color="#009900">_</font>y <font color="#990000">=</font> j <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">+</font> <font color="#993399">1</font>
+
+         <i><font color="#9A1900"># We only care about this location if it's not UNKNOWN.</font></i>
+         number <font color="#990000">=</font> puzzle<font color="#990000">.</font>grid<font color="#990000">[(</font>num<font color="#009900">_</font>x<font color="#990000">,</font> num<font color="#009900">_</font>y<font color="#990000">)]</font>
+         <b><font color="#0000FF">if</font></b> number <font color="#990000">!=</font> <font color="#009900">UNKNOWN</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Get the list of links surrounding this spot.</font></i>
+            potential<font color="#009900">_</font>links <font color="#990000">=</font> <b><font color="#000000">linkListAtSpot</font></b><font color="#990000">((</font>num<font color="#009900">_</font>x<font color="#990000">,</font> num<font color="#009900">_</font>y<font color="#990000">))</font>
+            links <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> puzzle<font color="#990000">.</font>links <b><font color="#0000FF">if</font></b> x <b><font color="#0000FF">in</font></b> potential<font color="#009900">_</font>links<font color="#990000">]</font>
+
+            <i><font color="#9A1900"># If the number doesn't equal the number of links, it's invalid.</font></i>
+            <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>links<font color="#990000">)</font> <font color="#990000">!=</font> number<font color="#990000">:</font>
+               <b><font color="#0000FF">return</font></b> <font color="#009900">False</font>
+
+   <i><font color="#9A1900"># We checked all the numbers, and they were all valid.</font></i>
+   <b><font color="#0000FF">return</font></b> <font color="#009900">True</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Read the puzzle in.</font></i>
+      puzzle <font color="#990000">=</font> <b><font color="#000000">readPuzzle</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># First, check for a one-and-only-one loop ...</font></i>
+      one<font color="#009900">_</font>loop <font color="#990000">=</font> <b><font color="#000000">oneAndOnlyOneLoop</font></b><font color="#990000">(</font>puzzle<font color="#990000">)</font>
+      <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> one<font color="#009900">_</font>loop<font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b> <font color="#FF0000">"INVALID"</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Drat, we actually have to check the numbers.</font></i>
+         valid<font color="#009900">_</font>numbers <font color="#990000">=</font> <b><font color="#000000">checkNumbers</font></b><font color="#990000">(</font>puzzle<font color="#990000">)</font>
+
+         <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> valid<font color="#009900">_</font>numbers<font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"INVALID"</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># Passed both tests.</font></i>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"VALID"</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/5.python.html">https://acm2007.scusa.lsu.edu/regional/5.python.html (2024-10-13 03:54)</a> (Wayback snapshot 2024-10-13 03:54; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013035424/https://acm2007.scusa.lsu.edu/regional/5.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/5.python.html">live</a></div>

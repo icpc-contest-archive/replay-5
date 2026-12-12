@@ -1,0 +1,429 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/3.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;math.h&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;fstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, each data set will produce a file named</font></i>
+<i><font color="#9A1900"> * "lasersN.svg". This is a graphic containing all objects from the input and a</font></i>
+<i><font color="#9A1900"> * trace of the laser beam path.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* Maximum vertex coordinate value. Used for error checking */</font></i>
+<b><font color="#000080">#define</font></b> MAXPOS <font color="#993399">100</font>
+
+<i><font color="#9A1900">/* Values smaller than EPSILON are considered zero to avoid round off errors */</font></i>
+<b><font color="#000080">#define</font></b> EPSILON <font color="#993399">0.001</font>
+
+<i><font color="#9A1900">/* A 2D point (or 2D vector) is represented as a pair of doubles */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">double</font><font color="#990000">,</font> <font color="#009900">double</font><font color="#990000">&gt;</font> point<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A line/ray/segment is uniquely defined by two points */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font>point<font color="#990000">,</font> point<font color="#990000">&gt;</font> line<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Represents a single mirror, splitter, or detector on the table */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font>
+    <font color="#009900">char</font> type<font color="#990000">;</font>    <i><font color="#9A1900">/* Either 'M', 'S', or 'D' */</font></i>
+    <font color="#009900">int</font> number<font color="#990000">;</font>   <i><font color="#9A1900">/* Object number (for output display) */</font></i>
+    line pos<font color="#990000">;</font>     <i><font color="#9A1900">/* Line segment defining the object's position */</font></i>
+<font color="#FF0000">}</font> object_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A dataset consists of an object list */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>object_t<font color="#990000">&gt;</font> dataset<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* DEBUG ONLY: Current .svg file being drawn for this data set */</font></i>
+ofstream svgout<font color="#990000">;</font>
+        
+<i><font color="#9A1900">/* SANITY CHECK: Max number of reflections allowes per dataset */</font></i>
+<b><font color="#000080">#define</font></b> MAXREFLECT <font color="#993399">100</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: Current running total of reflection in this dataset */</font></i>
+<font color="#009900">int</font> reflectcount<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * The resultset is a list of detector numbers that were hit by a laser.</font></i>
+<i><font color="#9A1900"> * Using a map automatically eliminates duplicates and keeps the results</font></i>
+<i><font color="#9A1900"> * in sorted order by object number, which is needed for final program</font></i>
+<i><font color="#9A1900"> * output</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">bool</font><font color="#990000">&gt;</font> resultset<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Adding/Subtracting 2D points/vectors together adds/subtracts dimensions */</font></i>
+<b><font color="#0000FF">inline</font></b> point <b><font color="#0000FF">operator</font></b><font color="#990000">+(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font> <font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">point</font></b><font color="#990000">(</font>a<font color="#990000">.</font>first <font color="#990000">+</font> b<font color="#990000">.</font>first<font color="#990000">,</font> a<font color="#990000">.</font>second <font color="#990000">+</font> b<font color="#990000">.</font>second<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+<b><font color="#0000FF">inline</font></b> point <b><font color="#0000FF">operator</font></b><font color="#990000">-(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font> <font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">point</font></b><font color="#990000">(</font>a<font color="#990000">.</font>first <font color="#990000">-</font> b<font color="#990000">.</font>first<font color="#990000">,</font> a<font color="#990000">.</font>second <font color="#990000">-</font> b<font color="#990000">.</font>second<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Multiplying by a scalar, simply scales length of the vector */</font></i>
+<b><font color="#0000FF">inline</font></b> point <b><font color="#0000FF">const</font></b> <b><font color="#0000FF">operator</font></b><font color="#990000">*(</font><font color="#009900">double</font> i<font color="#990000">,</font> point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>o<font color="#990000">)</font> <font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">point</font></b><font color="#990000">(</font>i <font color="#990000">*</font> o<font color="#990000">.</font>first<font color="#990000">,</font> i <font color="#990000">*</font> o<font color="#990000">.</font>second<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Multiplying 2D vectors together computes dot product */</font></i>
+<b><font color="#0000FF">inline</font></b> <font color="#009900">double</font> <b><font color="#0000FF">operator</font></b><font color="#990000">*(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <font color="#990000">(</font>a<font color="#990000">.</font>first <font color="#990000">*</font> b<font color="#990000">.</font>first<font color="#990000">)</font> <font color="#990000">+</font> <font color="#990000">(</font>a<font color="#990000">.</font>second <font color="#990000">*</font> b<font color="#990000">.</font>second<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Normalize vector p to unity length */</font></i>
+<b><font color="#0000FF">inline</font></b> point <b><font color="#000000">norm</font></b><font color="#990000">(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>p<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">double</font> magnitude <font color="#990000">=</font> <b><font color="#000000">sqrt</font></b><font color="#990000">(</font>p<font color="#990000">.</font>first <font color="#990000">*</font> p<font color="#990000">.</font>first <font color="#990000">+</font> p<font color="#990000">.</font>second <font color="#990000">*</font> p<font color="#990000">.</font>second<font color="#990000">);</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">point</font></b><font color="#990000">(</font>p<font color="#990000">.</font>first <font color="#990000">/</font> magnitude<font color="#990000">,</font> p<font color="#990000">.</font>second <font color="#990000">/</font> magnitude<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* The ~ is a "perp operator". Rotates vector 90 degrees to the left */</font></i>
+<b><font color="#0000FF">inline</font></b> point <b><font color="#0000FF">operator</font></b><font color="#990000">~(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">point</font></b><font color="#990000">(-</font>a<font color="#990000">.</font>second<font color="#990000">,</font> a<font color="#990000">.</font>first<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Extraction operator for a 2D point reads coordinates of the form "x,y" */</font></i>
+istream <font color="#990000">&amp;</font><b><font color="#0000FF">operator</font></b><font color="#990000">&gt;&gt;(</font>istream <font color="#990000">&amp;</font>in<font color="#990000">,</font> point <font color="#990000">&amp;</font>p<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">char</font> c<font color="#990000">;</font> <i><font color="#9A1900">/* Dummy variable to skip past the comma "," */</font></i>
+
+    <i><font color="#9A1900">/* Parse the coordinate points */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> p<font color="#990000">.</font>first <font color="#990000">&gt;&gt;</font> c <font color="#990000">&gt;&gt;</font> p<font color="#990000">.</font>second<font color="#990000">;</font>
+    
+    <b><font color="#0000FF">return</font></b> in<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Computes the intersection between a line segment "p" and a ray "q" and</font></i>
+<i><font color="#9A1900"> * returns the parametric values for the two vector equations at the</font></i>
+<i><font color="#9A1900"> * intersection point. The line "p" consists of its two endpoints and ray "q"</font></i>
+<i><font color="#9A1900"> * consists of one endpoint (q.first) and a direction vector (q.second).  If</font></i>
+<i><font color="#9A1900"> * the line segment parametric value is between 0 and 1, then the intersection</font></i>
+<i><font color="#9A1900"> * occurs within the line segment (otherwise the line intersects but not the</font></i>
+<i><font color="#9A1900"> * segment). Likewise, if the ray parametric value is greater than 0, then the</font></i>
+<i><font color="#9A1900"> * ray intersects (the ray extends only in one direction while a line extends</font></i>
+<i><font color="#9A1900"> * in both).</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * For reference see:</font></i>
+<i><font color="#9A1900"> * </font></i><u><font color="#0000FF">http://www.geometryalgorithms.com/Archive/algorithm_0104/algorithm_0104B.htm</font></u>
+<i><font color="#9A1900"> * </font></i><u><font color="#0000FF">http://local.wasp.uwa.edu.au/</font></u><i><font color="#9A1900">~pbourke/geometry/lineline2d/</font></i>
+<i><font color="#9A1900"> */</font></i>
+point <b><font color="#000000">intersect</font></b><font color="#990000">(</font>line <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>p<font color="#990000">,</font> line <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>q<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    point param<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* The ray already includes a direction vector */</font></i>
+    point u <font color="#990000">=</font> p<font color="#990000">.</font>second<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Compute the w and v vectors and common denominator */</font></i>
+    point w <font color="#990000">=</font> p<font color="#990000">.</font>first <font color="#990000">-</font> q<font color="#990000">.</font>first<font color="#990000">;</font>
+    point v <font color="#990000">=</font> q<font color="#990000">.</font>second <font color="#990000">-</font> q<font color="#990000">.</font>first<font color="#990000">;</font>
+    <font color="#009900">double</font> denom <font color="#990000">=</font> <font color="#990000">~</font>v <font color="#990000">*</font> u<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Compute the parametric value for each line at point of intersection */</font></i>
+    param<font color="#990000">.</font>first <font color="#990000">=</font> <font color="#990000">(~</font>w <font color="#990000">*</font> v<font color="#990000">)</font> <font color="#990000">/</font> denom<font color="#990000">;</font>
+    param<font color="#990000">.</font>second <font color="#990000">=</font> <font color="#990000">(~</font>u <font color="#990000">*</font> w<font color="#990000">)</font> <font color="#990000">/</font> <font color="#990000">-</font>denom<font color="#990000">;</font>
+    
+    <b><font color="#0000FF">return</font></b> param<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Given a laser direction (as a unity vector) and a line segment representing</font></i>
+<i><font color="#9A1900"> * the mirror surface, return the direction of the reflected laser beam.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * Using dot products, it is possible to split the laser beam direction vector</font></i>
+<i><font color="#9A1900"> * into two independent vectors: one tangent to the mirror surface and one</font></i>
+<i><font color="#9A1900"> * perpendicular (or normal) to it. The tangent component is not affected by</font></i>
+<i><font color="#9A1900"> * the reflection and the normal component is simply flipped. The two components</font></i>
+<i><font color="#9A1900"> * are then recombined to give the new reflected direction.</font></i>
+<i><font color="#9A1900"> */</font></i>
+point <b><font color="#000000">reflect</font></b><font color="#990000">(</font>point <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>laser_dir<font color="#990000">,</font> line <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>mirror<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Convert mirror line segment into a vector direction */</font></i>
+    point mirror_dir <font color="#990000">=</font> mirror<font color="#990000">.</font>second <font color="#990000">-</font> mirror<font color="#990000">.</font>first<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Split laser direction into tangent and normal components to mirror */</font></i>
+    point tangent <font color="#990000">=</font> <font color="#990000">(</font>laser_dir <font color="#990000">*</font> mirror_dir<font color="#990000">)</font> <font color="#990000">*</font> mirror_dir<font color="#990000">;</font>
+    point normal <font color="#990000">=</font> <font color="#990000">(</font>laser_dir <font color="#990000">*</font> <font color="#990000">~</font>mirror_dir<font color="#990000">)</font> <font color="#990000">*</font> <font color="#990000">~</font>mirror_dir<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Flip normal component, recombine with tangent, normalize new direction */</font></i>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">norm</font></b><font color="#990000">((-</font><font color="#993399">1</font> <font color="#990000">*</font> normal<font color="#990000">)</font> <font color="#990000">+</font> tangent<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* If in debug mode, dump out all objects and laser start to .svg file */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">dump_header</font></b><font color="#990000">(</font><font color="#009900">int</font> data_idx<font color="#990000">,</font> dataset <font color="#990000">&amp;</font>input<font color="#990000">,</font> point <font color="#990000">&amp;</font>start<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/* Create a filename based on the current data set number */</font></i>
+    ostringstream filename<font color="#990000">;</font>
+    filename <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"lasers"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">".svg"</font><font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Open the .svg file overwriting any existing files with the same name */</font></i>
+    svgout<font color="#990000">.</font><b><font color="#000000">open</font></b><font color="#990000">(</font>filename<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">().</font><b><font color="#000000">c_str</font></b><font color="#990000">(),</font> ios<font color="#990000">::</font>trunc<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Write out XML and SVG boilerplate */</font></i>    
+    svgout <font color="#990000">&lt;&lt;</font>
+    <font color="#FF0000">"&lt;?xml version='1.0' standalone='no'?&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;svg width='100' height='100'</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"xmlns='http://www.w3.org/2000/svg'</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"xmlns:xlink='http://www.w3.org/1999/xlink'&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;!-- auto generated with lasers.cpp; view with Inkscape --&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;!-- style and marker definitions --&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;defs&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;style type='text/css'&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  text    { font-size: 3px; }</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  .table  { fill: none; stroke: black; stroke-width: 0.5; }</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  .laser  { stroke: red; marker-end: url(#arrow); }</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  .object { stroke: black; }</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  .marker { fill: red; }</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;/style&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;marker orient='auto' id='arrow' class='marker'&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  &lt;path transform='scale(0.4) rotate(180) translate(10,0)'</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"    d='M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z'</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"  /&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;/marker&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;/defs&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;!-- table edges --&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;rect x='0' y='0' width='100' height='100' class='table'/&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>    
+    <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+    <font color="#FF0000">"&lt;!-- laser starting point --&gt;"</font>
+    <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Draw a circle to mark the starting laser point */</font></i>
+    svgout <font color="#990000">&lt;&lt;</font>
+    <font color="#FF0000">"&lt;circle r='2' class='marker' "</font> <font color="#990000">&lt;&lt;</font>
+    <font color="#FF0000">"cx='"</font> <font color="#990000">&lt;&lt;</font> start<font color="#990000">.</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' cy='"</font> <font color="#990000">&lt;&lt;</font> start<font color="#990000">.</font>second <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"'/&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Dump out all of the objects */</font></i>
+    svgout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"&lt;!-- input objects --&gt;"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> input<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>         
+        object_t <font color="#990000">&amp;</font>o <font color="#990000">=</font> input<font color="#990000">[</font>i<font color="#990000">];</font>
+        line <font color="#990000">&amp;</font>l <font color="#990000">=</font> o<font color="#990000">.</font>pos<font color="#990000">;</font>
+        ostringstream id<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* The object type and number is used as a unique label in graphic */</font></i>
+        id <font color="#990000">&lt;&lt;</font> o<font color="#990000">.</font>type <font color="#990000">&lt;&lt;</font> o<font color="#990000">.</font>number <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">;</font>
+                
+        <i><font color="#9A1900">/* Draw the line segment representing object */</font></i>
+        svgout <font color="#990000">&lt;&lt;</font>
+        <font color="#FF0000">"&lt;line x1='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>first<font color="#990000">.</font>first   <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' y1='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>first<font color="#990000">.</font>second  <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' "</font>
+              <font color="#FF0000">"x2='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>second<font color="#990000">.</font>first  <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' y2='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>second<font color="#990000">.</font>second <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' "</font>
+              <font color="#FF0000">"class='object' id='"</font> <font color="#990000">&lt;&lt;</font> id<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">()</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"'/&gt;</font><font color="#CC33CC">\n</font><font color="#FF0000">"</font>
+        
+        <i><font color="#9A1900">/* Draw text label flowing along the line segment path */</font></i>
+        <font color="#FF0000">"&lt;text&gt;&lt;textPath xlink:href='#"</font> <font color="#990000">&lt;&lt;</font> id<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">()</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"'&gt;&lt;tspan&gt;"</font> <font color="#990000">&lt;&lt;</font> id<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">()</font> <font color="#990000">&lt;&lt;</font>
+        <font color="#FF0000">"&lt;/tspan&gt;&lt;/textPath&gt;&lt;/text&gt;"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Write out boiler plate for laser path drawing */</font></i>
+    svgout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">&lt;!-- laser paths --&gt;"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    
+<b><font color="#000080">#endif</font></b>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Show laser beam path as a line segment going from l.first to l.second */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">dump_laser</font></b><font color="#990000">(</font>line <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>l<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    svgout <font color="#990000">&lt;&lt;</font>
+    <font color="#FF0000">"&lt;line x1='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>first<font color="#990000">.</font>first   <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' y1='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>first<font color="#990000">.</font>second  <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' "</font>
+          <font color="#FF0000">"x2='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>second<font color="#990000">.</font>first  <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' y2='"</font> <font color="#990000">&lt;&lt;</font> l<font color="#990000">.</font>second<font color="#990000">.</font>second <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"' "</font>
+          <font color="#FF0000">"class='laser'"</font>
+    <font color="#FF0000">"/&gt;"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* If in debug mode, write SVG trailer and close current svg file */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">dump_trailer</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    svgout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\n</font><font color="#FF0000">&lt;/svg&gt;"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    svgout<font color="#990000">.</font><b><font color="#000000">close</font></b><font color="#990000">();</font>
+<b><font color="#000080">#endif</font></b>
+<font color="#FF0000">}</font>
+
+<font color="#009900">void</font> <b><font color="#000000">raytrace</font></b><font color="#990000">(</font>line laser<font color="#990000">,</font> dataset <font color="#990000">&amp;</font>input<font color="#990000">,</font> resultset <font color="#990000">&amp;</font>output<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Keep tracing laser paths until beam hits a mirror or exit table area */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(;;)</font> <font color="#FF0000">{</font>
+    
+        <i><font color="#9A1900">/* SANITY CHECK: Check if total number of reflections exceeded */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>reflectcount <font color="#990000">&gt;</font> MAXREFLECT<font color="#990000">)</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Total reflection count exceeded"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Laser beam vector equation param of closest intersecting object */</font></i>
+        <font color="#009900">double</font> minparam <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* The closest object intersected by the laser beam */</font></i>
+        object_t obj<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Coordinate point at which laser intersects "obj" */</font></i>
+        point endpoint<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Check laser beam intersection with any of the data set objects */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> input<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+            <i><font color="#9A1900">/* Compute vector equation parameters for intersection point */</font></i>
+            point p <font color="#990000">=</font> <b><font color="#000000">intersect</font></b><font color="#990000">(</font>laser<font color="#990000">,</font> input<font color="#990000">[</font>i<font color="#990000">].</font>pos<font color="#990000">);</font>
+
+            <i><font color="#9A1900">/* Check if laser beam ray intersected object line segment */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>p<font color="#990000">.</font>first <font color="#990000">&gt;</font> EPSILON <font color="#990000">&amp;&amp;</font> p<font color="#990000">.</font>second <font color="#990000">&gt;</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> p<font color="#990000">.</font>second <font color="#990000">&lt;</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+
+                <i><font color="#9A1900">/* Remember object if it is in front of others on laser path */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>minparam <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#990000">||</font> p<font color="#990000">.</font>first <font color="#990000">&lt;</font> minparam<font color="#990000">)</font> <font color="#FF0000">{</font>
+                    minparam <font color="#990000">=</font> p<font color="#990000">.</font>first<font color="#990000">;</font>
+                    obj <font color="#990000">=</font> input<font color="#990000">[</font>i<font color="#990000">];</font>
+                    endpoint <font color="#990000">=</font> laser<font color="#990000">.</font>first <font color="#990000">+</font> <font color="#990000">(</font>p<font color="#990000">.</font>first <font color="#990000">*</font> laser<font color="#990000">.</font>second<font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* If no objects intersected, then laser left table; stop raytracing */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>minparam <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            <i><font color="#9A1900">/* DEBUG ONLY: show laser beam exiting the table */</font></i>
+            <b><font color="#000000">dump_laser</font></b><font color="#990000">(</font><b><font color="#000000">line</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>first<font color="#990000">,</font> laser<font color="#990000">.</font>first <font color="#990000">+</font> <font color="#993399">100</font> <font color="#990000">*</font> laser<font color="#990000">.</font>second<font color="#990000">));</font>
+           
+            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* If laser beam intersects another object, continue tracing */</font></i>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            <i><font color="#9A1900">/* DEBUG ONLY: print laser beam path leading up to object */</font></i>
+            <b><font color="#000000">dump_laser</font></b><font color="#990000">(</font><b><font color="#000000">line</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>first<font color="#990000">,</font> endpoint<font color="#990000">));</font>
+            
+            <i><font color="#9A1900">/* If mirror is hit, compute reflected ray and continue tracing */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>obj<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#FF0000">'M'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                laser <font color="#990000">=</font> <b><font color="#000000">line</font></b><font color="#990000">(</font>endpoint<font color="#990000">,</font> <b><font color="#000000">reflect</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>second<font color="#990000">,</font> obj<font color="#990000">.</font>pos<font color="#990000">));</font>
+                reflectcount<font color="#990000">++;</font> <i><font color="#9A1900">/* SANITY CHECK */</font></i>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* If splitter hit, continue tracing both rays */</font></i>
+            <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>obj<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#FF0000">'S'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            
+                <i><font color="#9A1900">/* Recursively trace laser beam passing through splitter */</font></i>
+                <b><font color="#000000">raytrace</font></b><font color="#990000">(</font><b><font color="#000000">line</font></b><font color="#990000">(</font>endpoint<font color="#990000">,</font> laser<font color="#990000">.</font>second<font color="#990000">),</font> input<font color="#990000">,</font> output<font color="#990000">);</font>
+
+                <i><font color="#9A1900">/* Iteratively trace reflected beam */</font></i>
+                laser <font color="#990000">=</font> <b><font color="#000000">line</font></b><font color="#990000">(</font>endpoint<font color="#990000">,</font> <b><font color="#000000">reflect</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>second<font color="#990000">,</font> obj<font color="#990000">.</font>pos<font color="#990000">));</font>
+                reflectcount<font color="#990000">++;</font> <i><font color="#9A1900">/* SANITY CHECK */</font></i>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* If detector object is hit, record it and stop raytracing */</font></i>
+            <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                output<font color="#990000">[</font>obj<font color="#990000">.</font>number<font color="#990000">]</font> <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>            
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> obj_num<font color="#990000">,</font> obj_idx<font color="#990000">;</font>
+
+        dataset input<font color="#990000">;</font>      <i><font color="#9A1900">/* List of objects on the table */</font></i>
+        resultset output<font color="#990000">;</font>   <i><font color="#9A1900">/* List of detectors hit by laser */</font></i>
+        line laser<font color="#990000">;</font>         <i><font color="#9A1900">/* Initial laser position and direction */</font></i>
+
+        <i><font color="#9A1900">/* Read in the initial laser position and direction */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> laser<font color="#990000">.</font>first<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> laser<font color="#990000">.</font>second<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Normalize the laser's initial direction vector */</font></i>
+        laser <font color="#990000">=</font> <b><font color="#000000">line</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>first<font color="#990000">,</font> <b><font color="#000000">norm</font></b><font color="#990000">(</font>laser<font color="#990000">.</font>second<font color="#990000">));</font>
+
+        <i><font color="#9A1900">/* Read how many objects exist in this data set */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> obj_num<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in each object description */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>obj_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> obj_idx <font color="#990000">&lt;</font> obj_num<font color="#990000">;</font> obj_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            object_t obj<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* Objects are numbered in the order they are read in */</font></i>
+            obj<font color="#990000">.</font>number <font color="#990000">=</font> obj_idx<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Read object type and location */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> obj<font color="#990000">.</font>type <font color="#990000">&gt;&gt;</font> obj<font color="#990000">.</font>pos<font color="#990000">.</font>first <font color="#990000">&gt;&gt;</font> obj<font color="#990000">.</font>pos<font color="#990000">.</font>second<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Add the object to the data set list */</font></i>
+            input<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>obj<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* If in debug mode, create the .svg file and dump all objects */</font></i>
+        <b><font color="#000000">dump_header</font></b><font color="#990000">(</font>data_idx<font color="#990000">,</font> input<font color="#990000">,</font> laser<font color="#990000">.</font>first<font color="#990000">);</font>
+
+        <i><font color="#9A1900">/* SANITY CHECK: Reset the total reflection count */</font></i>
+        reflectcount <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Begin ray tracing from laser origin */</font></i>
+        <b><font color="#000000">raytrace</font></b><font color="#990000">(</font>laser<font color="#990000">,</font> input<font color="#990000">,</font> output<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* If in debug mode, close the .svg file */</font></i>
+        <b><font color="#000000">dump_trailer</font></b><font color="#990000">();</font>
+
+        <i><font color="#9A1900">/* Print out the object number of each detector hit */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>        
+        
+        <i><font color="#9A1900">/* If at least one detector hit, print out their object numbers */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>output<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+            resultset<font color="#990000">::</font>iterator i<font color="#990000">;</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font>i <font color="#990000">=</font> output<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> i <font color="#990000">!=</font> output<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>i<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> i<font color="#990000">-&gt;</font>first <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* If no detectors hit, then print a message to that effect */</font></i>
+        <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+            cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"NO BEAMS DETECTED"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* </font></i><b>TODO:</b><i><font color="#9A1900"> Need to count for maximum reflection */</font></i>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>eofbit <font color="#990000">|</font> ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    svgout<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/3.cpp.html">https://acm2007.scusa.lsu.edu/regional/3.cpp.html (2024-10-13 05:07)</a> (Wayback snapshot 2024-10-13 05:07; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013050720/https://acm2007.scusa.lsu.edu/regional/3.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/3.cpp.html">live</a></div>

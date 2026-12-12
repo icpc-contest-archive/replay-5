@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/ec92/prob_a.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM East-Central Regional, Problem A - Pinball Wizard</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/ec92/prob_a.html">http://karrels.org/Ed/ACM/ec92/prob_a.html (2023-10-03 10:50)</a> (Wayback snapshot 2023-10-03 10:50; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003105053/http://karrels.org/Ed/ACM/ec92/prob_a.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/ec92/prob_a.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="6010e92e979b44b4.html"> Problem B </a>
+ | <a href="d4581ed62bf9f10c.html">1992 ACM East-Central Regional problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003105053/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center><img src="https://web.archive.org/web/20231003105053/http://karrels.org/Ed/ACM/ec92/header.gif" alt="1992 ACM East Central Regional Programming Contest" width=561 height=21></center>
+<p>
+
+<center>
+<img src="https://web.archive.org/web/20231003105053/http://karrels.org/Ed/ACM/ec92/proba.gif" width=233 height=94><br>
+<img src="https://web.archive.org/web/20231003105053/http://karrels.org/Ed/ACM/ec92/pinballwiz.gif" width=204 height=92 alt="Pinball Wizard">
+</center>
+<p>
+
+Constructing a state-of-the-art pinball machine is no longer the
+relatively simple problem in electromechanical design it once used to
+be.  A few years ago, pinball machine designers merely rearranged some
+bumpers, switches, and a few relays and called it "this month's game".
+Contemporary pinball machine designers, on the other hand, begin
+developing their machines almost two years before they reach the
+marketplace.
+<p>
+
+In addition to including true stereo sound and eye-catching artwork
+(often in conjunction with movie, television, or other entertainment
+industry licenses), a tremendous amount of effort is now being
+invested in developing the game itself.  Explicit attention is paid to
+the placement of all bumpers, targets, switches, and other scoring
+features.  Skill shots and "lucky bounces" are carefully engineered
+into each playfield's design, providing both the novice and the more
+experienced player with games that will provide hours of challenging
+fun.  And, of course, software now plays a major role in orchestrating the
+game and delivering the pinball experience to the player.
+<p>
+
+As a new software designer for Milliams/Wally Bidway Manufacturing
+Company, your task is to implement the software for new pinball
+machines as specified by the game's designer.  Once a game reaches
+prototype production (the <em>whitewood stage</em>), it is up to you to
+have the software ready that will monitor the playfield switches and
+activate appropriate scoring features as they are completed by the
+player.  To ease the task of developing much of this software from
+scratch each time a new game makes it to the whitewood stage, you have
+decided to write a Pinball Playfield Scoring Engine.  Based upon your
+many years of pinball experience (mostly from playing it), you have
+noticed that many scoring features generally fall into one of three
+basic categories: (1) a series of targets that can be hit in any order
+at any time to activate a scoring feature; (2) a series of targets
+that must be hit in some specified order (perhaps with other unrelated
+or redundant targets hit in between) to activate a feature; and (3) a
+series of targets that must be hit in an exact sequence (with no
+intervening unrelated or redundant target hits) to activate a feature.
+This problem asks you to construct the prototype for you Pinball
+Playfield Scoring Engine.
+<p>
+
+<h3>Input</h3>
+
+The input will consist of an unknown number of whitewood datasets.
+Each whitewood dataset will consist of a pinball machine name, a
+series of playfield scoring features with the targets and their
+activation mode, and a sequence of target hits recorded by a test
+ball.  The machine name will appear on a line by itself and will be no
+longer than 30 characters.  It will be terminated by a standard
+end-of-line character.  Following the machine name will be a series of
+lines, each describing a playfield scoring feature.  The first 15
+character positions of a scoring feature line will contain the name of
+the feature.  Beginning in the sixteenth position will be a series of
+uppercase alphabetic characters (representing individual playfield
+target switches) which must all be hit to activate the named feature.
+If these target switches are separated by a single space, they may be
+hit in any order at any time to activate the named feature.  If the
+list of target switches is separated by commas, these targets must be
+hit in the specified order to activate the named feature (any number
+of unrelated targets may be hit along the way, but only redundant hits
+of the most recently completed target in the sequence may occur
+without resetting the <em>entire</em> sequence).  If the target switch
+list is separated by hyphen characters, this group of switches must be
+completed in the exact sequence specified (without any redundant or
+unrelated target hits along the way) in order to activate the named
+feature.  No scoring feature line will exceed 80 characters, including
+a terminating end-of-line character.  Since the same target may have
+to be hit several times to activate (or assist in activating) a
+particular scoring feature, the same target letter may appear several
+times in a scoring feature line.  The end of the scoring features is
+indicated by a single '@' character on a line by itself.  Following
+the end of the scoring features will be a stream of consecutive
+uppercase characters representing targets struck by a test ball.
+There will be an unknown number of target hits (which may extend over
+several lines) and these may include target letters which do not
+contribute to activating any of the given features.  The test ball
+data (and the entire whitewood dataset for that machine) is terminated
+by a single "#" character on a line by itself.  The input will end at
+the normal end-of-file.  You may assume that only valid data
+(according to the above description) will be supplied.
+<p>
+
+
+<h3>Output</h3>
+
+Your program must process the whitewood dataset for each machine and
+produce a report indicating which of the given game features were
+activated by the test ball according to the designer's specifications.
+The report for each machine will include the machine name and a list
+of all game features specified, with an asterisk and a space
+preceding the features which the test ball activated, and two spaces
+preceeding the names of unactivated features.  The output for each
+whitewood dataset must be separated by at least two blank lines.
+Refer to the following example for the acceptable format for your
+output.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+Simple Simon
+Next Pie FlavorA B C
+Ferris Wheel   D,E,F
+Ballon Bonus   G-H-I
+Pieman Jackpot C,E,G,J
+@
+GGHGIBGIDBCIBJXEIGAQZGHFIBWJAAC
+#
+Terminator 2: Judgment Day
+Advance Bonus  A B C
+Database       F,D
+Video Mode     H-P-E
+Advance Timer  I,J,K,L
+Hurry Up       I,J,K,I,J,K,I,J,K,E,G
+Multiball      F,F,N,T
+Light Kickback B C D
+Jackpot        F,F,N,T,F,N,T
+Loop 5 Million F-F-F-F-F
+Payback time   H,G,H,G,H,G,H,G,H,G
+Extra Ball     K,E,G,F,N,H,E
+@
+SRLFFFFLHUWIGWTLZSFVHURQOBTWLYGXZOWLSJTXUOWLTZKZOSXQUWPUTIYRJTVKIHU
+SFTGYJSKHRUDHPEZYGPZNRQXCPXVTOWVHOPUOAZSXTY
+WZSFFFFZGOQNWXZFTWSXYVTHRYRUVQRYWQZOEZSWTZPO
+#
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+TESTING MACHINE - Simple Simon
+
+* Next Pie Flavor
+* Ferris Wheel
+  Ballon Bonus
+* Pieman Jackpot
+
+
+TESTING MACHINE - Terminator 2: Judgment Day
+
+* Advance Bonus
+* Database
+* Video Mode
+  Advance Timer
+  Hurry Up
+  Multiball
+* Light Kickback
+  Jackpot
+  Loop 5 Million
+* Payback Time
+  Extra Ball
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 12, 1999
+</body>
+</html>

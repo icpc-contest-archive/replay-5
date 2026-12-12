@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/train/b/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/train/b/">http://contest.felk.cvut.cz/07cerc/solved/train/b/ (2007-11-18 04:12)</a> (Wayback snapshot 2007-11-18 04:12; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041227/http://contest.felk.cvut.cz/07cerc/solved/train/b/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/train/b/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041227/http://contest.felk.cvut.cz:80/07cerc/solved/train/b/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:196"><span class="ft1">Central Europe Regional Contest 2007 - Practice Session</span></div>
+<div style="position:absolute;top:137;left:345"><span class="ft2">Software Bugs</span></div>
+<div style="position:absolute;top:183;left:272"><span class="ft0">bugs.c | bugs.C | bugs.java | bugs.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">The biggest problem for all software developers are bugs. You definitely know the situation</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">when a user calls to say &quot;I've found a bug in your program&quot;. Once you have found and removed</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">the bug, another one appears immediately. It is a hard and never-ending process.</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft0">Recently, there appeared a promising open-source initiative called &quot;bug-preprocessor&quot;. The bug-</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft0">preprocessor is a program able to find all bugs in your source code and mark them, so they are</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft0">relatively easy to be removed. Your task is to write a program that will remove all marked bugs</span></div>
+<div style="position:absolute;top:344;left:100"><span class="ft0">from the preprocessed source code.</span></div>
+<div style="position:absolute;top:387;left:100"><span class="ft3">Input Specification</span></div>
+<div style="position:absolute;top:425;left:100"><span class="ft0">The input contains a text representing the preprocessed source code, an unspecified number of</span></div>
+<div style="position:absolute;top:444;left:100"><span class="ft0">lines of text, some of them may be empty. Bugs are represented by a case-sensitive string &quot;BUG&quot;.</span></div>
+<div style="position:absolute;top:463;left:100"><span class="ft0">The text is terminated by the end of file. No line in the input will be longer than 100 characters.</span></div>
+<div style="position:absolute;top:510;left:100"><span class="ft3">Output Specification</span></div>
+<div style="position:absolute;top:548;left:100"><span class="ft0">Your program must remove all of the bugs from the input and print a text that does not contain</span></div>
+<div style="position:absolute;top:567;left:100"><span class="ft0">any BUG strings. Nothing else than bugs may be removed, not even spaces.</span></div>
+<div style="position:absolute;top:621;left:100"><span class="ft3">Sample Input</span></div>
+<div style="position:absolute;top:670;left:100"><span class="ft0">print &quot;No bugs here...&quot;</span></div>
+<div style="position:absolute;top:707;left:100"><span class="ft0">void hello() {</span></div>
+<div style="position:absolute;top:726;left:100"><span class="ft0">BUGBUG</span></div>
+<div style="position:absolute;top:745;left:116"><span class="ft0">printfBUG(&quot;Hello, world!\n&quot;);</span></div>
+<div style="position:absolute;top:764;left:100"><span class="ft0">}</span></div>
+<div style="position:absolute;top:802;left:100"><span class="ft0">wriBUGBUGtelBUGn(&quot;Hello B-U-G&quot;);</span></div>
+<div style="position:absolute;top:621;left:466"><span class="ft3"> Output for Sample Input</span></div>
+<div style="position:absolute;top:670;left:466"><span class="ft0">print &quot;No bugs here...&quot;</span></div>
+<div style="position:absolute;top:707;left:466"><span class="ft0">void hello() {</span></div>
+<div style="position:absolute;top:745;left:482"><span class="ft0">printf(&quot;Hello, world!\n&quot;);</span></div>
+<div style="position:absolute;top:764;left:466"><span class="ft0">}</span></div>
+<div style="position:absolute;top:802;left:466"><span class="ft0">writeln(&quot;Hello B-U-G&quot;);</span></div>
+</body>
+</html>

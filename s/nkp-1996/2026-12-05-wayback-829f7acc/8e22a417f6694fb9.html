@@ -1,0 +1,1427 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://gewis.win.tue.nl/gewis/commissies/nkp/nkp/opgaven.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Opgaven Nederlands Kampioenschap Programmeren 1996</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://gewis.win.tue.nl/gewis/commissies/nkp/nkp/opgaven.html">http://gewis.win.tue.nl/gewis/commissies/nkp/nkp/opgaven.html (1997-01-02 04:33)</a> (Wayback snapshot 1997-01-02 04:33; website copy, 7 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1996.html">nkp-1996</a> &middot; <a href="https://web.archive.org/web/19970102043326/http://gewis.win.tue.nl/gewis/commissies/nkp/nkp/opgaven.html">wayback</a> &middot; <a href="http://gewis.win.tue.nl/gewis/commissies/nkp/nkp/opgaven.html">live</a></div>
+
+<a name="998806">
+<h1>A	 POLSSTOKHOOGSPRINGEN</h1>
+</a>
+<a name="997002">
+Polsstokhoogspringen is een van de meest veeleisende onderdelen van de atletiek. Niet alleen conditie en techniek zijn belangrijk, maar ook gevoel voor tactiek. De belangrijkste spelregel is: wie het hoogst springt wint, maar vaak is het niet zo eenvoudig en wint degene met de beste tactiek. Wanneer meerdere atleten een gelijke hoogte overbruggen, dan is de zojuist genoemde regel niet voldoende. In zo'n geval treedt ``regel 41'' in werking.<p>
+</a>
+<a name="997009">
+<p>
+</a>
+<a name="997010">
+Regel 41: <p>
+</a>
+<a name="997011">
+Bij gelijke prestaties beslist het laagste aantal pogingen bij achtereenvolgens:<p>
+</a>
+<a name="997013">
+(a) De laatste geldig gesprongen hoogte;<p>
+</a>
+<a name="997014">
+(b) Alle foutsprongen bij elkaar (tot en met de laatste geldige poging);<p>
+</a>
+<a name="997015">
+(c) Alle sprongen bij elkaar (tot en met de laatste geldige poging).<p>
+</a>
+<a name="997016">
+<p>
+</a>
+<a name="997017">
+Wanneer ook deze regel geen beslissing kan brengen dan eindigen atleten gelijk.<p>
+</a>
+<a name="997019">
+<p>
+</a>
+<a name="997020">
+Overige wedstrijdregels zijn:<p>
+</a>
+<ul>
+<a name="997021">
+<li>Er wordt gesprongen op bepaalde, vooraf vastgestelde hoogten;
+</a>
+<a name="997022">
+<li>Wanneer een deelnemer springt, dan kan de poging of geldig zijn (weergegeven met een `<code>O</code>') of ongeldig (weergegeven met een `<code>X</code>'). Wanneer een deelnemer 3 opeenvolgende pogingen ongeldig springt, dan mag deze deelnemer niet meer springen (einde oefening);
+</a>
+<a name="997026">
+<li>Na elke geldige poging moet de volgende hoogte waarop de deelnemer springt strict groter zijn dan de vorige poging;
+</a>
+<a name="997028">
+<li>Na elke ongeldige poging moet de volgende hoogte waarop de deelnemer springt groter of gelijk zijn aan de vorige poging;
+</a>
+<a name="997198">
+<li>Deelnemers mogen op elk moment de wedstrijd be&euml;indigen, dus niet noodzakelijk pas na 3 opeenvolgende ongeldige pogingen;
+</a>
+<a name="997032">
+<li>Wanneer een deelnemer niet springt op een bepaalde hoogte dan wordt dit weergegeven met een `<code>-</code>'.
+</a>
+</ul>
+<a name="997034">
+<p>
+</a>
+<a name="997035">
+Voorbeeld:<p>
+</a>
+<a name="997036">
+Bij de olympische spelen van 1976 (zie voorbeeld invoer) eindigden 3 deelnemers met dezelfde maximaal behaalde hoogte: 5.50. Om uit te maken hoe de medailles verdeeld moesten worden, moest regel 41 dus weer toegepast worden. Om te beginnen regel 41a: er werd gekeken naar het aantal pogingen op de laatst behaalde hoogte (5.50 dus). Alle drie de deelnemers sprongen slechts eenmaal op 5.50, dus bracht regel a geen uitkomst. Vervolgens regel 41b: het totaal aantal foutsprongen in de wedstrijd, tot en met 5.50. Zowel Slusarski als Kalliomaki hadden 0 ongeldige pogingen. Roberts eenmaal. Roberts werd dus 3de, en regel 41c moest er tenslotte aan te pas komen om de beslissing te brengen: Slusarski had tot en met 5.50m 3 keer ge-sprongen, Kalliomaki 5 maal. Slusarski werd dus eerste, Kalliomaki 2de.<p>
+</a>
+<a name="997047">
+<p>
+</a>
+<a name="997048">
+Het is nu jouw taak om de wedstrijdregels van het polsstokspringen te interpreteren en de uitslag van een wedstrijd te geven.<p>
+</a>
+<a name="997050">
+<p>
+</a>
+<a name="997264">
+<p>
+</a>
+<a name="997373">
+<p>
+</a>
+<a name="997374">
+<p>
+</a>
+<a name="997377">
+<h2> Invoer</h2>
+</a>
+<a name="997052">
+<p>
+</a>
+<a name="997053">
+De eerste regel van de testinvoer bevat een integer: het aantal runs <em>R</em>.<p>
+</a>
+<a name="997054">
+Vervolgens komen na elkaar <em>R</em> runs, die bestaan uit:<p>
+</a>
+<ul>
+<a name="997221">
+<li>Een eerste regel die uitsluitend bestaat uit een rij van de karakters `<code>-</code>' (minteken). Deze regel is maximaal 200 karakters lang;
+</a>
+<a name="997056">
+<li>Een tweede regel die begint met een getal P (het aantal deelnemers), P # 50, een spatie, een rij karakters die begint en eindigt met een `<code>``</code>' (tussen de aanhalingstekens staat de naam van de wedstrijd), gevolgd door tenminste &eacute;&eacute;n spatie en vervolgens een aantal (<em>N</em>, 1 # <em>N</em> # 20) getallen tussen 0.00 en 9.99 (twee decimalen nauwkeurig) die de hoogten weergeven waarop de deelnemers mogen springen. De lengte van deze regel is gelijk aan de lengte van de eerste regel en bevat geen spaties aan het einde;
+</a>
+<a name="997062">
+<li>De derde regel is gelijk aan de eerste regel van de run;
+</a>
+<a name="997239">
+<li>Hierna volgen <em>P</em> regels, die bestaan uit:
+</a>
+<ul>
+<a name="997347">
+<li>de naam van de deelnemers (deze begint aan het begin van de regel en wordt be	&euml;indigd met een `<code>,</code>' (komma). De maximale lengte van de naam is 20 karakters;
+</a>
+<a name="997350">
+<li>hierna volgt een spatie;
+</a>
+<a name="997354">
+<li>na de spatie volgen drie hoofdletters, die het land van de deelnemer weergeven;
+</a>
+<a name="997357">
+<li>vervolgens staat onder elke hoogte, beginnend in dezelfde kolom als waarin de hoogte in de header wordt gedeclareerd (= tweede regel van de run) de (maximaal 3) resultaten van de deelnemer op deze hoogte. Dit kan zijn:
+</a>
+</ul>
+</ul>
+
+<dl>
+<a name="997257">
+<dt>	-	 `<code>-</code>' :	de deelnemer heeft niet gesprongen op deze hoogte;
+</a>
+<a name="997254">
+<dt>	-	 `<code>O</code>' :	de deelnemer heeft succesvol gesprongen (geldige poging);
+</a>
+<a name="997251">
+<dt>	-	 `<code>X</code>' :	de deelnemer heeft niet succesvol gesprongen (ongeldige poging);
+</a>
+<a name="1001888">
+<dt>	-	 `<code> </code>` :	de deelnemer heeft de wedstrijd be&euml;indigd.
+</a>
+<ul>
+<a name="1001893">
+<li>de resultaten tussen twee opeenvolgende hoogten worden gescheiden door spaties.
+</a>
+</ul>
+</dl><a name="997076">
+    Let op dat een deelnemer maximaal drie pogingen heeft per hoogte.<p>
+</a>
+<a name="997079">
+<h2> Uitvoer</h2>
+</a>
+<a name="997080">
+<p>
+</a>
+<a name="997081">
+Per run moet de uitvoer voldoen aan het volgende formaat. Runs worden gevolgd door een lege regel. De eerste regel van de uitvoer van een run bestaat uit het woord `<code>Uitslag</code>', gevolgd door een spatie en de naam van de wedstrijd tussen aanhalingstekens (`<code>``</code>').<p>
+</a>
+<a name="997086">
+De tweede regel van de run bestaat uit mintekens (`<code>-</code>'), en is net zo lang als de derde regel.<p>
+</a>
+<a name="997088">
+De derde regel van een run bevat de strings:<p>
+</a>
+<ul>
+<a name="997089">
+<li>`<code>##</code>' 	beginnend in kolom 1;
+</a>
+<a name="997090">
+<li>`<code>NAAM</code>'	beginnend in kolom 4;
+</a>
+<a name="1001636">
+<li>`<code>LAND</code>'	beginnend in kolom 24;
+</a>
+<a name="997363">
+<li>`<code>HOOGTE</code>'	beginnend in kolom 29;
+</a>
+<a name="997366">
+<li>`<code>41A</code>'	beginnend in kolom 37;
+</a>
+<a name="997369">
+<li>`<code>41B</code>'	beginnend in kolom 42;
+</a>
+<a name="997372">
+<li>`<code>41C</code>'	beginnend in kolom 47.
+</a>
+</ul>
+<a name="997096">
+Vervolgens komen <em>P</em> regels met daarin een gesorteerde uitslag, beginnend met de winnaar, die bestaat uit:<p>
+</a>
+<ul>
+<a name="997098">
+<li>Positie, dit is een geheel getal, rechts uitgelijnd in een veld van breedte 2 dat begint in kolom 1;
+</a>
+<a name="997323">
+<li>Naam, beginnend in kolom 4;
+</a>
+<a name="997326">
+<li>Land, beginnend in kolom 24;
+</a>
+<a name="997329">
+<li>De maximaal behaalde hoogte, beginnend in kolom 29. Als geen hoogte gehaald is, moet `<code>0.00</code>' afgedrukt worden;
+</a>
+<a name="997332">
+<li>Het aantal sprongen volgens regel 41A, beginnend in kolom 37;
+</a>
+<a name="1001633">
+<li>Het aantal sprongen volgens regel 41B, beginnend in kolom 42;
+</a>
+<a name="997338">
+<li>Het aantal sprongen volgens regel 41C, beginnend in kolom 47.
+</a>
+</ul>
+<a name="997106">
+De laatste regel van een run is gelijk aan de tweede regel van de run en bestaat dus uit een rij mintekens. De volgorde waarin atleten die gelijk eindigen afgedrukt worden is gelijk aan de volgorde van betreffende atleten in de invoer.<p>
+</a>
+<a name="997108">
+<p>
+</a>
+<a name="997109">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="997557">
+<p>
+</a>
+<a name="997110">
+<pre>2
+</pre>
+</a>
+<a name="997111">
+<pre>------------------------------------------------------------------------------
+</pre>
+</a>
+<a name="997112">
+<pre>6 ``Olympische spelen 1976``   5.10 5.20 5.25 5.30 5.35 5.40 5.45 5.50 5.55 5.60
+</pre>
+</a>
+<a name="997113">
+<pre>------------------------------------------------------------------------------
+</pre>
+</a>
+<a name="997114">
+<pre>Patrick Abada, FRA           -    -    -    XO   -    -    O    -    XXX
+</pre>
+</a>
+<a name="997115">
+<pre>Earl Bell, USA               -    O    -    -    O    -    XXO  -    XXX
+</pre>
+</a>
+<a name="997116">
+<pre>Wojciech Buciarski, POL      -    O    -    -    XO   -    XO   X    XX
+</pre>
+</a>
+<a name="997117">
+<pre>Antti Kalliomaki, FIN        O    -    -    O    -    O    O    O    XXX
+</pre>
+</a>
+<a name="997118">
+<pre>David Roberts, USA           -    -    -    -    XO   -    -    O    -    XXX
+</pre>
+</a>
+<a name="997119">
+<pre>Tadeusz Slusarski, POL       -    O    -    -    -    O    -    O    XXX
+</pre>
+</a>
+<a name="997120">
+<pre>------------------------------------
+</pre>
+</a>
+<a name="997121">
+<pre>2 ``Gelijkspel `96``    2.40 2.50 2.60
+</pre>
+</a>
+<a name="997122">
+<pre>------------------------------------
+</pre>
+</a>
+<a name="997123">
+<pre>Bart den Boer, HOL    X    X    X
+</pre>
+</a>
+<a name="997124">
+<pre>Bert den Boer, BEL    -    XXX
+</pre>
+</a>
+<a name="997125">
+<pre>
+</pre>
+</a>
+<a name="997126">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="997556">
+<p>
+</a>
+<a name="997127">
+<pre>Uitslag ``Olympische spelen 1976``
+</pre>
+</a>
+<a name="997128">
+<pre>-------------------------------------------------
+</pre>
+</a>
+<a name="997129">
+<pre>## NAAM                LAND HOOGTE  41A  41B  41C  
+</pre>
+</a>
+<a name="997130">
+<pre> 1 Tadeusz Slusarski   POL  5.50    1    0    3    
+</pre>
+</a>
+<a name="997131">
+<pre> 2 Antti Kalliomaki    FIN  5.50    1    0    5    
+</pre>
+</a>
+<a name="997132">
+<pre> 3 David Roberts       USA  5.50    1    1    3    
+</pre>
+</a>
+<a name="997133">
+<pre> 4 Patrick Abada       FRA  5.45    1    1    3    
+</pre>
+</a>
+<a name="997134">
+<pre> 5 Wojciech Buciarski  POL  5.45    2    2    5    
+</pre>
+</a>
+<a name="997135">
+<pre> 6 Earl Bell           USA  5.45    3    2    5    
+</pre>
+</a>
+<a name="997136">
+<pre>-------------------------------------------------
+</pre>
+</a>
+<a name="997137">
+<pre>
+</pre>
+</a>
+<a name="997138">
+<pre>Uitslag ``Gelijkspel `96``
+</pre>
+</a>
+<a name="997139">
+<pre>-------------------------------------------------
+</pre>
+</a>
+<a name="997140">
+<pre>## NAAM                LAND HOOGTE  41A  41B  41C  
+</pre>
+</a>
+<a name="997141">
+<pre> 1 Bart den Boer       HOL  0.00    0    0    0    
+</pre>
+</a>
+<a name="997142">
+<pre> 1 Bert den Boer       BEL  0.00    0    0    0    
+</pre>
+</a>
+<a name="997143">
+<pre>-------------------------------------------------
+</pre>
+</a>
+<a name="997144">
+<p>
+</a>
+<a name="997145">
+<p>
+</a>
+<a name="997146">
+<p>
+</a>
+<a name="998205">
+<h1>B	 RUN-LENGTH ENCODING</h1>
+</a>
+<a name="998610">
+Om het verzenden van data over een netwerk te versnellen wordt vaak gebruik gemaakt van compressietechnieken. Immers, het tijdverlies dat ontstaat door een hoeveelheid data te comprimeren (en bij aankomst weer te decomprimeren) wordt ruimschoots goedgemaakt door de tijd die gewonnen wordt bij het versturen van een kleiner datapakket. Als de te versturen pak-ketjes gemiddeld kleiner worden, kan ook meer data tegelijkertijd over een netwerk verstuurd<p>
+</a>
+<a name="998615">
+worden. De bandbreedte wordt zo als het ware vergroot.<p>
+</a>
+<a name="998616">
+<p>
+</a>
+<a name="998617">
+Echter, het loslaten van een compressie-algoritme op een hoeveelheid data heeft niet altijd het gewenste effect, vermindering van de hoeveelheid data. Voor elk algoritme bestaan namelijk bepaalde categorie&euml;n invoer die een even grote of zelfs grotere uitvoer tot gevolg heeft. Immers, als er een algoritme zou zijn waarvoor dit niet geldt, dan kun je voor elke invoer de (kleinere) uitvoer van dit algoritme weer als invoer gebruiken, wat weer een kleinere uitvoer als gevolg heeft, enzovoorts.<p>
+</a>
+<a name="998624">
+<p>
+</a>
+<a name="998625">
+Een compressietechniek die toegepast kan worden als de te versturen data voor het grootste deel uit nullen en slechts af en toe een een bestaat, is run-length encoding. Bij deze techniek worden niet steeds al deze nullen &eacute;&eacute;n voor &eacute;&eacute;n verzonden, maar wordt er een getal verzonden dat aangeeft hoeveel nullen er volgen tot de volgende een (of het einde van het bericht). <p>
+</a>
+<a name="998804">
+Een voorbeeld:<p>
+</a>
+<a name="998631">
+<p>
+</a>
+<a name="998632">
+invoerstring:			00010000000000000010000110<p>
+</a>
+<a name="998633">
+gecodeerde data:		3 14 4 0 1<p>
+</a>
+<a name="998634">
+te versturen (3 bits/getal):		011 111 111 000 100 000 001<p>
+</a>
+<a name="998635">
+<p>
+</a>
+<a name="998636">
+Het versturen van de gecodeerde getallen in groepjes van n, in dit geval 3, bits verdient nog enige uitleg. Als een getal (in bovenstaand voorbeeld 14) niet past in n bits, wordt het in meerdere groepjes van n verstuurd. Om het versturen van grotere getallen mogelijk te maken, wordt als een groepje bits uitsluitend uit enen bestaat, het erop volgende groepje erbij opgeteld. Het einde van het getal wordt dan gemarkeerd door het eerste groepje dat niet uitsluitend uit enen bestaat. In dit geval is dit een groepje van 3 nullen. Deze horen dus nog bij hetzelfde getal! Op deze manier wordt 14 (7+7+0) gevormd.<p>
+</a>
+<a name="998645">
+<p>
+</a>
+<a name="998646">
+Een probleem is nog het kiezen van het aantal bits n, waarin deze getallen steeds verzonden worden. Bij een te grote of te kleine n wordt het te versturen pakketje onnodig lang. Bijvoorbeeld:<p>
+</a>
+<a name="998649">
+<p>
+</a>
+<a name="998650">
+n=2	11 00 11 11 11 11 10 11 01 00 01	(22 bits)<p>
+</a>
+<a name="998651">
+n=3	011 111 111 000 100 000 001		(21 bits)<p>
+</a>
+<a name="998652">
+n=4	0011 1110 0100 0000 0001		(20 bits)<p>
+</a>
+<a name="998653">
+n=5	00011 01110 00100 00000 00001		(25 bits)<p>
+</a>
+<a name="998654">
+<p>
+</a>
+<a name="998655">
+In dit geval is het optimaal om de getallen in groepjes van n=4 bits te versturen. Bij elke andere waarde voor n moet een langer datapakket verstuurd worden, langer vaak dan het oorspronke-lijke bericht!<p>
+</a>
+<a name="998658">
+<p>
+</a>
+<a name="998659">
+Merk op, dat als een invoerstring met een 1 begint of op een 1 eindigt, er als eerste respectieve-lijk laatste getal een extra 0 moet worden verzonden. De string `1000001' wordt zo bijvoorbeeld gecodeerd in de getallen `0 5 0'.<p>
+</a>
+<a name="998663">
+<p>
+</a>
+<a name="998664">
+Het is nu jouw taak om, gegeven een bepaalde invoerstring bestaande uit enen en nullen, het minimum aantal bits te geven waarin die string verstuurd kan worden, als gebruik gemaakt wordt van de run-length encoding compressietechniek, alsmede het aantal bits n \xb3  1 waarin de getallen in dit geval gegroepeerd worden.<p>
+</a>
+<a name="998670">
+<p>
+</a>
+<a name="998673">
+<h2> Invoer</h2>
+</a>
+<a name="998707">
+<p>
+</a>
+<a name="998708">
+De invoer begint met een regel waarop een getal m staat. Er volgen nu m regels, elk een testcase bevattend. Deze regels bevatten een invoerstring bestaande uit uitsluitend de karakters `<code>0</code>' en `<code>1</code>', met een lengte \xb3  1 en # 1000.<p>
+</a>
+<a name="998677">
+<p>
+</a>
+<a name="998680">
+<h2> Uitvoer</h2>
+</a>
+<a name="998712">
+<p>
+</a>
+<a name="998711">
+Druk, voor elke testcase, de minimale lengte en de optimale n op een regel af, gescheiden door een spatie. Als voor meerdere n dezelfde minimale lengte kan worden verkregen, moet de kleinste n gegeven worden.<p>
+</a>
+<a name="998684">
+<p>
+</a>
+<a name="998717">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="998722">
+<p>
+</a>
+<a name="998718">
+<pre>2
+</pre>
+</a>
+<a name="998689">
+<pre>00010000000000000010000110
+</pre>
+</a>
+<a name="998690">
+<pre>1000000000000000001
+</pre>
+</a>
+<a name="998691">
+<p>
+</a>
+<a name="998692">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="998693">
+<p>
+</a>
+<a name="998694">
+<pre>20 4
+</pre>
+</a>
+<a name="998695">
+<pre>15 3
+</pre>
+</a>
+<a name="998837">
+<h1>C	 FLIPPO-RAADSELS</h1>
+</a>
+<a name="999110">
+Fabrikanten van zoutjes op aardappelbasis stellen alles in het werk om de aandacht van het pu-bliek te trekken en zo hun omzet te vergroten. Zo begon chipsproducent Smoky op een gegeven moment kleine platte schijfjes, de zogenaamde ``flippo's'', toe te voegen aan zijn zakken chips. Deze flippo's en dus ook de zakken Smoky chips vonden gretig aftrek bij het jeudig deel van het Nederlandse chipseterscontingent, uiteraard tot groot genoegen van de fabrikant. Echter, om de aandacht van de chipsconsumentjes vast te houden moest Smoky meer en meer flippo's bij zijn zakken chips leveren, wat weer extra kosten met zich meebracht.<p>
+</a>
+<a name="999011">
+<p>
+</a>
+<a name="999012">
+Om ook het wat meer intellectueel gerichte chipspubliek te stimuleren om vooral zoutjes van fabrikant Smoky te kopen, werd besloten om flippo's met ``raadsels'' te introduceren: een spelletje waarbij gegeven vier getallen, het getal 24 moest worden gevormd met behulp van de vier operatoren +,-,* en /. Deze raadsels waren soms behoorlijk moeilijk en zetten de chipseter aan tot puzzelen. Tijdens het puzzelen werd uiteraard chips genuttigd.<p>
+</a>
+<a name="999020">
+<p>
+</a>
+<a name="999021">
+Langzaam maar zeker echter werd de chipseter meer en meer getraind in het oplossen van de flippo-raadsels, zodat er weer minder chips gegeten werd tijdens het puzzelen. Slimme marke-ting-medewerkers van Smoky bedachten echter een nieuw, moeilijker soort flippo-raadsels, die weer een stijgende lijn in de chipsafzet teweeg moeten gaan brengen.<p>
+</a>
+<a name="999027">
+<p>
+</a>
+<a name="999028">
+Door een ouderwets gevalletje van bedrijfsspionage is grote concurrent Crits echter achter deze plannen gekomen. Het plan is nu, om verdere afkalving van het marktaandeel te voorkomen, een diskette in iedere zak met Crits chips te stoppen met daarop een programma dat de nieuwe flippo-raadsels kan oplossen voor de chips-consument. Het gevolg hiervan zal zijn, dat deze om de diskette in handen te krijgen, ook Crits chips zal gaan kopen en bovendien dat het geen uit-daging meer is om deze raadsels op te lossen, waardoor elke chipseter met onmiddelijke ingang weer over zal schakelen op Crits chips, daar deze natuurlijk het lekkerst smaken (en kraken).<p>
+</a>
+<a name="999039">
+<p>
+</a>
+<a name="999040">
+Crits vraagt nu aan iedere kundige programmeur, om het benodigde programma te schrijven. Dit programma moet het volgende flippo-raadsel oplossen:<p>
+</a>
+<a name="999043">
+<p>
+</a>
+<a name="999044">
+Gegeven een oneindige voorraad van het getal N. Hoeveel van 	deze getallen zijn nodig om het getal M te verkrijgen, 	waarbij gebruik mag worden gemaakt van de operatoren 	+, -, *, div en mod?<p>
+</a>
+<a name="999048">
+<p>
+</a>
+<a name="999049">
+De operatoren +, - en * zijn de normale optelling, aftrekking en vermenigvuldiging. A div B <br>(A,B &gt; 0) is het quotient van A en B, indien nodig om een geheel getal te verkrijgen naar beneden<p>
+</a>
+<a name="999052">
+afgerond. A mod B (A,B &gt; 0) is de rest na deling van A door B. <p>
+</a>
+<a name="1001346">
+Bijvoorbeeld, als N = 3 en M = 4, is het antwoord op het raadsel 3. Er zijn dus minimaal 3 drie&euml;n nodig om het getal 4 te maken: ( 3 + (3 div 3 ) = 4 ).<p>
+</a>
+<a name="999056">
+<p>
+</a>
+<a name="999057">
+Verder is Crits er ook achter gekomen, dat 0 # N # 9, 0 # M # 10000 en dat geen enkele subexpressie van de berekening een waarde kleiner dan -10000 of groter dan 10000 mag hebben, dit om het de chipspuzzelaar niet al te moeilijk te maken. In bovenstaand voorbeeld bevat de berekening drie maal de subexpressie `3' (met waarde 3) en eenmaal de subexpressie `3 div 3' (met waarde 1).<p>
+</a>
+<a name="999067">
+<h2> Invoer</h2>
+</a>
+<a name="999197">
+<p>
+</a>
+<a name="999201">
+De eerste regel van de invoer bevat een getal K. Hierna volgen K regels. Elk van die regels bevat de getallen N en I (0 # I # 50), gevolgd door I getallen Mi. Elk paar (N, Mi) vormt een testcase.<p>
+</a>
+<a name="999070">
+<p>
+</a>
+<a name="999074">
+<h2> Uitvoer</h2>
+</a>
+<a name="999209">
+<p>
+</a>
+<a name="999208">
+Voor iedere testcase (N, M) moet de volgende regel worden afgedrukt:<p>
+</a>
+<a name="999076">
+<p>
+</a>
+<a name="999077">
+Er zijn X<code> getallen nodig.</code><p>
+</a>
+<a name="999078">
+<p>
+</a>
+<a name="999079">
+Waarbij X het minimaal aantal N-en is dat nodig is om volgens bovenstaande regels het getal M te vormen. Als het niet mogelijk is het getal M te vormen uit louter N-en, moet het volgende worden afgedrukt:<p>
+</a>
+<a name="999083">
+<p>
+</a>
+<a name="999084">
+<code>Onmogelijk.</code><p>
+</a>
+<a name="999085">
+<p>
+</a>
+<a name="1001701">
+<h2> </h2>
+</a>
+<a name="1001712">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="999221">
+<p>
+</a>
+<a name="999220">
+<pre>1
+</pre>
+</a>
+<a name="999090">
+<pre>3 3 4 5 6
+</pre>
+</a>
+<a name="1001711">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="999228">
+<p>
+</a>
+<a name="999227">
+<pre>Er zijn 3 getallen nodig.
+</pre>
+</a>
+<a name="999095">
+<pre>Er zijn 4 getallen nodig.
+</pre>
+</a>
+<a name="999096">
+<pre>Er zijn 2 getallen nodig.
+</pre>
+</a>
+<a name="999243">
+<pre>
+</pre>
+</a>
+<a name="999297">
+<h1>D	 STAARTDELING </h1>
+</a>
+<a name="999346">
+Iedereen herinnert zich wel de vervelende, soms ellenlange staartdelingen die je vroeger op school moest maken. Tegenwoordig heeft iedereen een zakjapanner waarop een eenvoudige deling in nanoseconden kan worden uitgevoerd, maar nog steeds vormen staartdelingen een verplicht onderdeel van het rekenonderwijs.<p>
+</a>
+<a name="999352">
+Om het leed voor de huidige basisscholers enigszins te verzachten, wordt nu aan jou gevraagd een programma te schrijven dat een staartdeling uitprint, zodat zij dit nare werkje niet meer hoe-ven te doen.<p>
+</a>
+<a name="999355">
+<p>
+</a>
+<a name="999358">
+<h2> Invoer</h2>
+</a>
+<a name="1001388">
+De eerste regel van de invoer bevat een getal N. Hierna volgen N regels die ieder een testgeval bevatten. Een testgeval bestaat uit twee getallen n en m, 1 # m # n # 30000. n is de teller van de deling, m de noemer.<p>
+</a>
+<a name="999365">
+<h2> Uitvoer</h2>
+</a>
+<a name="1001389">
+Voor ieder testgeval moet de bijbehorende staartdeling worden afgedrukt, in het formaat zoals dat in de voorbeelden gebruikt is, gevolgd door een lege regel.<p>
+</a>
+<a name="999368">
+<p>
+</a>
+<a name="999371">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="999372">
+<pre>3
+</pre>
+</a>
+<a name="1001384">
+<pre>99 99
+</pre>
+</a>
+<a name="999373">
+<pre>100 3
+</pre>
+</a>
+<a name="999374">
+<pre>100 10
+</pre>
+</a>
+<a name="999375">
+ <p>
+</a>
+<a name="999378">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="999438">
+<pre>99/99\1
+</pre>
+</a>
+<a name="999379">
+<pre>   99
+</pre>
+</a>
+<a name="999380">
+<pre>   --
+</pre>
+</a>
+<a name="999381">
+<pre>    0
+</pre>
+</a>
+<a name="999382">
+<pre>
+</pre>
+</a>
+<a name="999383">
+<pre>3/100\33
+</pre>
+</a>
+<a name="999384">
+<pre>   9
+</pre>
+</a>
+<a name="999385">
+<pre>  --
+</pre>
+</a>
+<a name="999386">
+<pre>   10
+</pre>
+</a>
+<a name="999387">
+<pre>    9
+</pre>
+</a>
+<a name="999388">
+<pre>   --
+</pre>
+</a>
+<a name="999389">
+<pre>    1
+</pre>
+</a>
+<a name="999390">
+<pre>
+</pre>
+</a>
+<a name="999391">
+<pre>10/100\10
+</pre>
+</a>
+<a name="999392">
+<pre>   10
+</pre>
+</a>
+<a name="999393">
+<pre>   --
+</pre>
+</a>
+<a name="999394">
+<pre>    00
+</pre>
+</a>
+<a name="999395">
+<pre>     0
+</pre>
+</a>
+<a name="999396">
+<pre>    --
+</pre>
+</a>
+<a name="999397">
+<pre>     0
+</pre>
+</a>
+<a name="1000212">
+<h1>E	 PRIEMWOESTIJNEN</h1>
+</a>
+<a name="1000224">
+Een priemgetal is een positief getal dat alleen deelbaar is door zichzelf en door het getal 1. De verdeling van de priemgetallen onder de positieve getallen is uiterst grillig. Er is wel een asymptotische benadering van het aantal priemgetallen in de verzameling {2, .., n}: P(n) \xbb  x / ln(x)<p>
+</a>
+<a name="1000228">
+(1896: Hadamard/De la Vallee Poussin), maar dat zegt niets over het exacte aantal priemgetallen in een gegeven segment van de positieve getallen.<p>
+</a>
+<a name="1000230">
+<p>
+</a>
+<a name="1000231">
+Er zijn situaties waar twee priemgetallen zeer dicht tegen elkaar aan liggen, de zogenaamde priemtweelingen. Een priemtweeling is een paar (p, p+2) waarbij p en p+2 beide priem zijn. <br>Hoeveel priemtweelingen er zijn is nog steeds niet bewezen, maar alles wijst erop dat het er oneindig veel zijn.<p>
+</a>
+<a name="1000235">
+<p>
+</a>
+<a name="1000236">
+Omgekeerd zijn er lange segmenten van de natuurlijke getallen die geen enkel priemgetal bevatten; [1330 .. 1360] is zo'n segment. Een dergelijk segment noemen we een priemwoestijn.<p>
+</a>
+<a name="1000239">
+<p>
+</a>
+<a name="1000240">
+Gevraagd wordt een programma te schrijven dat bij invoer van twee natuurlijke getallen x en y als uitvoer het kleinste getal a \xb3  x oplevert dat voldoet aan: het segment [a .. a+y] is een priemwoestijn.<p>
+</a>
+<a name="1000243">
+Er geldt: 1 # x # 20000; 0 # y &lt; 50; het resulterende segment [a .. a+y] is een deelsegment van [1 .. 20000].<p>
+</a>
+<a name="1000245">
+<p>
+</a>
+<a name="1000248">
+<h2> Invoer</h2>
+</a>
+<a name="1000301">
+<p>
+</a>
+<a name="1000302">
+De invoer begint met een getal N, het aantal testgevallen. Hierna volgen N regels die ieder twee getallen x en y bevatten.<p>
+</a>
+<a name="1000250">
+<p>
+</a>
+<a name="1000253">
+<h2> Uitvoer</h2>
+</a>
+<a name="1000310">
+<p>
+</a>
+<a name="1000309">
+Voor ieder testgeval dient de volgende regel uitgevoerd te worden:<p>
+</a>
+<a name="1000254">
+<p>
+</a>
+<a name="1001739">
+[a .. b<code>] is de eerste priemwoestijn.</code><p>
+</a>
+<a name="1001736">
+<p>
+</a>
+<a name="1001738">
+waarbij a en b=a+y door de juiste getallen vervangen moeten worden.<p>
+</a>
+<a name="1000256">
+<p>
+</a>
+<a name="1000257">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="1000260">
+<pre>2
+</pre>
+</a>
+<a name="1000261">
+<pre>1000 9     
+</pre>
+</a>
+<a name="1000262">
+<pre>1000 19     
+</pre>
+</a>
+<a name="1000263">
+<p>
+</a>
+<a name="1000264">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="1000321">
+<pre>[1070 .. 1079] is de eerste priemwoestijn. 
+</pre>
+</a>
+<a name="1000267">
+<pre>[1130 .. 1149] is de eerste priemwoestijn.
+</pre>
+</a>
+<a name="1000935">
+<h1>F	 TAXI</h1>
+</a>
+<a name="1000823">
+Beschouw de volgende situatie: Op een ronde weg rijden 10 taxi's met een snelheid van 60 km/uur, allen rijden in dezelfde richting. De taxi's zijn genummerd van 1 tot en met 10. De lengte van de weg is precies 30 km en om de kilometer is een taxi-standplaats. Deze standplaatsen zijn in de rijrichting genummerd van 1 tot en met 30. Om middernacht 0:00 uur start taxi i op standplaats 3i-2.<p>
+</a>
+<a name="1001934">
+<p>
+</a>
+<a name="1001935">
+Wanneer een lege taxi een standplaats passeert waar een groep passagiers staat te wachten dan neemt de taxi deze passagiers mee. Een groep kan slechts bij een van de andere 29 standplaatsen uitstappen. De tijdsduur van een rit in minuten is het aantal haltes dat gereden moet worden (taxi's rijden 60 km/uur) plus een minuut per vervoerde passagier (voor in- en uitstappen). Een rit voor 3 personen van halte 1 naar halte 6 duurt dus 5+3 = 8 minuten.<p>
+</a>
+<a name="1000844">
+<p>
+</a>
+<a name="1000761">
+Wanneer meerdere groepen mensen bij een halte staan te wachten wordt de groep die het langste wacht meegenomen. Nooit wordt meer dan &eacute;&eacute;n groep per keer vervoerd in een taxi. Wanneer een taxi stilstaat bij een halte om een groep af te leveren, of wanneer een taxi langs een tot dan toe lege halte rijdt, en op precies hetzelfde moment arriveert een nieuwe groep bij dezelfde halte dan wordt de nieuwe groep meteen meegenomen. Als twee taxi's  op hetzelfde moment langs een halte komen, dan stopt de taxi met het laagste nummer. Als er meerdere groepen mensen staan, wordt de groep die het eerste gearriveerd is door de taxi met het laagste nummer mee-genomen. Per tijdseenheid arriveert maximaal &eacute;&eacute;n groep mensen bij een halte. Jouw taak is gedurende een dag de ritten van de taxi's bij te houden en de situatie weer te geven wanneer alle passagiers vervoerd zijn.<p>
+</a>
+<a name="1000774">
+<p>
+</a>
+<a name="1000776">
+<h2> Invoer</h2>
+</a>
+<a name="1000869">
+<p>
+</a>
+<a name="1000777">
+De invoer begint met een geheel getal, het aantal runs R. Hierna volgt R maal een run, die begint met een regel met daarop een geheel getal: het aantal ritten T. Daarna volgen T regels die bestaan uit een tijd weergegeven in uren en minuten (<code>uu:mm</code>), dit is het moment waarop een groep arriveert. Daarna het aantal personen in de groep (elke groep bestaat uit tenminste 1 persoon), gevolgd door de begin en eindhalten van de rit. Alle ritten vinden op dezelfde dag plaats en zijn gesorteerd op de tijd waarop groepen arriveren. De dag begint om 00:00 en eindigt om 23:59. Voor het einde van de dag zijn ook alle ritten afgelopen.<p>
+</a>
+<a name="1000785">
+<p>
+</a>
+<a name="1000787">
+<h2> Uitvoer</h2>
+</a>
+<a name="1000886">
+<p>
+</a>
+<a name="1000788">
+De uitvoer per run bestaat uit twee regels, gevolgd door een lege regel.<p>
+</a>
+<a name="1000789">
+De eerste regel bevat de tekst <p>
+</a>
+<a name="1001897">
+<p>
+</a>
+<a name="1001903">
+Op uu:mm<code> zijn alle passagiers vervoerd</code><p>
+</a>
+<a name="1001898">
+<p>
+</a>
+<a name="1001900">
+waarbij uu:<code>mm</code> het tijdstip is waarop de laatste groep afgeleverd is. De uren (<code>uu</code>) en minuten (mm) moeten weergegeven worden in velden van breedte 2, waar nodig aangevuld met een 0 (Bijvoorbeeld: zes over zes in de ochtend is: 06:06). De tweede regel begint met de tekst: <p>
+</a>
+<a name="1001905">
+<p>
+</a>
+<a name="1001908">
+<code>De posities van de taxi's zijn: </code><p>
+</a>
+<a name="1001909">
+<p>
+</a>
+<a name="1001910">
+gevolgd een spatie en daarna door de posities van de taxi's (in volgorde van taxi-nummer) op het moment dat de laatste rit is afgelopen. De posities worden gescheiden door een spatie.<p>
+</a>
+<a name="1000797">
+<h2> <br><br><br>Voorbeeldinvoer</h2>
+</a>
+<a name="1000899">
+<p>
+</a>
+<a name="1000798">
+<pre>2
+</pre>
+</a>
+<a name="1000799">
+<pre>1
+</pre>
+</a>
+<a name="1000800">
+<pre>00:00 10 30 1
+</pre>
+</a>
+<a name="1000801">
+<pre>4
+</pre>
+</a>
+<a name="1000802">
+<pre>08:11 3 12 8
+</pre>
+</a>
+<a name="1000803">
+<pre>08:26 2 7 10
+</pre>
+</a>
+<a name="1000804">
+<pre>08:27 1 7 12
+</pre>
+</a>
+<a name="1000805">
+<pre>08:33 5 11 26
+</pre>
+</a>
+<a name="1000806">
+<p>
+</a>
+<a name="1000807">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="1000916">
+<p>
+</a>
+<a name="1000808">
+<pre>Op 00:13 zijn alle passagiers vervoerd
+</pre>
+</a>
+<a name="1000809">
+<pre>De posities van de taxi's zijn: 14 17 20 23 26 29 2 5 8 1
+</pre>
+</a>
+<a name="1000810">
+<pre>
+</pre>
+</a>
+<a name="1000811">
+<pre>Op 08:53 zijn alle passagiers vervoerd
+</pre>
+</a>
+<a name="1000812">
+<pre>De posities van de taxi's zijn: 21 27 29 26 6 9 12 15 18 21
+</pre>
+</a>
+<a name="1000813">
+<p>
+</a>
+<a name="1000814">
+<h1>G	 TEGEL</h1>
+</a>
+<a name="1000960">
+Harry is zijn badkamer aan het betegelen. Hiervoor gebruikt hij tegels in drie kleuren: rood, geel en blauw. Het zijn echter geen gewone tegels, het zijn speciale tegels waarvan zowel de voor als<p>
+</a>
+<a name="1000963">
+de achterkant gebruikt kan worden. Dit is handig, omdat de voor en achterkant van een tegel verschillende kleuren kunnen hebben. Zo heeft hij bijvoorbeeld tegels die zowel voor als achter geel zijn, maar ook tegels die aan de ene kant blauw en aan de andere kant rood zijn.<p>
+</a>
+<a name="1000967">
+Alle mogelijke kleurencombinaties komen voor, dus in totaal heeft hij 6 typen tegels (RR, GG, BB, RG, RB, BG). Wanneer hij bijna klaar is met betegelen telt hij nog een keer zijn voorraad tegels. Hij heeft er nog 12, en hij heeft ook nog precies 12 open plekken in de muur, om precies te zijn een rand van 1x12 tegels. Dan begint hij zich af te vragen hoeveel verschillende patronen hij nog kan maken met zijn tegels. Kan jij dit probleem voor het oplossen?<p>
+</a>
+<a name="1000975">
+<p>
+</a>
+<a name="1000976">
+<h2> Invoer</h2>
+</a>
+<a name="1000977">
+<p>
+</a>
+<a name="1000978">
+De invoer begint met een regel met daarop een geheel getal R. Dit getal geeft het aantal runs aan. Vervolgens komt R maal een run die bestaat uit 12 regels. Elke regel bestaat uit twee karakters (`<code>r</code>', `<code>g</code>' of `<code>b</code>'), die de kleuren op een tegel weergeven.<p>
+</a>
+<a name="1000982">
+<p>
+</a>
+<a name="1000983">
+<h2> Uitvoer</h2>
+</a>
+<a name="1000984">
+<p>
+</a>
+<a name="1000985">
+Voor elke run moet de uitvoer bestaan uit de regel<p>
+</a>
+<a name="1001795">
+<p>
+</a>
+<a name="1001799">
+<code>Het aantal mogelijke vloerpatronen is </code><em>X</em><p>
+</a>
+<a name="1001794">
+<p>
+</a>
+<a name="1001796">
+waarbij <em>X</em> vervangen dient te worden door het aantal mogelijk patronen dat met de 12 tegels van de run gemaakt kan worden.<p>
+</a>
+<a name="1000988">
+<p>
+</a>
+<a name="1000989">
+<h2> Voorbeeldinvoer</h2>
+</a>
+<a name="1001067">
+<p>
+</a>
+<a name="1000990">
+<pre>2
+</pre>
+</a>
+<a name="1000991">
+<pre>rg
+</pre>
+</a>
+<a name="1000992">
+<pre>rr
+</pre>
+</a>
+<a name="1000993">
+<pre>rr
+</pre>
+</a>
+<a name="1000994">
+<pre>rr
+</pre>
+</a>
+<a name="1000995">
+<pre>rr
+</pre>
+</a>
+<a name="1000996">
+<pre>rr
+</pre>
+</a>
+<a name="1000997">
+<pre>rr
+</pre>
+</a>
+<a name="1000998">
+<pre>rr
+</pre>
+</a>
+<a name="1000999">
+<pre>rr
+</pre>
+</a>
+<a name="1001000">
+<pre>rr
+</pre>
+</a>
+<a name="1001001">
+<pre>rr
+</pre>
+</a>
+<a name="1001002">
+<pre>rr
+</pre>
+</a>
+<a name="1001003">
+<pre>gr
+</pre>
+</a>
+<a name="1001004">
+<pre>gr
+</pre>
+</a>
+<a name="1001005">
+<pre>gr
+</pre>
+</a>
+<a name="1001006">
+<pre>gr
+</pre>
+</a>
+<a name="1001007">
+<pre>gr
+</pre>
+</a>
+<a name="1001008">
+<pre>gr
+</pre>
+</a>
+<a name="1001009">
+<pre>rg
+</pre>
+</a>
+<a name="1001010">
+<pre>rg
+</pre>
+</a>
+<a name="1001011">
+<pre>rg
+</pre>
+</a>
+<a name="1001012">
+<pre>rg
+</pre>
+</a>
+<a name="1001785">
+<pre>rg
+</pre>
+</a>
+<a name="1001014">
+<pre>rg
+</pre>
+</a>
+<a name="1001015">
+<p>
+</a>
+<a name="1001016">
+<h2> Voorbeelduitvoer</h2>
+</a>
+<a name="1001071">
+<p>
+</a>
+<a name="1001068">
+<pre>Het aantal mogelijke vloerpatronen is 13
+</pre>
+</a>
+<a name="1001018">
+<pre>Het aantal mogelijke vloerpatronen is 4096
+</pre>
+</a>
+<a name="1001480">
+<h1>H	 EEN ZICHZELF BESCHRIJVENDE RIJ</h1>
+</a>
+<a name="1001485">
+Een rij wordt als volgt geconstrueerd. De rij bestaat uit blokken van &eacute;&eacute;n of twee enen of twee&euml;n. Een blok is een langste aaneengesloten deelrij van gelijke cijfers. Verder geldt voor de rij dat de waarde van het i-de element in de rij de lengte van het i-de blok in de rij bepaalt. <p>
+</a>
+<a name="1002141">
+De rij start met een 1, een blok met lengte &eacute;&eacute;n. Dus het volgende blok moet beginnen met een 2. Dus hebben we 1 2. De 1 in de rij betekent dat het eerste blok een blok met lengte &eacute;&eacute;n is, de twee betekent dat het tweede blok een blok van lengte twee is. Dit geeft 1 2 2. De derde twee betekent dat het derde blok lengte 2 heeft, dus hebben we 1 2 2 1 1. Het vierde blok heeft lengte &eacute;&eacute;n, evenzo het vijfde blok. Dus hebben we 1 2 2 1 1 2 1. Dit spelletje kunnen we blijven herhalen: de waarde van het i-de element in de rij bepaalt de lengte van het i-de blok in de rij:<p>
+</a>
+<a name="1001505">
+<p>
+</a>
+<a name="1001506">
+1 2 2 1 1 2 1 2 2 1 2 2 1 1 2 1 1 2 2 . . .<p>
+</a>
+<a name="1001497">
+<p>
+</a>
+<a name="1001498">
+De vraag die T. Sellke voor deze rij stelt is de volgende: Is het aantal enen in de rij `asymptotisch' gelijk aan het aantal twee&euml;n?<p>
+</a>
+<a name="1001502">
+<p>
+</a>
+<a name="1002073">
+De vraag waarin wij echter ge&iuml;nteresseerd zijn is de volgende: <p>
+</a>
+<a name="1001566">
+Gegeven <em>M</em> (1 # <em>M</em> # 10.000.000), hoeveel enen bevinden zich in de rij ter lengte <em>M</em>?<p>
+</a>
+<a name="1002041">
+<p>
+</a>
+<a name="1002128">
+<p>
+</a>
+<a name="1002042">
+<p>
+</a>
+<a name="1002043">
+<h2> Implementatie in Pascal en C</h2>
+</a>
+<a name="1002035">
+<p>
+</a>
+<a name="1002044">
+Voor deze opgave dient niet een volledig programma, maar slechts een functie hiervan<p>
+</a>
+<a name="1002036">
+geschreven te worden. Deze functie heeft een parameter m, en retourneert het aantal enen in de rij ter lengte m.<p>
+</a>
+<a name="1002037">
+<p>
+</a>
+<a name="1002038">
+De interface met het juryprogramma is als volgt:<p>
+</a>
+<ul>
+<a name="1002039">
+<li>in Pascal: <code>FUNCTION pascalsellke (m: longint): longint</code>
+</a>
+<a name="1002040">
+<li>in C: <code>unsigned long Csellke (unsigned long m)</code>
+</a>
+</ul>
+<a name="1001810">
+<h2> </h2>
+</a>
+<a name="1002049">
+<h2> Voorbeeld voor Pascal</h2>
+</a>
+<a name="1001516">
+<pre>
+</pre>
+</a>
+<a name="1001519">
+<code>pascalsellke(10)</code> moet als resultaat 5 teruggeven.<p>
+</a>
+<a name="1002086">
+<code>pascalsellke(18)</code> moet als resultaat 9 teruggeven.<p>
+</a>
+<a name="1001849">
+<h2> Voorbeeld voor C</h2>
+</a>
+<a name="1001971">
+<p>
+</a>
+<a name="1001972">
+<code>Csellke(10)</code> moet als resultaat 5 teruggeven.<p>
+</a>
+<a name="1002091">
+<code>Csellke(18)</code> moet als resultaat 9 teruggeven.<p>
+</a>
+<a name="1002089">
+<p>
+</a>
+<a name="1002029">
+<h2> Geheugenruimte</h2>
+</a>
+<a name="1002030">
+<p>
+</a>
+<a name="1001863">
+De geheugenruimte die u kunt claimen is beperkt (8 Kbytes). <p>
+</a>
+<a name="1001984">
+U mag alleen gebruik maken van lokale variabelen:<p>
+</a>
+<a name="1001986">
+In C:<p>
+</a>
+<a name="1002024">
+<pre>unsigned long Csellke (unsigned long m)
+</pre>
+</a>
+<a name="1001990">
+<pre>{
+</pre>
+</a>
+<a name="1001991">
+<pre>	eentype i;
+</pre>
+</a>
+<a name="1001992">
+<pre>	eentype j[eenrange];
+</pre>
+</a>
+<a name="1002059">
+<pre>
+</pre>
+</a>
+<a name="1002060">
+<pre>	/* programma tekst */
+</pre>
+</a>
+<a name="1002061">
+<pre>
+</pre>
+</a>
+<a name="1001993">
+<pre>}
+</pre>
+</a>
+<a name="1001994">
+<p>
+</a>
+<a name="1001999">
+In Pascal:<p>
+</a>
+<a name="1002001">
+<pre>FUNCTION pascalsellke (m: longint): longint;
+</pre>
+</a>
+<a name="1002002">
+<pre>VAR					i: eentype;
+</pre>
+</a>
+<a name="1002056">
+<pre>	j: ARRAY[eenrange] OF eentype;
+</pre>
+</a>
+<a name="1002055">
+<pre>begin
+</pre>
+</a>
+<a name="1002063">
+<pre>	{ programma tekst }
+</pre>
+</a>
+<a name="1002005">
+<pre>end;
+</pre>
+</a>
+<a name="1001982">
+<p>
+</a>
+<a name="1002106">
+<p>
+</a>
+<a name="1001983">
+Het gebruik van de heap is niet toegestaan.<p>
+</a>
+<a name="1002107">
+Bijvoorbeeld: aanroepen van procedures, functies:<p>
+</a>
+<ul>
+<a name="1001865">
+<li>In Pascal: new, dispose, mem
+</a>
+<a name="1001866">
+<li>In C: malloc, calloc, alloc, free
+</a>
+</ul>
+<a name="1001870">
+is niet toegestaan. <p>
+</a>
+<a name="1002053">
+<p>
+</a>
+<a name="1002028">
+In alle gevallen waarin meer dan 8Kbytes aan geheugenruimte voor data geclaimd wordt, wordt de opgave afgekeurd.<p>
+</a>
+<a name="1002115">
+<p>
+</a>
+<a name="1002142">
+<p>
+</a>
+<a name="1002116">
+<h2> Lengte van de programmatekst</h2>
+</a>
+<a name="1002117">
+<p>
+</a>
+<a name="1002118">
+De ingeleverde programmacode mag niet meer dan 100 regels van 80 karakters bevatten.<p>
+</a>
+
+<p><hr>
+
+<h5>Last Modified: 03:57pm METDST, October 14, 1996</h5>
+</body>
+</html>
+

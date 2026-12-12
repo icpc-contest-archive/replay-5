@@ -1,0 +1,228 @@
+@charset "UTF-8";
+/* CSS Document */
+
+html {
+	 overflow: -moz-scrollbars-vertical;
+	 overflow-y: scroll;
+	}
+
+body {
+	margin:0px;
+	padding:0px;
+	text-align: left;
+	font-family: Arial, Verdana, Helvetica, sans-serif;
+	font-size: 0.73em;
+	background-image:url(../af/afc107b76fe74b520e4450c836f396d57e5f297313576824f9250558b6d99f1b.gif);
+	background-repeat:repeat-x;
+	background-color:#363636;
+	}
+ 
+
+
+/*Text*/	
+h1 {
+	text-decoration:none;
+	font-size: 2.1em;
+	font-style: normal;
+	text-transform: uppercase ;
+	letter-spacing:-0.03em;
+	font-variant:normal;
+	line-height:1.3em;
+	margin-bottom:10px;
+	color:#904;
+	}
+h2 {
+	text-decoration:none;
+	font-size: 2.1em;
+	font-style: normal;
+	text-transform: uppercase ;
+	letter-spacing:-0.03em;
+	font-variant:normal;
+	line-height:1.3em;
+	margin:0 0 1px 0px;
+	}
+		
+p {
+	margin:0px;
+	padding:0px;
+	line-height:1.6em;
+	}
+	
+	
+/* ID's */
+
+#wrap {
+	text-align:left;
+	margin:0px;
+	padding:0px;
+	width: 900px;
+	margin: 0px 0 15px 0;
+	background-color:#363636;
+	}
+	
+#header {
+	margin:0px;
+	padding:0px;
+	width: 100%;
+	height: 100px;
+	background-color:#fdffe1;
+	cleat:both;
+	}
+	
+	#header_bg{
+		background-image:url(../29/29a672dbdaa42ccd6de727e964490d75aea3201753b93f572a4b89f4ab49be65.png);
+		background-repeat:no-repeat;
+		margin:0px;
+		padding:0px;
+		width:200px;
+		height:50px;
+		position:absolute;
+		z-index:0;
+		left:60px;
+		top:76px;
+	}
+	
+	#logo {
+		background-image:url(../c8/c8135bbefba6747c8980a3e542d7150ed0210a549c3dbe4ae5d8e3ec6e06b6cb.gif);
+		background-repeat:no-repeat;
+		margin:0px;
+		padding:0px;
+		z-index:1;
+		width: 880px;
+		height: 78px;
+		
+		position:absolute;
+		left: 20px;
+		top:0px;
+		background-color:#191717;	
+		
+	}
+	
+#high {
+	text-align:center;
+	width: 800px;
+	height: 270px;
+	padding: 23px 0 10px 60px;
+	margin: 0 20px 0 20px;
+	
+	border-bottom: 1px solid #ccc;
+	}
+	
+	#disp {
+		margin: 0; 
+		padding: 0px; 
+		border: 0px;
+		overflow: hidden; 
+		width:360px; 
+		height:260px;
+		float:left;
+		background-color:#000;
+	
+		}
+		
+	#pretext {
+		background-image:url(../87/879a0902456062997e85d0fb2ab4942a24153fb262ddb3161bbc5ee097132a41.jpg);
+		background-repeat:no-repeat;
+		width:360px; 
+		height:260px;
+		background-color:#000;
+		float:left;
+		}
+	/*#stream {
+		padding: 0px; margin: 0px; margin-top:-110px; overflow: hidden;
+		width:500px;
+		border: 0px;
+        margin: 0px;
+		padding: 0px;
+		overflow: hidden;
+	}*/
+	#disp_right {
+		margin:0px;
+		padding:0px;
+		border:0;
+		width:280px;
+		height:250px;
+		
+		position: relative;
+		top: 0px;
+		right: 50px;
+		background-image:url(../08/083948f56190f5a6fbfd62e5e068dc0a338134340f166e74c151a3291e5afdc8.jpg);
+		background-repeat:no-repeat;
+		background-color:#363636;
+		float:right;
+		
+		}
+		
+	#disp_borderl {
+		width:10px;
+		height:260px;
+		background-image:url(../9f/9f29183ce503eaac6ef3477c1abdc1e81691fa24183c1ea3bea514a3e70b0b12.gif);
+		background-position:left;
+		background-repeat:no-repeat;
+		float:left;
+		}
+	#disp_borderr {
+		width:10px; 
+		height:260px;
+		background-image:url(../9f/9f29183ce503eaac6ef3477c1abdc1e81691fa24183c1ea3bea514a3e70b0b12.gif);
+		background-position:right;
+		background-repeat:no-repeat;
+		float:left;
+		}
+		
+#warning {
+	margin: 10px 0 0 80px;
+	color: #FCC; 
+	text-decoration: none;
+	
+	}
+	
+#low {	
+	width: 100%;
+	cleat:both;
+	}
+	#low_bgtop { 
+	height:10px; 
+	background-image:url(../7c/7c43a4c68dc8ff9026503f59ff9189a6d949167e6f414f993ab6d2acce5821a0.png);
+	background-position:top;
+	background-repeat:no-repeat;
+	}
+	#low_bgbottom { 
+	height:10px; 
+	background-image:url(../7c/7c43a4c68dc8ff9026503f59ff9189a6d949167e6f414f993ab6d2acce5821a0.png);
+	background-position:bottom;
+	background-repeat:no-repeat;
+	}
+	
+/*pre {text-indent: 30px}*/ 
+
+	#tabmenu { margin: 10px 0px 6px 20px; padding: 0px;} 
+	#tabmenu li { display: inline; overflow: hidden; list-style-type: none; margin: 0 10px 0 0px; } 
+	#tabmenu a, a.active { color: #CCC; margin: 0px; text-decoration: none; } 
+	#tabmenu a.active {  text-decoration:underline; } 
+	#tabmenu a:hover { color: #FFF; text-decoration:underline; cursor:pointer;} 
+	#tabmenu a:visited { color: #CCC; } 
+	#tabmenu a.active:hover { color: #FFF; } 
+
+
+	#content { 
+		margin: 0 10px 0 10px;
+		padding: 0 10px 0 10px;
+		width: 860px;
+		background-color:#E0E0E0; 
+		/*z-index:2;
+		position:absolute;
+		top:100px;
+		left:100px;*/
+		} 
+		
+	#content a { text-decoration: none; color: #E8E9BE; } 
+	#content a:hover { background: #aaaaaa; }
+
+	
+#footer {
+	margin: 10px;
+	width: 100%;
+	height: 40px;
+	cleat:both;
+	}}

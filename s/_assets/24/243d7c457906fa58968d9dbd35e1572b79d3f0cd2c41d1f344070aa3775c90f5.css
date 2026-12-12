@@ -1,0 +1,23 @@
+#TB_overlay {
+	position: fixed;
+	z-index:100;
+	top: 0px;
+	left: 0px;
+	background-color:#000;
+	filter:alpha(opacity=60);
+	-moz-opacity: 0.7;
+	opacity: 0.7;
+	height:100%;
+	width:100%;
+}
+
+* html #TB_overlay { /* ie6 hack */
+     position: absolute;
+     height: expression(document.body.scrollHeight > document.body.offsetHeight ? document.body.scrollHeight : document.body.offsetHeight + 'px');
+}
+#hideme {
+	position: relative;
+	width:767px;
+	margin-left:auto;
+	margin-right:auto;
+}

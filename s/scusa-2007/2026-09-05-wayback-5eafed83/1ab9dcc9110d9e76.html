@@ -1,0 +1,379 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/1.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;math.h&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Values smaller than EPSILON are considered zero to avoid round off errors */</font></i>
+<b><font color="#000080">#define</font></b> EPSILON <font color="#993399">0.0000001</font>
+
+<i><font color="#9A1900">/* Macro returning the number of elements in a statically initialized array */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">countof</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <font color="#990000">(</font> <b><font color="#0000FF">sizeof</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <font color="#990000">/</font> <b><font color="#0000FF">sizeof</font></b><font color="#990000">((</font>x<font color="#990000">)[</font><font color="#993399">0</font><font color="#990000">])</font> <font color="#990000">)</font>
+
+<i><font color="#9A1900">/* Holds information about a single number X form the data set */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font>
+    <font color="#009900">int</font> value<font color="#990000">;</font>    <i><font color="#9A1900">/* The numerical value of the number itself */</font></i>
+    <font color="#009900">int</font> sum<font color="#990000">;</font>      <i><font color="#9A1900">/* The sum of this number's digits */</font></i>
+    <font color="#009900">int</font> mul<font color="#990000">;</font>      <i><font color="#9A1900">/* The multiplication together of this number's digits */</font></i>
+    <font color="#009900">int</font> square<font color="#990000">;</font>   <i><font color="#9A1900">/* The integer square root */</font></i>
+    <font color="#009900">int</font> cube<font color="#990000">;</font>     <i><font color="#9A1900">/* The integer cube root */</font></i>
+    <font color="#009900">int</font> quad<font color="#990000">;</font>     <i><font color="#9A1900">/* The integer quad root */</font></i>
+    <font color="#009900">int</font> interest<font color="#990000">;</font> <i><font color="#9A1900">/* The number of different attributes this number posseses */</font></i>
+<font color="#FF0000">}</font> number_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A vector holding all the numbers for a given data set */</font></i>
+<b><font color="#0000FF">typedef</font></b> vector<font color="#990000">&lt;</font>number_t<font color="#990000">&gt;</font> data_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Numbers are sorted by most interesting and then ascending by values */</font></i>
+<b><font color="#0000FF">inline</font></b> <font color="#009900">bool</font> <b><font color="#0000FF">operator</font></b><font color="#990000">&lt;(</font>number_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> number_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>a<font color="#990000">.</font>interest <font color="#990000">==</font> b<font color="#990000">.</font>interest<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>value <font color="#990000">&lt;</font> b<font color="#990000">.</font>value<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>interest <font color="#990000">&gt;</font> b<font color="#990000">.</font>interest<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: The equality operator is used to check for duplicate numbers */</font></i>
+<b><font color="#0000FF">inline</font></b> <font color="#009900">bool</font> <b><font color="#0000FF">operator</font></b><font color="#990000">==(</font>number_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> number_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>value <font color="#990000">==</font> b<font color="#990000">.</font>value<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * If integer "power" is the "n"th power of some integer, then return the</font></i>
+<i><font color="#9A1900"> * "n"th integer root. If the root is not an integer, return -1. Note that</font></i>
+<i><font color="#9A1900"> * due to the inherent round-off errors present in floating point numbers, it</font></i>
+<i><font color="#9A1900"> * is not possible to directly compare a double and an integer for equality.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">root</font></b><font color="#990000">(</font><font color="#009900">int</font> power<font color="#990000">,</font> <font color="#009900">int</font> n<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Compute the floating point "n"th root of "power" */</font></i>
+    <font color="#009900">double</font> decimal <font color="#990000">=</font> <b><font color="#000000">pow</font></b><font color="#990000">(</font>power<font color="#990000">,</font> <font color="#993399">1.0</font> <font color="#990000">/</font> n<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Round floating point root to neareast integer */</font></i>
+    <font color="#009900">int</font> integer <font color="#990000">=</font> <font color="#990000">(</font><font color="#009900">int</font><font color="#990000">)</font> <font color="#990000">(</font>decimal <font color="#990000">+</font> <font color="#993399">0.5</font><font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Check if rounded integer and original value are "close enough" */</font></i>      
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">fabs</font></b><font color="#990000">(</font>decimal <font color="#990000">-</font> integer<font color="#990000">)</font> <font color="#990000">&lt;</font> EPSILON <font color="#990000">?</font> integer <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Check if number "haystack" is a multiple of number "needle" */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font><font color="#009900">int</font> haystack<font color="#990000">,</font> <font color="#009900">int</font> needle<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* A zero is a multiple only of itself */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>haystack <font color="#990000">==</font> <font color="#993399">0</font> <font color="#990000">||</font> needle <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <font color="#990000">(</font>haystack <font color="#990000">==</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> needle <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#990000">?</font> <b><font color="#0000FF">true</font></b> <font color="#990000">:</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If haystack is a multiple of needle, then needle divides it evenly */</font></i>
+    <b><font color="#0000FF">return</font></b> <font color="#990000">(</font>haystack <font color="#990000">%</font> needle<font color="#990000">)</font> <font color="#990000">==</font> <font color="#993399">0</font> <font color="#990000">?</font> <b><font color="#0000FF">true</font></b> <font color="#990000">:</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Execute the attribute predicate "test(number, other[i])" for every number</font></i>
+<i><font color="#9A1900"> * in "other" except for the "other[i]" equal to "number". If the predicate</font></i>
+<i><font color="#9A1900"> * returns non -1 for any number in "other", then return this result.</font></i>
+<i><font color="#9A1900"> * Otherwise return -1 indicating that no numbers in "other" matched the</font></i>
+<i><font color="#9A1900"> * attribute predicate.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">forother</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> data_t <font color="#990000">&amp;</font>other<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">(*</font>test<font color="#990000">)(</font>number_t <font color="#990000">&amp;,</font> number_t <font color="#990000">&amp;))</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> other<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value <font color="#990000">!=</font> other<font color="#990000">[</font>i<font color="#990000">].</font>value<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> result <font color="#990000">=</font> <b><font color="#000000">test</font></b><font color="#990000">(</font>number<font color="#990000">,</font> other<font color="#990000">[</font>i<font color="#990000">]);</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>result <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">return</font></b> result<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    <b><font color="#0000FF">return</font></b> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Attribute: return "number" if "number" is prime and -1 otherwise. Two</font></i>
+<i><font color="#9A1900"> * observations about numbers can be used to speed up this test. First, any</font></i>
+<i><font color="#9A1900"> * number divisible by a multiple of 2 is also divisible by 2 itself.</font></i>
+<i><font color="#9A1900"> * Therefore we only need to test if a number is divisible by odd numbers.</font></i>
+<i><font color="#9A1900"> * Second, if a number has any factors, one of those factors must be less than</font></i>
+<i><font color="#9A1900"> * or equal to the square root of the number. Therefore we only need to test</font></i>
+<i><font color="#9A1900"> * divisibility by numbers less than or equal the sqrt of the potential prime.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">prime</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* The numbers 0 and 1 are never prime */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value <font color="#990000">==</font> <font color="#993399">1</font> <font color="#990000">||</font> number<font color="#990000">.</font>value <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* The number 2 is prime */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value <font color="#990000">==</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>value<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* An even number cannot be prime since it is divisible by 2 */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <font color="#990000">!(</font>number<font color="#990000">.</font>value <font color="#990000">%</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Find an integer less than or equal to the number's square root */</font></i>
+    <font color="#009900">int</font> limit <font color="#990000">=</font> <font color="#990000">(</font><font color="#009900">int</font><font color="#990000">)</font> <b><font color="#000000">pow</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> <font color="#993399">0.5</font><font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Assume the number is prime until proven otherwise */</font></i>
+    <font color="#009900">bool</font> prime <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Check if divisible by any odd factors &lt;= to the sqrt of number.value */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">3</font><font color="#990000">;</font> i <font color="#990000">&lt;=</font> limit<font color="#990000">;</font> i <font color="#990000">+=</font> <font color="#993399">2</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font> <font color="#990000">!(</font>number<font color="#990000">.</font>value <font color="#990000">%</font> i<font color="#990000">)</font> <font color="#990000">)</font> <font color="#FF0000">{</font>
+            prime <font color="#990000">=</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> prime <font color="#990000">?</font> number<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a second power of any integer */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">square</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>square<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a third power of any integer */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">cube</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>cube<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a fourth power of any integer */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">quad</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>quad<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a multiple of the digit sum */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">mul_sum</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> number<font color="#990000">.</font>sum<font color="#990000">)</font> <font color="#990000">?</font> number<font color="#990000">.</font>sum <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a multiple of the digit multiple */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">mul_mul</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> number<font color="#990000">.</font>mul<font color="#990000">)</font> <font color="#990000">?</font> number<font color="#990000">.</font>mul <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a factor of the number "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">factor</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>other<font color="#990000">.</font>value<font color="#990000">,</font> number<font color="#990000">.</font>value<font color="#990000">)</font> <font color="#990000">?</font> other<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a multiple of the number "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">multiple</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> other<font color="#990000">.</font>value<font color="#990000">)</font> <font color="#990000">?</font> other<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is the second power of number "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">other_square</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>square <font color="#990000">==</font> other<font color="#990000">.</font>value <font color="#990000">?</font> other<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is the third power of number "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">other_cube</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>cube <font color="#990000">==</font> other<font color="#990000">.</font>value <font color="#990000">?</font> other<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is the fourth power of number "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">other_quad</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> number<font color="#990000">.</font>quad <font color="#990000">==</font> other<font color="#990000">.</font>value <font color="#990000">?</font> other<font color="#990000">.</font>value <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a multiple of the digit sum of "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">other_sum_mul</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> other<font color="#990000">.</font>sum<font color="#990000">)</font> <font color="#990000">?</font> other<font color="#990000">.</font>sum <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Attribute: check if "number" is a multiple of the digit multiple of "other" */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">other_mul_mul</font></b><font color="#990000">(</font>number_t <font color="#990000">&amp;</font>number<font color="#990000">,</font> number_t <font color="#990000">&amp;</font>other<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#000000">ismultiple</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> other<font color="#990000">.</font>mul<font color="#990000">)</font> <font color="#990000">?</font> other<font color="#990000">.</font>mul <font color="#990000">:</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Array of predicate functions for each of the attributes. Each predicate</font></i>
+<i><font color="#9A1900"> * functions returns -1 to indicate no attribute match. Any other value</font></i>
+<i><font color="#9A1900"> * indicates a match and if DEBUG mode is used, this value also gets printed</font></i>
+<i><font color="#9A1900"> * to stderr.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <font color="#990000">(*</font> <b><font color="#0000FF">const</font></b> individual_pred<font color="#990000">[])(</font>number_t <font color="#990000">&amp;)</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    prime<font color="#990000">,</font> square<font color="#990000">,</font> cube<font color="#990000">,</font> quad<font color="#990000">,</font> mul_sum<font color="#990000">,</font> mul_mul
+<font color="#FF0000">}</font><font color="#990000">;</font>
+<font color="#009900">int</font> <font color="#990000">(*</font> <b><font color="#0000FF">const</font></b> group_pred<font color="#990000">[])(</font>number_t <font color="#990000">&amp;,</font> number_t <font color="#990000">&amp;)</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    factor<font color="#990000">,</font> multiple<font color="#990000">,</font> other_square<font color="#990000">,</font> other_cube<font color="#990000">,</font> other_quad<font color="#990000">,</font>
+    other_sum_mul<font color="#990000">,</font>  other_mul_mul
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+<i><font color="#9A1900">/* DEBUG ONLY: Array of attribute names; order must match "pred" array */</font></i>
+<font color="#009900">char</font> <b><font color="#0000FF">const</font></b> <font color="#990000">*</font> <b><font color="#0000FF">const</font></b> individual_name<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <font color="#FF0000">"prime"</font><font color="#990000">,</font> <font color="#FF0000">"square"</font><font color="#990000">,</font> <font color="#FF0000">"cube"</font><font color="#990000">,</font> <font color="#FF0000">"quad"</font><font color="#990000">,</font> <font color="#FF0000">"mul_sum"</font><font color="#990000">,</font> <font color="#FF0000">"mul_mul"</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+<font color="#009900">char</font> <b><font color="#0000FF">const</font></b> <font color="#990000">*</font> <b><font color="#0000FF">const</font></b> group_name<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+    <font color="#FF0000">"factor"</font><font color="#990000">,</font> <font color="#FF0000">"multiple"</font><font color="#990000">,</font> <font color="#FF0000">"other_square"</font><font color="#990000">,</font> <font color="#FF0000">"other_cube"</font><font color="#990000">,</font> <font color="#FF0000">"other_quad"</font><font color="#990000">,</font>
+    <font color="#FF0000">"other_sum_mul"</font><font color="#990000">,</font> <font color="#FF0000">"other_mul_mul"</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> value_num<font color="#990000">,</font> value_idx<font color="#990000">;</font>
+        data_t data<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read how many input numbers are present in data set */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> value_num<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in each of the interesting numbers from the input */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>value_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> value_idx <font color="#990000">&lt;</font> value_num<font color="#990000">;</font> value_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            number_t number<font color="#990000">;</font>
+            ostringstream stream<font color="#990000">;</font>
+            string text<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* Read in raw integer */</font></i>
+            cin <font color="#990000">&gt;&gt;</font> number<font color="#990000">.</font>value<font color="#990000">;</font>
+            
+            <i><font color="#9A1900">/* SANITY CHECK: Check for duplicate numbers in the data set */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">find</font></b><font color="#990000">(</font>data<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> data<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">(),</font> number<font color="#990000">)</font> <font color="#990000">!=</font> data<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Duplicate number: "</font> <font color="#990000">&lt;&lt;</font> number<font color="#990000">.</font>value <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+                <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Convert number to a string to extract individual digits */</font></i>
+            stream <font color="#990000">&lt;&lt;</font> number<font color="#990000">.</font>value<font color="#990000">;</font>
+            text <font color="#990000">=</font> stream<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">();</font>
+            
+            <i><font color="#9A1900">/* Compute the sum and multiple of the number's individual digits */</font></i>
+            number<font color="#990000">.</font>sum <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            number<font color="#990000">.</font>mul <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> text<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                number<font color="#990000">.</font>sum <font color="#990000">+=</font> text<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">-</font> <font color="#FF0000">'0'</font><font color="#990000">;</font>
+                number<font color="#990000">.</font>mul <font color="#990000">*=</font> text<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">-</font> <font color="#FF0000">'0'</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Check if the square, cubic, and quad roots are integers */</font></i>
+            number<font color="#990000">.</font>square <font color="#990000">=</font> <b><font color="#000000">root</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> <font color="#993399">2</font><font color="#990000">);</font>
+            number<font color="#990000">.</font>cube <font color="#990000">=</font> <b><font color="#000000">root</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> <font color="#993399">3</font><font color="#990000">);</font>
+            number<font color="#990000">.</font>quad <font color="#990000">=</font> <b><font color="#000000">root</font></b><font color="#990000">(</font>number<font color="#990000">.</font>value<font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">);</font>
+            
+            <i><font color="#9A1900">/* Add the number to the input data list */</font></i>
+            data<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>number<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Print out data set header */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>        
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"DATA SET #"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>        
+<b><font color="#000080">#endif</font></b>        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Count how many attribute predicates hold true for number.</font></i>
+<i><font color="#9A1900">         * DEBUG ONLY: For each matching attribute, print the attributes name</font></i>
+<i><font color="#9A1900">         * along with any attribute specific data returned by the predicate.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        data_t<font color="#990000">::</font>iterator number<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>number <font color="#990000">=</font> data<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">();</font> number <font color="#990000">!=</font> data<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">();</font> <font color="#990000">++</font>number<font color="#990000">)</font> <font color="#FF0000">{</font>            
+            number<font color="#990000">-&gt;</font>interest <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            cerr <font color="#990000">&lt;&lt;</font> number<font color="#990000">-&gt;</font>value <font color="#990000">&lt;&lt;</font> <font color="#FF0000">":"</font><font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <i><font color="#9A1900">/* Test for individual attributes */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> <b><font color="#000000">countof</font></b><font color="#990000">(</font>individual_pred<font color="#990000">);</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">int</font> result <font color="#990000">=</font> individual_pred<font color="#990000">[</font>i<font color="#990000">](*</font>number<font color="#990000">);</font>
+            
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>result <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    number<font color="#990000">-&gt;</font>interest<font color="#990000">++;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> individual_name<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"="</font> <font color="#990000">&lt;&lt;</font> result<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Test for group attributes */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> <b><font color="#000000">countof</font></b><font color="#990000">(</font>group_pred<font color="#990000">);</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">int</font> result <font color="#990000">=</font> <b><font color="#000000">forother</font></b><font color="#990000">(*</font>number<font color="#990000">,</font> data<font color="#990000">,</font> group_pred<font color="#990000">[</font>i<font color="#990000">]);</font>
+            
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>result <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    number<font color="#990000">-&gt;</font>interest<font color="#990000">++;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> group_name<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"="</font> <font color="#990000">&lt;&lt;</font> result<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>            
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* Sort the numbers by most interesting and then by values */</font></i>
+        <b><font color="#000000">sort</font></b><font color="#990000">(</font>data<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> data<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+        
+        <i><font color="#9A1900">/* Print the N most interesting (in case of ties) numbers */</font></i>
+        <font color="#009900">int</font> interest <font color="#990000">=</font> data<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">].</font>interest<font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> data<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>interest <font color="#990000">==</font> data<font color="#990000">[</font>i<font color="#990000">].</font>interest<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> data<font color="#990000">[</font>i<font color="#990000">].</font>value <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> data<font color="#990000">[</font>i<font color="#990000">].</font>value <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>            
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/1.cpp.html">https://acm2007.scusa.lsu.edu/regional/1.cpp.html (2024-10-13 03:28)</a> (Wayback snapshot 2024-10-13 03:28; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013032804/https://acm2007.scusa.lsu.edu/regional/1.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/1.cpp.html">live</a></div>

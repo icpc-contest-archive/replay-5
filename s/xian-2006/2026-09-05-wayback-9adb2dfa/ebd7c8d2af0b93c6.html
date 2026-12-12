@@ -1,0 +1,119 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1023">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>IP查询</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/submitpage.php?id=1023">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1023">http://acm.xidian.edu.cn/problem.php?id=1023 (2019-07-23 01:48)</a> (Wayback snapshot 2019-07-23 01:48; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/problem.php?id=1023">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1023">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1023. -- IP查询</title><center><h2>1023: IP查询</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>4341&nbsp;&nbsp;<span class=green>解决: </span>318<br>[<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/submitpage.php?id=1023">提交</a>][<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/problemstatus.php?id=1023">状态</a>][<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1023">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>现实生活中，每一个IP段都指向一座城市。为了简化问题，我们将IP段直接看做一个整形数，每座城市也有自己的唯一标识ID,也可以看做一个整数。那么问题来了，现在已知有多个闭区间代表多个IP段，每个区间对应一个城市的ID。现在，小L要查询某个IP属于那个城市，希望聪明的你来帮他完成。</p>
+<p></p></div><h2>输入</h2><div class=content><div>第一行输入T,表示有T组测试数据（T&lt;=5)</div>
+<div>接下来一行输入整数n,代表有n个区间（0=&lt;n&lt;=10^5）</div>
+<div>接下来n行，每行输入三个整数x,y,id.代表区间[x,y]所对应的城市ID。数据确保任意俩个区间交集为空，且ID唯一。（0=&lt;x&lt;y&lt;=10^8 , 0=&lt;ID&lt;=10^8）</div>
+<div>接下来一行输入整数m,代表m次查询（0=&lt;m&lt;=10^5）</div>
+<div>接下来m行，每行输入一个整数V，代表所查询的IP（V&lt;=10^8）</div>
+<p></p></div><h2>输出</h2><div class=content><div>对于每次查询，输出一行，表示其对应的城市ID。</div>
+<div>如果未找到，输出-1</div>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>1
+2
+3 5 99
+1 2 77
+3
+1
+3
+9
+</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>77
+99
+-1 </span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/problemset.php?search=su">su</a></p></div><center>[<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/submitpage.php?id=1023">提交</a>][<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/problemstatus.php?id=1023">状态</a>][<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1023">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190723014820/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190723014820/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

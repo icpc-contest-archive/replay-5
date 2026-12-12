@@ -1,0 +1,113 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1038">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>裁玻璃</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/submitpage.php?id=1038">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1038">http://acm.xidian.edu.cn/problem.php?id=1038 (2019-08-18 05:50)</a> (Wayback snapshot 2019-08-18 05:50; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/problem.php?id=1038">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1038">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1038. -- 裁玻璃</title><center><h2>1038: 裁玻璃</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>209&nbsp;&nbsp;<span class=green>解决: </span>41<br>[<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/submitpage.php?id=1038">提交</a>][<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/problemstatus.php?id=1038">状态</a>][<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1038">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>张老板的玻璃店开张了，生意火爆。今天，隔壁玻璃店的刘老板拿来一块玻璃，意在刁难张老板。刘老板说：&ldquo;我这块玻璃是由N（行）*M（列）小正方形玻璃拼成的，但是其中有一些玻璃坏了，我希望你现在把它裁成尽量多的2*2的小玻璃，而且这些小玻璃都不能有坏的地方。如果你裁出来的块数不是最多的，我就把你赶出建材市场。&rdquo;<br />
+现在，张老板来拜托你帮他解决这个问题，聪明的你可以告诉张老板，最多能裁出多少块2*2的小玻璃吗？</p></div><h2>输入</h2><div class=content><p>有多组输入数据，第一行为一个数字T，代表有T组输入数据 (0&lt;T&lt;=30)。<br />
+接下来为T组数据，每组数据的第一行为两个正整数N和M（1&lt;=N&lt;=10,1&lt;=M&lt;=10),表示玻璃的大小，接下来的N行、每行M个数字（0或1）表示玻璃中每个位置的状态，0表示这个位置是坏的，1表示这个位置是好的。</p></div><h2>输出</h2><div class=content><p>一共T行。<br />
+对于每组数据，输出一个整数，表示最多的2*2小玻璃块数。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+2 3
+1 1 1
+1 1 1
+4 4
+0 0 1 1
+0 1 1 1
+1 1 1 1
+1 1 1 1</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>1
+3</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/problemset.php?search=2014西电ACM校赛现场赛">2014西电ACM校赛现场赛</a></p></div><center>[<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/submitpage.php?id=1038">提交</a>][<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/problemstatus.php?id=1038">状态</a>][<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1038">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190818055055/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190818055055/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

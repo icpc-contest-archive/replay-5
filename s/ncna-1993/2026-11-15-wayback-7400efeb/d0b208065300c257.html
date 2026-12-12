@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/92/prob_b.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM Finals, Problem B - Getting in Line</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/92/prob_b.html">http://karrels.org/Ed/ACM/92/prob_b.html (2023-10-02 10:33)</a> (Wayback snapshot 2023-10-02 10:33; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002103339/http://karrels.org/Ed/ACM/92/prob_b.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/92/prob_b.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="e6f9e14863b3c104.html">Problem C</a>
+ | <a href="a05c807c8712c077.html">1992 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002103339/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1992 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem B
+<br>
+Getting in Line
+</h2>
+</center>
+
+Computer networking requires that the computers in the network be
+linked. This problem considers a "linear" network in which the
+computers are chained together so that each is connected to exactly
+two others except for the two computers on the ends of the chain which
+are connected to only one other computer. A picture is shown
+below. Here the computers are the black dots and their locations in
+the network are identified by planar coordinates (relative to a
+coordinate system not shown in the picture). Distances between linked
+computers in the network are shown in feet.
+<br>
+<center><img src="https://web.archive.org/web/20231002103339/http://karrels.org/Ed/ACM/92/getinline1.gif"></center>
+<p>
+
+For various reasons it is desirable to minimize the length of cable
+used. Your problem is to determine how the computers should be
+connected into such a chain to minimize the total amount of cable
+needed. In the installation being constructed, the cabling will run
+beneath the floor, so the amount of cable used to join 2 adjacent
+computers on the network will be equal to the distance between the
+computers plus 16 additional feet of cable to connect from the floor
+to the computers and provide some slack for ease of installation.
+<p>
+
+The picture below shows the optimal way of connecting the computers
+shown above, and the total length of cable required for this
+configuration is (4+16)+ (5+16) + (5.83+16) + (11.18+16) = 90.01 feet.
+<br>
+<center><img src="https://web.archive.org/web/20231002103339/http://karrels.org/Ed/ACM/92/getinline2.gif"></center>
+<p>
+ 
+<h3>Input</h3>
+
+The input file will consist of a series of data sets. Each data set
+will begin with a line consisting of a single number indicating the
+number of computers in a network. Each network has at least 2 and at
+most 8 computers. A value of 0 for the number of computers indicates
+the end of input. After the initial line in a data set specifying the
+number of computers in a network, each additional line in the data set
+will give the coordinates of a computer in the network. These
+coordinates will be integers in the range 0 to 150. No two computers
+are at identical locations and each computer will be listed once.
+<p>
+
+<h3>Output</h3>
+
+The output for each network should include a line which tells the
+number of the network (as determined by its position in the input
+data), and one line for each length of cable to be cut to connect each
+adjacent pair of computers in the network. The final line should be a
+sentence indicating the total amount of cable used. <strong>In listing
+the lengths of cable to be cut, traverse the network from one end to
+the other.</strong> (It makes no difference at which end you start.)
+Use a format similar to the one shown in the sample output, with a
+line of asterisks separating output for different networks and with
+distances in feet printed to 2 decimal places.
+<p>
+
+
+<h3>
+Sample Input
+</h3>
+<pre>
+6
+5 19
+55 28
+38 101
+28 62
+111 84
+43 116
+5
+11 27
+84 99
+142 81
+88 30
+95 38
+3
+132 73
+49 86
+72 111
+0
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+**********************************************************
+Network #1
+Cable requirement to connect (5,19) to (55,28) is 66.80 feet.
+Cable requirement to connect (55,28) to (28,62) is 59.42 feet.
+Cable requirement to connect (28,62) to (38,101) is 56.26 feet.
+Cable requirement to connect (38,101) to (43,116) is 31.81 feet.
+Cable requirement to connect (43,116) to (111,84) is 91.15 feet.
+Number of feet of cable required is 305.45.
+**********************************************************
+Network #2
+Cable requirement to connect (11,27) to (88,30) is 93.06 feet.
+Cable requirement to connect (88,30) to (95,38) is 26.63 feet.
+Cable requirement to connect (95,38) to (84,99) is 77.98 feet.
+Cable requirement to connect (84,99) to (142,81) is 76.73 feet.
+Number of feet of cable required is 274.40.
+**********************************************************
+Network #3
+Cable requirement to connect (132,73) to (72,111) is 87.02 feet.
+Cable requirement to connect (72,111) to (49,86) is 49.97 feet.
+Number of feet of cable required is 136.99.
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

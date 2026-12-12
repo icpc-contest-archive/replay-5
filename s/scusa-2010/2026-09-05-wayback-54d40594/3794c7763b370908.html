@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2010.scusa.lsu.edu/cppreference/wiki/preprocessor/include">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>preprocessor:include</title>
+<meta name="generator" content="DokuWiki Release 2009-12-25c &quot;Lemming&quot;" />
+<meta name="robots" content="index,follow" />
+<meta name="date" content="2008-10-14T15:42:05-0700" />
+<meta name="keywords" content="preprocessor,include" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/lib/exe/opensearch.php" title="C++ Reference" />
+<link rel="start" href="https://web.archive.org/web/20250125132906/http://ld2010.scusa.lsu.edu/cppreference/index.html" />
+<link rel="contents" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/preprocessor/include?do=index" title="Index" />
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/feed.php" />
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/feed.php?mode=list&amp;ns=preprocessor" />
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/_export/xhtml/preprocessor/include" />
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="https://web.archive.org/web/20250125132906/http://www.cppreference.com/wiki/_export/raw/preprocessor/include" />
+<link rel="canonical" href="3794c7763b370908.html" />
+<link rel="stylesheet" media="all" type="text/css" href="https://web.archive.org/web/20250125132906/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@s=all&amp;t=custom1&amp;tseed=1278096318" />
+<link rel="stylesheet" media="screen" type="text/css" href="https://web.archive.org/web/20250125132906/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@t=custom1&amp;tseed=1278096318" />
+<link rel="stylesheet" media="print" type="text/css" href="https://web.archive.org/web/20250125132906/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@s=print&amp;t=custom1&amp;tseed=1278096318" />
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2010.scusa.lsu.edu/cppreference/wiki/preprocessor/include">http://ld2010.scusa.lsu.edu/cppreference/wiki/preprocessor/include (2025-01-25 13:29)</a> (Wayback snapshot 2025-01-25 13:29; website copy, 134 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2010.html">scusa-2010</a> &middot; <a href="https://web.archive.org/web/20250125132906/http://ld2010.scusa.lsu.edu/cppreference/wiki/preprocessor/include">wayback</a> &middot; <a href="http://ld2010.scusa.lsu.edu/cppreference/wiki/preprocessor/include">live</a></div>
+
+<div class="dokuwiki export">
+
+
+
+<h2><a name="include" id="include">#include</a></h2>
+<div class="level2">
+
+<p>
+
+Syntax:
+
+</p>
+<pre class="c code c++" style="font-family:monospace;">    <span class="co2">#include &lt;filename&gt;</span>
+    <span class="co2">#include &quot;filename&quot;</span></pre>
+<p>
+This command slurps in a file and inserts it at the current location. The main
+difference between the syntax of the two items is that if filename is enclosed
+in angled brackets, then the compiler searches for it somehow. If it is
+enclosed in quotes, then the compiler doesn&#039;t search very hard for the file.
+</p>
+
+<p>
+While the behavior of these two searches is up to the compiler, usually the
+angled brackets means to search through the standard library directories, while
+the quotes indicate a search in the current directory. The spiffy new C++
+#include commands don&#039;t need to map directly to filenames, at least not for the
+standard libraries. That&#039;s why you can get away with
+
+</p>
+<pre class="c code c++" style="font-family:monospace;">     <span class="co2">#include &lt;iostream&gt;</span></pre>
+<p>
+…and not have the compiler choke on you.
+</p>
+
+</div>
+</div>
+</body>
+</html>

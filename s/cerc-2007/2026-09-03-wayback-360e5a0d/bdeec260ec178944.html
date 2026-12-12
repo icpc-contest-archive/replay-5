@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/h/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:normal;font-weight:normal;font-size:13px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/h/">http://contest.felk.cvut.cz/07cerc/solved/h/ (2007-11-18 04:10)</a> (Wayback snapshot 2007-11-18 04:10; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041011/http://contest.felk.cvut.cz/07cerc/solved/h/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/h/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041011/http://contest.felk.cvut.cz:80/07cerc/solved/h/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:325"><span class="ft2">Hexagonal Parcels</span></div>
+<div style="position:absolute;top:183;left:224"><span class="ft0">hexagon.c | hexagon.C | hexagon.java | hexagon.p</span></div>
+<div style="position:absolute;top:217;left:100"><span class="ft0">A civil engineer that has recently graduated from the Czech Technical University encountered</span></div>
+<div style="position:absolute;top:235;left:100"><span class="ft0">an interesting problem and asked us for a help. The problem is more of economical than</span></div>
+<div style="position:absolute;top:254;left:100"><span class="ft0">engineering nature. The engineer needs to connect several buildings with an infrastructure.</span></div>
+<div style="position:absolute;top:273;left:100"><span class="ft0">Unfortunately, the investor is not the owner of all the land between these places. Therefore,</span></div>
+<div style="position:absolute;top:292;left:100"><span class="ft0">some properties have to be bought first.</span></div>
+<div style="position:absolute;top:319;left:100"><span class="ft0">The land is divided into a regular &quot;grid&quot; of hexagonal parcels, each of them forms an independent</span></div>
+<div style="position:absolute;top:338;left:100"><span class="ft0">unit and has the same value. Some of the parcels belong to the investor. These parcels form</span></div>
+<div style="position:absolute;top:357;left:100"><span class="ft0">four connected areas, each containing one building to be connected with the others. Your task</span></div>
+<div style="position:absolute;top:376;left:100"><span class="ft0">is to find the minimal number of parcels that must be acquired to connect the four given areas.</span></div>
+<div style="position:absolute;top:508;left:367"><span class="ft3">A</span></div>
+<div style="position:absolute;top:484;left:352"><span class="ft3">A</span></div>
+<div style="position:absolute;top:460;left:367"><span class="ft3"> A</span></div>
+<div style="position:absolute;top:412;left:367"><span class="ft3">B</span></div>
+<div style="position:absolute;top:484;left:381"><span class="ft3"> A</span></div>
+<div style="position:absolute;top:460;left:453"><span class="ft3"> C</span></div>
+<div style="position:absolute;top:436;left:468"><span class="ft3"> C</span></div>
+<div style="position:absolute;top:412;left:453"><span class="ft3">C</span></div>
+<div style="position:absolute;top:532;left:439"><span class="ft3">DD</span></div>
+<div style="position:absolute;top:602;left:100"><span class="ft0">The whole land also has a hexagonal shape with six sides, each consisting of exactly H parcels.</span></div>
+<div style="position:absolute;top:621;left:100"><span class="ft0">The above picture shows a land with H = 4, parcels with letters represent the four areas to</span></div>
+<div style="position:absolute;top:640;left:100"><span class="ft0">be connected. In this case, it is necessary to buy four additional parcels. One of the possible</span></div>
+<div style="position:absolute;top:659;left:100"><span class="ft0">solutions is marked by crosses.</span></div>
+<div style="position:absolute;top:705;left:100"><span class="ft5">Input Specification</span></div>
+<div style="position:absolute;top:743;left:100"><span class="ft0">The input contains several scenarios. Each scenario begins with an integer number H,which</span></div>
+<div style="position:absolute;top:762;left:100"><span class="ft0">specifies the size of the land, 2 &lt;= H &lt;= 20. Then there are 2.H - 1 lines representing individual</span></div>
+<div style="position:absolute;top:781;left:100"><span class="ft0">&quot;rows&quot; of the land (always oriented as in the picture). The lines contain one non-space character</span></div>
+<div style="position:absolute;top:800;left:100"><span class="ft0">for each parcel. It means the first line will contain H characters, the second line H +1, and</span></div>
+<div style="position:absolute;top:818;left:100"><span class="ft0">so on. The longest line will be the middle one, with 2.H - 1 characters. Then the &quot;length&quot;</span></div>
+<div style="position:absolute;top:837;left:100"><span class="ft0">descends and the last line contains H parcels, again.</span></div>
+<div style="position:absolute;top:864;left:100"><span class="ft0">The character representing a parcel will be either a dot (&quot;.&quot;) for the land that is not owned by</span></div>
+<div style="position:absolute;top:883;left:100"><span class="ft0">the investor, or one of the uppercase letters &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, or &quot;D&quot;. The areas of parcels occupied</span></div>
+<div style="position:absolute;top:902;left:100"><span class="ft0">by the same letter will always be connected. It means that between any two parcels in the same</span></div>
+<div style="position:absolute;top:921;left:100"><span class="ft0">area, there exists a path leading only through that area.</span></div>
+<div style="position:absolute;top:948;left:100"><span class="ft0">Beside the characters representing parcels, the lines may contain any number of spaces at any</span></div>
+<div style="position:absolute;top:967;left:100"><span class="ft0">positions to improve &quot;human readability&quot; of the input. There is always at least one space</span></div>
+<div style="position:absolute;top:986;left:100"><span class="ft0">between two letters (or the dots). After the land description, there will be one empty line and</span></div>
+<div style="position:absolute;top:1004;left:100"><span class="ft0">then the next scenario begins. The last scenario is followed by a line containing zero.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:normal;font-weight:normal;font-size:13px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041011/http://contest.felk.cvut.cz:80/07cerc/solved/h/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft5">Output Specification</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">For each scenario, output one line with the sentence &quot;You have to buy P parcels.&quot;, where</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft4">P is the minimal number of parcels that must be acquired to make all four areas connected</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft0">together.</span></div>
+<div style="position:absolute;top:1227;left:100"><span class="ft0">Areas are considered connected, if it is possible to find a path between them that leads only</span></div>
+<div style="position:absolute;top:1246;left:100"><span class="ft0">through parcels that have been bought.</span></div>
+<div style="position:absolute;top:1294;left:100"><span class="ft5">Sample Input</span></div>
+<div style="position:absolute;top:1332;left:100"><span class="ft0">4</span></div>
+<div style="position:absolute;top:1351;left:132"><span class="ft0"> B..C</span></div>
+<div style="position:absolute;top:1370;left:124"><span class="ft0">....C</span></div>
+<div style="position:absolute;top:1388;left:116"><span class="ft0">.A..C.</span></div>
+<div style="position:absolute;top:1407;left:108"><span class="ft0">.AA....</span></div>
+<div style="position:absolute;top:1426;left:116"><span class="ft0">.A....</span></div>
+<div style="position:absolute;top:1445;left:124"><span class="ft0">...DD</span></div>
+<div style="position:absolute;top:1464;left:132"><span class="ft0">....</span></div>
+<div style="position:absolute;top:1501;left:100"><span class="ft0">0</span></div>
+<div style="position:absolute;top:1566;left:100"><span class="ft5">Output for Sample Input</span></div>
+<div style="position:absolute;top:1604;left:100"><span class="ft0">You have to buy 4 parcels.</span></div>
+</body>
+</html>

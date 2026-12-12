@@ -1,0 +1,186 @@
+/*  
+Theme Name: ysu
+Theme URI: http://themespack.com
+Description: Wordpress theme duke designed by <a href="http://www.themespack.com">Free Wordpress Themes</a>.
+Version: 1.0
+Author:manoj
+Author URI: http://www.manojsadh.com
+Tags: White, custom header, fixed width, two columns, right column,Unique design, widgets, options page, Adsense, option page
+Released under the <a href="http://www.opensource.org/licenses/gpl-license.php">GPL</a>.
+*/
+/*body*/
+body {font: 10pt verdana, arial, helvetica, sans-serif;color: #f0efed;background:#2d2d2d url(https://web.archive.org/web/20160403041801im_/http://olympiads.ysu.am/wp-content/themes/ysu/icmages/bg.gif) repeat ; margin: 0px;padding: 30px 0px 0px 0px}
+#main {margin: 0px auto;width: 1000px;background: #fdf9ed;}
+#header {height: 280px;position: relative;border-bottom: 5px solid #600210;}
+#logo {position: relative;top:-300px;padding: 40px 0px 0px 40px;height:70px;}
+#logo .description{position: absolute;	left: 40px;bottom: -3px;color: #000000;font-size: 18px;}
+/*menu*/
+.sample{
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+table.sample {
+    color:#5E020F;
+    text-align: center;
+    border-width: 2px;
+    border-style: both;
+    border-color: #5E020F;
+    border-collapse: separate;
+    background-color: white;
+}
+table.sample th {
+    height: 30px;
+    border-width: 2px;
+    padding: 1px;
+    border-style: inset;
+    border-color: #5E020F;
+    background-color: white;
+}
+table.sample td {
+    width:40px;
+    border-width: 2px;
+    padding: 1px;
+    border-style: inset;
+    border-color: #5E020F;
+    background-color: white;
+}
+#menubar{height:35px;background:#680412 url(../2e/2e37156807f47f9bc4297be30bb5f11124e92f5697ffea215fed7cfa0f693b5a.png);display:block;padding:5px 0 0px 0px;font:12px Tahoma,Century gothic,verdana, Arial, sans-serif;font-weight:normal;text-transform:uppercase;}
+.lavaLampNoImage {position:relative;width:820px;padding:5px 10px;margin:0px 0px 0px 0px;overflow: hidden;}
+.lavaLampNoImage li {float: left;list-style:none;margin:0px 0px;padding:0px 0px;}
+.lavaLampNoImage li.back {width:3px;height:20px;border-bottom:5px solid #b5091f;top:6px;z-index:9;position:absolute;}
+.lavaLampNoImage li a:visited , .lavaLampNoImage li a:link{font:13px Trebuchet ms,Century gothic, Arial, Tahoma, sans seriff ;text-decoration: none;color:#ddd;outline:none;text-align:center;top:3px;letter-spacing:0;z-index:10;display:block;float:left;height:23px;position:relative;overflow:hidden;margin:auto 10px;}
+.lavaLampNoImage li a:hover, .lavaLampNoImage li a:active {border:none;color:#fff;}
+/*headings*/
+h1 {margin:0px;height: 45px;font:  23pt "Arial AMU",Lucida Sans, arial;color: #000000;}
+h1 a, h1 a:visited{color: #000000;text-decoration: none;}
+h1 a:hover{color: #000000;text-decoration: none;}
+h2 {color: #181818;margin: 0px 0px 0px;border-bottom:none;letter-spacing: -1px;font:20pt "Times New Roman",Lucida Sans, arial;padding:0px 0px 5px 0px;background:url(https://web.archive.org/web/20160403041801im_/http://olympiads.ysu.am/wp-content/themes/ysu/images/1h2.png)}
+h2 a, h2 a:visited {color: #181818;text-decoration: none;}
+h2 a:hover {color: #181818;text-decoration: none;}
+h3 {color: #333;margin: 0px 0px 2px;letter-spacing: -1px;font:18pt "Century gothic",Lucida Sans, arial;padding-bottom: 3px;}
+h4 {color: #555;margin: 0px 0px 2px;letter-spacing: -1px;font:16pt "Century gothic",Lucida Sans, arial;padding-bottom: 3px;}
+/*content*/
+#content {padding: 20px 0px 0px 25px;float: left;width: 725px;overflow: hidden;line-height: 16px;text-align: justify;font: 10pt verdana, arial, helvetica, sans-serif;color: #333333;}
+.post {clear:both; margin:20px 0px 25px 0px}
+.title {float: left;margin-left: 0px;width: 630px;}
+.post-date {width: 48px;height: 55px;float:left;background: url(https://web.archive.org/web/20160403041801im_/http://olympiads.ysu.am/wp-content/themes/ysu/images/date.png) no-repeat;}
+.post-month {font-size: 11px;text-transform: uppercase;color: #FFFFFF;text-align: center;display:block;line-height: 11px;padding-top: 2px;margin-left: -3px;}
+.post-day {font-size: 18px;text-transform: uppercase;color: #999999;text-align: center;display:block;line-height: 18px;padding-top: 7px;margin-left: -3px;}
+.entry {clear: both;padding: 5px 0px 0px 10px;}
+.comments {display: block;font:10px;float: left;margin: 0;padding: 4px 0px 4px 5px; color: #979797;border:1px  solid#111111; width:100%}
+.author {display: block;margin: 0;padding:0px 0px 4px 5px;font-weight: normal;color: #6a0513;}
+.navigation {clear: both;padding: 10px 0px;}
+.navigation a, .navigation a:visited {color: #30af0e;}
+.previous-entries a {float: left;padding-left: 12pt;font-weight: bold;}
+.next-entries a {float: right;padding-right: 12pt;font-weight: bold;}
+/*sidebar*/
+.language{
+    float:right;
+    width: 250px;
+    height: 35px;
+}
+.language li{
+    list-style-type:none;
+    float:right;
+    text-decoration: none;
+}
+.language a{
+    padding-left: 5px;
+    width: 20px;
+    float:right;
+}
+#sidebar {float: right;padding: 0px 10px 20px 0px;width: 220px;color: #666666;overflow: hidden;}
+#box{float:left;padding:10px;}
+#sidebar h2, #sidebar .sidebartitle{font:bold 16px verdana,verdana, Arial, sans-serif;color: #181818;background:#680412 url(../a8/a80d31b162688630750fcb705bb0c46e6c2fc0e54a03edbecac9fb7616989d73.jpg) repeat-x;margin: 20px 0px 0px 0px;padding:5px 0 5px 5px;text-transform: uppercase;line-height:16px;	border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px;}
+#sidebar , #sidebar {display: block;padding: 7px 0;width: 220px;font: 9pt verdana, arial, helvetica, sans-serif;text-decoration: none;color: #222222;border-bottom:1px dashed #cfd0d0;background:#fdf9ed;text-indent:3px}
+#sidebar {color: #30af0e;text-decoration: none;padding: 7px 0;}
+#sidebar ul {margin: 0;padding: 0;}
+#sidebar ul li {list-style: none;margin: 0;padding: 0;border: none;}
+#sidebar ul li ul {padding: 0;margin: 0;background:#f3f3f3}
+#sidebar ul li ul li{padding: 0px 0 0px 0px;background:#f3f3f3}
+#sidebar ul li ul li ul li{
+padding: 1px 0 1px 10px;border: none;}
+ul.sidecol li{padding-left: 0px !important;}
+ul.sidecol li{padding-left: 0px ;}
+li.widget_calendar td {padding: 1px 7px;}
+.textwidget {padding-top: 5px;}
+/*comments*/
+#comments, #respond {padding: 10px 0 5px 0;clear: both;}
+.commentlist {margin: 10px 0px;padding-left: 20px;line-height: 130%;}
+.commentlist li{padding: 5px 10px;}
+.commentlist cite {font-size: 14px;color: #02a2ff;}
+.commentlist cite a, .commentlist cite a:visited {color: #02a2ff;}
+.commentlist small {margin-bottom: 5px;display: block;font-size: 87%;}
+#commentform {margin-top: 10px;font: 10px;}
+#commentform p {padding: 6px 0px;margin: 0px;}
+#commentform label{color: #787878;font-size: 77%;}
+#commentform input{width: 270px;background:#ffffff;border: 1px solid #97a9ae;padding: 3px;margin-top: 3px;}
+#commentform textarea{width: 690px;height: 115px;background:#ffffff;border: 1px solid #97a9ae;padding: 2px;margin-top: 3px;}
+#commentform textarea:focus, #commentform input[type="text"]:focus {background: #ffffff;}
+#commentform #submit{background:#640411;font: 14px ;color: #ffffff;border:1px solid #640411;float:left;width: 130px;height: 28px;cursor: pointer;border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px;}
+/*Search*/
+#searchform {margin: 15px 0 0;}
+#searchform br {display: none;}
+#searchform #s {border:1px solid #618806;width: 140px;height: 20px;padding: 4px 5px 0px 5px;border: 1px solid #30af0e;background: #fff;margin-right: 2px;color: #000000;font-weight: normal;}
+#searchform input {background:#30af0e ;border:1px solid #fff;width: 57px;height: 28px;font:22px ;color: #ffffff;vertical-align: middle;}
+
+/*footer*/
+#footer {clear: both;border-top: 5px solid #600210;background: #fdf9ed;padding:10px 10px 5px 10px;height: 130px;font-size: 8pt;color: #000000;}
+#footer a {text-decoration: none;font-size: 8pt;color: #6a0513;}
+#footer a:hover {color: #000;}
+/*Other*/
+.center {text-align: center;}
+a,a:visited {color: #6a0513;text-decoration: none;}
+a:hover {color: #6a0513;text-decoration: none;}
+img {border: none;}
+form {margin:0px;padding:0px;}
+p {padding: 0px 0px 15px;margin: 0px;}
+img.center, img[align="center"] {display: block;margin-left: auto;margin-right: auto;}
+.alignleft {float: left;}
+img.alignleft, img[align="left"] {float:left;margin: 2px 10px 5px 0px;}
+.alignright {float: right;}
+img.alignright, img[align="right"] {float:right;margin: 2px 0px 5px 10px;}
+.clear {clear:both;}
+hr.clear {clear:both;visibility: hidden;margin: 0px;padding: 0px;}
+
+/* Fix floats */
+
+img {border: none;}
+form {margin:0px;padding:0px;}
+p {padding: 0px 0px 15px;margin: 0px;}
+img.center, img[align="center"] {display: block;margin-left: auto;margin-right: auto;}
+.alignleft {float: left;}
+img.alignleft, img[align="left"] {float:left;margin: 2px 10px 5px 0px;}
+.alignright {float: right;}
+img.alignright, img[align="right"] {float:right;margin: 2px 0px 5px 10px;}
+.clear {clear:both;}
+hr.clear {clear:both;visibility: hidden;margin: 0px;padding: 0px;}
+.aligncenter {display: block;margin-left: auto;margin-right: auto;}
+.alignleft {float: left;}
+.alignright {float: right;}
+
+/* image caption */
+.wp-caption {
+	border: 1px solid #ddd;
+	text-align: center;
+	background-color: #f3f3f3;
+	padding-top: 4px;
+	margin: 10px;
+	-moz-border-radius: 3px;
+	-khtml-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+}
+
+.wp-caption img {
+	margin: 0;
+	padding: 0;
+	border: 0 none;
+}
+
+.wp-caption-dd {
+	font-size: 11px;
+	line-height: 17px;
+	padding: 0 4px 5px;
+	margin: 0;
+}

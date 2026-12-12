@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/b/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/b/">http://contest.felk.cvut.cz/07cerc/solved/b/ (2007-11-16 10:06)</a> (Wayback snapshot 2007-11-16 10:06; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071116100658/http://contest.felk.cvut.cz/07cerc/solved/b/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/b/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071116100658/http://contest.felk.cvut.cz:80/07cerc/solved/b/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:272"><span class="ft1">Central Europe Regional Contest 2007</span></div>
+<div style="position:absolute;top:137;left:328"><span class="ft2">Strange Billboard</span></div>
+<div style="position:absolute;top:183;left:192"><span class="ft0">billboard.c | billboard.C | billboard.java | billboard.p</span></div>
+<div style="position:absolute;top:216;left:100"><span class="ft0">The marketing and public-relations department of the Czech Technical University has designed</span></div>
+<div style="position:absolute;top:235;left:100"><span class="ft0">a new reconfigurable mechanical Flip-Flop Bill-Board (FFBB). The billboard is a regular two-</span></div>
+<div style="position:absolute;top:253;left:100"><span class="ft0">dimensional grid of R × C square tiles made of plastic. Each plastic tile is white on one side and</span></div>
+<div style="position:absolute;top:272;left:100"><span class="ft0">black on the other. The idea of the billboard is that you can create various pictures by flipping</span></div>
+<div style="position:absolute;top:291;left:100"><span class="ft0">individual tiles over. Such billboards will hang above all entrances to the university and will be</span></div>
+<div style="position:absolute;top:310;left:100"><span class="ft0">used to display simple pictures and advertise upcoming academic events.</span></div>
+<div style="position:absolute;top:337;left:100"><span class="ft0">To change pictures, each billboard is equipped with a &quot;reconfiguration device&quot;. The device is</span></div>
+<div style="position:absolute;top:356;left:100"><span class="ft0">just an ordinary long wooden stick that is used to tap the tiles. If you tap a tile, it flips over to</span></div>
+<div style="position:absolute;top:375;left:100"><span class="ft0">the other side, i.e., it changes from white to black or vice versa. Do you agree this idea is very</span></div>
+<div style="position:absolute;top:393;left:100"><span class="ft0">clever?</span></div>
+<div style="position:absolute;top:420;left:100"><span class="ft0">Unfortunately, the billboard makers did not realize one thing. The tiles are very close to each</span></div>
+<div style="position:absolute;top:439;left:100"><span class="ft0">other and their sides touch. Whenever a tile is tapped, it takes all neighboring tiles with it and</span></div>
+<div style="position:absolute;top:458;left:100"><span class="ft0">all of them flip over together. Therefore, if you want to change the color of a tile, all neighboring</span></div>
+<div style="position:absolute;top:477;left:100"><span class="ft0">tiles change their color too. Neighboring tiles are those that touch each other with the whole</span></div>
+<div style="position:absolute;top:496;left:100"><span class="ft0">side. All inner tiles have 4 neighbors, which means 5 tiles are flipped over when tapped. Border</span></div>
+<div style="position:absolute;top:515;left:100"><span class="ft0">tiles have less neighbors, of course.</span></div>
+<div style="position:absolute;top:666;left:100"><span class="ft0">For example, if you have the billboard configuration shown in the left picture above and tap the</span></div>
+<div style="position:absolute;top:685;left:100"><span class="ft0">tile marked with the cross, you will get the picture on the right. As you can see, the billboard</span></div>
+<div style="position:absolute;top:704;left:100"><span class="ft0">reconfiguration is not so easy under these conditions. Your task is to find the fastest way to</span></div>
+<div style="position:absolute;top:723;left:100"><span class="ft0">&quot;clear&quot; the billboard, i.e., to flip all tiles to their white side.</span></div>
+<div style="position:absolute;top:769;left:100"><span class="ft4">Input Specification</span></div>
+<div style="position:absolute;top:807;left:100"><span class="ft0">The input consists of several billboard descriptions. Each description begins with a line con-</span></div>
+<div style="position:absolute;top:826;left:100"><span class="ft0">taining two integer numbers R and C (1 &lt;= R,C &lt;= 16) specifying the billboard size. Then there</span></div>
+<div style="position:absolute;top:845;left:100"><span class="ft0">are R lines, each containing C characters. The characters can be either an uppercase letter &quot;X&quot;</span></div>
+<div style="position:absolute;top:864;left:100"><span class="ft0">(black) or a dot &quot;.&quot; (white). There is one empty line after each map. The input is terminated</span></div>
+<div style="position:absolute;top:882;left:100"><span class="ft0">by two zeros in place of the board size.</span></div>
+<div style="position:absolute;top:929;left:100"><span class="ft4">Output Specification</span></div>
+<div style="position:absolute;top:967;left:100"><span class="ft0">For each billboard, print one line containing the sentence &quot;You have to tap T tiles.&quot;, where</span></div>
+<div style="position:absolute;top:986;left:100"><span class="ft3">T is the minimal possible number of taps needed to make all squares white. If the situation</span></div>
+<div style="position:absolute;top:1004;left:100"><span class="ft0">cannot be solved, output the string &quot;Damaged billboard.&quot;instead.</span></div>
+</body>
+</html><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<title>pg_0002</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+
+
+<div style="position:absolute;top:1110;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071116100658/http://contest.felk.cvut.cz:80/07cerc/solved/b/pg_0002.jpg" ALT=""></div>
+<div style="position:absolute;top:1125;left:100"><span class="ft4">Sample Input</span></div>
+<div style="position:absolute;top:1163;left:100"><span class="ft0">55</span></div>
+<div style="position:absolute;top:1181;left:100"><span class="ft0">XX.XX</span></div>
+<div style="position:absolute;top:1200;left:100"><span class="ft0">X.X.X</span></div>
+<div style="position:absolute;top:1219;left:100"><span class="ft0">.XXX.</span></div>
+<div style="position:absolute;top:1238;left:100"><span class="ft0">X.X.X</span></div>
+<div style="position:absolute;top:1257;left:100"><span class="ft0">XX.XX</span></div>
+<div style="position:absolute;top:1294;left:100"><span class="ft0">55</span></div>
+<div style="position:absolute;top:1313;left:100"><span class="ft0">.XX.X</span></div>
+<div style="position:absolute;top:1332;left:100"><span class="ft0">.....</span></div>
+<div style="position:absolute;top:1351;left:100"><span class="ft0">..XXX</span></div>
+<div style="position:absolute;top:1370;left:100"><span class="ft0">..X.X</span></div>
+<div style="position:absolute;top:1388;left:100"><span class="ft0">..X..</span></div>
+<div style="position:absolute;top:1426;left:100"><span class="ft0">15</span></div>
+<div style="position:absolute;top:1445;left:100"><span class="ft0">...XX</span></div>
+<div style="position:absolute;top:1483;left:100"><span class="ft0">55</span></div>
+<div style="position:absolute;top:1501;left:100"><span class="ft0">...X.</span></div>
+<div style="position:absolute;top:1520;left:100"><span class="ft0">...XX</span></div>
+<div style="position:absolute;top:1539;left:100"><span class="ft0">.XX..</span></div>
+<div style="position:absolute;top:1558;left:100"><span class="ft0">..X..</span></div>
+<div style="position:absolute;top:1577;left:100"><span class="ft0">.....</span></div>
+<div style="position:absolute;top:1614;left:100"><span class="ft0">89</span></div>
+<div style="position:absolute;top:1633;left:100"><span class="ft0">..XXXXX..</span></div>
+<div style="position:absolute;top:1652;left:100"><span class="ft0">.X.....X.</span></div>
+<div style="position:absolute;top:1671;left:100"><span class="ft0">X..X.X..X</span></div>
+<div style="position:absolute;top:1690;left:100"><span class="ft0">X.......X</span></div>
+<div style="position:absolute;top:1708;left:100"><span class="ft0">X.X...X.X</span></div>
+<div style="position:absolute;top:1727;left:100"><span class="ft0">X..XXX..X</span></div>
+<div style="position:absolute;top:1746;left:100"><span class="ft0">.X.....X.</span></div>
+<div style="position:absolute;top:1765;left:100"><span class="ft0">..XXXXX..</span></div>
+<div style="position:absolute;top:1802;left:100"><span class="ft0">00</span></div>
+<div style="position:absolute;top:1867;left:100"><span class="ft4">Output for Sample Input</span></div>
+<div style="position:absolute;top:1905;left:100"><span class="ft0">You have to tap 5 tiles.</span></div>
+<div style="position:absolute;top:1924;left:100"><span class="ft0">Damaged billboard.</span></div>
+<div style="position:absolute;top:1942;left:100"><span class="ft0">You have to tap 1 tiles.</span></div>
+<div style="position:absolute;top:1961;left:100"><span class="ft0">You have to tap 2 tiles.</span></div>
+<div style="position:absolute;top:1980;left:100"><span class="ft0">You have to tap 25 tiles.</span></div>
+</body>
+</html>

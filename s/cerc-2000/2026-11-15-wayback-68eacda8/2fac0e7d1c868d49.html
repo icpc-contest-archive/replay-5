@@ -1,0 +1,813 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.2//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/ascii/98fee/problems.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE>Zadani uloh lokalni kola FEL CVUT, 1998</TITLE>
+   <META NAME="Description" CONTENT="ACM Collegiate Programming Contest,
+         ulohy lokalniho kola Fakulty elektrotechnicke, rocnik 1998.">
+   <META NAME="Keywords" CONTENT="ACM, Programming Contest, CERC, FEL CVUT">
+   <META NAME="Author" CONTENT="Martin Kacer">
+   <META NAME="Generator" CONTENT="hand made (using NEdit)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/ascii/98fee/problems.html">http://contest.felk.cvut.cz/ascii/98fee/problems.html (2000-12-17 00:19)</a> (Wayback snapshot 2000-12-17 00:19; website copy, 67 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2000.html">cerc-2000</a> &middot; <a href="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/ascii/98fee/problems.html">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/ascii/98fee/problems.html">live</a></div>
+
+
+<!-- ***** klikaci mapy ***** -->
+
+<!-- linka s kodovanim cestiny -->
+<MAP NAME="map-czset">
+   <AREA SHAPE="Circle" COORDS="386,15,16" ALT="ISO-8859-2"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/iso2/98fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="419,15,16" ALT="Windows 1250"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/1250/98fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="452,15,16" ALT="IBM CP 852"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/852/98fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="484,15,16" ALT="Macintosh EE"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/mac/98fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="518,15,16" ALT="Ascii 7-bit"
+   HREF="2fac0e7d1c868d49.html">
+   <AREA SHAPE="Rect" COORDS="518,19,580,31" ALT="vybrat kodovani"
+   HREF="81aa8e833bfe16bb.html">
+   
+   <AREA SHAPE="Circle" COORDS="78,15,16" ALT="English Version"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/ascii/98fee/problemsE.html">
+   <AREA SHAPE="Rect" COORDS="14,19,72,31" ALT="English Version"
+   HREF="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/ascii/98fee/problemsE.html">
+</MAP>
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="../../_assets/af/afd77512326ca7a52fd9f12111caccabab2494a79fc037e6f111f2a63403ddde.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="../../_assets/9b/9b5214eb1393624ea8354f338590deee5f02b574568a4e07aa08b69c45250156.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="https://web.archive.org/web/20001217001900/http://contest.felk.cvut.cz/ascii/img/line-czech-2.gif" WIDTH=592 HEIGHT=32 BORDER=0
+ALT="kodovani cestiny" USEMAP="#map-czset">
+
+
+<P><TABLE WIDTH=600 BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD>
+
+<P ALIGN="Center">Katedra pocitacu CVUT FEL &amp; Czech ACM Chapter
+
+<P ALIGN="Center">Soutez v&nbsp;programovani 1998
+
+<H2 ALIGN="Center">Politicka strana PSOS</H2>
+
+<P>V&nbsp;souvislosti s&nbsp;nadchazejicimi volbami v&nbsp;CR vzniklo
+nekolik novych politickych stran. Jednou z&nbsp;techto stran je i strana
+<I>Programatori za Stabilni Operacni Systemy</I> (PSOS), ktera jiste zaujme
+nejen originalnimi predvolebnimi sliby. Hlavni bod volebniho programu PSOS
+je zrejmy z&nbsp;nazvu strany, bylo by vsak chybne domnivat se, ze je to bod
+jediny.
+
+<P>Protoze chce strana PSOS uspet ve volbach co nejlepe, rozhodla
+se nasadit do predvolebniho boje i vypocetni techniku.
+Z&nbsp;penez zahranicnich sponzoru byl zakoupen vykonny superpocitac
+optimalizovany pro vypocty v&nbsp;predvolebni kampani.
+Problem ovsem spociva v&nbsp;programovem vybaveni.
+Protoze je cely projekt prisne tajny, neni mozne zadat tvorbu
+softwaru nektere z&nbsp;renomovanych pocitacovych firem.
+Predsednictvo strany PSOS se tedy obraci na vas s&nbsp;zadosti
+o&nbsp;pomoc. Vasim ukolem je vytvorit sadu programu, ktera pomuze
+strane PSOS vyhrat volby.
+
+<P ALIGN="Right">Prejeme vam mnoho uspechu.</P>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="cas"></A><H2 ALIGN="Center">Metricky cas</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>cas.c, cas.p, cas.C</TT>)
+
+<P>Jednim z&nbsp;nejdulezitejsich bodu volebniho programu strany PSOS je
+take zavedeni tzv. <I>metrickeho casu</I> z&nbsp;duvodu mnohem snadnejsi
+manipulace v&nbsp;operacnich systemech. Tim se tyto systemy stavaji
+stabilnejsimi, coz je samozrejme hlavnim cilem strany.
+
+<P>Delka dne v&nbsp;metrickem casu zustava, ale ten se dale deli na 10
+metrickych hodin (mhod), kazda mhod na 100 metrickych minut
+(mmin), kazda mmin na 100 metrickych sekund (msec). 10 metrickych
+dnu (mden) tvori metricky tyden (mtyden), 10 metrickych tydnu
+metricky mesic (mmesic) a 10 metrickych mesicu tvori metricky rok
+(mrok). Na prvni pohled je zrejme, ze takove pocitani casu je
+mnohem vyhodnejsi.
+
+<P>Nektere opozicni strany vsak stale prichazeji s&nbsp;namitkami, ze
+prechod na tento novy cas se neobejde zcela bez problemu.
+Predseda PSOS se rozhodl, ze tyto namitky vyresi jednou provzdy
+tim, ze vyda <I>freeware</I> program na prevod mezi obema druhy
+pocitani casu. Vasim ukolem je napsat cast tohoto programu,
+prevod z&nbsp;klasickeho (stareho) pocitani casu na cas metricky.
+Metricke hodiny, metricke minuty a metricke sekundy se
+pocitaji stejne jako v&nbsp;klasickem tvaru od 0, metricke dny a
+metricke mesice se pocitaji od 1. Existuje metricky rok 0. Pri
+prevodu casu zaokrouhlujte metricke sekundy na cela cisla dolu.
+0:0:0 1.1.2000 klasickeho casu je 0:0:0 1.1.0 casu metrickeho.
+
+Pocitejte s&nbsp;tim, ze klasicky rok je prestupny, pokud je beze
+zbytku delitelny ctyrmi. Vyjimkou jsou roky, ktere jsou beze
+zbytku delitelne stem - ty jsou prestupne pouze tehdy, pokud jsou
+zaroven delitelne take ctyrmi sty. Tedy napriklad roky 1996, 2400
+a 2000 jsou prestupne, roky 1900, 2300 a 2002 nikoli.
+
+
+<H3>Specifikace vstupu</H3>
+
+Prvni radek vstupu obsahuje cele kladne cislo <VAR>N</VAR>, ktere udava
+pocet zadani. Pote nasleduje presne <VAR>N</VAR> nezavislych zadani. Kazde
+zadani je na jedinem radku ve tvaru
+"<TT><VAR>hodina</VAR>:<VAR>minuta</VAR>:<VAR>sekunda</VAR>
+<VAR>den</VAR>.<VAR>mesic</VAR>.<VAR>rok</VAR></TT>", kde <VAR>hodina</VAR>,
+<VAR>minuta</VAR>, <VAR>sekunda</VAR>, <VAR>den</VAR>, <VAR>mesic</VAR> a
+<VAR>rok</VAR> je cas a datum v&nbsp;klasickem tvaru. Omezeni vsech cisel je
+podle klasickych pravidel pro datum, <VAR>2000 &lt;= rok &lt;= 50000</VAR>.
+
+
+<H3>Specifikace vystupu</H3>
+
+Pro kazde zadani vypiste prave jednu radku ve tvaru
+"<TT><VAR>mhod</VAR>:<VAR>mmin</VAR>:<VAR>msec</VAR>
+<VAR>mden</VAR>.<VAR>mmesic</VAR>.<VAR>mrok</VAR></TT>", kde
+<VAR>mhod</VAR>, <VAR>mmin</VAR>, <VAR>msec</VAR>, <VAR>mden</VAR>,
+<VAR>mmesic</VAR> a <VAR>mrok</VAR> je cas a datum v&nbsp;metrickem tvaru.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+7
+0:0:0 1.1.2000
+10:10:10 1.3.2001
+0:12:13 1.3.2400
+23:59:59 31.12.2001
+0:0:1 20.7.7478
+0:20:20 21.7.7478
+15:54:44 2.10.20749
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+0:0:0 1.1.0
+4:23:72 26.5.0
+0:8:48 58.2.146
+9:99:98 31.8.0
+0:0:1 100.10.2000
+0:14:12 1.1.2001
+6:63:0 7.3.6848
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="foto"></A><H2 ALIGN="Center">Foto</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>foto.c, foto.p, foto.C</TT>)
+
+<P>Volebni kampan je v&nbsp;plnem proudu, a proto se i strana PSOS
+rozhodla investovat nejakou tu miliardu do propagace.
+Nejmenovany poslanec teto strany prisel s originalni myslenkou,
+ze by strana mohla volicum predhodit skupinovou fotografii
+jejich poslaneckeho klubu. Avsak ani po mnoha mitincich,
+konferencich a zasedanich se poslanci nedokazali dohodnout,
+v&nbsp;jakem poradi budou na fotografii stat. Kdyz jim navic jejich
+stranicky fotograf sdelil, ze se na fotografii vsichni
+nevejdou, zacalo byt v&nbsp;kuloarech opravdu horko. Nakonec
+poslanci v&nbsp;tajnem hlasovani rozhodli, ze problem vyresi
+demokraticky - vyfotografuji se ve vsech moznych variacich
+a na kazde nastence ci billboardu vystavi jinou fotografii.
+Jelikoz byly v&nbsp;teto souvislosti zaznamenany pripady
+korupce, kdy se nekteri poslanci snazili prosadit propagaci
+sve vlastni osoby na ukor ostatnich, rozhodlo vedeni strany
+vnest do zmatku okolo fotografii poradek.
+Kazdemu poslanci bylo prideleno jedinecne <I>Identifikacni Cislo</I>
+(ICO), kazda fotografie se tedy dala popsat posloupnosti ICO
+cisel. To umoznilo jednotlive posloupnosti resp. fotografie
+usporadat. Na mnozine posloupnosti (variaci) stejne delky je
+definovano usporadani takto: variace <VAR>p</VAR> je vetsi nez variace
+<VAR>q</VAR> prave tehdy, kdyz existuje <VAR>i</VAR> takove, ze
+<VAR>p<SUB>j</SUB> = q<SUB>j</SUB></VAR> pro kazde <VAR>j &lt i</VAR> a
+<VAR>p<SUB>i</SUB> &gt; q<SUB>i</SUB></VAR>, kde <VAR>x<SUB>i</SUB></VAR> je
+ICO <VAR>i</VAR>-teho poslance ve variaci <VAR>x</VAR>. Vasim ukolem je pro
+zadanou variaci <VAR>r</VAR> urcit jeji poradove cislo v&nbsp;takto
+usporadane mnozine variaci.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstupni soubor obsahuje na prvnim radku cele kladne cislo <VAR>N</VAR>,
+ktere udava pocet zadani. Dale nasleduje <VAR>N</VAR> zadani. Kazde zadani
+je tvoreno dvema radky. Prvni radek kazdeho zadani obsahuje
+prirozena cisla <VAR>n</VAR> a <VAR>k</VAR>,
+<VAR>1 &lt;= k &lt;= n &lt;= 12</VAR>, kde <VAR>n</VAR>
+je celkovy pocet poslancu a <VAR>k</VAR> je pocet poslancu, kteri se
+vejdou na jednu fotografii. Druhy radek obsahuje <VAR>k</VAR> prirozenych
+cisel z rady <VAR>1</VAR> az <VAR>n</VAR> (kazde nejvyse jednou).
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazdou ulohu vytisknete text "<TT>Variace cislo <VAR>I</VAR> ma
+poradove cislo <VAR>J</VAR>.</TT>", kde <VAR>I</VAR> je cislo
+zadani (pocitano od 1) a <VAR>J</VAR> je poradove cislo variace (pocitano
+take od 1).
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+4
+1 1
+1
+5 1
+4
+3 3
+1 2 3
+5 3
+5 3 1
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Variace cislo 1 ma poradove cislo 1.
+Variace cislo 2 ma poradove cislo 4.
+Variace cislo 3 ma poradove cislo 1.
+Variace cislo 4 ma poradove cislo 55.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="jeskyne"></A><H2 ALIGN="Center">Jeskyne</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>jeskyne.c, jeskyne.p,
+jeskyne.C</TT>)
+
+<P>Pred casem byl objeven rozsahly komplex jeskyni. Politicka strana
+PSOS se to dozvedela a aby si ziskala co nejvice volicu, okamzite
+zaradila do sveho volebniho programu, ze tyto jeskyne zpristupni
+verejnosti.
+
+<P>Byla zde vsak jedna podstatna skutecnost, ktera teto politicke
+strane nejak unikla - komplex jeskyni je cely zaplaveny. Protoze
+si predstavitele strany PSOS nechteli udelat prilis velkou ostudu,
+zacali premyslet, jak celou situaci vyresit v&nbsp;pripade, ze volby
+vyhraji a budou muset sve sliby plnit. Ve strane se ozyvaly ruzne
+navrhy, jako napr. zridit u vchodu pujcovnu s&nbsp;potapecskymi
+potrebami nebo provozovat prohlidky malymi ponorkami. Jako
+nejpravdepodobnejsi varianta se vsak jevi nechat vodu z jeskyni
+vycerpat. Podzemni prostory jsou nyni dokonale zmapovany, to
+znamena, ze se presne vi, ve kterych mistech je prostor zaplneny
+vodou. Nase strana by se rada dozvedela, kolik litru vody bude
+muset vycerpat, a tak shani sikovneho programatora, ktery by pro
+ni vytvoril program pro vypocet tohoto mnozstvi vody na zaklade
+udaju o podzemnich dutinach.
+
+<P>Prostory zaplnene vodou se skladaji z&nbsp;krychli o strane delky
+1&nbsp;metr. Lze pochopitelne vycerpat pouze souvisle prostory (tzn.
+prostory tvorene sousednimi krychlemi), ktere zasahuji az do
+nejvrchnejsi vrstvy. Krychle jsou sousedni, jestlize maji
+spolecnou jednu stenu.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Prvni radek obsahuje cele kladne cislo <VAR>N</VAR>,
+<VAR>1 &lt;= N &lt;= 100000</VAR>. Dale nasleduje <VAR>N</VAR> zadani.
+Kazde zadani zacina radkem, na kterem je trojice celych cisel
+<VAR>X</VAR>,&nbsp;<VAR>Y</VAR>,&nbsp;<VAR>Z</VAR> oddelenych
+mezerami, <VAR>1 &lt;= X,Y,Z &lt;= 100</VAR>. Vsechny zaplavene prostory
+jeskyne jsou uvnitr kvadru o stranach
+<VAR>X</VAR>,&nbsp;<VAR>Y</VAR>,&nbsp;<VAR>Z</VAR> metru.
+Na dalsich radcich je popsano postupne <VAR>Z</VAR> vrstev jednotkovych
+krychli. Kazda vrstva zacina radkem s&nbsp;jedinym cislem <VAR>P</VAR>,
+ktere urcuje pocet zaplavenych krychli v&nbsp;teto vrstve. Dale nasleduje
+<VAR>P</VAR> radku, kazdy z&nbsp;nich obsahuje dve cisla <VAR>R</VAR> a
+<VAR>S</VAR>, <VAR>1 &lt;= R &lt;= X</VAR>, <VAR>1 &lt;= S &lt;= Y</VAR>.
+Cisla <VAR>R</VAR> a <VAR>S</VAR> jsou souradnice zaplavene krychle
+v&nbsp;metrech.
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani vypiste na vystup jedinou vetu
+"<TT>Je nutne vycerpat <VAR>X</VAR> litru vody.</TT>", kde misto
+<VAR>X</VAR> uvedte  maximalni mnozstvi vody v litrech, ktere lze vycerpat,
+tedy velikost zaplavenych prostor dostupnych z&nbsp;vrchni strany jeskyne.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+2
+4 4 5
+1
+3 3
+2
+1 2
+3 3
+4
+1 2
+2 2
+2 3
+3 3
+2
+3 3
+1 1
+0
+3 7 2
+1
+2 4
+5
+1 4
+2 3
+2 4
+2 5
+3 4
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Je nutne vycerpat 8000 litru vody.
+Je nutne vycerpat 6000 litru vody.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="kod"></A><H2 ALIGN="Center">Kod</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>kod.c, kod.p, kod.C</TT>)
+
+<P>Zasedaci poradek poslancu v&nbsp;parlamentu je osemetna vec. Nekteri
+chteji sedet v&nbsp;prednich radach, protoze je tam vice svetla,
+nekteri v&nbsp;zadnich radach, protoze je tam svetla mene a vice
+klidu, dalsi touzi predevsim po tom, aby mohli sedet u okna.
+Navic musi vysledny zasedaci poradek
+zustat v&nbsp;naproste tajnosti, aby nikdo nevedel, kdo vedle koho
+sedi, protoze vedle sebe sedici poslanci se mohou navzajem
+ovlivnovat. A tak, abychom nemeli zmanipulovany parlament,
+odhlasovali si poslanci, ze jejich umisteni se zakoduje
+<I>Supertajnym Kodem</I>, ktery bude znat pouze
+nekolik spolehlivych supertajnych agentu.
+Supertajny Kod delky <VAR>n</VAR> se znaci <VAR>SK(n)</VAR>, tvori jej
+posloupnost vsech ruznych binarnich retezcu delky <VAR>n</VAR> a ma tedy
+<VAR>2<SUP>n</SUP></VAR> prvku. Pro generovani posloupnosti se pouziva
+nasledujiciho rekurzivniho algoritmu:
+
+<UL>
+   <LI><VAR>SK(1) = [0, 1]</VAR>
+   <LI><VAR>SK(n) = 0.SK(n-1) + 1.REV{SK(n-1)}</VAR>
+</UL>
+
+Kde
+
+<UL>
+   <LI><VAR>[0, 1]</VAR> je posloupnost skladajici se ze dvou binarnich
+   retezcu delky 1, prvnim z&nbsp;techto retezcu je "0" a druhym "1".
+   
+   <LI><VAR>b.SK(x)</VAR> znamena kod, ktery vznikne z&nbsp;kodu
+   <VAR>SK(x)</VAR> tak, ze se pred zacatek kazdeho retezce
+   v&nbsp;posloupnosti predradi cislice <VAR>b</VAR>.
+   
+   <LI><VAR>REV{SK(x)}</VAR> znamena opacnou posloupnost nez je
+   <VAR>SK(x)</VAR>, tedy posledni retezec je prvni, predposledni druhy atd.
+   <BR>Pozor: prevraci se poradi retezcu, nikoli poradi binarnich
+   cislic uvnitr retezce.
+
+   <LI><VAR>X + Y</VAR> znaci spojeni posloupnosti <VAR>X</VAR> a
+   <VAR>Y</VAR> za sebe.
+</UL>
+
+<P>Kazde sedadlo v&nbsp;parlamentu ma svoje cislo, cisla sedadel tvori
+souvislou posloupnost zacinajici jednickou. Supertajny Kod
+<VAR>SK(n)</VAR> se generuje popsanym zpusobem pro vetsi a vetsi
+<VAR>n</VAR>, a to tak dlouho, nez je delka kodu (tedy pocet binarnich
+retezcu v&nbsp;posloupnosti) vetsi nebo rovna nejvyssimu existujicimu cislu
+sedadla. Sedadlu s&nbsp;cislem <VAR>s</VAR> je prirazen vzdy takovy binarni
+retezec, ktery se vyskytuje na <VAR>s</VAR>-tem miste v&nbsp;posloupnosti
+<VAR>SK(n)</VAR>. Tyto tajne kody se pak rozdaji poslancum.
+
+<P>Problem nastava ve chvili, kdy poslanec prijde do parlamentu,
+prohleda svoji aktovku, vynda papirek s&nbsp;kodem a hleda misto, kde
+by se posadil. Pro tyto ucely predseda parlamentu rozhodl
+vytvorit program, do ktereho poslanec zada svuj Supertajny Kod a
+zjisti podle nej cislo sveho sedadla. Jak jiz jiste tusite, tento
+program mate za ukol vytvorit.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Prvni radek vstupu obsahuje cele kladne cislo <VAR>N</VAR>, ktere udava
+pocet poslancu hledajicich sve misto. Dale nasleduje <VAR>N</VAR>
+samostatnych zadani. Kazde zadani reprezentuje jednoho poslance
+a sklada se ze dvou radek. Na prvnim z&nbsp;nich je delka kodu <VAR>k</VAR>,
+<VAR>1 &lt;= k &lt;= 30</VAR>, na druhem radku je pak samotny kod
+tvoreny presne <VAR>k</VAR> znaky. Kazdy z&nbsp;techto znaku je bud
+<TT>0</TT> nebo <TT>1</TT>.
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazdeho poslance musi vystup obsahovat prave jeden radek a na
+nem vetu "<TT>Poslanec <VAR>P</VAR> se posadi na sedadlo cislo
+<VAR>S</VAR>.</TT>" Namisto <VAR>P</VAR> doplnte poradove cislo daneho
+zadani (pocinaje jednickou). Namisto <VAR>S</VAR> doplnte
+vypocitane cislo sedadla, tedy poradi zadaneho binarniho retezce
+v&nbsp;kodu <VAR>SK(k)</VAR>.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+5
+1
+0
+4
+0000
+4
+1000
+4
+1111
+8
+10101010
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Poslanec 1 se posadi na sedadlo cislo 1.
+Poslanec 2 se posadi na sedadlo cislo 1.
+Poslanec 3 se posadi na sedadlo cislo 16.
+Poslanec 4 se posadi na sedadlo cislo 11.
+Poslanec 5 se posadi na sedadlo cislo 205.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="okrsky"></A><H2 ALIGN="Center">Okrsky</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>okrsky.c, okrsky.p,
+okrsky.C</TT>)
+
+<P>Predpokladejme, ze byl v&nbsp;CR zaveden vetsinovy volebni system
+s&nbsp;<VAR>M</VAR> okrsky. V&nbsp;kazdem volebnim okrsku
+s&nbsp;<VAR>O</VAR>&nbsp;opravnenymi volici, ktery zaroven predstavuje jedno
+misto v&nbsp;parlamentu, soutezi mezi sebou kandidati mnoha stran. Kandidat
+je zvolen, ma-li vice hlasu nez libovolny jiny kandidat. Neni znam celkovy
+pocet stran, ani jestli vsechny strany kandiduji ve vsech volebnich
+okrscich.
+
+<P>Predseda strany PSOS zadal svemu tymu za ukol vytvorit program, ktery mu
+rekne, jaky minimalni pocet hlasu zajistuje strane absolutni vitezstvi ve
+volbach, tedy nadpolovicni pocet kresel v&nbsp;parlamentu. Vsichni opravneni
+volici se zucastni voleb a daji nekteremu kandidatovi svuj hlas.
+V&nbsp;kazdem volebnim okrsku kandiduje minimalne jedna dalsi strana. Strana
+PSOS ma sve kandidaty ve vsech volebnich okrscich. Urcete minimalni pocet
+hlasu, ktery zajisti strane PSOS vitezstvi za vsech okolnosti.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Prvni radek vstupu obsahuje cele kladne cislo <VAR>N</VAR>,
+<VAR>1 &lt;= N &lt;= 100000</VAR>, ktere udava pocet zadani. Dale nasleduji
+jednotliva zadani. Kazde zadani je tvoreno dvema radky. Na prvnim
+radku je cele cislo <VAR>M</VAR>, <VAR>1 &lt;= M &lt;= 10000</VAR>, ktere
+predstavuje pocet volebnich okrsku. Na druhem radku nasleduje <VAR>M</VAR>
+cisel oddelenych mezerami, ktera predstavuji pocty opravnenych volicu
+v&nbsp;jednotlivych okrscich. Tato cisla jsou cela kladna a ne vetsi
+nez 100000.
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani vypiste jeden radek textu, ktery bude
+obsahovat vetu "<TT><VAR>H</VAR> hlasu zajisti strane vitezstvi.</TT>",
+kde <VAR>H</VAR> je minimalni pocet hlasu, ktery zajistuje strane PSOS
+vetsinu v&nbsp;parlamentu.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+3
+10
+340 260 180 15 1 20 40 90 78 34
+2
+12 1
+6
+1 2 3 4 5 6
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+1003 hlasu zajisti strane vitezstvi.
+13 hlasu zajisti strane vitezstvi.
+18 hlasu zajisti strane vitezstvi.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="parlament"></A><H2 ALIGN="Center">Parlament</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>parlament.c, parlament.p,
+parlament.C</TT>)
+
+<P>Protoze poslanci travi v&nbsp;parlamentu vetsinu casu, chtela by si
+politicka strana PSOS sva mista vybrat predem tak,
+aby ji co nejvice vyhovovala. Pro tento ucel PSOS
+stanovila komisi, ktera ma za ukol ohodnotit vsechna mista
+v&nbsp;parlamentu poctem bodu podle jejich atraktivnosti. Body se
+prideluji podle toho, jak moc jsou pohodlne polstarky na
+zidlickach, podle polohy kamer, ktere by mohly pristihnout
+poslance pri spanku a podobne. Nebyl to jednoduchy ukol a tak
+trvalo nekolik mesicu, nez se komisi podarilo
+ohodnotit vsechna mista v&nbsp;parlamentu. Idealni z&nbsp;hlediska
+pohodli by bylo obsadit vsechna mista od nejpohodlnejsiho postupne
+vsemi cleny strany. Bohuzel to vsak neni mozne. Strana ma totiz
+rovnez komisi, ktera se stara o&nbsp;utajeni informaci ve strane.
+Tato komise stanovila, ze poslanci musi sedet pohromade ve
+tvaru obdelniku. Dalsi problem je v&nbsp;tom, ze dosud neprobehly volby a
+strana tedy nevi, kolik ziska v&nbsp;parlamentu mist. Protoze je
+potreba udelat odhad umisteni poslancu v&nbsp;parlamentu, shani
+strana programatora, ktery by ji napsal program, ktery pro dane
+umisteni poslancu zjisti atraktivnost takoveho umisteni.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Na prvnim radku zadani je cele kladne cislo <VAR>N</VAR>, ktere udava
+pocet zadani. Dale nasleduji jednotliva zadani.
+Na prvnim radku kazdeho zadani jsou cela kladna cisla <VAR>R</VAR> a
+<VAR>S</VAR>, kde <VAR>R</VAR> udava pocet rad v parlamentu a <VAR>S</VAR>
+udava pocet mist v&nbsp;kazde rade (vsechny rady maji stejne sedadel),
+pricemz je znamo, ze zadny parlament
+nema vice nez 1000 rad a rada nema vice nez 1000 sedadel.
+Nasleduje <VAR>R</VAR> radku, kazdy z&nbsp;nich popisuje jednu radu
+parlamentu, od prvni do posledni. Na kazdem z&nbsp;techto radku je prave
+<VAR>M</VAR> cisel oddelenych mezerami. Tato cisla udavaji ohodnoceni
+jednotlivych sedadel v&nbsp;dane rade, postupne od prvniho. Velikost vsech
+techto cisel bude volena tak, aby se soucet ohodnoceni vsech mist
+v&nbsp;parlamentu vesel do standardniho typu <I>int</I> popr.
+<I>integer</I>.
+
+<P>Dale nasleduje cele kladne cislo <VAR>D</VAR>, ktere udava pocet dotazu
+na takto zadane ohodnoceni mist. Nasleduje <VAR>D</VAR> dotazu, kazdy
+na samostatnem radku. Kazdy dotaz je tvoren souradnicemi
+<VAR>R<SUB>1</SUB></VAR>,&nbsp;<VAR>S<SUB>1</SUB></VAR>,
+<VAR>R<SUB>2</SUB></VAR>,&nbsp;<VAR>S<SUB>2</SUB></VAR> (v&nbsp;tomto
+poradi)oddelenymi mezerou,
+<VAR>1 &lt;= R<SUB>1</SUB> &lt;= R<SUB>2</SUB> &lt;= R &lt;= 1000</VAR>,
+<VAR>1 &lt;= S<SUB>1</SUB> &lt;= S<SUB>2</SUB> &lt;= S &lt;= 1000</VAR>.
+To znamena, ze poslanci sedi na mistech ve tvaru obdelniku v&nbsp;radach
+<VAR>R<SUB>1</SUB></VAR> az <VAR>R<SUB>2</SUB></VAR> (vcetne) a
+v&nbsp;kazde z&nbsp;techto rad na mistech <VAR>S<SUB>1</SUB></VAR> az
+<VAR>S<SUB>2</SUB></VAR> (vcetne).
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazdy dotaz vypiste na vystup jediny radek a na nem vetu
+"<TT>Absolutni hodnota pohodlnosti je <VAR>X</VAR> bodu.</TT>", kde za
+<VAR>X</VAR> se dosadi hodnota pohodlnosti. Tato hodnota se zjisti jako
+prosty soucet jednotlivych ohodnoceni pro vsechna mista obsazena stranou
+PSOS. Na konci kazdeho zadani (vcetne posledniho) vytisknete
+jeden prazdny radek.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+2
+10 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+1 2 3 4 5 6 7 8 9 10
+5
+1 1 1 1
+2 2 2 2
+1 1 10 10
+9 9 10 10
+2 2 9 9
+1 1
+1
+1
+1 1 1 1
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Absolutni hodnota pohodlnosti je 1 bodu.
+Absolutni hodnota pohodlnosti je 2 bodu.
+Absolutni hodnota pohodlnosti je 550 bodu.
+Absolutni hodnota pohodlnosti je 38 bodu.
+Absolutni hodnota pohodlnosti je 352 bodu.
+
+Absolutni hodnota pohodlnosti je 1 bodu.
+
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="ruleta"></A><H2 ALIGN="Center">Ruleta</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>ruleta.c, ruleta.p,
+ruleta.C</TT>)
+
+<P>Z&nbsp;toho, ze jste o&nbsp;politicke strane PSOS delsi dobu neslyseli,
+je zrejme, ze se doposud vyhnula veskerym skandalum s&nbsp;neznamymi
+sponzory. Bohuzel to bylo na ukor jejiho financovani, protoze ji
+zadny sponzor penize neposlal. Blizici se volby jsou financne velice
+narocnou zalezitosti a jejich vysledek nechteji clenove strany
+v zadnem pripade nechat nahode. Rozhodli se vzit celou situaci pevne do
+svych rukou. Snaha ziskat nejake sponzory vsak vyznela do prazdna,
+protoze vsichni, kteri byli ochotni prispet, chteli zustat v&nbsp;naproste
+anonymite.
+
+<P>Nekolika clenum se nakonec podarilo proniknout do herniho prumyslu, do
+oblasti, ve ktere se jeden jejich znamy v&nbsp;minulosti zabyval
+konstrukci elektronickych her. Mimo jine se tento
+clovek podilel i na konstrukci nove,  plne  digitalni rulety
+v&nbsp;Monte Carlu. Clenove strany PSOS ho rychle presvedcili,
+aby se k&nbsp;nim pridal. V&nbsp;ramci povinneho kursu stranicke
+pravdomluvnosti ho primeli, aby jim prozradil, ze nahodny
+generator rulety v&nbsp;Monte Carlu se ridi rovnici:
+
+<P ALIGN="Center"><VAR>x<SUB>k+1</SUB> =
+(A . x<SUB>k</SUB>)&nbsp;mod&nbsp;47</VAR>
+
+<P>kde konstantu  rulety <VAR>A</VAR> urcuje reditel kasina Karel Monte
+kazde rano a <VAR>x<SUB>k+1</SUB></VAR> je cislo, ktere nasleduje za cislem
+<VAR>x<SUB>k</SUB></VAR>. Clenove strany se okamzite vypravili do Monte
+Carla ziskat finance pro svoji stranu. Jejich problem je v&nbsp;tom, ze
+clovek, ktery ruletu konstruoval, stranicky kurs pravdomluvnosti neprezil.
+Proto hledaji nekoho, kdo by napsal program, ktery jim pro kazdou
+posloupnost cisel
+
+<P ALIGN="Center"><VAR>x<SUB>t-n</SUB>, x<SUB>t-n+1</SUB>, ...,
+x<SUB>t-1</SUB>, x<SUB>t</SUB></VAR>
+
+<P>vyhovujici zminene rovnici prozradi, kolik je nasledujici cislo
+<VAR>x<SUB>t+1</SUB></VAR>. Cislo <VAR>A</VAR> i cisla
+<VAR>x<SUB>i</SUB></VAR> jsou cela a nezaporna, mensi nez 1000000.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Prvni radek vstupu obsahuje cele kladne cislo <VAR>N</VAR>, ktere udava
+pocet zadani. Dale nasleduji jednotliva zadani. Kazde zadani je tvoreno
+dvema radky, prvni radek obsahuje cele nezaporne cislo <VAR>M</VAR>, na
+druhem radku je posloupnost <VAR>M</VAR>
+cisel <VAR>x<SUB>1</SUB>, x<SUB>2</SUB>, x<SUB>3</SUB>, ...,
+x<SUB>M</SUB></VAR> oddelenych mezerami.
+
+
+<H3>Specifikace vystupu</H3>
+
+Pro kazde zadani vypiste jednu radku. Je-li mozne zjistit, jake
+bude dalsi cislo, vypiste vetu "<TT>Vsad na <VAR>X</VAR>.</TT>", kde misto
+<VAR>X</VAR> uvedte cislo, ktere bude v&nbsp;posloupnosti nasledovat.
+Neni-li to mozne zjistit pro nedostatek informaci, vypiste vetu
+"<TT>Dalsi cislo nelze urcit.</TT>" Pokud posloupnost nevyhovuje vyse
+zminene rovnici pro zadne <VAR>A</VAR>, vypiste vetu
+"<TT>Algoritmus byl zmenen.</TT>"
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+3
+1
+5
+3
+7 33 28
+3
+25 26 25
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Dalsi cislo nelze urcit.
+Vsad na 38.
+Algoritmus byl zmenen.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="sekretarka"></A><H2 ALIGN="Center">Sekretarka</H2>
+
+<P ALIGN="Center">(<B>nazev programu:</B> <TT>sekretarka.c, sekretarka.p,
+sekretarka.C</TT>)
+
+<P>Predpokladem uspechu kazde politicke strany je dobre zpracovany
+volebni program. To si nedavno uvedomilo i predsednictvo
+PSOS, a tak ukolem sestaveni noveho programu
+poverilo nejvyssi sekretarku Mahulenu. Mahulena si ale svoji
+praci chtela zjednodusit, a tak presvedcila svym puvabem a
+osobnim kouzlem sekretare nejmenovane konkurencni strany Raduze,
+aby ji pomohl. Ale protoze Raduz umel cely text volebniho programu
+sve strany nazpamet, neubranil se a casti textu, ktery psal
+pro Mahulenu, opsal z&nbsp;programu sve strany. Kdyz se pote Raduz a
+Mahulena sesli a objevili napadnou podobnost obou programu,
+chteli zjistit, jaky nejdelsi spolecny usek textu oba volebni
+programy obsahuji.
+
+
+<H3>Specifikace vstupu</H3>
+
+<P>Prvni radek vstupu obsahuje cele kladne cislo <VAR>N</VAR>,
+<VAR>1 &lt;= N &lt;= 100000</VAR>, ktere udava pocet zadani. Kazde zadani
+se sklada ze dvou radek textu o&nbsp;delce <VAR>L</VAR> znaku,
+<VAR>1 &lt;= L &lt;= 10000</VAR>. Znaky "konec radku" nejsou soucasti
+zadani.
+
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat text:
+"<TT>Nejdelsi spolecny retezec ma delku <VAR>X</VAR>.</TT>", kde
+<VAR>X</VAR> je delka nejdelsiho spolecneho souvisleho useku obou textu.
+
+
+<H3>Priklad vstupu</H3>
+
+<PRE>
+2
+Tady nejsou zadni mimozemstani.
+Lide tady take nejsou.
+Ja do lesa nepojedu.
+V sobotu pojedeme na vylet.
+</PRE>
+
+
+<H3>Priklad vystupu</H3>
+
+<PRE>
+Nejdelsi spolecny retezec ma delku 7.
+Nejdelsi spolecny retezec ma delku 5.
+</PRE>
+
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<P><TABLE BORDER=0>
+<TR><TD>Na techto strankach jste navstevnikem cislo
+<TD><IMG SRC="https://web.archive.org/web/20001217001900/http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?98fee"
+WIDTH=128 HEIGHT=48>
+<TD>od 9.&nbsp;kvetna 1998.
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+</HTML>

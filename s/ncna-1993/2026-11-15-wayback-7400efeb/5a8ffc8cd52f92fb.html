@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_a.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem A - Bee Breeding</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_a.html">http://karrels.org/Ed/ACM/99/prob_a.html (2023-10-03 10:25)</a> (Wayback snapshot 2023-10-03 10:25; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003102525/http://karrels.org/Ed/ACM/99/prob_a.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_a.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="5b6b531b7731e0fa.html"> Problem B </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003102525/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003102525/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem A <br>
+Bee Breeding
+</h2>
+</center>
+<br>
+
+Professor B. Heif is conducting experiments with a species of South
+American bees that he found during an expedition to the Brazilian rain
+forest. The honey produced by these bees is of superior quality
+compared to the honey from European and North American honey
+bees. Unfortunately, the bees do not breed well in
+captivity. Professor Heif thinks the reason is that the placement of
+the different maggots (for workers, queens, etc.) within the honeycomb
+depends on environmental conditions, which are different in his
+laboratory and the rain forest.
+<p>
+
+As a first step to validate his theory, Professor Heif wants to
+quantify the difference in maggot placement. For this he measures the
+distance between the cells of the comb into which the maggots are
+placed. To this end, the professor has labeled the cells by marking an
+arbitrary cell as number 1, and then labeling the remaining cells in a
+clockwise fashion, as shown in the following figure.
+<p>
+
+<center>
+<table><tr><td>
+<pre>
+       __    __    __    __
+    __/  \__/  \__/  \__/  \__
+ __/  \__/  \__/53\__/  \__/  \__
+/  \__/  \__/52\__/54\__/  \__/  \
+\__/  \__/51\__/31\__/55\__/  \__/
+/  \__/50\__/30\__/32\__/56\__/  \
+\__/49\__/29\__/15\__/33\__/57\__/
+/  \__/28\__/14\__/16\__/34\__/  \
+\__/48\__/13\__/ 5\__/17\__/58\__/
+/..\__/27\__/ 4\__/ 6\__/35\__/  \
+\__/47\__/12\__/ 1\__/18\__/59\__/
+/..\__/26\__/ 3\__/ 7\__/36\__/  \
+\__/46\__/11\__/ 2\__/19\__/60\__/
+/..\__/25\__/10\__/ 8\__/37\__/  \
+\__/45\__/24\__/ 9\__/20\__/61\__/
+/..\__/44\__/23\__/21\__/38\__/  \
+\__/70\__/43\__/22\__/39\__/62\__/
+/  \__/69\__/42\__/40\__/63\__/  \
+\__/  \__/68\__/41\__/64\__/  \__/
+/  \__/  \__/67\__/65\__/  \__/  \
+\__/  \__/  \__/66\__/  \__/  \__/
+   \__/  \__/  \__/  \__/  \__/
+      \__/  \__/  \__/  \__/
+</pre></table></center>
+
+For example, two maggots in cells 19 and 30 are 5 cells apart. One of
+the shortest paths connecting the two cells is via the cells
+19&nbsp;-&nbsp;7&nbsp;-&nbsp;6&nbsp;-&nbsp;5&nbsp;-&nbsp;15&nbsp;-&nbsp;30,
+so you must move five times to adjacent cells to get from 19 to 30.
+<p>
+
+Professor Heif needs your help to write a program that computes the
+distance, defined as the number of cells in a shortest path, between
+any pair of cells.
+<p>
+
+<h3>Input</h3>
+
+The input consists of several lines, each containing two integers
+<em>a</em> and <em>b</em> (<em>a</em>,<em>b</em> &lt;= 10000),
+denoting numbers of cells. The integers are always positive, except in
+the last line where <em>a</em>=<em>b</em>=0 holds. This last line
+terminates the input and should not be processed.
+
+<h3>Output</h3>
+
+For each pair of numbers (<em>a</em>,<em>b</em>) in the input file, output the distance between the cells labeled <em>a</em> and <em>b</em>. The distance is the
+minimum number of moves to get from <em>a</em> to <em>b</em>.
+
+<h3>Sample Input</h3>
+<pre>
+19 30
+0 0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+The distance between cells 19 and 30 is 5.
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

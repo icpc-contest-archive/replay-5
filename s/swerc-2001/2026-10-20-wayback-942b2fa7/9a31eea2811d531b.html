@@ -1,0 +1,180 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/G.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem G</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/G.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/G.html (2002-06-28 00:26)</a> (Wayback snapshot 2002-06-28 00:26; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628002637/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/G.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/G.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;G: Binary Stirling Numbers</h1>
+</font>
+
+<P align="justify">
+The Stirling number of the second kind <IMG
+ WIDTH="63" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/88/881f7de4872549c82c92d209052e31b3cbeeb1132620989da38866a54b7a37ce.gif"
+ ALT="$S(n,m)$"> represents 
+the number of ways
+to partition a set of <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> things into <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$"> nonempty subsets.
+For example, there are seven ways to split a four-element set into two parts:
+<BR><P></P>
+<DIV ALIGN="CENTER">
+<!-- MATH
+ \begin{displaymath}
+\{1,2,3\}\cup \{4\},\; \{1,2,4\}\cup \{3\},\; \{1,3,4\}\cup \{2\},\; 
+\{2,3,4\}\cup \{1\},
+\end{displaymath}
+ -->
+
+<IMG
+ WIDTH="459" HEIGHT="31" BORDER="0"
+ SRC="../../_assets/91/914c56f0aa11f97a2658a4cf5fa1e4f86f2f066b4818bb9d2a61d091efdf7203.gif"
+ ALT="\begin{displaymath}\{1,2,3\}\cup \{4\},\; \{1,2,4\}\cup \{3\},\; \{1,3,4\}\cup \{2\},\;
+\{2,3,4\}\cup \{1\},\end{displaymath}">
+</DIV>
+<BR CLEAR="ALL">
+<P></P>
+<BR><P></P>
+<DIV ALIGN="CENTER">
+<!-- MATH
+ \begin{displaymath}
+\{1,2\}\cup \{3,4\},\; \{1,3\}\cup \{2,4\},\; \{1,4\}\cup \{2,3\}.
+\end{displaymath}
+ -->
+
+<IMG
+ WIDTH="341" HEIGHT="31" BORDER="0"
+ SRC="../../_assets/96/967272e22469fb9635eb9606a5ea30bdb086625b8e0411b0fb9c2cd4bb7ba520.gif"
+ ALT="\begin{displaymath}\{1,2\}\cup \{3,4\},\; \{1,3\}\cup \{2,4\},\; \{1,4\}\cup \{2,3\}.\end{displaymath}">
+</DIV>
+<BR CLEAR="ALL">
+<P></P>
+We can compute <IMG
+ WIDTH="63" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/88/881f7de4872549c82c92d209052e31b3cbeeb1132620989da38866a54b7a37ce.gif"
+ ALT="$S(n,m)$"> using the recurrence,
+<BR><P></P>
+<DIV ALIGN="CENTER">
+<!-- MATH
+ \begin{displaymath}
+S(n,m) = mS(n-1,m)+S(n-1,m-1),\qquad \mbox{for integers  $1<m<n$.}
+\end{displaymath}
+ -->
+
+<IMG
+ WIDTH="544" HEIGHT="31" BORDER="0"
+ SRC="https://web.archive.org/web/20020628002637/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img42.gif"
+ ALT="\begin{displaymath}S(n,m) = mS(n-1,m)+S(n-1,m-1),\qquad \mbox{for integers $1&lt;m&lt;n$.}\end{displaymath}">
+</DIV>
+<BR CLEAR="ALL">
+<P></P>
+but your task is slightly different: given integers <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> and <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$">,
+compute the parity of <IMG
+ WIDTH="63" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/88/881f7de4872549c82c92d209052e31b3cbeeb1132620989da38866a54b7a37ce.gif"
+ ALT="$S(n,m)$">, i.e. <!-- MATH
+ $S(n,m) \bmod 2$
+ -->
+<IMG
+ WIDTH="115" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/fb/fb2afe7d86a3ba4f580d7badfd3b569de5e60842e6368c7f70e70dcfe2aa3015.gif"
+ ALT="$S(n,m) \bmod 2$">.
+
+<font color="#0000FF"><H2>Example</H2></font>
+
+<P align="justify">
+<!-- MATH
+ $S(4,2) \bmod 2 = 1$
+ -->
+<IMG
+ WIDTH="139" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ab/ab4d44fe9955df92dd8ac08f582caa5e23e737c6088157279456d3592c45ff77.gif"
+ ALT="$S(4,2) \bmod 2 = 1$">.    
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that reads two positive integers <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> and <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$">,
+computes <!-- MATH
+ $S(n,m) \bmod 2$
+ -->
+<IMG
+ WIDTH="115" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/fb/fb2afe7d86a3ba4f580d7badfd3b569de5e60842e6368c7f70e70dcfe2aa3015.gif"
+ ALT="$S(n,m) \bmod 2$">, and writes the result.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The input consists two integers <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> and <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$"> separated by
+a space, with <!-- MATH
+ $1\le m\le n\le 1000\,000\,000$
+ -->
+<IMG
+ WIDTH="201" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://web.archive.org/web/20020628002637/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img45.gif"
+ ALT="$1\le m\le n\le 1000 000 000$">.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output should be the integer <!-- MATH
+ $S(n,m) \bmod 2$
+ -->
+<IMG
+ WIDTH="115" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/fb/fb2afe7d86a3ba4f580d7badfd3b569de5e60842e6368c7f70e70dcfe2aa3015.gif"
+ ALT="$S(n,m) \bmod 2$">.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+4 2
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+1
+</PRE>
+
+<P>
+
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

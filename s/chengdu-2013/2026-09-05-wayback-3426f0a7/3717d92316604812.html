@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.uestc.edu.cn/Default.aspx">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>
+	UESTC Online Judge
+</title>
+    <style type="text/css">
+        #form1 
+        {
+            width:940px;
+            margin-left:auto;
+            margin-right:auto;
+        }
+        .style15
+        {
+            width: 100%;
+        }
+        .style16
+        {
+            width: 400px;
+            height: 78px;
+        }
+        .style18
+        {
+        }
+        .style19
+        {
+            width: 270px;
+            height: 78px;
+        }
+        .style20
+        {
+            width: 270px;
+            height: 40px;
+        }
+        .style25
+        {
+            width: 875px;
+        }
+        .style108
+        {
+            font-family: "Times New Roman", Times, serif;
+        }
+        </style>
+</head>
+<body style="background-color: #E9E9E9">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.uestc.edu.cn/Default.aspx">http://acm.uestc.edu.cn/Default.aspx (2010-04-07 05:48)</a> (Wayback snapshot 2010-04-07 05:48; website copy, 145 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/chengdu-2013.html">chengdu-2013</a> &middot; <a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn/Default.aspx">wayback</a> &middot; <a href="http://acm.uestc.edu.cn/Default.aspx">live</a></div>
+
+    <form name="form1" method="post" action="3717d92316604812.html" id="form1" class="style25">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEWBQKVsJj8BgKjj7f5AQLJjbe6BALS2N3WDQLb3/bRCiFpI96yVVownGWq0S65iGvhqMy7" />
+
+    <table border="0" cellpadding="0" cellspacing="0" class="style15">
+      <tr>
+            <td colspan="3">
+                
+
+<style type="text/css">
+    a:link {
+         text-decoration: none;
+        }
+        a:visited {
+         text-decoration: none;
+         color:Blue;
+        }
+        a:hover {
+         text-decoration: underline;
+         color:Red;
+        }
+        a:active {
+         text-decoration: none;
+        }
+    .style1
+    {
+        width:940px;
+        height: 190px;
+    }
+    .style14
+    {
+        width: 940px;
+        height: 140px;
+    }
+    .style107
+    {
+        height: 50px;
+    }
+</style>
+<table border="0" align="left" cellpadding="0" cellspacing="0" class="style1">
+    <tr>
+        <td colspan="2">
+            <img alt="" class="style14" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/logo.jpg" /></td>
+    </tr>
+    <tr>
+        <td width="720px" class="style107">
+       
+
+            </td>
+        <td width="220px" class="style107" valign="middle" style="background:url(https://web.archive.org/web/20100407054834im_/http://acm.uestc.edu.cn:80/images/buttons/try.gif); background-repeat:repeat-x; width:220px; height:50px">
+        
+
+
+&nbsp;<span id="Title1_login1_Label1"><font face="Courier New" color="White" size="3">ID</font></span>
+<input name="Title1$login1$TxtNameLogin" type="text" id="Title1_login1_TxtNameLogin" />
+<span id="Title1_login1_Label2"><font face="Courier New" color="White" size="3">Pwd</font></span>
+<input name="Title1$login1$TxtPassLogin" type="password" id="Title1_login1_TxtPassLogin" />
+<input type="image" name="Title1$login1$btnLogin" id="Title1_login1_btnLogin" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/buttons/btnlogin.gif" border="0" />
+
+
+            
+            </td>
+    </tr>
+    <tr>
+            <td width="940px" style="background-color:#b1c4df" colspan="2">
+            <div align="center" id="rollword"><marquee scrollamount="2" width="900" scrolldelay="30" onMouseOver="javascript:this.stop();" onMouseOut="javascript:this.start();"><b style="margin-right:20px">
+             <span id="Title1_Label1">Welcome to UESTC Online Judge for ACM/ICPC</span>
+            </b></marquee>
+                </div>
+        </td>
+    </tr>
+    </table>
+
+            </td>
+        </tr>
+      <tr>
+            <td>
+                <img alt="" class="style19" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/a_270p1.gif" /></td>
+            <td>
+                <img alt="" 
+                    class="style16" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/p_default1.gif" /></td>
+            <td>
+                <img alt="" class="style19" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/a_270p1.gif" /></td>
+        </tr>
+        <tr>
+            <td width="264" bgcolor="#E9E9E9">
+                <img alt="" class="style20" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/p_news1.gif" /></td>
+            <td width="385" bgcolor="#E9E9E9" colspan="2" style="width: 652px">
+                <img alt="" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/p_8con1.gif" style="width: 670px; height: 40px" /></td>
+        </tr>
+        <tr>
+            <td bgcolor="#E9E9E9" class="style18" valign="top">
+                <div>
+	<table cellspacing="0" cellpadding="4" border="0" id="gridnews" width="270">
+		<tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=403">我校第八届ACM程序设计竞赛暨西南地区高校邀请赛现场决赛圆满结束</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-4-4</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=393">我校第八届ACM程序设计竞赛暨西南地区高校邀请赛初赛成功举行
+</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-3-29</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=385">第八届ACM程序设计竞赛暨西南地区高校邀请赛开始了
+ 
+</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-3-18</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=372">ACM-ICPC2010世界总决赛落幕,我校获得好成绩 </a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-2-7</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/bbs/read.php?tid=281">我校学子在ACM大赛中勇闯佳绩被评为电子科技大学2009十大新闻</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-1-2</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/bbs/read.php?tid=282">ACM队廖洪舒同学获2009年电子科技大学十大年度人物</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2010-1-2</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn/bbs/read.php?tid=242">首届ACM趣味程序设计竞赛第五场(正式赛) 获奖名单公布</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-12-22</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn/bbs/read.php?tid=206">首届ACM趣味程序设计竞赛第四场(正式赛) 获奖名单公布</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-12-15</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn/bbs/read.php?tid=169">首届ACM趣味程序设计竞赛第三场(正式赛) 获奖名单公布</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-12-07</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=339">我院组织首届ACM趣味程序设计竞赛技术讲座</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-11-23</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.acm.uestc.edu.cn/bbs/read.php?tid=16">校首届ACM趣味程序设计竞赛</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-11-17</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=330">News ACM-ICPC Asia Harbin</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-11-10</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=323">News ACM-ICPC Asia Jakarta</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-10-22</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=245">News from SCU Programming Contest</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-5-20</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=225">Summer Trainning for ACM-ICPC</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-4-29</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=204">7th UESTC Programming Contest Final</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-4-7</font></td>
+		</tr><tr bgcolor="#E3EAEB">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=188">7th UESTC Programming Contest preliminary</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-3-30</font></td>
+		</tr><tr bgcolor="White">
+			<td align="left" height="30" width="200"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.math.uestc.edu.cn/article.php?articleid=182">Lecture for ACM-ICPC</a></font></td><td align="right" height="30" width="70" nowrap="nowrap"><font color="#333333" size="3">2009-3-25</font></td>
+		</tr>
+	</table>
+</div>
+                <br />
+                <img alt="" class="style20" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/logos/p_links1.gif" /><div>
+	<table cellspacing="0" cellpadding="4" border="0" id="gridLinks" width="270">
+		<tr bgcolor="#EFF3FB">
+			<td height="30"><font color="#333333"><a>Sponsor Seeking</a></font></td>
+		</tr><tr bgcolor="White">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.pku.edu.cn/JudgeOnline/">PKU OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="#EFF3FB">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.zju.edu.cn/onlinejudge/">ZJU OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="White">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://59.67.33.130/toj/">TJU OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="#EFF3FB">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.nankai.edu.cn/">Nankai OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="White">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.fzu.edu.cn/">FZU OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="#EFF3FB">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.hdu.edu.cn/">HDU OnlineJudge System</a></font></td>
+		</tr><tr bgcolor="White">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://www.topcoder.com/">TopCoder Corporation</a></font></td>
+		</tr><tr bgcolor="#EFF3FB">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://222.197.181.37/bbs/read.php?tid=90">2009 UESTC ACM-ICPC 宣传视频</a></font></td>
+		</tr><tr bgcolor="White">
+			<td height="30"><font color="#333333"><a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/bbs/read.php?tid=125">每周比赛预报</a></font></td>
+		</tr>
+	</table>
+</div>
+            </td>
+            <td bgcolor="#E9E9E9" valign="top" colspan="2">
+                <div style="text-align:center; font-size:large">
+                    <br />
+                第八届电子科技大学程序设计竞赛暨西南地区高校邀请赛</div>
+                
+                <br />
+                <span class="style108">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Apple-style-span" 
+                    style="border-collapse: separate; color: rgb(0, 0, 0); font-family: Simsun; font-size: 12px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; -webkit-text-decorations-in-effect: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; "><span 
+                    class="Apple-style-span" 
+                    style="border-collapse: collapse; color: rgb(51, 51, 51); font-family: Arial; font-size: 14px; line-height: 24px; "><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">经过3月28日的网络赛，电子科技大学第八届ACM程序设计竞赛暨西南地区高校邀请赛初赛已经圆满结束。共有385支校内队伍(889位同学)以及39支校外队伍参与。从题目难度和各队做出的题目数来看，我校学生的ACM水平相比以前有较大提高，这是我校几代ACM爱好者和推动者共同努力的成果。&nbsp;</font><span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 
+                在严查代码之后，我们发现了代码雷同的队伍并取消了他们的成绩。经过我们的争取和努力，最终，在初赛中排名前五十的队伍，以及做出5个题目的大一队伍取得了参加决赛的资格。</font><a 
+                    id="url_1" href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/ContestRegister.aspx" 
+                    onclick="return checkurl(https://web.archive.org/web/20100407054834im_/http://acm.uestc.edu.cn:80/this)" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; text-decoration: none; color: rgb(0, 112, 175); " 
+                    target="_blank"><span 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(0, 0, 255); "><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">具体晋级名单点击进入</font></span></a><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font size="4" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                <span style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(255, 0, 0); ">
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                决赛时间&nbsp;&nbsp; ：&nbsp; 4月4日（星期日）12:30 - 17:30。<span class="Apple-converted-space">&nbsp;</span></font><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </span></font><font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                <font size="5" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                <span style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(255, 0, 0); ">
+                <font size="4" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                地点&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ：&nbsp; 清水河校区 科研楼2号楼227和229。</font></span><span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font></font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 两个机房的比赛同步进行并合在一起评奖。另外，在<span 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(255, 0, 0); ">星期日的上午9:00 
+                ― 11:00会举行热身赛</span>，希望所有晋级队伍准时参加。决赛比赛形式虽然和初赛一样也是通过测评系统提交程序，但是有以下需要各参赛队注意的地方：<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 1.&nbsp;<span class="Apple-converted-space">&nbsp;</span>现场比赛，裁判系统在局域网内，任何队伍均不能访问外网。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                &nbsp;&nbsp;&nbsp; 2.&nbsp;<span class="Apple-converted-space">&nbsp;</span>每支队伍只能使用一台电脑。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                &nbsp;&nbsp;&nbsp; 3.&nbsp;<span class="Apple-converted-space">&nbsp;</span>队伍可以携带纸质资料，但是不得携带任何电子类产品（U盘，电子辞典等）。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                &nbsp;&nbsp;&nbsp; 4.&nbsp;<span class="Apple-converted-space">&nbsp;</span>比赛时间5个小时。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                &nbsp;&nbsp;&nbsp; 5.&nbsp;<span class="Apple-converted-space">&nbsp;</span>强烈建议各队带上英汉字典。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 队伍使用的电脑，所装系统为Windows XP并装有VC++6.0。同时，我们会提供Dev C++、vim、Emacs等常用编程工具的下载。</font><span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 对不熟悉C++编译器的同学：以上编译器都是兼容C语言的，即按照C语言规范书写的程序也能通过编译。<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                &nbsp;&nbsp;&nbsp; 对习惯Linux环境的同学：很遗憾，由于客观的原因，我们不能提供Linux环境。可以使用vim或Emacs编辑代码，然后复制到编译器中进行编译。&nbsp;<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                <span style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(255, 0, 0); ">
+                &nbsp;&nbsp;&nbsp; 所有进入决赛的队伍每人可以获得一件精美的纪念T恤。</span><span class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 
+                决赛会完全模拟ACM-ICPC现场。通过一道题目可以赢得相应颜色的气球，现场还提供代码打印。同时，比赛排名是实时可见的。届时我们会邀请西南地区高校的专业队伍到现场和大家同场竞技。&nbsp;<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <font face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                &nbsp;&nbsp;&nbsp; 对于决赛或晋级结果如果还有其他的问题，可以发邮件询问(</font><a href="mailto:love8909@gmail.com%20" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; text-decoration: none; color: rgb(0, 112, 175); "><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; "><span 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(0, 0, 255); ">love8909@gmail.com</span></font></a><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; "><span 
+                    class="Apple-converted-space">&nbsp;</span></font><a 
+                    href="mailto:hysramp@gmail.com%20" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; text-decoration: none; color: rgb(0, 112, 175); "><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; "><span 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; color: rgb(0, 0, 255); ">hysramp@gmail.com</span></font></a><font 
+                    face="宋体 " 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">)。&nbsp;<span 
+                    class="Apple-converted-space">&nbsp;</span><br 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                </font>
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <br style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                <div align="right" 
+                    style="outline-style: none; outline-width: initial; outline-color: initial; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px;">
+                    <font face="宋体 " 
+                        style="outline-style: none; outline-width: initial; outline-color: initial; line-height: 1.5em; ">
+                    电子科技大学第八届程序设计竞赛组委会<span class="Apple-converted-space">&nbsp;</span><br 
+                        style="outline-style: none; outline-width: initial; outline-color: initial; " />
+                    </font>
+                </div>
+                </span></span>
+                <br class="Apple-interchange-newline" />
+                &nbsp;</span></td>
+        </tr>
+        <tr>
+            <td bgcolor="#E9E9E9" class="style18" colspan="3">
+                
+<style type="text/css">
+    .style100
+    {
+        font-size:small;
+    }
+</style>
+<p style="text-align: center; width: 940px">
+    <span id="trailor1_Label1"><font size="2">Server Time:2010/4/7 13:47:25 Current Online:28 Online User:15</font></span>
+    <br />
+    <input type="image" name="trailor1$ImageButton1" id="trailor1_ImageButton1" src="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/images/buttons/p_OnlineUsr1.gif" border="0" />
+    <span id="trailor1_Label2"><font size="2"></font></span>
+    <span class="style100">
+    <br />
+    Online Judge bases on Distributed Computing. 分布式程序设计在线评测系统 
+                      <br/>Designed &amp; Developed by <a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/hysramp/">Wang Yan</a>, Copyright ©2009 Wang Yan, 
+    All Rights Reserved.
+    <br/>
+    系统设计与开发：<a href="https://web.archive.org/web/20100407054834/http://acm.uestc.edu.cn:80/hysramp/">王彦</a> 版权所有©王彦2009 保留一切权利<br/>
+    School of Mathematical Science,电子科技大学 · 数学科学学院</span></p>
+
+
+
+            </td>
+        </tr>
+    </table>
+</form>
+    </body>
+</html>

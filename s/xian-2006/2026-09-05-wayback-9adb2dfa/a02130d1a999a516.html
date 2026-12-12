@@ -1,0 +1,132 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1001">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>又是苹果</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/submitpage.php?id=1001">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1001">http://acm.xidian.edu.cn/problem.php?id=1001 (2019-08-24 03:51)</a> (Wayback snapshot 2019-08-24 03:51; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/problem.php?id=1001">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1001">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1001. -- 又是苹果</title><center><h2>1001: 又是苹果</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>1328&nbsp;&nbsp;<span class=green>解决: </span>234<br>[<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/submitpage.php?id=1001">提交</a>][<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/problemstatus.php?id=1001">状态</a>][<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1001">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>最近，亮亮和小W都对苹果很感兴趣！在研究了&ldquo;最大苹果矩阵&rdquo;和&ldquo;给苹果树施肥&rdquo;的问题后，他们又遇到了一个新的问题：<br />
+<br />
+有一块长n米、宽m米的地，现在小W把地划分成边长1米的小正方形块，共n*m个块。每个块中可能种有一棵苹果树，或放有一个iPhone，也可以什么也没有。然而，亮亮拥有一种超能力，可以将2个宽1米、长度相同的矩形块在空间中直接交换。<br />
+<br />
+亮亮经常对着农场施展超能力，为了不把自己搞晕，他每次总是选择两整行（长度均为m米）或两整列（长度均为n米）进行交换。小W对此十分恼火&mdash;&mdash;当他想拿iPhone打游戏时，却莫名其妙地撞在了苹果树上。小W要求你写一个程序，帮助他确定某一正方形块中放了什么东西。</p></div><h2>输入</h2><div class=content><p>输入包含多组数据，请处理到文件结束。<br />
+每组数据，第一行2个整数n、m，表示地的尺寸。<br />
+之后n行，每行m个英文字母，大写的T表示这里种有苹果树，小写的i表示这里放有iPhone，其他字符表示这里什么也没有。<br />
+之后1行，一个整数Q，表示小W询问的次数。<br />
+之后Q行，包含3个整数，可能有以下情况：<br />
+&nbsp;&nbsp;&nbsp; 1 i<sub>1</sub> j<sub>1</sub> 表示小W想知道第i<sub>1</sub>行第j<sub>1</sub>列的方块中有什么东西。<br />
+&nbsp;&nbsp;&nbsp; 2 i<sub>1</sub> i<sub>2</sub> 表示亮亮交换了第i<sub>1</sub>行与第i<sub>2</sub>行。<br />
+&nbsp;&nbsp;&nbsp; 3 j<sub>1</sub> j<sub>2</sub> 表示亮亮交换了第j<sub>1</sub>列与第j<sub>2</sub>列。<br />
+对于100%的数据，有1&lt;=n*m&lt;=10<sup>6</sup>，1&lt;=Q&lt;=10<sup>5</sup>，1&lt;=i<sub>1</sub>, i<sub>2</sub>&lt;=n，1&lt;=j<sub>1</sub>, j<sub>2</sub>&lt;=m。</p></div><h2>输出</h2><div class=content><p>对于每组数据，输出以一行&ldquo;Case #x:&rdquo;开头，x表示数据的编号，从1开始。<br />
+对于小W的每次格式为&ldquo;1 i j&rdquo;的询问，输出一行。若方块中是苹果树，输出&quot;Tree&quot;。若方块中是iPhone，输出&ldquo;Phone&rdquo;。若方块中什么也没有，输出&ldquo;Empty&rdquo;。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2 2
+Ti
+Ti
+2
+1 1 1
+1 2 2
+3 3
+Tct
+Iai
+qqT
+3
+1 1 3
+2 1 2
+1 1 3</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>Case #1:
+Tree
+Phone
+Case #2:
+Empty
+Phone</span></pre><h2>提示</h2>
+			<div class=content><p><p>输入数据只保证n*m在10<sup>6</sup>以内，也就是说n和m都可能高达10<sup>6</sup>。直接开10<sup>6</sup>*10<sup>6</sup>的数组肯定会MLE，请自行管理内存。</p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/problemset.php?search=XDUACM%202014暑期集训第7场">XDUACM 2014暑期集训第7场</a></p></div><center>[<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/submitpage.php?id=1001">提交</a>][<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/problemstatus.php?id=1001">状态</a>][<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1001">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190824035158/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190824035158/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

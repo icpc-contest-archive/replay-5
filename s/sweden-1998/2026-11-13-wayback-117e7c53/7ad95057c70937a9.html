@@ -1,0 +1,73 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/souvenir.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+  Problem A, Souvenir
+</title>
+</head>
+<body bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/souvenir.html">https://fileadmin.cs.lth.se/contest/c98/souvenir.html (2019-12-08 16:53)</a> (Wayback snapshot 2019-12-08 16:53; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/20191208165337/https://fileadmin.cs.lth.se/contest/c98/souvenir.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/souvenir.html">live</a></div>
+
+  <center>
+    <font size=+4>
+      Problem A<br>
+    </font>
+    <font size=+2>
+      Souvenir<br>
+    </font>
+    <tt>
+      Source code: souvenir.c, souvenir.pas, souvenir.p, souvenir.cc, or souvenir.cpp<br>
+    </tt>
+  </center>
+  &nbsp;&nbsp;&nbsp;Sue and Pat are planning to make a trip to see the most essential parts of Sweden. They have been 
+  planning the trip very precisely. They know which places to visit so they know exactly how much the trip will cost. 
+  Since Pat and Sue really want to make sure they will remember all the places they have been to, they want to have a 
+  souvenir from every place they visit to keep for the rest of their lives. Sue and Pat study business and they really 
+  want their budget to meet perfectly. They will not be happy if they could have bought souvenirs from all places and 
+  still have one single Swedish Krona left, if they could have bought more expensive souvenirs. Your task is for each 
+  route to figure out how much money Pat and Sue will have left in their souvenir budget if they buy something in each 
+  place, and spend as much of the budget as possible in total. <br>
+  <b>Sample of the input file:</b><br>
+  <tt>2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of routs                  </i><br>
+  <tt>&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of places on first route  </i><br>
+  <tt>&nbsp;&nbsp;100&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;           </tt><i>The amount of souvenir money         </i><br>
+  <tt>&nbsp;&nbsp;Lidsträsk&nbsp;&nbsp;                                         </tt><i>The first place on first route       </i><br>
+  <tt>&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of souvenirs in this place</i><br>
+  <tt>&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The cost of first souvenir           </i><br>
+  <tt>&nbsp;&nbsp;&nbsp;15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>The cost of second souvenir          </i><br>
+  <tt>&nbsp;&nbsp;Bråvalla&nbsp;&nbsp;&nbsp;                                    </tt><i>The second place on first route      </i><br>
+  <tt>&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of souvenirs in this place</i><br>
+  <tt>&nbsp;&nbsp;&nbsp;13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>The cost of first souvenir           </i><br>
+  <tt>&nbsp;&nbsp;&nbsp;17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>The cost of second souvenir          </i><br>
+  <tt>&nbsp;&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>The cost of third souvenir           </i><br>
+  <tt>&nbsp;&nbsp;Granvik&nbsp;&nbsp;&nbsp;&nbsp;                               </tt><i>and so on...                         </i><br>
+  <tt>&nbsp;&nbsp;2        </tt><br>
+  <tt>&nbsp;&nbsp;&nbsp;90 </tt><br>
+  <tt>&nbsp;&nbsp;&nbsp;80 </tt><br>
+  <tt>&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of places on first route  </i><br>
+  <tt>&nbsp;&nbsp;50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>The amount of souvenir money         </i><br>
+  <tt>&nbsp;&nbsp;Kalvträsk&nbsp;&nbsp;                                         </tt><i>The first place on first route       </i><br>
+  <tt>&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The number of souvenirs in this place</i><br>
+  <tt>&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The cost of first souvenir           </i><br>
+  <tt>&nbsp;&nbsp;Åsträsk  </tt><br>
+  <tt>&nbsp;&nbsp;3        </tt><br>
+  <tt>&nbsp;&nbsp;&nbsp;27 </tt><br>
+  <tt>&nbsp;&nbsp;&nbsp;43 </tt><br>
+  <tt>&nbsp;&nbsp;&nbsp;50 </tt><br>
+  <b>Resulting output file:</b><br>
+  <tt>0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The amount of money left of the souvenir money on first route  </i><br>
+  <tt>2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>The amount of money left of the souvenir money on second route </i><br>
+  <i><b>Note!</b>The input file are not indented this way, the output file should not be indented either.</i><br>
+  <b>Limits:</b> There will be no more than <i>20</i> routes, <i>20</i> places on each route and no more than <i>20</i> souvenirs in each place.<br>
+  <HR>
+  <em>
+     The translation was made by <a href="https://web.archive.org/web/20191208165337/http://www.sm.luth.se/~andreas">Andreas Nilsson</a> on Mon Sep  28 07:21:00 MET DST 1997<BR>
+  </em>
+  <hr>
+</body>
+</html>

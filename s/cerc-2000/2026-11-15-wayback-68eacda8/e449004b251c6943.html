@@ -1,0 +1,840 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.2//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/ascii/97prg/problemsE.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE>CTU Open Contest 1997 Problem Set</TITLE>
+   <META NAME="Description" CONTENT="ACM International Collegiate
+         Programming Contest, the problem set of CTU Open Programming
+         Contest, 1997.">
+   <META NAME="Keywords" CONTENT="ACM, Programming Contest, CTU Open">
+   <META NAME="Author" CONTENT="Martin Kacer, Boba Mannova">
+   <META NAME="Generator" CONTENT="hand made (using NEdit)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/ascii/97prg/problemsE.html">http://contest.felk.cvut.cz/ascii/97prg/problemsE.html (2000-12-16 17:54)</a> (Wayback snapshot 2000-12-16 17:54; website copy, 67 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2000.html">cerc-2000</a> &middot; <a href="https://web.archive.org/web/20001216175400/http://contest.felk.cvut.cz/ascii/97prg/problemsE.html">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/ascii/97prg/problemsE.html">live</a></div>
+
+
+<!-- ***** klikaci mapy ***** -->
+
+<!-- linka s mailem -->
+<MAP NAME="map-mail">
+   <AREA SHAPE="Circle" COORDS="471,15,16" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   <AREA SHAPE="Rect" COORDS="471,20, 510,31" ALT="e-mail"
+   HREF="mailto:cinfo@contest.felk.cvut.cz">
+   
+   <AREA SHAPE="Circle" COORDS="535,15,16" ALT="how to use these pages?"
+   HREF="https://web.archive.org/web/20001216175400/http://contest.felk.cvut.cz/ascii/help.html">
+   <AREA SHAPE="Rect" COORDS="535,20, 578,31" ALT="how to use these pages?"
+   HREF="https://web.archive.org/web/20001216175400/http://contest.felk.cvut.cz/ascii/help.html">
+   
+   <AREA SHAPE="Circle" COORDS="67,15,16" ALT="Czech Version"
+   HREF="055aeb7bd1615c6a.html">
+   <AREA SHAPE="Rect" COORDS="14,19,67,31" ALT="Czech Version"
+   HREF="055aeb7bd1615c6a.html">
+</MAP>
+
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="../../_assets/af/afd77512326ca7a52fd9f12111caccabab2494a79fc037e6f111f2a63403ddde.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="../../_assets/9b/9b5214eb1393624ea8354f338590deee5f02b574568a4e07aa08b69c45250156.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="https://web.archive.org/web/20001216175400/http://contest.felk.cvut.cz/ascii/img/line-mail-2.gif" WIDTH=592 HEIGHT=32 BORDER=0
+ALT="mail, help" USEMAP="#map-mail">
+
+
+
+<!-- ***** ulohy ***** -->
+
+
+<P><TABLE WIDTH=600 BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD>
+
+<P ALIGN="Center">Department of Computer Science, CTU FEE
+&amp; Czech ACM Chapter
+
+<P ALIGN="Center">CTU Open Programming Contest 1997
+
+<!--
+<P><I>(This is an unofficial translation only. It is intented for
+contestants to get the basic idea about what the problem set could be.)</I>
+-->
+
+
+<H2 ALIGN="Center">Travel agency ACMCZ</H2>
+
+<P>When our economy was changed to the free market, the number of various
+companies were founded in various fields of activities. One of the most
+successful areas became travel agencies especially those who organize
+traveling abroad. One from these new agencies is <I>ACMCZ</I>, <I>Amaterske
+Cestovani Mezi Cizokrajnymi Zviratky</I> (this is difficult to translate,
+approximately it means <I>Amateur Traveling Among Strange Animals</I>),
+which is successful because of its very original services.
+
+<P>To run such as agency is not easy and it means a lot of time and energy
+for the owner. Because of this he bought a new computer, where he would like
+to run all the agenda. But there is yet no software ready, so you have to
+help him with writing some basic programs for running the agency.
+
+<P>Because the owner is very familiar with computers, the graphical output
+is not so important for him - but he is looking for very efficient
+calculations. All the programs, which you have to write, will receive the
+standard input and all the results have to be sent to the standard output.
+In all cases the values on input will be only so high to fit into the
+standard <I>integer</I> or <I>int</I> type (unless stated otherwise).
+
+<P>All best for you programming...
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Airport</H2>
+
+<P>While transporting the costumers' luggage, the travel agency ACMCZ uses
+the <I>Super-efficient Ultra-lifting Natural-gas-free Rotatable Hydraulical
+Ecological Movable Electrical Truck SUN-RHEM-ET-31789/48WQ</I>, also called
+<I>the lorry</I>. The luggage is loaded onto the truck and then it is put to
+the unloading sector.
+
+<P>There is Guiliam Wates Airport in the Republic of Muctonsofia. Between
+the runway and the luggage unloading ramp there is a very long and narrow
+path, bounded with the high walls on the both sides. Unfortunately, the path
+is covered with various boxes, machines, crashed cars, planes, computers,
+and other rubbish. Although all the travel agencies often complain about it,
+the airport owner Guiliam Wates refuses all that criticism stating that in
+every moment there was at least one possibility to go through.
+
+<P>There was only a single improvement at the airport since 1981 -- the
+surface of the path was divided into square tiles. Each tile (except the
+tiles at the border) neighbours with exactly four other tiles, one on each
+side. The size of the tile is large enough to allow the truck to go through
+and to turn 90 degrees to the left or right. The path has the same width
+along its whole length -- that means the tiles make a rectangle with the
+sides S (width) and L (length). With the help of the stationary satellite
+(which was bought by the director especially for that purposes) the picture
+of the path is taken each hour and one computer makes an evidence which
+tiles are free.
+
+<P>The owner of the ACMCZ agency does not like the situation because the
+drivers lose lots of time by turning, back-tracing and finding the right
+way. Moreover, the lorry finds sometimes no way at all, and it has to come
+back and wait for some tiles to become free again. The lawyers of ACMCZ used
+some more or less legal way to got some pictures taken by the satellite.
+Their goal is to prove that there existed some moments when it was
+definitely impossible to pass through. Now they need the computer program to
+help them with this question.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. The first line of each assignment contains
+a positive integer <VAR>S</VAR>, <VAR>S <= 10000</VAR>. It is the number of
+tiles in one row, that means the width of the rectangle. Then <VAR>L</VAR>
+lines follow, each containing a single row of tiles. Each of that lines
+contains exactly <VAR>S</VAR> characters (the end-of-line character is not
+counted), each of that characters is either <CODE>1</CODE> (free tile, it is
+possible to go through) or <CODE>0</CODE> (occupied tile, impossible to go
+through). There is no restriction on the number of rows (the length of
+the rectangle). Each assignment ends with an empty line. Empty line
+contains only the end-of-line character.
+
+
+<H3>Output Specification</H3>
+
+<P>The program should output exactly one line for each assignment. The line
+should contain the sentence "<CODE>Cesta je prujezdna.</CODE>" (<I>the path
+allows transit</I>) if it is possible to pass through the whole length of
+the path. Otherwise, output the line containing the sentence "<CODE>Cesta
+neni prujezdna.</CODE>" (<I>the path does not allow transit</I>). The lorry
+can only use the free tiles and can only move between the neighbouring
+tiles. Neighbouring tiles are connected to each other by their whole side,
+not only touching at the corner.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+3
+7
+0000110
+0111010
+0101010
+0101010
+1101110
+1000000
+1100000
+0100000
+
+10
+0010010000
+0100001111
+0100001101
+0111001000
+0000000111
+0000001010
+
+10
+0010010000
+0110000000
+0100001111
+0000001101
+0000011001
+0000001010
+0000000000
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Cesta je prujezdna.
+Cesta neni prujezdna.
+Cesta neni prujezdna.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Term</H2>
+
+<P>Travel agency ACMCZ is offering vacation on a shore of the <I>Bulfik
+lake</I> each year. This trip is special, because there is no arrange
+program for participants and everybody can do what he likes. Other advantage
+is the lower price for such as trip. The agency only prepare cabins and
+tends for accommodation of various number of persons, ensure one or two
+administrators of the camp, one bus and those are all expenses. The camp
+is rented from BSA (<I>Bulfik Shore Agency</I>), which has of course more
+travel agencies interesting for an accommodation so they can provide camp
+only for the limited number of days.
+
+<P>To choose the best term for the reservation of the camp, ACMCZ
+does search among the clients. ACMCZ is giving them a questionnaire to
+know how many are interesting in each day of the season. Your program has to
+look for the best term from the results of the questionnaires. The program
+has to find such as term which is not longer than the number of days
+offered by BSA and which gives the maximum sum of clients for all the days
+during the term. The term must be coherent, because BSA does not want to
+change client agencies so often.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. Each assignment consists of exactly two
+lines. At the first line of each assignment there is a positive integer
+<VAR>K</VAR>, <VAR>K<=1000</VAR>. Each <VAR>K</VAR> states the maximum
+number of days which BSA is willing to sublet. The second line of each
+assignment contains the sequence of non-negative integers separated by
+spaces. These numbers are never greater than million and they represent how
+many clients are interesting for each day during the whole season. The total
+number of these days is not limited. There is exactly one space character
+between any two consecutive numbers. After the last number on the line there
+is no trailing space, only the new line character follows.
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignment there must be exactly one output line with the
+sentence "<CODE>Nejvhodnejsi termin zacina <VAR>XX</VAR>. dnem.</CODE>"
+(<I>The best term starts on the day number <VAR>XX</VAR></I>), where
+<VAR>XX</VAR> is the day number of the first day of the term in which sum
+of all clients from all the days is maximal and which is not longer then
+<VAR>K</VAR> days. Days are numbered from the beginning of sequence started
+with one. If there is more than one solution, give the first one.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+3
+3
+6 2 3 2 9 2 1 1
+3
+1 1
+2
+1 1 2 1 3 2 8 1
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Nejvhodnejsi termin zacina 3. dnem.
+Nejvhodnejsi termin zacina 1. dnem.
+Nejvhodnejsi termin zacina 6. dnem.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Compiler</H2>
+
+<P>Travel Agency ACMCZ has a lot of rivals, but the most important of them
+is <I>Nonpolitical Association for Tourist Observation</I> (<I>NATO</I>)
+that has a large computing center. Since the owner of ACMCZ found out the
+plans of his rival, he corrupted one of the rival's employees to get the
+source programs. He found out that most of the computings in rival's
+computer center is done on research about the future of women on the Earth.
+Because the results are very important for any travel agency, ACMCZ would
+like to use them for its own purposes. To avoid the risk the stolen software
+could be found on the hard disk of ACMCZ computer, all the calculations will
+be run using the programmable calculator. Unfortunately all the source
+programs are written in <B>miniBASIC</B> but the calculator is using the
+stack language <B>miniFORTH</B>. ACMCZ needs a compiler to make translations
+between those two languages.
+
+<P>Statements of miniBASIC are:
+
+<UL>
+   <LI><CODE>LET <VAR>var</VAR>=<VAR>expr</VAR></CODE>, where <VAR>var</VAR>
+   is an identifier of a variable and <VAR>vyraz</VAR> is an arithmetical
+   expression. This statement assigns the value of the expression to the
+   variable <VAR>var</VAR>.
+
+   <LI><CODE>PRINT <VAR>var</VAR></CODE>, where <VAR>var</VAR> is an
+   identifier of a variable. The statement prints out the value of the
+   variable <VAR>var</VAR> and then terminates the program.
+</UL>
+
+<P><I>Identifier of a variable</I> is exactly one capital letter
+(<CODE>A</CODE> to <CODE>Z</CODE>).
+
+<P><I>Arithmetical expression</I> is one of the following possibilities:
+<UL>
+   <LI>decadic number
+   <LI>identifier of a variable
+   <LI>expression created from the above possibilities using one of the
+   operators <CODE>+</CODE> (plus), <CODE>-</CODE> (minus), <CODE>*</CODE>
+   (times), <CODE>/</CODE> (divide) and the followin scheme:
+   <UL>
+      <LI><TT>&lt;expression&gt; ::= &lt;operand1&gt; &lt;operator&gt;
+      &lt;operand2&gt;</TT>
+      <LI><TT>&lt;operand&gt; ::= &lt;number&gt; <I>or</I>
+      &lt;identifier&gt;</TT>
+   </UL>
+</UL>
+
+<P>The program in miniBASIC is a sequence of LET statements followed by
+exactly one PRINT statement. PRINT is the last statement in the program.
+Each statement is placed on a single line, no unneeded spaces are present.
+Note that each expression may contain only one operator.
+
+<P>miniFORTH language is the stack computer language with the following
+statements:
+
+<UL>
+   <LI><CODE>:</CODE> - beginning of the program
+   
+   <LI><CODE>;</CODE> - end of the program
+   
+   <LI><CODE><VAR>var</VAR></CODE> - store the address of a variable
+   <VAR>var</VAR> onto the top of the stack
+   
+   <LI><CODE>@</CODE> - dereference, i.e. the address of a variable on the
+   stack top is replaced by the value of that variable
+   
+   <LI><CODE><VAR>const</VAR></CODE> - store the constant onto the top of
+   the stack, <VAR>const</VAR> is a decadic number
+
+   <LI><CODE>+</CODE> - addition
+   <LI><CODE>-</CODE> - subtraction
+   <LI><CODE>*</CODE> - multiplication
+   <LI><CODE>/</CODE> - division
+   
+   <LI><CODE>.</CODE> - print out the value on the stack top and then clean
+   the whole stack
+</UL>
+
+<P>Arithmetical operations are always performed with the values on the stack
+top (the left operand is on the top, the right operand next from the top),
+the both operands are removed from the stack and the result is stored back
+onto the stack top. Statements are separated by an arbitrary number of
+spaces.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of miniBASIC programs to follow. The length of miniBASIC program is
+not limited. After the last statement of each program there is an empty
+line with only a single "new line" character.
+
+
+<H3>Output Specification</H3>
+
+<P>For each miniBASIC program there must be exactly one line of output
+containing the program in miniFORTH, which is equivalent to the given
+miniBASIC program. Two programs are considered to be equivalent if they
+give the same result for an arbitrary initial variable values (there is the
+same value on the output). More complicated expressions may be optimized in
+any way but this is not required.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+2
+LET A=12*A
+LET B=A-5
+LET C=67+B
+PRINT C
+
+LET D=A-B
+LET E=C+D
+LET F=D*E
+LET G=D/E
+PRINT G
+
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+: 67 12 A @ * 5 - + . ;
+: A @ B @ - C @ A @ B @ - + / . ;
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Secretary</H2>
+
+<P>The secretary of ACMCZ has to write lots of letters: advertisements of
+trips, invitations, announcements, calling for participants, and also the
+letters to apology for bad meals, hotel swimming pool under reconstruction,
+or closed Internet Cafe in the venue of the trip. The computer and the text
+processor <I>MS Byte</I> is used for writing such letters. The director of
+the company would like to make work of the young secretary as simple as
+possible, because he would like to use her services also for some other
+activities. His proposal is based on an idea that the tesaurus of words used
+in the letters written by the secretary is limited. There is no problem to
+make a list of all the used words and the secretary can write only the
+beginning of each word, so she can eliminate writing a lot of characters.
+You have to write the program which will change this shortened text into
+the full version.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. Each assignment consists of two parts.
+First part are the words which are known by the secretary, second are the
+beginnings of words to be completed. At the first line of the first part
+there is a positive integer <VAR>X</VAR>, stating the number of words known
+by the secretary. Then <VAR>X</VAR> lines follow, each of them containing
+exactly one word. No word appears more than once in every list. The first
+line of the second part contains the positive integer <VAR>Y</VAR>. Then
+<VAR>Y</VAR> lines follow, each containing one string -- the beginning of
+some word to be complete.
+
+<P>Each word may be from <VAR>1</VAR> to <VAR>100</VAR> characters long and
+it can contain upper- and lower-case letters and digits. The total number of
+known words (<VAR>X</VAR>) is among the interval &lt;1,1000&gt;. The Number
+of uncomplete words (<VAR>Y</VAR>) is among the interval &lt;1,10000&gt;.
+The upper- and lower-case letters are consider to be different.
+
+
+<H3>Output Specification</H3>
+
+<P>For each beginning of the word there must be exactly one line of output.
+If it is possible to complete the given string to a unique existing word
+from the first part of the assignment, output the sentence "<CODE>Doplneno
+slovo <VAR>XX</VAR>.</CODE>" (<I>Completed to word <VAR>XX</VAR></I>), where
+<VAR>XX</VAR> is the full word. If there are more than one word which
+could be completed, output the sentence "<CODE>Detekovana kolize.</CODE>"
+(<I>Collision detected</I>). Finally, if there is no word beginning with the
+given string, output the sentence "<CODE>Slovo nelze doplnit.</CODE>"
+(<I>Word cannot be completed</I>). It is also possible to complete the word
+by an empty string.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+1
+5
+skola
+skolnik
+skoda
+volkswagen
+voltamper
+10
+sko
+skod
+skop
+skoln
+skolni
+skolnikovo
+v
+volper
+volk
+volt
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Detekovana kolize.
+Doplneno slovo skoda.
+Slovo nelze doplnit.
+Doplneno slovo skolnik.
+Doplneno slovo skolnik.
+Slovo nelze doplnit.
+Detekovana kolize
+Slovo nelze doplnit.
+Doplneno slovo volkswagen.
+Doplneno slovo voltamper.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Medical doctor</H2>
+
+<P>On the Fujutimoru Island in the Caribbean sea there appeared the new
+epidemy of unknown illness <I>Philuktirus Pendoxis</I> (Filctura). The
+illness is not very dangerous, but it is troublesome for ill people and for
+other people around them. There are such symptoms as sickness, depressions,
+ill people bite, cry, are furious and they use MS-Windows.
+
+<P>Researchers found out that Filctura may appear only by some persons,
+because the most people are immune. The test, if somebody may be or may not
+be infected by the disease, is a very reliable microbiology test, named by
+its founder, Greece researcher Postolomlatos. Because ACMCZ does not want to
+put its clients into the danger of Filctura, the agency is testing all
+clients before they leave to Fujutimoru.
+
+<P>Postolomlatos' method tests the blood using a very complicated way. This
+is out of interest of this problem, so we will mention no details about the
+method at all. But there are some important facts. At first, into the blood
+sample is added some number of <I>Pendoxia Vulgaris</I> bacteria, which
+causes the disease. Some of the bacteria are killed by the defense
+mechanisms of the blood corpuscles. It is the rate of killed and alive
+bacteria, by which the immunity is determined.
+
+<P>The special trained technician prepares the blood sample, adds the exact
+amount of bacteria to it, puts it on a testing glass, takes the picture by
+CCD camera and digitalizes the picture by camera software. The result is a
+black and white bitmap, where white pixels means background and black pixels
+are parts of the cells. The cell of a living bacteria looks always as
+coherent black area with exactly one white "hole". Dead cell is a coherent
+black area without any white hole. We can assume that no two cells are
+attached to each other, and that there are no other objects in a bitmap.
+All the pixels outside the bitmap are considered to be white i.e. all the
+cells are inside the bitmap and they are not crossing the bitmap border.
+
+<P>Write a program which determines in compliance with this bitmap how many
+cells are of the type A (living bacteria i.e. the area with one white hole)
+and how many cells are of the type B (dead bacteria i.e. area without any
+hole). For the purpose we will make an informal definition of notions:
+
+<P>Two pixels are attached to each other iff the sum of the absolute values
+of the difference between their <VAR>X</VAR> and <VAR>Y</VAR> coordinates is
+equal to one.
+
+<P>Path is a sequence of attached pixels.
+
+<P>Coherent area is the maximal set of the same color pixels, for which
+there exists at least one path between any two pixels considered to be
+the part of that area.
+
+<P>Coherent black area <VAR>C</VAR> contains a hole iff there exists some
+coherent white area <VAR>D</VAR> (a hole) for which any path connecting
+<VAR>D</VAR> with any other white area always cross some pixels of area
+<VAR>C</VAR>.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. Each assignment starts with the line
+containing two positive integers <VAR>R</VAR> and <VAR>S</VAR>,
+<VAR>R<=1000000, S<=200</VAR>, which represent the number of lines and
+columns of the bitmap. Then there are <VAR>R</VAR> lines representing the
+bitmap. Each of these line contain <VAR>S</VAR> characters representing the
+pixels, each of them is either '<CODE>X</CODE>' (the black pixel) or
+'<CODE>.</CODE>' (the white pixel). The last pixel is immediately followed
+by the newline character.
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignment output a single containing the sentence
+"<CODE>Nalezeno <VAR>XX</VAR> bunek typu A a <VAR>YY</VAR> bunek typu
+B.</CODE>" (<I><VAR>XX</VAR> cells of type A and <VAR>YY</VAR> cells of type
+B found</I>). Replace <VAR>XX</VAR> and <VAR>YY</VAR> with the appropriate
+numbers.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+1
+3 7
+XXX..XX
+X.X.XX.
+XXX....
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Nalezeno 1 bunek typu A and 1 bunek typu B
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Farm</H2>
+
+<P>The most expensive and also the most attractive trip of ACMCZ travel
+agency is an airplane trip to Komolu in the Pacific ocean. This state is
+known by the farm Naopsi where natives rear a very special animal called
+<I>Vertecholustosaurus</I>, which replicates by "splitting". By each day
+the number of animals grow up <VAR>K</VAR>-times. The last day of the trip
+there is served the specialty - Vertecholustosaurus steak. The meat is very
+tasty, healthy and nutrition but also very expensive.
+
+<P>Naopsi Farm is very often visited by thieves which steal
+Vertecholustosauruses. From the thieves the animals are bought by
+shopkeepers but always only in boxes with <VAR>X</VAR> animals. Because the
+thieves are very rapacious they only steal the maximum number of animals
+which is divisible by <VAR>X</VAR> and they leave the rest of animals on the
+farm.
+
+The ACMCZ would like be sure that for the last day of the trip there will be
+enough Vertecholustosaurususes for the dinner (and there will be enough left
+for the next rear), so it needs a program which will calculate how many
+animals will remain on Naopsi, if we know that the farm was "visited" by
+thieves <VAR>C</VAR>-times in the times <VAR>T<SUB>1</SUB></VAR>,
+<VAR>T<SUB>2</SUB></VAR>, .... <VAR>T<SUB>C</SUB></VAR>. You have to write
+the program which will find out how many animals will be on the farm after
+the last "visit" of thieves if we know that in "zero" time there were
+<VAR>Z</VAR> animals in the farm.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. Each assignment consists of exactly two
+lines of numbers separated by space. The first line contains the numbers
+<VAR>Z</VAR>, <VAR>K</VAR>, <VAR>X</VAR>, <VAR>C</VAR>, at the second line
+there are <VAR>C</VAR> numbers representing the times
+<VAR>T<SUB>1</SUB></VAR>, <VAR>T<SUB>2</SUB></VAR>, ....
+<VAR>T<SUB>C</SUB></VAR>. The times make the non-decreasing sequence of
+exactly <VAR>C</VAR> non-negative integer numbers.
+
+<P>The limitations on the numbers are:
+<UL>
+   <LI><VAR>1 &lt;= X &lt;= 40000</VAR>
+   <LI><VAR>1 &lt;= K &lt;= 40000</VAR>
+   <LI><VAR>1 &lt;= Z &lt;= 40000</VAR>
+   <LI><VAR>1 &lt;= C &lt;= 100</VAR>
+</UL>
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignment there must be exactly one line of output containing
+the sentence "<CODE>Na farme zbylo <VAR>XX</VAR> zivocichu.</CODE>"
+(<I>There are <VAR>XX</VAR> animals left on the farm</I>), where
+<VAR>XX</VAR> is the number of Vertecholustosaurususes which remain on the
+farm after last visit of thieves.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+2
+6 2 10 1
+2
+1 2 20000 2
+4 15
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Na farme zbylo 4 zivocichu.
+Na farme zbylo 12768 zivocichu.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Luggage</H2>
+
+<P>Travel agency ACMCZ cares about the luggage of clients during airplane
+trips. To simplify this task they put all luggage into containers. The
+containers have the shape of a cylinder with very small height (so called
+"pan cake"). The agency owns 30 containers with different sizes. Those
+containers are always filled by luggage, marked by labels with the names of
+the destination station, and they are loaded onto the plane. The airport
+crane is used for loading the luggage and an expansive rent must be paid for
+this. To save expenses the angency always arranges departure of 3 trips at
+the same time.
+
+<P>The crane has 3 platforms but they are very small so only one container
+can be placed on any platform. But containers are constructed in that way
+they can be laid one onto the another, so one platform can hold more than
+one container. We have to care about the containers during placing them onto
+the platforms, because the smaller container must always be put on the top
+of the greater one. In other way the containers and luggage could be
+damaged. And if some old lady with a lot of VIP friends has wrinkled her 
+evening dress during the transport to the ski trip in the mountains, it may
+be very bad reputation for the travel agency.
+
+<P>At the beginning of loading, all the containers are put on a single
+platform, biggest one is on the bottom and smallest one on the top. First
+task of a "craneman" is to separate the containers by the destination
+station. During this manipulation (and also at the end of it) there may
+never be the bigger container put onto the smaller one.
+
+<P>You have to determine the smallest possible number of moves which must be
+obeyed to separate containers to all 3 platforms in that way, that there
+will be only the containers for one destination on each platform.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. Each assignment consists of exactly one
+line containing the numbers separated by spaces. Each assignment starts with
+the number of containers <VAR>X</VAR> and then <VAR>X</VAR> numbers follow
+on the same line, each is from the set <VAR>{0,1,2}</VAR> and represents the
+destination for one container. Destinations are assigned one by one to the
+containers starting with the bottom one (biggest) container. The number
+<VAR>X</VAR> will never be greater then <VAR>30</VAR>.
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignment should the program generate exactly one line with
+sentence "<CODE>Je treba <VAR>XX</VAR> presunu.</CODE>" (<I>There is the
+need of <VAR>XX</VAR> movements</I>), where <VAR>XX</VAR> is the minimum
+number of movements needed to separate all the containers in that way that
+all the containers with the same destination will be on the same platform
+and there will be no other containers with them.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+3
+5 1 1 1 1 1
+2 1 2
+3 0 1 1
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Je treba 0 presunu.
+Je treba 1 presunu.
+Je treba 3 presunu.
+</PRE>
+
+
+<IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<H2 ALIGN="Center">Competition</H2>
+
+<P>One of the best trips of travel agency ACMCZ is the trip to Programming
+Contest, which is held each year in Prague. Contest rules are very well
+known to you so we will not mention them here.
+
+<P>Adam and Karl decided they will participate in the contest with ACMCZ 
+and they would like to win. They find out a new strategy: Adam will only
+analyze all the problems, Karl will do coding of them (it means to write
+them into the computer using the programming language miniFORTH). If any
+of these two friends starts to work on a problem, he always finishes it
+before starting anything else. That means he never works on two problems
+simultaneously and he never interrupts his work. Karl cannot start coding
+before Adam finishes analyzing of the problem.
+
+
+<H3>Input Specification</H3>
+
+<P>At the first line there is a positive integer <VAR>N</VAR> stating the
+number of assignments to follow. The first line of each assignment contains
+the positive integer <VAR>M</VAR>, <VAR>M &lt;= 100000</VAR> representing
+the number of the problems in competition which should be solved. Then
+exactly <VAR>M</VAR> lines follow, each of them represents one problem and
+contains two positive integers <VAR>A</VAR> and <VAR>B</VAR>,
+<VAR>A, B &lt;= 1000000</VAR>, stating the times in minutes needed for
+analyzing and coding the problem.
+
+
+<H3>Output Specification</H3>
+
+<P>For each assignment there will be exactly one line of output with the
+sentence "<CODE>Adam s Karlem budou hotovi nejdrive za <VAR>XX</VAR>
+minut.</CODE>" (<I>Adam and Karl will be finished not sooner than in
+<VAR>XX</VAR> minutes</I>), where <VAR>XX</VAR> is time in minutes. This
+time is the minimum time in which Adam and Karl could solve all the problems
+under all of the above conditions.
+
+
+<H3>Sample Input</H3>
+
+<PRE>
+1
+3
+4 5
+2 1
+1 4
+</PRE>
+
+
+<H3>Output for Sample Input</H3>
+
+<PRE>
+Adam s Karlem budou hotovi nejdrive za 11 minut.
+</PRE>
+
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<P><TABLE BORDER=0>
+<TR><TD>You are visitor number
+<TD><IMG SRC="https://web.archive.org/web/20001216175400/http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?97prgE"
+WIDTH=128 HEIGHT=48>
+<TD>since June 2nd, 1998.
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+</HTML>

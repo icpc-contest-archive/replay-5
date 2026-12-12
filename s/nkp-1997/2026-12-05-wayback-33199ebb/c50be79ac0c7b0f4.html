@@ -1,0 +1,102 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgg.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem G</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041114190459/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgg.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgg.html (2004-11-14 19:04)</a> (Wayback snapshot 2004-11-14 19:04; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041114190459/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgg.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opgg.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem G - Paardesprong</H2>
+
+Tussen de opnames van "Ook dat nog!" door heeft Hans B”hm nog tijd voor
+een spelletje schaak. Omdat niemand van het "Ook dat nog!"-team nog tegen
+Hans wil spelen (Gregor: "Hans wint alles..."), heeft hij een andere
+bezigheid gevonden. <P>
+
+Het spelletje wordt gespeeld met een rechthoekig bord van willekeurige
+afmetingen en een paard. Iemand van het "Ook dat nog!"-team noemt de
+afmetingen van het bord en de plaats waar het paard als eerste wordt
+neergezet. Hans belooft dat hij na een tijdje puzzelen zal zeggen of hij
+met behulp van het paard en de paardesprong alle vakjes van het bord
+precies ‚‚n keer kan betreden. De beginplaats is al betreden door het
+paard neer te zetten en het paard hoeft daar niet te eindigen. <P>
+
+Bij kleine borden kon men Hans' uitspraken nog wel controleren, maar bij
+grotere borden werd dat toch wel problematisch. Daarom roept het "Ook dat
+nog!"-team jouw hulp in om een programma te schrijven dat de uitspraken
+van Hans kan controleren. <P>
+
+<H2>Paardesprong</H2>
+
+Een paardesprong is bijvoorbeeld twee vooruit, ‚‚n naar links. Hieronder
+is een schema gegeven met de velden die een paard kan bereiken in ‚‚n zet.
+Het paard staat dan op de positie die met een 'P' een gemerkt en de velden
+die met een 'x' zijn gemerkt kunnen in ‚‚n zet bereikt worden. <P>
+
+<PRE>
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+ ³   ³ x ³   ³ x ³   ³ 
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+ ³ x ³   ³   ³   ³ x ³ 
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+ ³   ³   ³ P ³   ³   ³ 
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+ ³ x ³   ³   ³   ³ x ³ 
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+ ³   ³ x ³   ³ x ³   ³ 
+ÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄÄÄÅÄ
+</PRE>
+
+<H2>Opgave</H2>
+
+Schrijf een programma dat controleert of een bord van m (1 &LT;= m &LT;=
+10) bij n (1 &LT;= n &LT;= 10) vanaf beginplaats (a,b) (1 &LT;= a &LT;= m
+en 1 &LT;= b &LT;= n) helemaal bewandeld kan worden met een paard.
+
+<H2>Beschrijving van de invoer</H2>
+
+De eerste regel van het invoerfile bevat het getal p dat aangeeft hoeveel
+probleemspecificaties er volgen. Dan volgen er p probleemspecificaties. <P>
+
+Een probleemspecificatie begint op een nieuwe regel en bestaat uit twee
+regels. De eerste regel bevat de afmeting van het bord en bestaat uit het
+getal m, een spatie en het getal n, waarbij m het aantal kolommen aangeeft
+en n het aantal rijen. De tweede regel bevat de plaats waar het paard
+begint en bestaat uit het getal a, een spatie en het getal b, waarbij a
+het kolomnummer aangeeft en b het rijnummer.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+Het uitvoerfile dient te bestaan uit p regels. Per probleemspecificatie
+uit het invoerfile dient de tekst 'ja' gegeven te worden als het mogelijk
+is het gehele bord te doorlopen en de tekst 'nee' als dit niet mogelijk
+is.
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+3
+3 3
+2 2
+8 8
+1 1
+3 2
+1 1
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H@>
+<PRE>
+nee
+ja
+nee
+</PRE>
+
+</BODY>
+</HTML>

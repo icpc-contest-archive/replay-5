@@ -1,0 +1,115 @@
+<HTML>
+
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgd.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1991/Opgave D</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041111023625/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgd.html">http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgd.html (2004-11-11 02:36)</a> (Wayback snapshot 2004-11-11 02:36; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041111023625/http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgd.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgd.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1991</CENTER></H1>
+
+<H2>Opgave D - Minotaurus</H2>
+
+In het paleis van koning Minos op Knossos zijn een aantal gouden zwaarden
+verborgen. De held van dit verhaal wil in het geniep zoveel mogelijk van
+deze zwaarden wegnemen. Hij heeft een kaart te pakken gekregen met daarop
+de vindplaatsen van deze zwaarden, een veilige ingang en een veilige
+uitgang van het paleis. Bovendien bezit hij een gouden sleutel waarmee
+alle deuren in het paleis geopend kunnen worden.  Help onze held door een
+programma te schrijven dat aangeeft wat het minimale aantal deuren is dat
+geopend moet worden om de zwaarden uit het paleis mee te nemen. <P>
+
+Het paleis bestaat uit een aantal vierkante vertrekken die tezamen een
+soort van (rechthoekig) schaakbord vormen. Soms kan men ongehinderd van
+het ene vertrek naar het andere lopen, soms zijn de vertrekken gescheiden
+door een muur, en op andere plaatsen zijn de vertrekken verbonden door een
+deur. Onze held kan deze deuren openen. Om het gevaar van ontdekking zo
+klein mogelijk te houden wil hij dit wel zo weinig mogelijk doen. <P>
+
+Het paleis wordt soms bewaakt door de legendarische minotaurus: half mens,
+half stier. Deze doolt door een aantal vertrekken, maar kan met zijn
+hoeven geen deuren open maken. Onze held dient er voor te waken dat hij
+geen vertrek betreedt waar de minotaurus kan komen. Dit betekent dat
+sommige zwaarden, en soms zelfs de uitgang, voor hem onbereikbaar zijn.
+<P>
+
+Een kaart in de invoer wordt beschreven met behulp van een aantal tekens.
+Gebruikt worden '+' voor de hoekpunten van de vertrekken, '-' en '|' voor
+(ondoordringbare) muren, en '"' voor deuren die met behulp van de gouden
+sleutel geopend kunnen worden. 'I', U', 'Z' en 'M' geven de plaatsen aan
+van de ingang, de uitgang, de zwaarden, en de minotaurus. Zowel lege
+vertrekken, als verbindingen tussen vertrekken zonder muur of deur, worden
+met een spatie aangegeven. Zie het voorbeeld. <P>
+
+De invoer bevat een aantal van deze kaarten. Elke kaart wordt vooraf
+gegaan door twee regels met daarop het aantal vertrekken horizontaal,
+resp. vertikaal. De invoer wordt afgesloten met een 'triviale' kaart, dwz.
+drie regels met daarop 0, 0, + (dit is de kaart van een paleis van nul bij
+nul vertrekken).  <P>
+
+De uitvoer dient voor elke kaart uit de invoer (behalve de afsluitende) de
+volgende informatie te bevatten.  Indien de uitgang onbereikbaar is, een
+regel met de tekst 'UITGANG ONBEREIKBAAR'. Anders twee regels, een met
+daarop het aantal bereikbare zwaarden ('x ZWAARDEN BEREIKBAAR') en een met
+het minimale aantal te openen deuren ('y DEUREN OPENEN') om deze zwaarden
+naar buiten te brengen.  Besluit elke oplossing met een regel met daarop
+'==='. <P>
+
+<B>NB.</B> Elke kaart (behalve de afsluitende) bevat tussen de nul en acht
+zwaarden, precies ‚‚n ingang en ‚‚n uitgang, en ten hoogste ‚‚n minotaur.
+De minotaur kan de ingang niet bereiken. De buitenste rand van het paleis
+bestaat uit muren (en hoekpunten). Toegang alleen via de aangegeven
+vertrekken. Het paleis is niet groter dan 50x50 vertrekken. <BR>
+<B>NB.</B> De held dient dus een wandeling te beschrijven van ingang naar
+uitgang, via de bereikbare zwaarden. Deuren mogen meerdere malen
+gepasseerd worden, waarbij ELKE passage telt als het openen van een deur,
+zelfs indien dezelfde deur direct na elkaar gebruikt wordt om een vertrek
+in en uit te gaan. <P>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+7
+5
++-+-+-+-+-+-+-+
+|I  "        Z|
++-+ +-+-+-+-+"+
+| " "         |
++ + +"+-+-+-+"+
+|Z| |     |   |
++-+ + +"+-+ + +  
+| " |M|   |   |
++ + + + + + + +  
+| | | |  U"   |
++-+-+-+-+-+-+-+
+9
+3
++-+-+-+-+-+-+-+-+-+
+|   "  Z      |Z  |
++-+"+-+-+-+-+"+ +-+
+|I  "   "     |   |
++ + +"+-+ +-+"+-+ +
+|Z  |M    |U      |
++-+-+-+-+-+-+-+-+-+
+0
+0
++
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+2 ZWAARDEN BEREIKBAAR
+6 DEUREN OPENEN
+===
+UITGANG NIET BEREIKBAAR
+===
+</PRE>
+
+</BODY>
+</HTML>

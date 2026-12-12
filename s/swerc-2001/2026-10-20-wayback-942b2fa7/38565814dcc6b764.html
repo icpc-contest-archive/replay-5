@@ -1,0 +1,155 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/I.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem I</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/I.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/I.html (2002-07-02 23:42)</a> (Wayback snapshot 2002-07-02 23:42; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020702234239/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/I.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/I.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;I: No Change</h1>
+</font>
+
+<P align="justify">
+Though it might be hard to imagine, the
+inhabitants of a small country Additivia do not know of such thing
+as change, which probably has to do with them
+not knowing subtraction either. 
+When they buy something, 
+they always need to have the exact amount of addollars, their currency. 
+The only other option, but not 
+a really attractive one, is over-paying.
+
+<P align="justify">
+Professor Adem, one of the Additivian mathematicians 
+came up with an algorithm for keeping a balanced 
+portfolio. The idea is the following. 
+Suppose you have more coins of value <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ba/ba4455589eadd464f2d3ba3542594752e52638f94daa7bd377cbaa508c54a439.gif"
+ ALT="$v_1$"> than coins of value 
+<IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/b4/b407099d7c1072ffceef0e65f06c9d5a8a2dc462acbd1360d813cf706504dc5a.gif"
+ ALT="$v_2$">. In this case you should try to spend at least as many 
+coins of value <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ba/ba4455589eadd464f2d3ba3542594752e52638f94daa7bd377cbaa508c54a439.gif"
+ ALT="$v_1$"> as those of value 
+<IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/b4/b407099d7c1072ffceef0e65f06c9d5a8a2dc462acbd1360d813cf706504dc5a.gif"
+ ALT="$v_2$"> on any buy you make. 
+Of course spending too many <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ba/ba4455589eadd464f2d3ba3542594752e52638f94daa7bd377cbaa508c54a439.gif"
+ ALT="$v_1$"> coins is not a good idea either, but to make 
+the algorithm simpler professor Adem decided 
+to ignore the problem. The algorithm became an instant hit
+and professor Adem is now designing a kind of ``electronic portfolio'' 
+with built-in Adem's algorithm.
+All he needs now is a software for these machines, 
+that will decide whether a given amount of
+addollars can be paid using a given set of coins according 
+to the rules of Adem's algorithm.
+Needless to say, you are his chosen programmer for the task.
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that 
+reads the description of a set of coins and an amount of addollars
+to be paid,
+and determines whether you can pay that amount
+according to Professor Adem's rules.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The input starts with the amount of 
+addollars to be paid <IMG
+ WIDTH="14" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/57/57de18ee6617f7d7095f37d3115ec8cd1811a547c1df4db1d4516d3d463d7a07.gif"
+ ALT="$x$">, where <!-- MATH
+ $1\le x \le 100\,000$
+ -->
+<IMG
+ WIDTH="125" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/a8/a848e4c79986c9dfdecc7e118b247b51e9060304b3a559e47950348b661b2398.gif"
+ ALT="$1\le x \le 100 000$">. 
+The number of different coin values <IMG
+ WIDTH="14" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://web.archive.org/web/20020702234239/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img48.gif"
+ ALT="$k$"> follows,
+where <IMG
+ WIDTH="78" HEIGHT="32" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/7b/7b0b3dc2bef937372c2ff55a2ea5041f8ba9f21505d466dcd900e24a62cfd4d1.gif"
+ ALT="$1 \le k \le 5$">. 
+The values of the coins <!-- MATH
+ $v_1,\ldots,v_k$
+ -->
+<IMG
+ WIDTH="76" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/d8/d88c60ccee71d08830830a338b7fc7b5f2db2e6da4b9033f44eb5518482cb9f5.gif"
+ ALT="$v_1,\ldots,v_k$"> follow, 
+where <!-- MATH
+ $1 \le v_i \le 10\,000$
+ -->
+<IMG
+ WIDTH="120" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/0c/0c370a73b1f3166d70b17701060ecc645141ed57ccd3e0ebb93156aefeb47455.gif"
+ ALT="$1 \le v_i \le 10 000$">. 
+
+<P align="justify">
+Notice that the order among coin values is significant:
+you need to spend at least as many coins of value <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ba/ba4455589eadd464f2d3ba3542594752e52638f94daa7bd377cbaa508c54a439.gif"
+ ALT="$v_1$"> as coins
+of value <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/b4/b407099d7c1072ffceef0e65f06c9d5a8a2dc462acbd1360d813cf706504dc5a.gif"
+ ALT="$v_2$">, at least as many coins of value <IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/b4/b407099d7c1072ffceef0e65f06c9d5a8a2dc462acbd1360d813cf706504dc5a.gif"
+ ALT="$v_2$"> as those of value 
+<IMG
+ WIDTH="21" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/55/5548d62a7b5cbb4ebac8172a6c805d7023216e2f4996738dec20fd432f4050b3.gif"
+ ALT="$v_3$">, and so on. You may assume 
+that you have a sufficiently large number of coins of each value.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+Your program should output for each test case either 
+a single word ``YES'', if the given amount can 
+be paid according to the rules, or a single word ``NO'' otherwise.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+13 3 9 2 1
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+NO
+</PRE>
+
+<P>
+
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

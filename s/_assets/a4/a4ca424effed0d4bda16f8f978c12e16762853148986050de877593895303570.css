@@ -1,0 +1,117 @@
+html
+{ height: 100%;}
+
+a {color: #6291cb;}
+
+*
+{ margin: 0;
+  padding: 0;}
+  
+body
+{ background: black;
+  font-size: 18px;
+  font-family:Arial, Helvetica, sans-serif;
+  color: #a0a0a0;}
+
+
+ul {font-family:Arial, Helvetica, sans-serif;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: black;}
+
+li {
+    float: left;}
+  
+li a, 
+.dropbtn {
+    display: inline-block;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    padding: 10px 48px;
+    text-decoration: none;}
+  
+  li a:hover,
+  .dropdown:hover .dropbtn {
+    background-color: #1a305c;}
+
+h2{color: white;}
+h3{color: white;}
+
+table {
+  width: 100%;}
+
+#intro
+{ width: 960px;
+  height:350px;
+  line-height: 150%;
+  overflow: hidden;
+  margin: 0 auto 0 auto;
+  text-align: center;} 
+
+#menubar
+{width: 960px;
+    margin: 0 auto 0 auto;}
+
+#footer
+{background:black;
+  margin: 0 auto 0 auto;
+  font-size: 12px;
+  text-align: center;
+  color:white;
+  height:85px;
+  width: 960px;}
+
+#dallogo
+{width: 200px;
+  margin-left: 20px;
+  margin-top: 10px;}
+
+#bio
+  { width: 960px;
+    line-height: 150%;
+    overflow: hidden;
+    margin: 0 auto 0 auto;
+    text-align: justify;} 
+
+#content
+  { width: 960px;
+    line-height: 150%;
+    overflow: hidden;
+    margin: 0 auto 0 auto;
+    text-align: center;} 
+
+#pubs
+  { width: 960px;
+    line-height: 150%;
+    overflow: hidden;
+    margin: 0 auto 0 auto;
+    text-align: left;} 
+
+#profpic
+  {width: 255px;
+    margin-right: 0px;
+    margin-top: 60px;} 
+
+#bubble
+{width: 160px;}
+
+#minibubble
+{width: 80px;}
+
+#microbubble
+{width: 50px;}
+
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+.tabbio { margin-left: 20px;
+    margin-right: 290px; }
+  
+
+ 

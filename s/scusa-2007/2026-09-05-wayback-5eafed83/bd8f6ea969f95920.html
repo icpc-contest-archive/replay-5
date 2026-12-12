@@ -1,0 +1,179 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/4.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Brick</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># Use a large number that is longer than any possible maximum</font></i>
+<i><font color="#9A1900"># distance for Dijkstra's.</font></i>
+<font color="#009900">BIG_NUMBER</font> <font color="#990000">=</font> <font color="#993399">999</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">dijkstra</font></b><font color="#990000">(</font>wall<font color="#009900">_</font>dict<font color="#990000">,</font> source<font color="#990000">,</font> dest<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># We're going to go through the nodes, finding the best-cost one each</font></i>
+   <i><font color="#9A1900"># step, ending when we get to the destination.  We start with nothing</font></i>
+   <i><font color="#9A1900"># more than the source node.  We prime the setup by starting with the</font></i>
+   <i><font color="#9A1900"># "start" (surprise!) and priming the list to visit with all nodes</font></i>
+   <i><font color="#9A1900"># adjacent to the start.</font></i>
+   visited<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[</font>source<font color="#990000">]</font>
+   to<font color="#009900">_</font>visit<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[(</font>x<font color="#990000">,</font> wall<font color="#009900">_</font>dict<font color="#990000">[</font>source<font color="#990000">][</font><font color="#FF0000">"connections"</font><font color="#990000">][</font>x<font color="#990000">])</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> wall<font color="#009900">_</font>dict<font color="#990000">[</font>source<font color="#990000">][</font><font color="#FF0000">"connections"</font><font color="#990000">]]</font>
+   to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> <font color="#009900">BIG_NUMBER</font>
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Find the cheapest edge in the to_visit_list.</font></i>
+      short<font color="#009900">_</font>edge <font color="#990000">=</font> <font color="#990000">(</font><font color="#009900">None</font><font color="#990000">,</font> <font color="#009900">BIG_NUMBER</font><font color="#990000">)</font>
+      <b><font color="#0000FF">for</font></b> elem <b><font color="#0000FF">in</font></b> to<font color="#009900">_</font>visit<font color="#009900">_</font>list<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> elem<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">&lt;</font> short<font color="#009900">_</font>edge<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]:</font>
+            short<font color="#009900">_</font>edge <font color="#990000">=</font> elem
+
+      <i><font color="#9A1900"># Visit it!  Add it to the visited list, remove all other connections</font></i>
+      <i><font color="#9A1900"># to it in the to_visit_list, and add nodes it connects to that we</font></i>
+      <i><font color="#9A1900"># haven't gotten to yet, with proper weights.</font></i>
+      node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">,</font> cost <font color="#990000">=</font> short<font color="#009900">_</font>edge
+      visited<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Strip the to_visit_list of instances of this node ...</font></i>
+      to<font color="#009900">_</font>visit<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> to<font color="#009900">_</font>visit<font color="#009900">_</font>list <b><font color="#0000FF">if</font></b> x<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">!=</font> node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">]</font>
+
+      <i><font color="#9A1900"># Get the new entries ...</font></i>
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b> <font color="#FF0000">"Visiting "</font> <font color="#990000">+</font> <b><font color="#000000">repr</font></b><font color="#990000">(</font>node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># ... get all new places to visit (skipping already-visited places) ...</font></i>
+      new<font color="#009900">_</font>visits <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> wall<font color="#009900">_</font>dict<font color="#990000">[</font>node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">][</font><font color="#FF0000">"connections"</font><font color="#990000">]</font> <b><font color="#0000FF">if</font></b> x <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> visited<font color="#009900">_</font>list<font color="#990000">]</font>
+      
+      <i><font color="#9A1900"># ... and add them to the to_visit_list.  Also, bail if one of them is the dest.</font></i>
+      connections <font color="#990000">=</font> wall<font color="#009900">_</font>dict<font color="#990000">[</font>node<font color="#009900">_</font>to<font color="#009900">_</font>visit<font color="#990000">][</font><font color="#FF0000">"connections"</font><font color="#990000">]</font>
+      <b><font color="#0000FF">for</font></b> location <b><font color="#0000FF">in</font></b> new<font color="#009900">_</font>visits<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> location <font color="#990000">==</font> dest<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># We made it to the destination node, and know what the cost of</font></i>
+            <i><font color="#9A1900"># transit was.</font></i>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+            to<font color="#009900">_</font><b><font color="#0000FF">return</font></b> <font color="#990000">=</font> connections<font color="#990000">[</font>dest<font color="#990000">]</font> <font color="#990000">+</font> cost
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            to<font color="#009900">_</font>visit<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>location<font color="#990000">,</font> cost <font color="#990000">+</font> connections<font color="#990000">[</font>location<font color="#990000">]))</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b> <font color="#FF0000">"Left to visit: "</font> <font color="#990000">+</font> <b><font color="#000000">repr</font></b><font color="#990000">(</font>to<font color="#009900">_</font>visit<font color="#009900">_</font>list<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Return the cost of transiting the grid.</font></i>
+   <b><font color="#0000FF">return</font></b> to<font color="#009900">_</font><b><font color="#0000FF">return</font></b>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">buildConnections</font></b><font color="#990000">(</font>wall<font color="#009900">_</font>dict<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># In this lovely function, we build the connections between the various</font></i>
+   <i><font color="#9A1900"># bricks.  If two squares are adjacent to each other and have the same</font></i>
+   <i><font color="#9A1900"># letter representation, they're part of the same brick, and so travel</font></i>
+   <i><font color="#9A1900"># between them is free.  If the letter changes, though, that's a brick</font></i>
+   <i><font color="#9A1900"># "crossing", which counts as an actual "move."</font></i>
+
+   <i><font color="#9A1900"># First, we need to add the top and bottom "nodes."  We keep them</font></i>
+   <i><font color="#9A1900"># out of the dictionary at first, then add them at the end.</font></i>
+   top <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"connections"</font><font color="#990000">:</font> <font color="#990000">{}}</font>
+   bottom <font color="#990000">=</font> <font color="#990000">{</font><font color="#FF0000">"connections"</font><font color="#990000">:</font> <font color="#990000">{}}</font>
+
+   <i><font color="#9A1900"># Now, we set paths between all nodes.  It costs 0 to move between</font></i>
+   <i><font color="#9A1900"># adjacent nodes that have the same letter, otherwise it costs 1.</font></i>
+   <i><font color="#9A1900"># This will incidentally give us the number of bricks necessary to</font></i>
+   <i><font color="#9A1900"># remove to get to the bottom of the wall, as you will never reenter</font></i>
+   <i><font color="#9A1900"># the same brick after leaving it (otherwise you could have stayed in</font></i>
+   <i><font color="#9A1900"># the brick in the first place, as all movement inside it costs 0.)</font></i>
+   <b><font color="#0000FF">for</font></b> x<font color="#990000">,</font> y <b><font color="#0000FF">in</font></b> wall<font color="#009900">_</font>dict<font color="#990000">:</font>
+      this<font color="#009900">_</font>block <font color="#990000">=</font> wall<font color="#009900">_</font>dict<font color="#990000">[(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font>
+      <b><font color="#0000FF">if</font></b> x <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Top row.  We only need to connect from the top to it, as it</font></i>
+         <i><font color="#9A1900"># will never be beneficial to go /back/ to the top from a lower</font></i>
+         <i><font color="#9A1900"># brick.  We also need to make either this transit or the one</font></i>
+         <i><font color="#9A1900"># to the bottom cost something; I arbitrarily chose to make this</font></i>
+         <i><font color="#9A1900"># one cost.</font></i>
+         top<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+      <b><font color="#0000FF">if</font></b> x <font color="#990000">==</font> height <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">:</font>
+      
+         <i><font color="#9A1900"># Bottom row.  Once again, it's not worth coming back /up/ from</font></i>
+         <i><font color="#9A1900"># the bottom, as that's the goal, so don't bother making connections</font></i>
+         <i><font color="#9A1900"># back up to this block.</font></i>
+         this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][</font><font color="#FF0000">"bottom"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         
+         <i><font color="#9A1900"># Check the block below.  If it's the same letter, the cost is</font></i>
+         <i><font color="#9A1900"># zero; otherwise, it is one.</font></i>
+         below<font color="#009900">_</font>block <font color="#990000">=</font> wall<font color="#009900">_</font>dict<font color="#990000">[(</font>x <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> y<font color="#990000">)]</font>
+         <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"letter"</font><font color="#990000">]</font> <font color="#990000">==</font> below<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"letter"</font><font color="#990000">]:</font>
+
+            <i><font color="#9A1900"># Make transit between this block and the one below it free.</font></i>
+            <i><font color="#9A1900"># We need to set the values in both directions, not just</font></i>
+            <i><font color="#9A1900"># down ... for reasons that are obvious if you consider how</font></i>
+            <i><font color="#9A1900"># devious us judges are.</font></i>
+            this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+            below<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Ya gotsta pay the price for this transit.</font></i>
+            this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+            below<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+
+      <i><font color="#9A1900"># Do the same for the block to the right.</font></i>
+      <b><font color="#0000FF">if</font></b> y <font color="#990000">&lt;</font> width <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">:</font>
+         right<font color="#009900">_</font>block <font color="#990000">=</font> wall<font color="#009900">_</font>dict<font color="#990000">[(</font>x<font color="#990000">,</font> y <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)]</font>
+         <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"letter"</font><font color="#990000">]</font> <font color="#990000">==</font> right<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"letter"</font><font color="#990000">]:</font>
+
+            <i><font color="#9A1900"># Free ride!</font></i>
+            this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+            right<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">0</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Not so much.</font></i>
+            this<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+            right<font color="#009900">_</font>block<font color="#990000">[</font><font color="#FF0000">"connections"</font><font color="#990000">][(</font>x<font color="#990000">,</font> y<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#993399">1</font>
+
+   <i><font color="#9A1900"># Finally, add the top and bottom to the dictionary.</font></i>
+   wall<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"top"</font><font color="#990000">]</font> <font color="#990000">=</font> top
+   wall<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"bottom"</font><font color="#990000">]</font> <font color="#990000">=</font> bottom
+         
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+      
+      <i><font color="#9A1900"># Get the height and width ...</font></i>
+      height<font color="#990000">,</font> width <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+      <i><font color="#9A1900"># Then read the entire wall in.</font></i>
+      wall<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>height<font color="#990000">):</font>
+         block<font color="#009900">_</font>row <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+         <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>block<font color="#009900">_</font>row<font color="#990000">)</font> <font color="#990000">!=</font> width<font color="#990000">:</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid width of line '%s' (should be %d)!"</font> <font color="#990000">%</font> <font color="#990000">(</font>block<font color="#009900">_</font>row<font color="#990000">,</font> width<font color="#990000">))</font>
+         <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>width<font color="#990000">):</font>
+
+            <i><font color="#9A1900"># Build the block for the big ol' table.  We don't set up</font></i>
+            <i><font color="#9A1900"># connections between bits of bricks yet.</font></i>
+            wall<font color="#009900">_</font>dict<font color="#990000">[(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font> <font color="#990000">=</font> <font color="#990000">{</font>
+               <font color="#FF0000">"letter"</font><font color="#990000">:</font> block<font color="#009900">_</font>row<font color="#990000">[</font>j<font color="#990000">],</font>
+               <font color="#FF0000">"connections"</font><font color="#990000">:</font> <font color="#990000">{}</font>
+            <font color="#990000">}</font>
+
+      <i><font color="#9A1900"># Now that we've read the wall in, build the connections.</font></i>
+      <b><font color="#000000">buildConnections</font></b><font color="#990000">(</font>wall<font color="#009900">_</font>dict<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Lastly, Dijkstra!</font></i>
+      <b><font color="#0000FF">print</font></b> <b><font color="#000000">dijkstra</font></b><font color="#990000">(</font>wall<font color="#009900">_</font>dict<font color="#990000">,</font> <font color="#FF0000">"top"</font><font color="#990000">,</font> <font color="#FF0000">"bottom"</font><font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/4.python.html">https://acm2007.scusa.lsu.edu/regional/4.python.html (2024-10-13 05:25)</a> (Wayback snapshot 2024-10-13 05:25; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013052543/https://acm2007.scusa.lsu.edu/regional/4.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/4.python.html">live</a></div>

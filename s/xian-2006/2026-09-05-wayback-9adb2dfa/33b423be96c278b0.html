@@ -1,0 +1,166 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1059">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>英雄联盟</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/submitpage.php?id=1059">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1059">http://acm.xidian.edu.cn/problem.php?id=1059 (2019-08-18 12:18)</a> (Wayback snapshot 2019-08-18 12:18; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/problem.php?id=1059">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1059">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1059. -- 英雄联盟</title><center><h2>1059: 英雄联盟</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>67&nbsp;&nbsp;<span class=green>解决: </span>12<br>[<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/submitpage.php?id=1059">提交</a>][<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/problemstatus.php?id=1059">状态</a>][<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1059">讨论版</a>]</center><h2>题目描述</h2><div class=content><div>亮亮很喜欢玩英雄联盟，他现在很想知道英雄各项属性之中哪个比较重要，所以需要你来帮忙解决。</div>
+<div>英雄联盟里每个英雄都会有下面的属性：</div>
+<div>当前生命值(Health Point)，最大生命值(Health)，当前法力值(Mana Point)，最大法力值(Mana)</div>
+<div>生命回复/5秒(Health Regen)，法力回复/5秒(Mana Regen)</div>
+<div>基础攻击力(Base Attack Damage)，额外攻击力(Bonus Attack Damage)，法术强度(Ability Power)</div>
+<div>固定护甲穿透(Armor Penetration)，百分比护甲穿透(% Armor Penetration)，固定法术穿透(Magic Penetration)，百分比法术穿透(% Magic Penetration)，</div>
+<div>物理吸血(也叫生命偷取)(% Lifesteal)，法术吸血(% Spellvamp)</div>
+<div>基础攻击速度(Attack Speed)，额外攻击速度(% Attack Speed)，冷却缩减(% Cooldown Reduction)</div>
+<div>暴击率(% Critical Strike Chance)，韧性(% Tenacity)</div>
+<div>物理抗性(也叫护甲)(Armor)，魔法抗性(Magic Resist)</div>
+<div>射程(Attack Range)，移动速度(Movement Speed)</div>
+<div>每个英雄还有4个主动技能和1个被动技能。</div>
+<div></div>
+<div>这实在是太麻烦了，现在只需要解决一个简化后的模型就可以了。</div>
+<div>简化后的模型如下：</div>
+<div>当前生命值(1~最大生命值)，最大生命值(100~10000)</div>
+<div>基础攻击力(10~1000)，物理吸血系数(0~50)%</div>
+<div>固定护甲穿透(0~1000)，百分比护甲穿透(0~100)%</div>
+<div>物理抗性(也叫护甲)(0~1000)，韧性(0~100)%</div>
+<div>攻击的冷却时间(400~2000)ms，技能的冷却时间(5~10)s</div>
+<div>被动技能:每次攻击后攻击力增加基础攻击力的12.5%，最多叠加4层 ，持续2秒，每次攻击刷新该时间（即2秒内不攻击则层数清零，每次攻击会将这个倒计时重置为2秒）。</div>
+<div>主动技能:标记对方，对方将在1秒后受到2秒眩晕。</div>
+<div></div>
+<div>现在给你A与B的各项数据，A与B同时开始战斗（不断攻击与施法），直到任意一方死亡为止。请你求出战斗持续时间和战斗结束后双方的剩余生命值，数据保证90%的战斗在10秒内结束，所有战斗在1000秒内结束。</div>
+<div></div>
+<div>普通攻击伤害：</div>
+<div>攻击者的攻击力为X，被攻击者的护甲为Y，则被攻击者受到X*100/(100+Y)的物理伤害。</div>
+<div></div>
+<div>护甲穿透：</div>
+<div>在物理攻击时无视对方一定数值的护甲，先计算百分比护甲穿透，再计算固定护甲穿透，数据保证被穿透后的护甲大于-100。</div>
+<div>例如：A有100点固定护甲穿透，50%固定护甲穿透，B有100点护甲，则A攻击B时，B的护甲为100*(1-50%)-100=-50点，受到200%的伤害。</div>
+<div></div>
+<div>物理吸血：</div>
+<div>在造成物理伤害后，回复自身所造成的实际物理伤害值*物理吸血系数的生命值。</div>
+<div></div>
+<div>生命值：</div>
+<div>当受到大于等于生命值的伤害时，多余的伤害将被减免，即实际受到等于当前生命值的伤害，死亡。</div>
+<div>当吸血回复量大于已损失的生命值时，多余的回复量将被移除，即实际回复已损失的生命值，当前生命值等于最大值。</div>
+<div></div>
+<div>韧性：</div>
+<div>即减免被控制的时间。若A有10%的韧性，则A可以减免10%的被控制时间，原本应被眩晕2秒，减免后实际被眩晕1.8秒。</div>
+<div></div>
+<div>冷却时间：</div>
+<div>在施放技能后，在冷却时间内不能再次施放此技能。</div>
+<div>也就是说，假设技能冷却时间为5秒，在0s施放第一次一次技能，则在5s时：若未被眩晕则可以施放第二次技能，否则在眩晕持续时间结束后施放第二次技能。</div>
+<div></div>
+<div>普通攻击流程：</div>
+<div>发出攻击，经过短暂的时间（攻击动画），造成伤害，经过短暂的时间（吸血动画），回复生命。</div>
+<div>即，这个短暂的时间不会影响行动顺序，但是如果双方同时进行攻击，那么将同时受到伤害，此时判断双方是否死亡，活下来的回复生命。</div>
+<div></div>
+<div>发出攻击和标记是瞬间完成的（即可以同时发出攻击和标记），之后即使被眩晕也不会打断后续的过程，除非自身死亡。</div>
+<div></div>
+<div>所有持续时间都是包括开始时间但不包括结束时间的。即被动技能的持续时间为[0,2)，主动技能在对方韧性为0时的持续时间为[1,3)。</div></div><h2>输入</h2><div class=content><p>&nbsp;第一行为数据组数n。（n&le;1000）</p>
+<div>每组数据两行：</div>
+<div>第一行10个整数，为A的每项属性，中间用空格隔开。</div>
+<div>第二行10个整数，为B的每项属性，中间用空格隔开。</div>
+<div>属性按顺序分别为：</div>
+<div>当前生命值(Health Point)，最大生命值(Health)，基础攻击力(Base Attack Damage)，物理吸血系数(% Lifesteal)(/%)，固定护甲穿透(Armor Penetration)，百分比护甲穿透(% Armor Penetration)(/%)，物理抗性(Armor)，韧性(% Tenacity)(/%)，攻击的冷却时间(Attack Cooldown)(/ms)，主动技能的冷却时间(Magic Cooldown)(/s)。</div></div><h2>输出</h2><div class=content><p>&nbsp;对于每组数据输出一行，</p>
+<div>战斗持续时间(/s)，此时A的当前生命值，此时B的当前生命值。</div>
+<div>中间用空格隔开，四舍五入保留2位小数。</div>
+<div></div></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+162 1000 200 50 50 50 300 0 500 10
+163 1000 200 50 50 50 300 0 500 10
+320 1000 200 0 50 50 300 30 500 10
+475 1000 200 0 50 50 300 25 500 10</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>0.50 0.00 56.50
+2.90 7.50 0.00</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/problemset.php?search=2015西电ACM校赛">2015西电ACM校赛</a></p></div><center>[<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/submitpage.php?id=1059">提交</a>][<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/problemstatus.php?id=1059">状态</a>][<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1059">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190818121813/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190818121813/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

@@ -1,0 +1,13 @@
+img {
+	border-style: solid;
+	border-color: #000000;
+	border-width: 1px;
+}
+a img{
+  border-color: #000080;
+}
+img.selected {
+	border-style: double;
+	border-width: 5px;
+	border-color: #000000;
+}

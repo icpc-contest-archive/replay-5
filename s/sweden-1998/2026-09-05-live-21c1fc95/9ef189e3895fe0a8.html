@@ -1,0 +1,43 @@
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/rektor.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Problem F - Rektorns bryderier</TITLE>
+<META NAME="Template" CONTENT="\\Dante\Programs\off97\Office\html.dot">
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/rektor.html">https://fileadmin.cs.lth.se/contest/c98/rektor.html</a> (live crawl 2026-09-05; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c98/rektor.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/rektor.html">live</a></div>
+
+
+<FONT SIZE=2><P>&nbsp;</P>
+</FONT><FONT SIZE=5><P ALIGN="CENTER">Problem F</P>
+</FONT><FONT SIZE=4><P ALIGN="CENTER">Rektorns bryderier</P>
+</FONT><P ALIGN="CENTER">K&auml;llkod: <FONT FACE="Courier New" SIZE=2>rektor.c</FONT>, <FONT FACE="Courier New" SIZE=2>rektor.pas</FONT>, <FONT FACE="Courier New" SIZE=2>rektor.p</FONT>, <FONT FACE="Courier New" SIZE=2>rektor.cc</FONT> eller <FONT FACE="Courier New" SIZE=2>rektor.cpp</P>
+</FONT><P>Det &auml;r inget l&auml;tt problem hon har, v&aring;r rektor. Hon vill s&auml;tta samman en kommitt&eacute; med forskare och studierektorer fr&aring;n alla institutioner. Hon vill att kommitt&eacute;n ska inneh&aring;lla en tredjedel kvinnliga forskare, en tredjedel manliga forskare och en tredjedel studierektorer. Om det inte g&aring;r att l&ouml;sa exakt, s&aring; ska det vara s&aring; n&auml;ra som m&ouml;jligt. Det vill s&auml;ga om det finns <I>n</I> institutioner s&aring; f&aring;r det finnas maximalt <IMG SRC="../../_assets/aa/aad1189df15b552b40765e05bf6fab958222bfebbf7dc9141336f9bbe7db4e75.gif" ALIGN=BASELINE> <I>n</I> / 3<IMG SRC="../../_assets/2b/2bcf47590c286d073adf16cc39f8385887bf16789e733b3ed179cd98d608876a.gif" ALIGN=BASELINE> personer fr&aring;n varje kategori. Problemet &auml;r bara att eftersom tv&auml;rvetenskapliga relationer uppmuntras, s&aring; kan varje person arbeta p&aring; upp till fem olika institutioner. Dessutom ska varje institution vara representerad av en person. En person som representerar en institution kan givetvis inte representera en annan. Vilken tur att ni finns, som kan skriva ett program som hittar s&aring;dana representationer s&aring; att villkoren uppfylls.</P>
+<P>Indata b&ouml;rjar med en rad som anger antalet fall, <I>N</I>. Sedan f&ouml;ljer <I>N</I> upps&auml;ttningar med personer. Varje rad inneh&aring;ller personens namn, som &auml;r ett unikt ord p&aring; upp till fem bokst&auml;ver. &Aring;tskiljt av blanksteg f&ouml;ljer sedan ett tecken, "<FONT FACE="Courier New">K</FONT>", "<FONT FACE="Courier New">M</FONT>" eller "<FONT FACE="Courier New">S</FONT>", f&ouml;r kvinnlig forskare, manlig forskare respektive studierektor. Efter blanksteg f&ouml;ljer sedan de institutioner som personen arbetar &aring;t. Institutionerna &auml;r ord p&aring; upp till fem bokst&auml;ver. F&ouml;r varje fall finns det upp till 500 personer och upp till 500, unika, institutioner. Upps&auml;ttningen avslutas med order "<FONT FACE="Courier New">SLUT</FONT>" p&aring; en egen rad.</P>
+<P>Utdata inneh&aring;ller, f&ouml;r varje fall, ett svar. Svaret &auml;r antingen "<FONT FACE="Courier New">Om&ouml;jligt</FONT>" om det inte g&aring;r att uppfylla kriterierna, annars "<FONT FACE="Courier New">M&ouml;jligt</FONT>". Om det &auml;r m&ouml;jligt, skall dessutom ett antal rader f&ouml;lja, en rad f&ouml;r varje institution. P&aring; varje rad skall institutionens namn st&aring; f&ouml;ljt av blanksteg och den person som ska representera institutionen. Radernas inb&ouml;rdes ordning &auml;r valfri.</P>
+<P>Exempel p&aring; indata:</P>
+<FONT FACE="Courier New"><P>2<BR>
+kalle M data ekon matte<BR>
+olle M data<BR>
+stina K data<BR>
+lente S matte<BR>
+SLUT<BR>
+kalle M data ekon matte psyk<BR>
+olle M data<BR>
+stina K data<BR>
+lente S matte<BR>
+SLUT</P>
+</FONT><P>Utdata p&aring; exempelindatat:</P>
+<FONT FACE="Courier New"><P>M&ouml;jligt<BR>
+data stina<BR>
+ekon kalle<BR>
+matte lente<BR>
+Om&ouml;jligt</P>
+</BODY>
+</HTML>

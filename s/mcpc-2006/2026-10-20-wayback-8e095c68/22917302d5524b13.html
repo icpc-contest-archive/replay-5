@@ -1,0 +1,82 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob11.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #11: &quot;Cellular Networks&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob11.html">http://mcpc.cs.rockhurst.edu/potw/prob11.html (2006-09-12 04:45)</a> (Wayback snapshot 2006-09-12 04:45; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044515/http://mcpc.cs.rockhurst.edu/potw/prob11.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob11.html">live</a></div>
+
+<H1>Programming Problem #11<BR>
+&quot;Cellular Networks&quot;</H1>
+
+A cellular network consists of a rectangular array of cells.  Each cell can
+receive one or more binary signals from its neighbors and can send
+a signal to some of its neighbors.  All of the cells in a network operate
+concurrently.  Although they are very simple, cellular networks can express
+very complex behavior.  For this problem you will write a program to simulate
+a cellular network. <P>
+
+The input consists of one or more network descriptions.  Each description
+begins with a header line containing three integers R, C and T and a binary
+character string S, all separated by a single blank space.  The values R and
+C define the number of rows and columns in the network (1 &lt;= R,C &lt;= 20),
+T is the number of time units to run the network, and S is a sequence of
+binary signals of length N, where 1 &lt;= N &lt;= T.  Following the header line
+are R lines of C characters each, describing each cell in the network.
+Each character will be either a blank space or one of the following characters
+that indicates the direction(s) in which the cell propagates a signal:
+<SAMP>&lt;</SAMP>=left, <SAMP>&gt;</SAMP>=right, <SAMP>^</SAMP>=up,
+<SAMP>v</SAMP>=down, <SAMP>-</SAMP>=both left and right,
+<SAMP>|</SAMP>=both up and down, <SAMP>\</SAMP>=both up and right,
+<SAMP>/</SAMP>=both down and right.  Blank cells
+do not propagate their signal, and signals propagated out of the network are
+discarded.  A cell propagates the logical (inclusive) &quot;or&quot; of its input
+signals to the indicated neighbors. <P>
+
+For each network in the input, output one line containing a binary string of
+length T representing the signal at the lower-right cell at the end of each
+time unit.  Initially the signal at all cells is 0 except for the upper-left
+corner; during the first N time units the <EM>only</EM> input signal for this
+cell is the corresponding character in the string S, and afterwards this cell
+receives input normally.  During one time unit, all cells
+simultaneously send their current signal to the correct neighbors, then they all
+simultaneously compute the signal for the next time unit as the &quot;or&quot;
+of the signals they just received. <P>
+
+Input must be read from the file &quot;<CODE>prob11.in</CODE>&quot;,
+and output must be written to the file &quot;<CODE>prob11.out</CODE>&quot;.
+All output to the screen will be ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+2 2 5 101
+&gt;v
+&gt;&lt;
+2 2 10 1
+&gt;v
+^&lt;
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+00101
+0010001000
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1986 North Central Regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

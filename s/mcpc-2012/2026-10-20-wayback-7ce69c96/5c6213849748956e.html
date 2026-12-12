@@ -1,0 +1,94 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcicpc.cs.atu.edu/potw/prob8.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #8: &quot;Crossword Puzzles&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcicpc.cs.atu.edu/potw/prob8.html">http://mcicpc.cs.atu.edu/potw/prob8.html (2013-10-11 02:37)</a> (Wayback snapshot 2013-10-11 02:37; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2012.html">mcpc-2012</a> &middot; <a href="https://web.archive.org/web/20131011023752/http://mcicpc.cs.atu.edu/potw/prob8.html">wayback</a> &middot; <a href="http://mcicpc.cs.atu.edu/potw/prob8.html">live</a></div>
+
+<H1>Programming Problem #8<BR>
+&quot;Crossword Puzzles&quot;</H1>
+
+Given a word list and a description of a crossword puzzle grid, your job is
+to display the grid with all of the words filled in. <P>
+
+The input consists of one or more data sets.  Each data set begins with a
+line containing a single positive integer <I>N</I>.  After this are one or more
+lines containing word regions.  Each word region is on a line by itself
+and consists of four integers <I>R</I>, <I>C</I>, <I>O</I> and <I>L</I> beginning in the first
+column and separated by spaces: <I>R</I> and <I>C</I> are the row and column numbers
+at which the word appears 1 &lt;= <I>R</I>,<I>C</I> &lt;= <I>N</I>,
+<I>O</I> is the orientation (0=across, 1=down), and <I>L</I> is the length of
+the word.  Immediately following the word regions will be a list of words, one per
+line beginning in the first column.  The number of word regions and words
+will be equal. <P>
+
+The output is an <I>N</I>x<I>N</I> grid of characters with all of the word regions
+filled in with words from the list.  Note that the words and word regions
+need not correspond, <I>e.g.</I>, the first word doesn't necessarily go in the
+first region. You must compute which word goes in each region based on word
+length and region intersections.  At least one solution will always exist;
+if there are multiple solutions just display any one
+of them. Consecutive output grids must be separated by exactly one blank line. <P>
+
+Input must be read from the file &quot;<CODE>prob8.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob8.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+5
+1 1 0 4
+1 1 1 3
+5 1 0 4
+1 4 1 5
+3 1 0 5
+BEST
+TIC
+EVENT
+CONES
+TUNE
+2
+2 1 0 2
+1 2 1 2
+1 1 1 2
+1 1 0 2
+AT
+TO
+AN
+NO
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+TUNE
+I  V
+CONES
+&#32;  N
+BEST
+
+AT
+NO
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1984 North Central Regionals.<P>
+
+Also check out the 
+<A HREF="https://web.archive.org/web/20131011023752/http://www.eecs.harvard.edu/cgi-bin/rtm-cword">Crossword 
+Generator</A>.<P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

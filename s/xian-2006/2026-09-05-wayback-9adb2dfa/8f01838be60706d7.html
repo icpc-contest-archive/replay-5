@@ -1,0 +1,107 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1064">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Desolator in RA2</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/submitpage.php?id=1064">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1064">http://acm.xidian.edu.cn/problem.php?id=1064 (2019-07-22 08:33)</a> (Wayback snapshot 2019-07-22 08:33; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/problem.php?id=1064">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1064">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1064. -- Desolator in RA2</title><center><h2>1064: Desolator in RA2</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>39&nbsp;&nbsp;<span class=green>解决: </span>18<br>[<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/submitpage.php?id=1064">提交</a>][<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/problemstatus.php?id=1064">状态</a>][<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1064">讨论版</a>]</center><h2>题目描述</h2><div class=content><p><span style="font-size: medium;"><i>The Iraqi Desolator can poison land with toxic radiation or annihilate enemy troops with his powerful Rad-Cannon.</i></span></p>
+<p style="text-align: right;"><span style="font-size: small;"><small style="margin-left:2em">- Red Alert 2 Iraq multiplayer loading screen</small></span></p>
+<hr />
+<p style="text-align: left;"><span style="font-size: medium;">lw非常喜欢打红警2。红警2的地图可以看成一个无限大的正方形，由若干个1&times;1大小的小正方形组成，每个小正方形可以用坐标(x,  y)表示。lw现有2个辐射工兵，分别位于位置(x<sub>1</sub>, y<sub>1</sub>)与(x<sub>2</sub>,  y<sub>2</sub>)的小正方形，都处于部署状态。部署的辐射工兵可以辐射所有距自身所在的小正方形的Manhattan距离不超过r的小正方形。现在lw希望知道，这两个辐射工兵辐射到的总面积是多少？</span></p></div><h2>输入</h2><div class=content><p><span style="font-size: medium;">多组数据，组数不超过100，EOF结束，每组数据1行，包含5个整数x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, r。</span></p>
+<p><span style="font-size: medium;">保证0&lt;=x<sub>1</sub>, x<sub>2</sub>, y<sub>1</sub>, y<sub>2</sub>&lt;=10<sup>9</sup>，1&lt;=r&lt;=10<sup>9</sup>。</span></p></div><h2>输出</h2><div class=content><p><span style="font-size: medium;">输出1行，包含1个整数，表示两个辐射工兵辐射到的总面积。</span></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>1 1 100 100 2
+1 1 2 2 2</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>26
+18</span></pre><h2>提示</h2>
+			<div class=content><p><p><span style="font-size: medium;">(x<sub>1</sub>, y<sub>1</sub>)和(x<sub>2</sub>, y<sub>2</sub>)的Manhattan距离是|x<sub>1</sub>-x<sub>2</sub>|+|y<sub>1</sub>-y<sub>2</sub>|。</span></p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/problemset.php?search=XDU%202015.6月赛">XDU 2015.6月赛</a></p></div><center>[<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/submitpage.php?id=1064">提交</a>][<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/problemstatus.php?id=1064">状态</a>][<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1064">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722083306/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722083306/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

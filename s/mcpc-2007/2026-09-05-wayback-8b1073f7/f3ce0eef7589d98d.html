@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guard.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <meta name="generator" content="HTML Tidy for Windows (vers 12 April 2005), see www.w3.org">
+   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+   <title>Guard</title>
+   <meta name="Author" content="Eric Shade">
+   <meta name="author" content="Andy Harrington">
+</head>
+
+<body style="background-color: white;">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guard.html">http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guard.html (2008-07-04 07:36)</a> (Wayback snapshot 2008-07-04 07:36; website copy, 93 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2007.html">mcpc-2007</a> &middot; <a href="https://web.archive.org/web/20080704073648/http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guard.html">wayback</a> &middot; <a href="http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guard.html">live</a></div>
+
+   <h1 style="text-align: center;" align="center">Problem G: Guard</h1>
+
+   <center>
+      <table>
+         <tbody>
+            <tr>
+               <td>Source file:</td>
+
+               <td><tt>guard.</tt>{<tt>c</tt>, <tt>cpp</tt>,
+               <tt>java</tt>}</td>
+            </tr>
+
+            <tr>
+               <td>Input file:</td>
+
+               <td><tt>guard.in</tt></td>
+            </tr>
+         </tbody>
+      </table>
+   </center>
+
+   <p style="text-align: center;"><img style="width: 436px; height: 337px;"
+   alt="Guard Placement" src="https://web.archive.org/web/20080704073648/http://mcpc.cigas.net/archives/2007/mcpc2007/guard/guards.png"></p>
+
+   <p>The Bluewater Security Company provides guards for clients with valuable
+   possessions. Bluewater has found that clients are interested in having
+   guards posted where they can see everything that is valuable merely by
+   turning their heads, and also like guards to be posted particularly close to
+   particularly valuable items. A sample site layout is shown above. Ignore the
+   three black dots for now. Various locations are labeled and assigned values.
+   For instance location A at coordinates (0,8) is the position of an item with
+   value 4. Locations showing a value 0, like G, do not have a valuable item.
+   The straight lines indicate corridors. For simplicity, corridors are modeled
+   as line segments with 0 width. A guard at an intersection point of several
+   corridors can see and therefore guard the items on each of the corridors. If
+   Bluewater were contracted to supply 3 guards, they might choose to post them
+   at the positions indicated with the small black dots. The guard not at an
+   already labeled position is at (15.5, 6). To model the desire for guards to
+   be closer to items of higher value, Bluewater calculates the <span style=
+   "font-style: italic;">risk</span> to a valuable item to be the value of the
+   item times the minimum distance to a guard that can <span style=
+   "font-style: italic;">see</span> the item. Even if a guard is close to an
+   item that is around a corner, that guard does <span style=
+   "font-style: italic;">not</span> affect the risk to the item, since the
+   guard cannot see around a corner. In the diagram shown, the risks to the
+   items are 

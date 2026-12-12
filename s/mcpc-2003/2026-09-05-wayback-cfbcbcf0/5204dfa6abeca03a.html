@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html><head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.smsu.edu/~mcpc/software.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<title>Site Software Requirements</title></head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.smsu.edu/~mcpc/software.html">http://www.cs.smsu.edu/~mcpc/software.html (2003-12-19 18:29)</a> (Wayback snapshot 2003-12-19 18:29; website copy, 62 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2003.html">mcpc-2003</a> &middot; <a href="https://web.archive.org/web/20031219182956/http://www.cs.smsu.edu/~mcpc/software.html">wayback</a> &middot; <a href="http://www.cs.smsu.edu/~mcpc/software.html">live</a></div>
+
+
+<table width="100%">
+<tr valign="top">
+<td align="left"><font size="+3"><b>Site Software Requirements</b></font>
+<td align="right"><font size="-1"><i>Last modified Thu Aug 28 09:27
+2003</i></font>
+</table
+
+<p><font size="+2">Operating Systems</font>
+
+<p>You must use a modern 32 or 64-bit operating system such as Windows
+NT/2000/XP, Mac OS X, or any recent flavor of Linux, BSD, or
+commercial Unix.  The important features of these operating systems
+are (1) support for writing programs using a flat 32-bit memory model,
+and (2) preemptive multitasking, which means that if a program crashes
+it shouldn't take the whole OS with it, requiring a reboot.  Windows
+95 or lower, any flavor of DOS, and Mac OS 9 or lower are <em>not</em>
+acceptable.  Windows 98/98SE/ME are marginally acceptable, but because
+they use 16-bit legacy code internally their use may be deprecated in
+the future.
+
+<p><font size="+2">Programming Languages</font>
+
+<P>Teams may elect to program in C, C++, Java, or Pascal. You must provide
+compilers for these languages.
+
+<p><font size="+1">General Requirements</font>
+
+<ol>
+<li>All compilers must support a flat 32-bit memory model.  This
+prohibits ancient compilers such as Turbo Pascal and Turbo C++, which
+only support a segmented 16-bit memory model with a limit of 64K per
+object and 640K total memory.
+
+<li>You may <em>not</em> have more than one compiler per language.
+For example, you cannot provide both Visual C++ and gcc.  Sometimes
+code that works fine with one compiler will not work with a different
+compiler, and we can't risk that happening during the contest. (It
+actually <em>has</em> happened in the past, hence the rule.)  Since
+most modern C++ compilers also compile C, in practice most sites will
+have three compilers: a C/C++ compiler, a Java compiler, and a Pascal
+compiler.
+
+<li>If a compiler has an IDE, it must also have a command-line
+equivalent. Contestants will prefer to use the IDE, but the judging
+utilities require a command-line compiler.  Most modern IDEs also
+provide a command-line equivalent.  <em>It is your responsibility to
+ensure that the default settings for both the IDE and command-line
+compiler match!</em> If they use different settings for optimization,
+debugging, etc., it may happen that a program will work correctly for
+the contestant when using the IDE but fail when the judges test it.
+This too has happened in a previous contest.
+
+<li>You may <em>not</em> provide teams with a CD-ROM or other
+removable media that contains the compiler to be used during the
+contest.  (Of course you may distribute whatever you want
+<em>after</em> the contest.)  Some books and promotional materials
+contain CDs with a working compiler, and in the past at least one site
+asked to use such a CD during the contest.  The idea was to give each
+team a CD that they would then use during the contest, rather than
+installing a compiler on each machine. The problem is that all CDs
+(and Zip disks, etc) look alike, so it is very difficult to ensure
+that teams don't have a CD that they're not supposed to.
+
+<li>You are not required to provide a symbolic debugger for each
+language.  Virtually all IDEs provide one, but many command-line-only
+compilers do not.
+</ol>
+
+<p><font size="+1">Language-Specific Requirements</font>
+
+<dl>
+<dt>C
+<dd>
+The compiler must support the Standard C (1989) specification, as
+documented in Harbison &amp; Steele's <i>C: A Reference Manual
+(5/e)</i>.  All modern compilers do.  Support for the newer 1999
+specification is not currently required.
+<dt>C++
+<dd>
+The compiler must support the Standard Template Library as defined in
+Stroustrup's <i>The C++ Programming Language 3/e</i>.  In particular,
+it must support the modern iostream library, strings, container
+classes, algorithms, and function objects.
+<dt>Java
+<dd>
+The minimum requirement is compatibility with Sun's Java 2 SDK 1.2 or
+higher. No Microsoft Java or J++ compiler is acceptable.
+<dt>Pascal
+<dd>
+Any 32-bit compiler is acceptable.  Compatibility with Borland Pascal
+7.0 and/or Delphi is highly desirable.  You do not have to provide a
+Pascal compiler if you have confirmation from all team coaches
+attending your site that none of their teams will be using Pascal.
+</dl>
+
+<p><font size="+2">Free Compilers and IDEs</font>
+
+<p>You will probably just use the compilers that you normally provide
+for your students. If they are not acceptable, or if you want to
+consider other alternatives, here are a few free compilers and IDEs.
+
+<dl>
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.borland.com/bcppbuilder/freecompiler/">Borland C++ 5.5</a>
+<dd>
+A very good Windows C/C++ compiler. Turbo Debugger is also available.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.borland.com/kylix/open/index.html">Borland Kylix 3 Open Edition</a>
+<dd>
+Supports C++ and Delphi for Linux.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.eclipse.org">Eclipse</a>
+<dd>
+"An open extensible IDE for anything and nothing in particular."  For
+Windows and Linux.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.freepascal.org/">Free Pascal</a>
+<dd>
+Compatible with Borland Pascal 7.0 and parts of Delphi.
+For Windows, Linux, and *BSD.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.borland.com/jbuilder/personal">JBuilder 9.0 Personal</a>
+<dd>
+A nice Java IDE for Windows, Linux, and Solaris.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.mingw.org/">MinGW (Minimalist GNU for Windows)</a>
+<dd>
+A native Windows version of <I>gcc</I> and friends.
+Get a recent version that provides gcc 3.2 or higher.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.netbeans.org">NetBeans</a>
+<dd>
+A very good Java IDE, for Windows and Linux.  Can be a memory hog.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.openwatcom.org/">Open Watcom</a>
+<dd>
+An open-source version of Watcom's C/C++ compilers, for Windows.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://java.sun.com/j2se/1.4">Sun's Java 2 SDK 1.4.2</a>
+<dd>
+The latest version of Sun's Java Development Kit, for Windows, Linux,
+and Solaris.
+<dt>
+<a href="https://web.archive.org/web/20031219182956/http://www.vpascal.com">Virtual Pascal</a>
+<dd>
+Compatible with Borland Pascal 7.0 and Delphi.  For Windows.
+</dl>
+
+</body></html>

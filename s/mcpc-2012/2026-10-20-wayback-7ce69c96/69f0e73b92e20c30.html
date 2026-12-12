@@ -1,0 +1,67 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcicpc.cs.atu.edu/potw/prob21.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #21: &quot;Bisquares&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcicpc.cs.atu.edu/potw/prob21.html">http://mcicpc.cs.atu.edu/potw/prob21.html (2013-06-10 07:47)</a> (Wayback snapshot 2013-06-10 07:47; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2012.html">mcpc-2012</a> &middot; <a href="https://web.archive.org/web/20130610074749/http://mcicpc.cs.atu.edu/potw/prob21.html">wayback</a> &middot; <a href="http://mcicpc.cs.atu.edu/potw/prob21.html">live</a></div>
+
+<H1>Programming Problem #21<BR>
+&quot;Bisquares&quot;</H1>
+
+A positive integer is called a <EM>bisquare</EM> if it is the sum of two squared
+positive integers.  For example, 5 is a bisquare since 1^2+2^2=5; 34 is a
+bisquare since 5^2+3^2=34; and 8 is a bisquare since 2^2+2^2=8.
+However, 12 is not a bisquare.  The five smallest bisquares are 2, 5, 8, 10
+and 13. <P>
+
+A sequence of integers is called an <EM>arithmetic progression</EM> if the
+difference between any two consecutive numbers is the same.  For example,
+'2,4,6,8,10' is an arithmetic progression of length 5; '3,9,15,21' is an
+arithmetic progression of length 4; '7,8' is an arithmetic progression of
+length 2; and '2,5,8' is an arithmetic progression of length 3.  Note that
+each number in the arithmetic progression '2,5,8' is a bisquare.
+Given a positive integer N, your job is to output the longest arithmetic
+progression of bisquares in the range 1..N. <P>
+
+The input consists of one or more lines, each of which contains a single
+nonnegative integer N no greater than 5000.  If N=0 it signals the end of the
+input.  For each value of N, display a single line containing the longest
+arithmetic progression of bisquares in the range 1..N.  The numbers must be
+separated by a space and must be in ascending order.  If there are two or more
+arithmetic progressions of maximal length, output any one of them. <P>
+
+Input must be read from the file &quot;<CODE>prob21.in</CODE>&quot;,
+and output must be written to the file &quot;<CODE>prob21.out</CODE>&quot;.
+All output to the screen will be ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+4
+17
+0
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+2
+2 5 8
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1989 Pacific regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

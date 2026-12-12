@@ -1,0 +1,130 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/stitch.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem G, Stitching</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/stitch.html">https://fileadmin.cs.lth.se/contest/c99/problems/stitch.html (2019-12-08 16:03)</a> (Wayback snapshot 2019-12-08 16:03; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/stitch.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/stitch.html">live</a></div>
+
+<CENTER>
+<FONT SIZE="+2">
+Problem G
+<P>Stitching
+</FONT>
+<P><I>Source code: stitch.*</I>
+</CENTER>
+<P>
+<B>Statement of the problem</B><br>
+<IMG SRC="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/stitch1.gif" ALIGN=RIGHT>
+We want to reconstruct a surface from a two polygons. Think of it as if
+we sliced a volume (e.g. a CAT scan (på svenska ungefär skiktröntgen))
+at two <i>z</i>-coordinates, converted these two
+planar contours into polygons, and we would now like to rebuild a surface
+of the body between the polygonal cuts
+from these polygons. In this problem, the resulting surface
+consists of triangles only.
+In the figure to the right, the objective is to "stitch" the square with
+the triangle. Notice that vertices of the tile triangles which combines these
+two contour polygons is vertices of the contour polygons, with the 
+vertices of each tile taken two from one polygon and one from the other.
+<P>
+<IMG SRC="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/stitch2.gif" ALIGN=LEFT>
+Now suppose we have decided to form a triangle using
+P<sub>1</sub>,Q<sub>1</sub>,Q<sub>2</sub>, shown in the upper left
+picture. If the
+vertices of the contour are in counterclockwise order and we are forming
+triangles in counterclockwise order, we now have two options. Since the
+surface built must be without "holes", P<sub>1</sub> and Q<sub>2</sub>
+must be part of the next triangle. This leaves us with either taking the
+the next P-vertex, shown in the left bottom figure,
+or taking the next Q-vertex,
+shown in the right bottom figure.
+<P>
+Since each triangle uses one new vertex from the contour polygons,
+the resulting surface will consist of 7 (4+3) triangles.
+<P>
+<IMG SRC="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/stitch3.gif" ALIGN=RIGHT>
+We would like to know the minimum possible area of such a surface.
+<b>One way</b> of solving this problem is to form a matrix. Suppose the number
+of vertices of the polygons are <i>m</i> and <i>n</i>. Then build a
+matrix with <i>m</i> rows and <i>n</i> columns. The position in the matrix
+corresponds to the two vertices that the next, new, triangle has in
+common with the last one. A movement to the right means that we are
+constructing a new triangle using a new vertex from the second polygon (Q),
+while a movement downwards means a new triangle using a vertex from
+the first polygon (P). The movement wraps at the rightmost column and the
+downmost row. 
+In the example, we started with the points P<sub>1</sub> and Q<sub>1</sub>,
+and used the point Q<sub>2</sub> to from a triangle. Then we could either
+pick P<sub>2</sub> as our next point, a downward movement, or pick
+Q<sub>3</sub> as our next point, a rightward movement. Of course, the path
+must end up at the starting position. For each movement, a cost is associated,
+namely the area of the triangle.
+<P>
+<IMG SRC="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/stitch4.gif" ALIGN=RIGHT>
+So, the optimization problem can be restated as the problem of finding
+a closed path with the minimum sum of the costs in the matrix grid,
+where each horizontal line on the grid is
+crossed exactly once by the path, and where each vertical line on the grid is crossed
+exactly once by the path, as in the figure to the right.
+<P>
+Hint. One simple formula to calculate the area of a triangle is Heron's
+formula: <IMG SRC="https://web.archive.org/web/20191208160359/https://fileadmin.cs.lth.se/contest/c99/problems/heron.gif">, where <i>a</i>, <i>b</i> and <i>c</i>
+are the lengths of the sides, and <i>p</i> is the semiperimeter
+(<i>a</i>+<i>b</i>+<i>c</i>)/2.
+<P>
+<B>Input</B>
+<br>
+The input starts with a single number on a line, <i>N</i>, which stands
+for the number of test cases. Following this line are the <i>N</i>
+test cases. Each test case starts with three numbers <i>m</i>, <i>n</i>,
+<i>z</i><sub>1</sub>. <i>m</i> and <i>n</i> are integers, greater than
+2 but less than or equal to 20. <i>m</i> stands for the number of points in
+the first polygon and <i>n</i> stands for the number of points in the
+second polygon. <i>z</i><sub>1</sub> is a real positive number which
+stands for the <i>z</i>-coordinates for the vertices in the second polygon.
+The <i>z</i>-coordinates for the vertices in the first polygon is zero.
+Following this line are <i>m</i>+<i>n</i> lines with <i>x</i>- and
+<i>y</i>-coordinates of the
+simple, not necessarily convex, polygons in counterclockwise order.
+All coordinates are real numbers.
+First
+are the coordinates for the first polygon, followed by the coordinates
+for the second polygon.
+<P>
+<B>Output</B>
+<br>
+For each test case, output the minimum area of the surface connecting the
+both polygons, using five decimal digits. However, trailing zeros may
+be omitted.
+The output is a real number. A relative error of up to 0.01% is allowed.
+<P>
+<B>Example</B>
+<PRE>
+Input:        Output:
+2             3.72474
+4 3 1         8.00000
+0 0
+1 0
+1 1
+0 1
+0 0
+1 0
+0.5 1
+4 4 2
+0 0
+1 0
+1 1
+0 1
+0 0
+1 0
+1 1
+0 1
+
+
+

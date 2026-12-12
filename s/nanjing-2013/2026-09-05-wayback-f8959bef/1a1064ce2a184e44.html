@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.njust.edu.cn/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--For IE-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="google-site-verification" content="2To25_hbZ3dppDIimlSjcYCdJ70DrJGY3_X9TpY4NHQ" />
+    <title>首页 - NJUST OnlineJudge</title>
+    <link rel="stylesheet" href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/static/css/bootstrap.min.css">
+    
+<style>
+    html {
+        height: 100%;
+    }
+    body {
+        min-height: 100%;
+        position: relative;
+        padding-bottom: 74px;
+    }
+    /*--For Navbar--*/
+    body
+    {
+        padding-top: 70px;
+        /*background-color:#f5f5f5;*/
+    }
+    .container
+    {
+        /*background-color:#f7f7f7*/
+    }
+    #header-logo
+    {
+        margin-top: 1px
+    }
+    #nav_user_avatar
+    {
+        margin-top:-10px;
+        margin-bottom:-10px;
+        margin-right: 10px;
+        border-radius:2px;
+    }
+    .modal {overflow-y: auto;}
+    #register_modal-dialog .modal-dialog,
+    #login_modal-dialog .modal-dialog
+    {
+        max-width: 360px;
+    }
+    /*------For footer----*/
+    #site_footer
+    {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+        height:74px;
+        /*padding-top: 64px;*/
+        color:#999;
+    }
+    #site_footer .container
+    {
+        padding-bottom: 10px;
+    }
+    #site_footer .container .footer_text {padding-top: 18px;}
+    #site_footer p
+    {
+        margin-top: 10px;
+        margin-bottom: 0px;
+    }
+
+    /*------For PC------*/
+    @media (min-width: 768px)
+    {
+        .onhover-dropdown:hover > ul.dropdown-menu
+        {
+            display:block;
+        }
+        .onhover-dropdown:hover
+        {
+            background-color: #e7e7e7;
+        }
+        #nav_search_area
+        {
+            max-width:192px;
+            transition:max-width 0.3s;
+            width:100%;
+        }
+        #nav_search_area:focus
+        {
+            max-width:512px;
+            transition:max-width 0.3s;
+            width:100%;
+        }
+    }
+    @media (max-width: 768px)
+    {
+        #search_form_xs
+        {
+            padding: 8px;
+            overflow:hidden;
+            padding-left:16px;
+        }
+    }
+    /*---popbar---*/
+
+    #pop_bar
+    {
+        position: fixed;
+        left: 20px;
+        bottom: 15%;
+        z-index:100;
+    }
+    @media (max-width: 767px) {
+        #pop_bar{bottom: 20px}
+    }
+    @media (min-width: 768px) {
+        #pop_bar:hover #pop_bar_list
+        {
+            display: block;
+            margin-left: 0;
+            transition: 0.15s
+        }
+        #pop_bar:hover #pop_button
+        {
+            opacity: 0.8;
+            -webkit-transform: rotate(315deg);
+            transform: rotate(315deg);
+            transition:  0.3s;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+        }
+    }
+    #pop_button
+    {
+        width: 48px;
+        height: 48px;
+        background-color: rgb(50, 118, 177);
+        border-radius: 24px;
+        opacity: 0.4;
+        transition:  0.6s;
+        position: relative;
+    }
+    #pop_bar_list a
+    {
+        white-space: inherit;
+    }
+    #pop_bar_list a b
+    {
+        margin-right: 10px;
+    }
+    #pop_bar_list
+    {
+        display: block;
+        position: relative;
+        bottom: 48px;
+        margin-bottom: 10px;
+        max-width: 200px;
+        margin-left: -400px;
+    }
+    .open #pop_bar_list
+    {
+        display: block;
+        margin-left: 0;
+    }
+    #pop_button
+    {
+        display:block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+    .open #pop_button
+    {
+        opacity: 0.8;
+        -webkit-transform: rotate(315deg);
+        transform: rotate(315deg);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    }
+
+    #pop_button:before,
+    #pop_button:after
+    {
+        content: '';
+        position: absolute;
+        background-color: #ffffff;
+        left: 50%;
+        top: 50%;
+    }
+    #pop_button:before
+    {
+        width: 4px;
+        height: 36px;
+        margin-left: -2px;
+        margin-top: -18px;
+        border-radius: 2px;
+    }
+    #pop_button:after
+    {
+        width: 36px;
+        height: 4px;
+        margin-top: -2px;
+        margin-left: -18px;
+        border-radius: 2px;
+    }
+</style>
+
+
+    <!--[if lt IE 9]>
+    
+    
+    <style>
+        #no-ie{z-index:9999;font-size:20px;font-family:"Microsoft Yahei",PMingLiu,Tahoma,Arial,Verdana,sans-serif;}
+        #no-ie a{color:#A9CE7C;text-decoration:none;font-weight:normal;}
+        #no-ie a:hover{text-decoration:underline;}
+        #no-ie .no-ie-content{background:#f0f0f0;text-align:center}
+        .noiecs{display:inline-block;background:url(https://web.archive.org/web/20141011045358im_/http://lunax.u.qiniudn.com/csg-no-ie.png) no-repeat;vertical-align:middle}
+        .sprite-NoIE{background-position:0 0;width:20px;height:20px;}
+        .sprite-Opera{background-position:0 -25px;width:20px;height:20px;}
+        .sprite-chrome{background-position:0 -50px;width:20px;height:20px;}
+        .sprite-firefox{background-position:0 -75px;width:20px;height:20px;}
+    </style>
+    <![endif]-->
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.njust.edu.cn/">http://icpc.njust.edu.cn/ (2014-10-11 04:53)</a> (Wayback snapshot 2014-10-11 04:53; website copy, 149 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nanjing-2013.html">nanjing-2013</a> &middot; <a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn/">wayback</a> &middot; <a href="http://icpc.njust.edu.cn/">live</a></div>
+
+    
+<style>
+    #content
+    {
+        text-align: center;
+    }
+    body
+    {
+        padding-top: 50px;
+    }
+    /*------For PC------*/
+    @media (min-width: 768px){
+        #screen-wide-background
+        {
+            background-color:#663d14;
+            /*background-image:url(https://web.archive.org/web/20141011045358im_/http://icpc.njust.edu.cn:80/static/images/background.jpg);*/
+            background-image:url('https://web.archive.org/web/20141011045358im_/http://icpc.njust.edu.cn:80/static/images/color.png');
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+            background-position:50% 0%;
+
+            height: 450px;
+        }
+        #content  h1
+        {
+            margin-top: 180px;
+            font-size:64px;
+            /*font-family: 'Josefin Sans', sans-serif;*/
+            /*font-family: 'Pontano Sans', sans-serif;*/
+            /*font-family: 'Helvetica',sans-serif;*/
+            /*font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;*/
+            /*font-family: 'Proxima Nova';*/
+            /*font-family: 'proxima-nova-1', 'proxima-nova-2', sans-serif;*/
+
+            /*font-weight: 200;*/
+            color: white;
+            text-shadow:0 4px 4px rgba(0,0,0,0.6);
+        }
+    }
+
+</style>
+
+    
+    <!--[if lt IE 9]>
+    <div id="no-ie" style="visibility:visible;width:100%;height:40px;line-height:30px">
+        <div class="no-ie-content">
+            <a class="noiecs sprite-NoIE"></a><span>您正在使用较低版本的 IE 浏览网页，请升级到 <strong>IE 9 以上</strong> 或 <strong>使用其他符合标准的浏览器!</strong></span>
+            <a class="noiecs sprite-chrome"></a><a rel="nofollow" target="_blank" href="https://web.archive.org/web/20141011045358/http://www.google.com/chrome/">Chrome</a>
+            <a class="noiecs sprite-firefox"></a><a rel="nofollow" target="_blank" href="https://web.archive.org/web/20141011045358/http://www.mozilla.com/">Firefox</a>
+            <a class="noiecs sprite-Opera"></a><a rel="nofollow" target="_blank" href="https://web.archive.org/web/20141011045358/http://www.opera.com/">Opera</a>
+        </div>
+    </div>
+    <![endif]-->
+    
+<div class="navbar navbar-fixed-top navbar-default" role="navigation">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed pull-right" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">展开</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <div class="pull-right visible-xs" style="margin-right: 10px">
+                
+                <a href="c8dfb779f83a1e2d.html" data-no-instant><button type="button" class="btn btn-primary navbar-btn">登陆</button></a>
+                
+            </div>
+            <div class="pull-left" id="header-logo"><a href="5643f71b68acae5c.html" ><img width="42px" height="42px" src="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/static/images/ICPC-Logo-Fishead.png"/></a></div>
+            <form class="visible-xs" id="search_form_xs" role="form">
+                    <input class="form-control" id="search_area_xs" type="text" placeholder="" >
+            </form>
+        </div>
+        <div class="navbar-collapse collapse navbar-left">
+            <ul class="nav navbar-nav">
+                <li class="dropdown onhover-dropdown" >
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">平台<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/Local/">Local</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/Pku/">POJ</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/Zju/">ZOJ</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/Hdu/">HDU</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/CF/">CF</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Problem/PAT/">PAT</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown onhover-dropdown" >
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">评测状态<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/Local/">Local</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/Pku/">POJ</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/Zju/">ZOJ</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/Hdu/">HDU</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/CF/">CF</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Status/PAT/">PAT</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown onhover-dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">竞赛<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Contest/diy/Running/">DIY-contest</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Contest/std/Running/">STD-contest</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown onhover-dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">关于我们<b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="ffa76a3da00c7fc5.html">F.A.Q</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/LocalSettings/">偏好设置</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Forum/forum.php" data-no-instant>论坛</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/https://github.com/NJUST-FishTeam/NJUST_OnlineJudge_M6_BugReport/issues">Bug Report</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/About/OpenJudge/">Openjudge</a></li>
+                        <li><a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/About/Achievement/">Achievement</a></li>
+                    </ul>
+                </li>
+                
+            </ul>
+        </div>
+        <div class="navbar-right  hidden-xs nav navbar-nav">
+            
+            <a href="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Register/" onclick="return pop_Regisger()" data-no-instant><button type="button" class="btn btn-default navbar-btn">注册</button></a>
+            <a href="c8dfb779f83a1e2d.html" onclick="return pop_Login()" data-no-instant><button type="button" class="btn btn-primary navbar-btn">登陆</button></a>
+            
+        </div>
+        <form class="navbar-form  hidden-xs" id="nav_search_form" role="form">
+            <div style="overflow:hidden">
+                <input class="form-control"  id="nav_search_area" type="text" placeholder="输入题号直接进入题目">
+            </div>
+        </form>
+    </div>
+</div>
+<!--register-modal-dialog-->
+<div class="modal fade" id="register_modal-dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">注册</h4>
+            </div>
+            <form id="modal_register_form" role="form" method="post" action="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/Register/" >
+                
+                <div class="modal-body">
+                    <div class="form-group"><input type="text" class="form-control" name="username" placeholder="用户名"></div>
+                    <div class="form-group"><input type="email"class="form-control"name="email" placeholder="电子邮箱"></div>
+                    <div class="form-group"><input type="password" class="form-control" name="password" placeholder="密码"></div>
+                    <div class="form-group"><input type="password" class="form-control" name="password_repeat" placeholder="重复密码"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-primary">注册</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--register-modal-dialog-->
+<div class="modal fade" id="login_modal-dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">登陆</h4>
+            </div>
+            <form id="modal_login_form" role="form" method="post" action="c8dfb779f83a1e2d.html" onsubmit="return ajax_login()">
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="control-label"></label>
+                        <input type="text" class="form-control" name="username" placeholder="用户名">
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label"></label>
+                        <input type="password" class="form-control" name="password" placeholder="密码">
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">记住我:</label>
+                        <select  class="form-control" name="session_expiry">
+                            <option value="18000">5小时</option>
+                            <option value="172800">2天</option>
+                            <option value="1209600">2周</option>
+                            <option value="5356800">2个月</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <label class="errmsg haserr pull-left"></label>
+                    <button class="btn btn-default"type="button"  data-dismiss="modal">取消</button>
+                    <button class="btn btn-primary" type="submit">登陆</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    
+<div id="screen-wide-background">
+    <div id="content"class="container" >
+        <div class="row center-block">
+            <h1><span>NJUST</span><b> Online Judge</b></h1>
+        </div>
+    </div>
+</div>
+
+    
+   
+
+    
+ <div id="site_footer">
+     <div class="container">
+
+         <img class="pull-right" width="64px" height="64px" src="https://web.archive.org/web/20141011045358/http://icpc.njust.edu.cn:80/static/images/ICPC-Logo-Fishead.png">
+         <div class="footer_text">
+             <small class="pull-left">服务器时间:2014-10-11 12:53:18</small>
+             <!--<div class="pull-right text-right">-->
+                 <small class="pull-right">南京理工大学开放式在线评测系统</small>
+                 <br>
+                 <p><small class="pull-right">©版权所有 2010-2014，南京理工大学FishTeam开发组，保留一切权利</small></p>
+             </div>
+         <!--</div>-->
+
+     </div>
+ </div>
+
+    
+    <!---->
+    
+    
+    
+
+
+
+
+
+    
+</body>
+</html>

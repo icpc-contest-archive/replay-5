@@ -1,0 +1,673 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" ng-app="cdoj">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.uestc.edu.cn/index.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  
+
+
+
+  <link rel="icon" type="image/png" href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/images/logo/favicon128.png;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq">
+  <meta http-equiv=Content-Type content="text/html;charset=utf-8"/>
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <link rel="stylesheet"
+        href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/plugins/Font-Awesome/css/font-awesome.min.css;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"/>
+  <!--[if IE 7]>
+  <link rel="stylesheet"
+        href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/plugins/Font-Awesome/css/font-awesome-ie7.min.css;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"/>
+  <![endif]-->
+  <link rel="stylesheet"
+        href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/plugins/cdoj/dist/css/cdoj.min.css;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"/>
+  
+
+
+  
+  
+
+
+  <title>CDOJ - UESTC Online Judge</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.uestc.edu.cn/index.php">http://acm.uestc.edu.cn/index.php (2014-02-05 20:13)</a> (Wayback snapshot 2014-02-05 20:13; website copy, 145 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/chengdu-2013.html">chengdu-2013</a> &middot; <a href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn/index.php">wayback</a> &middot; <a href="http://acm.uestc.edu.cn/index.php">live</a></div>
+
+
+
+
+
+<header id="cdoj-navbar-top">
+  <div class="container">
+    <nav>
+      <ul class="nav navbar-nav navbar-right">
+        <!-- Search -->
+        <li>
+          <div class="input-group input-group-sm" id="cdoj-search">
+            <input type="text" class="form-control">
+
+            <div class="input-group-btn">
+              <button type="button" class="btn btn-default"
+                      tabindex="-1">
+                <span id="cdoj-search-icon"><i class="fa fa-search"></i></span>
+                <span id="cdoj-search-text">Search</span>
+              </button>
+            </div>
+          </div>
+        </li>
+        <!-- User -->
+        
+          
+            <li ng-controller="UserController"
+                ng-init="$root.hasLogin=false;">
+            </li>
+          
+          
+        
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<div id="cdoj-layout">
+  <div id="cdoj-navbar">
+    
+
+
+
+<div id="cdoj-navbar-menu" class="row">
+  <div class="col-md-12">
+    <div class="cdoj-menu">
+      <ul class="nav nav-pills nav-stacked">
+        <li class="cdoj-menu-heading"><span class="cdoj-menu-item">CDOJ</span></li>
+
+        <li id="menu-item-home"><a href="3e3feaf01398bd67.html"><i
+            class="fa fa-home"></i><span class="cdoj-menu-item">Home</span></a></li>
+        <li id="menu-item-problem"><a
+            href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/problem/list;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"><i
+            class="fa fa-puzzle-piece"></i><span class="cdoj-menu-item">Problems</span></a></li>
+        <li id="menu-item-contest"><a
+            href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/contest/list;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"><i
+            class="fa fa-trophy"></i><span class="cdoj-menu-item">Contests</span></a></li>
+        <li id="menu-item-status"><a
+            href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/status/list;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"><i
+            class="fa fa-refresh"></i><span class="cdoj-menu-item">Status</span></a></li>
+        <li id="menu-item-user"><a
+            href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/user/list;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"><i class="fa fa-user"></i><span
+            class="cdoj-menu-item">Users</span></a></li>
+        <li><a
+            href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/bbs/;jsessionid=sh77ep0tqkh21kpzwt8sm1hbq"><i class="fa fa-comments"></i><span
+            class="cdoj-menu-item">BBS</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+  <div id="cdoj-container">
+    
+<div id="cdoj-index">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="hero">
+        <div class="hero-titles">
+          <h1 class="cdoj-codefont">CDOJ</h1>
+
+          <h2>stO Ruinshe Orz</h2>
+
+          <div class="alert alert-danger">
+            加密算法略有修改，部分用户登陆可能提示密码错误，自行找回密码即可。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="article-list"
+         ng-controller="ListController"
+         ng-init="condition={
+          currentPage: null,
+          startId: undefined,
+          endId: undefined,
+          keyword: undefined,
+          title: undefined,
+          orderFields: 'id',
+          orderAsc: 'false'
+         };
+         requestUrl='/article/search';">
+      <div class="col-md-12">
+        <div ui-page-info
+             page-info="pageInfo"
+             condition="condition"
+             id="page-info">
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="cdoj-article" ng-repeat="article in list">
+          <h1><a href="https://web.archive.org/web/20140205201341/http://acm.uestc.edu.cn:80/article/show/{{article.articleId}}"
+                 target="_blank"
+                 ng-bind="article.title"></a>
+          </h1>
+          <small>
+            <span ng-bind="article.clicked"></span> visited, create by
+            <span ng-bind="article.ownerName"></span>, last modified at
+            <span class="cdoj-article-post-time"
+                  ui-time
+                  time="article.time"
+                  inline="true"></span>
+          </small>
+          <div class="cdoj-article-summary">
+            <div class="cdoj-article-summary-content" ui-markdown content="article.content">
+            </div>
+          </div>
+          <p ui-readmore
+             has-more="article.hasMore"
+             article-id="article.articleId"></p>
+          <hr/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="cdoj-register-modal"
+     tabindex="-1"
+     role="dialog"
+     ng-controller="RegisterController">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title">Register</h4>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal">
+          <fieldset>
+            <div class="form-group">
+              <label class="control-label col-sm-4 "
+                     for="userName">User Name</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userRegisterDTO.userName"
+                       maxlength="24"
+                       id="userName"
+                       ng-required="true"
+                       ng-pattern="/^[a-zA-Z0-9_]{4,24}$/"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="userName"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label col-sm-4 "
+                     for="password">Password</label>
+              <div class="col-sm-8">
+                <input type="password"
+                       ng-model="userRegisterDTO.password"
+                       id="password"
+                       ng-required="true"
+                       ng-minlength="6"
+                       ng-maxlength="24"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="password"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="passwordRepeat">Repeat your password</label>
+              <div class="col-sm-8">
+                <input type="password"
+                       ng-model="userRegisterDTO.passwordRepeat"
+                       id="passwordRepeat"
+                       ng-required="true"
+                       ng-minlength="6"
+                       ng-maxlength="24"
+                       equals="{{userRegisterDTO.password}}"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="passwordRepeat"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="nickName">Nick name</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userRegisterDTO.nickName"
+                       maxlength="20"
+                       id="nickName"
+                       ng-required="true"
+                       ng-maxlength="20"
+                       ng-minlength="2"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="nickName"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="email">Email</label>
+              <div class="col-sm-8">
+                <input type="email"
+                       ng-model="userRegisterDTO.email"
+                       id="email"
+                       ng-required="true"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="email"></ui-validate-info>
+                <spanp class="help-block">
+                  Your email will be used for <a href="https://web.archive.org/web/20140205201341/http://en.gravatar.com/">Gravatar</a>
+                  service.
+                </spanp>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="school">School</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userRegisterDTO.school"
+                       id="school"
+                       ng-required="true"
+                       ng-maxlength="100"
+                       ng-minlength="1"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="school"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="departmentId">Department</label>
+              <div class="col-sm-8">
+                <select ng-model="userRegisterDTO.departmentId"
+                        ng-options="department.departmentId as department.name for department in departmentList"
+                        ng-init="departmentList=[
+                        
+                          {departmentId: 1, name: 'Others'}
+                          ,
+                        
+                          {departmentId: 2, name: 'School of Information and Software Engineering'}
+                          ,
+                        
+                          {departmentId: 3, name: 'School of Mathematical Sciences'}
+                          ,
+                        
+                          {departmentId: 4, name: 'School of Management and Economics'}
+                          ,
+                        
+                          {departmentId: 5, name: 'School of Automation Engineering'}
+                          ,
+                        
+                          {departmentId: 6, name: 'School of Mechatronics Engineering'}
+                          ,
+                        
+                          {departmentId: 7, name: 'School of Optoelectronic Information'}
+                          ,
+                        
+                          {departmentId: 8, name: 'School of Computer Science & Engineering'}
+                          ,
+                        
+                          {departmentId: 9, name: 'School of Life Science and Technology'}
+                          ,
+                        
+                          {departmentId: 10, name: 'School of Foreign Languages'}
+                          ,
+                        
+                          {departmentId: 11, name: 'School of Energy Science and Engineering'}
+                          ,
+                        
+                          {departmentId: 12, name: 'School of Marxism Education'}
+                          ,
+                        
+                          {departmentId: 13, name: 'School of Political Science and Public Administrat'}
+                          ,
+                        
+                          {departmentId: 14, name: 'School of Microelectronics and Solid-State Electro'}
+                          ,
+                        
+                          {departmentId: 15, name: 'School of Electronic Engineering'}
+                          ,
+                        
+                          {departmentId: 16, name: 'School of Physical Electronics'}
+                          ,
+                        
+                          {departmentId: 17, name: 'School of Communication & Information Engineering'}
+                          ,
+                        
+                          {departmentId: 18, name: 'Yingcai Experimental School'}
+                          
+                        
+                        ];"
+                        id="departmentId"
+                        ng-required="true"
+                        class="form-control input-sm">
+                </select>
+                <ui-validate-info value="fieldInfo" for="departmentId"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="studentId">Student ID</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userRegisterDTO.studentId"
+                       id="studentId"
+                       ng-required="true"
+                       ng-maxlength="20"
+                       ng-minlength="1"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="studentId"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="motto">Motto</label>
+              <div class="col-sm-8">
+                <textarea class="form-control"
+                          rows="3"
+                          ng-model="userRegisterDTO.motto"
+                          id="motto"></textarea>
+                <ui-validate-info value="fieldInfo" for="motto"></ui-validate-info>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default"
+                data-dismiss="modal">Close
+        </button>
+        <button type="button" class="btn btn-primary"
+                ng-click="register()">Register
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cdoj-activate-modal" tabindex="-1"
+     role="dialog"
+     ng-controller="ActivateController">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"
+                aria-hidden="true">&times;</button>
+        <h4 class="modal-title">Forget password</h4>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal" id="cdoj-activate-form">
+          <div class="form-group">
+            <label class="control-label col-sm-4 "
+                   for="userName">User Name</label>
+            <div class="col-sm-8">
+              <input type="text"
+                     ng-model="userName"
+                     maxlength="24"
+                     id="userName"
+                     ng-required="true"
+                     ng-pattern="/^[a-zA-Z0-9_]{4,24}$/"
+                     class="form-control input-sm"/>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default"
+                data-dismiss="modal">Close
+        </button>
+        <button type="button" class="btn btn-primary"
+                ng-click="sendSerialKey()" ng-bind="buttonText"
+                ng-class="{disabled: onSend}">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade"
+     id="cdoj-profile-edit-modal"
+     tabindex="-1"
+     role="dialog"
+     ng-controller="UserProfileEditController">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"
+                aria-hidden="true">&times;</button>
+        <h4 class="modal-title">Edit profile</h4>
+      </div>
+      <div class="modal-body">
+        <form class="form-horizontal">
+          <fieldset>
+            <div class="form-group">
+              <label class="control-label col-sm-4 "
+                     for="userName">User Name</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userEditDTO.userName"
+                       maxlength="24"
+                       id="userName"
+                       ng-required="true"
+                       ng-pattern="/^[a-zA-Z0-9_]{4,24}$/"
+                       readonly
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="userName"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label col-sm-4 "
+                     for="newPassword">New password</label>
+              <div class="col-sm-8">
+                <input type="password"
+                       ng-model="userEditDTO.newPassword"
+                       ng-required="false"
+                       id="newPassword"
+                       ng-minlength="6"
+                       ng-maxlength="24"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="newPassword"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="newPasswordRepeat">Repeat new password</label>
+              <div class="col-sm-8">
+                <input type="password"
+                       ng-model="userEditDTO.newPasswordRepeat"
+                       ng-required="false"
+                       id="newPasswordRepeat"
+                       ng-minlength="6"
+                       ng-maxlength="24"
+                       equals="{{userEditDTO.newPassword}}"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="newPasswordRepeat"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="nickName">Nick name</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userEditDTO.nickName"
+                       maxlength="20"
+                       id="nickName"
+                       ng-required="true"
+                       ng-maxlength="20"
+                       ng-minlength="2"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="nickName"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="email">Email</label>
+              <div class="col-sm-8">
+                <input type="email"
+                       ng-model="userEditDTO.email"
+                       id="email"
+                       ng-required="true"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="email"></ui-validate-info>
+                <spanp class="help-block">
+                  Your email will be used for <a href="https://web.archive.org/web/20140205201341/http://en.gravatar.com/">Gravatar</a>
+                  service.
+                </spanp>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="school">School</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userEditDTO.school"
+                       id="school"
+                       ng-required="true"
+                       ng-maxlength="100"
+                       ng-minlength="1"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="school"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="departmentId">Department</label>
+              <div class="col-sm-8">
+                <select ng-model="userEditDTO.departmentId"
+                        ng-options="department.departmentId as department.name for department in departmentList"
+                        ng-init="departmentList=[
+                        
+                          {departmentId: 1, name: 'Others'}
+                          ,
+                        
+                          {departmentId: 2, name: 'School of Information and Software Engineering'}
+                          ,
+                        
+                          {departmentId: 3, name: 'School of Mathematical Sciences'}
+                          ,
+                        
+                          {departmentId: 4, name: 'School of Management and Economics'}
+                          ,
+                        
+                          {departmentId: 5, name: 'School of Automation Engineering'}
+                          ,
+                        
+                          {departmentId: 6, name: 'School of Mechatronics Engineering'}
+                          ,
+                        
+                          {departmentId: 7, name: 'School of Optoelectronic Information'}
+                          ,
+                        
+                          {departmentId: 8, name: 'School of Computer Science & Engineering'}
+                          ,
+                        
+                          {departmentId: 9, name: 'School of Life Science and Technology'}
+                          ,
+                        
+                          {departmentId: 10, name: 'School of Foreign Languages'}
+                          ,
+                        
+                          {departmentId: 11, name: 'School of Energy Science and Engineering'}
+                          ,
+                        
+                          {departmentId: 12, name: 'School of Marxism Education'}
+                          ,
+                        
+                          {departmentId: 13, name: 'School of Political Science and Public Administrat'}
+                          ,
+                        
+                          {departmentId: 14, name: 'School of Microelectronics and Solid-State Electro'}
+                          ,
+                        
+                          {departmentId: 15, name: 'School of Electronic Engineering'}
+                          ,
+                        
+                          {departmentId: 16, name: 'School of Physical Electronics'}
+                          ,
+                        
+                          {departmentId: 17, name: 'School of Communication & Information Engineering'}
+                          ,
+                        
+                          {departmentId: 18, name: 'Yingcai Experimental School'}
+                          
+                        
+                        ];"
+                        id="departmentId"
+                        ng-required="true"
+                        class="form-control input-sm">
+                </select>
+                <ui-validate-info value="fieldInfo" for="departmentId"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 "
+                     for="studentId">Student ID</label>
+              <div class="col-sm-8">
+                <input type="text"
+                       ng-model="userEditDTO.studentId"
+                       id="studentId"
+                       ng-required="true"
+                       ng-maxlength="20"
+                       ng-minlength="1"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="studentId"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group ">
+              <label class="control-label col-sm-4 " for="motto">Motto</label>
+              <div class="col-sm-8">
+                <textarea class="form-control"
+                          rows="3"
+                          ng-model="userEditDTO.motto"
+                          id="motto"></textarea>
+                <ui-validate-info value="fieldInfo" for="motto"></ui-validate-info>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="control-label col-sm-4 "
+                     for="oldPassword">Password</label>
+              <div class="col-sm-8">
+                <input type="password"
+                       ng-model="userEditDTO.oldPassword"
+                       id="oldPassword"
+                       ng-required="true"
+                       ng-minlength="6"
+                       ng-maxlength="24"
+                       class="form-control input-sm"/>
+                <ui-validate-info value="fieldInfo" for="oldPassword"></ui-validate-info>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default"
+                data-dismiss="modal">Close
+        </button>
+        <button type="button" class="btn btn-primary"
+                ng-click="edit()">Edit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+  
+  
+  
+  
+
+
+</body>
+</html>

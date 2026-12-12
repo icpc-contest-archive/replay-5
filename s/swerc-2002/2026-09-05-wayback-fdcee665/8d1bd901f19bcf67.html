@@ -1,0 +1,87 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/D.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem D</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/D.html">http://swerc.up.pt/2002/Data/D.html (2007-07-09 12:27)</a> (Wayback snapshot 2007-07-09 12:27; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122723/http://swerc.up.pt/2002/Data/D.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/D.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem D</H1>
+
+<H1 align="center">Intervals</H1>
+</font>
+
+<P align="justify">
+You are given <it>n</it> closed, integer intervals <it>[a<sub>i</sub>,
+ b<sub>i</sub>]</it> and <it>n</it> integers <it>c<sub>1</sub>, ...,
+ c<sub>n</sub></it>.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+
+Write a program that:
+
+<UL>
+<LI>reads the number of intervals, their end points 
+and integers <it>c<sub>1</sub>, ..., c<sub>n</sub></it> from the
+standard input, 
+
+</LI>
+<LI>computes the minimal size of a set <it>Z</it> of integers which
+has at least <it>c<sub>i</sub></it> common elements with interval 
+<it>[a<sub>i</sub>, b<sub>i</sub>]</it>, for each
+<it>i=1,2,...,n</it>,
+</LI>
+<LI>writes the answer to the standard output.
+</LI>
+</UL>
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The first line of the input contains an integer <it>n</it> 
+(<it>1 &le; n &le; 50000</it>) -- the number of intervals. The
+following <it>n</it> lines describe the intervals.
+The <it>(i+1)</it>-th line of the input contains three integers 
+<it>a<sub>i</sub></it>, <it>b<sub>i</sub></it> and
+<it>c<sub>i</sub></it> separated by single spaces and such that 
+<it>0 &le; a<sub>i</sub> &le; b<sub>i</sub> &le; 50000</it> and 
+<it>1 &le; c<sub>i</sub> &le; b<sub>i</sub> - a<sub>i</sub>+1</it>.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+The output contains exactly one integer equal to the minimal size of
+ set <it>Z</it> sharing at least <it>c<sub>i</sub></it>
+ elements with interval <it>[a<sub>i</sub>, b<sub>i</sub>]</it>, for
+ each <it>i=1,2,...,n</it>.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+5
+3 7 3
+8 10 3
+6 8 1
+1 3 1
+10 11 1
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+6
+</PRE>
+
+<HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

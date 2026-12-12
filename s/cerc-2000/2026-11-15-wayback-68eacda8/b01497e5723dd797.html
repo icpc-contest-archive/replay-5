@@ -1,0 +1,577 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 3.2//EN">
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/ascii/97fee/problems.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+   <TITLE>Central European Regional Contest in Prague</TITLE>
+   <META NAME="Description" CONTENT="ACM Collegiate Programming Contest,
+         lokalni kolo Fakulty elektrotechnicke, rocnik 1997.">
+   <META NAME="Keywords" CONTENT="ACM, Programming Contest, CERC, FEL CVUT">
+   <META NAME="Author" CONTENT="Martin Kacer">
+   <META NAME="Generator" CONTENT="hand made (using NEdit)">
+</HEAD>
+
+
+<BODY BGCOLOR="White">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/ascii/97fee/problems.html">http://contest.felk.cvut.cz/ascii/97fee/problems.html (2000-10-17 05:56)</a> (Wayback snapshot 2000-10-17 05:56; website copy, 67 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2000.html">cerc-2000</a> &middot; <a href="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/ascii/97fee/problems.html">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/ascii/97fee/problems.html">live</a></div>
+
+
+<!-- ***** klikaci mapy ***** -->
+
+<!-- linka s mailem -->
+<MAP NAME="map-czset">
+   <AREA SHAPE="Circle" COORDS="386,15,16" ALT="ISO-8859-2"
+   HREF="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/iso2/97fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="419,15,16" ALT="Windows 1250"
+   HREF="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/1250/97fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="452,15,16" ALT="IBM CP 852"
+   HREF="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/852/97fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="484,15,16" ALT="Macintosh EE"
+   HREF="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/mac/97fee/problems.html">
+   <AREA SHAPE="Circle" COORDS="518,15,16" ALT="Ascii 7-bit"
+   HREF="b01497e5723dd797.html">
+   <AREA SHAPE="Rect" COORDS="518,19,580,31" ALT="vybrat kodovani"
+   HREF="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/ascii/97fee/czech.html">
+</MAP>
+
+
+<!-- ***** zahlavi s logem souteze ***** -->
+
+<CENTER>
+<P><TABLE BORDER=0><TR><TD>
+<IMG SRC="../../_assets/af/afd77512326ca7a52fd9f12111caccabab2494a79fc037e6f111f2a63403ddde.gif" ALT="ACM" WIDTH=128 HEIGHT=96>
+<TD><IMG SRC="../../_assets/9b/9b5214eb1393624ea8354f338590deee5f02b574568a4e07aa08b69c45250156.gif" ALT="Programming Contest"
+width=424 height=96></TABLE>
+
+<IMG SRC="../../_assets/40/4064f70bfefa82ce0be41b582b3488289b6637b8852abf8edae1b922436393b8.gif" WIDTH=592 HEIGHT=32 ALT="kodovani cestiny"
+BORDER=0 USEMAP="#map-czset">
+
+
+<P><TABLE WIDTH=600 BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR><TD COLSPAN=2>
+
+<P><SMALL>!we are sorry but this page is in czech only!</SMALL>
+
+<H1 ALIGN="Center">Zadani uloh lokalniho kola FEL CVUT 1997</H1>
+
+<P ALIGN="Center"><STRONG>Katedra pocitacu CVUT FEL &amp; Czech ACM Chapter
+<BR>Soutez v programovani 1997</STRONG></P>
+
+<UL>
+<LI><A HREF="#A">Problem A</A> - Hacker </LI>
+
+<LI><A HREF="#B">Problem B</A> - Opravari </LI>
+
+<LI><A HREF="#C">Problem C</A> - Scitacka </LI>
+
+<LI><A HREF="#D">Problem D</A> - Tlumocnici </LI>
+
+<LI><A HREF="#E">Problem E</A> - Kdo za to muze </LI>
+
+<LI><A HREF="#F">Problem F</A> - Most pres reku </LI>
+
+<LI><A HREF="#G">Problem G</A> - Area </LI>
+</UL>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="A"></A><H1 ALIGN="Center">Problem A</H1>
+<H2 ALIGN="Center">Hacker</H2>
+
+<P>Rimsky imperator Caesar pouzival pri dorucovani tajnych zprav
+jednoduchou, ale ucinnou sifru. Usporadal znaky abecedy do kruhu
+a obe komunikujici strany si dohodly bezpecnou cestou sifrovaci
+klic -- cele kladne cislo <VAR>N</VAR>. Zpravu zasifroval tak, ze
+kazdy znak zpravy nahradil znakem, ktery se na sifrovacim kruhu nalezal
+<VAR>N</VAR> znaku za znakem puvodnim.</P>
+
+<P>Sef egyptske kontrarozvedky Sinuhat vsak nelenil, najal
+nejlepsi hackery a odborniky pres sifry a zamestnal je lustenim.
+Hackeri casem pochopili sifrovaci algoritmus, ale bez znalosti
+sifrovacich klicu danou zpravu stejne nemohli rozlustit.</P>
+
+<P>Hlavni analytik Phodeysiss, fanda do pocitacu, vsak prislibil Sinuhatu,
+ze dokaze urcit, zda-li zprava obsahuje nejaky vzorek. Prohlasil,
+ze ke zjisteni pritomnosti vzorku v&nbsp;zasifrovane zprave pouzije
+hrubou vypocetni silu posledniho modelu multiprocesoroveho pocitace
+<CITE>eta-zeta-upsilon-beta-epsilon-XII</CITE>
+firmy <CITE>M-omega-tau-omega-rho-omega-lambda-alpha</CITE>, vybaveneho
+MMMMXCVI procesory typu otrok organizovanymi do pyramidy
+s&nbsp;dvouradym kulickovym matematickym
+koprocesorem a externi papyrusovou pameti.</P>
+
+<P>Vasim ukolem je navrhnout pro Phodeysisse algoritmus hledani
+vzorku v&nbsp;zasifrovane zprave.</P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z <VAR>N</VAR> zadani. Prvni radek obsahuje
+cele kladne cislo <VAR>N</VAR>. Dale nasleduji jednotliva zadani.
+Kazde zadani je tvoreno dvojici radku
+definujici jeden dotaz na vyskyt vzorku ve zprave.
+Prvni radek dvojice obsahuje
+hledany nezasifrovany vzorek, druhy radek obsahuje zasifrovanou
+zpravu, oba radky jsou z obou stran ohraniceny uvozovkami.
+Prohledavana zprava i hledany vzorek obsahuji pouze znaky velke
+abecedy a mezery.
+Sifrovaci kruh
+obsahuje znaky v tomto poradi: <TT>QWERTYUIOPASDFGHJKLZXCVBNM</TT>.
+Mezera je umistena na kruhu mezi <TT>M</TT> a <TT>Q</TT>.</P>
+
+<P>Hledane vzorky nejsou delsi nez <VAR>1000</VAR> znaku, delka zpravy neni
+omezena.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat prave jeden radek textu,
+ktery bude obsahovat vetu <TT>Vzorek se nevyskytuje ve zprave.</TT>,
+pokud pro zadny sifrovaci klic zprava neobsahuje hledany vzorek,
+nebo vetu <TT>Vzorek se muze vyskytovat ve zprave.</TT>, pokud existuje
+alespon jeden sifrovaci klic takovy, ze zasifrovanim vzorku
+ziskame cast zpravy.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>2
+"BUDE VALKA"
+"G TFWMOGTWNDXZD"
+"ACM CONTEST"
+"HPUDPPWHDIPDFPPER"</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>Vzorek se muze vyskytovat ve zprave.
+Vzorek se nevyskytuje ve zprave.</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="B"></A><H1 ALIGN="Center">Problem B</H1>
+<H2 ALIGN="Center">Opravari</H2>
+
+<P>Firma Stoural s.r.o. se jiz dlouhou dobu zabyva drobnymi
+opravami porouchanych pocitacu. Obvykly pracovni den zacina tim,
+ze povereny pracovnik priveze pocitace urcene k oprave. Do opravy
+se pusti soucasne nekolik opravaru. Jeden opravar muze v danem
+okamziku opravovat nejvyse jeden pocitac, na oprave jednoho pocitace
+muze pracovat nejvyse jeden opravar.
+Jakmile nejaky opravar dokonci praci, zacne ihned opravovat dalsi
+pocitac. Neni-li jiz zadny pocitac k dispozici, opravar
+nema dalsi pracovni povinnosti.</P>
+
+<P>Ruzne opravy mohou trvat ruznou dobu.
+Strojovy cas opravovanych pocitacu je velice drahy,
+protoze jde o mimoradne vykonne pocitace. Reditel firmy pan
+Stoural chce optimalizovat poradi provadeni jednotlivych oprav a
+rozdeleni oprav mezi opravare tak, aby byl usly zisk co mozna
+nejmensi.</P>
+
+<P>Navrhnete algoritmus, ktery urci optimalni poradi provadeni
+oprav jednotlivymi opravari a vyjadri zisk usly
+odstavenim pocitacu pri cekani na opravu a behem opravy.</P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z&nbsp;<VAR>N</VAR> zadani. Prvni radek vstupniho
+souboru obsahuje cele kladne cislo <VAR>N</VAR>. Dale nasleduji
+jednotliva zadani, kazde tvorene jedinym
+radkem. Ten obsahuje cela kladna cisla <VAR>M</VAR>, <VAR>K</VAR>,
+<VAR>A<SUB>1</SUB></VAR>, <VAR>A<SUB>2</SUB></VAR>, <VAR>...</VAR>,
+<VAR>A<SUB>K</SUB></VAR>, navzajem oddelena mezerami, majici tento
+vyznam: <VAR>M</VAR> je pocet opravaru, kteri dany den opravuji,
+<VAR>K</VAR> je pocet opravovanych pocitacu, <VAR>A<SUB>1</SUB></VAR> az
+<VAR>A<SUB>K</SUB></VAR> jsou doby potrebne na opravu
+jednotlivych pocitacu v&nbsp;danem dnu mereno na minuty.</P>
+
+<P>Pro vstupni hodnoty plati tato omezeni:
+<VAR>A<SUB>i</SUB> &lt; 1000</VAR>, <VAR>M &lt; 1000</VAR>,
+<VAR>K &lt; 1000</VAR>.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat prave jeden
+radek textu, na kterem bude veta
+<TT>Minimalni usly zisk je <VAR>XX</VAR> minut strojoveho casu.</TT>,
+kde za <VAR>XX</VAR> se dosadi vypocteny minimalni nutny pocet minut.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>2
+6 4 29 75 12 18
+2 4 13 25 12 25</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>Minimalni usly zisk je 134 minut strojoveho casu.
+Minimalni usly zisk je 100 minut strojoveho casu.</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="C"></A><H1 ALIGN="Center">Problem C</H1>
+<H2 ALIGN="Center">Scitacka</H2>
+
+<P>Soucasti noveho, dlouho ocekavaneho rozsahleho softwareoveho projektu
+s&nbsp;pracovnim nazvem Babacus-Calculus&nbsp;97 je i modul Universal
+Super Engenious Integer Numbers Adder. Ukolem tohoto modulu je scitani
+libovolneho poctu celych cisel libovolne velikosti. Na navrzeni
+efektivniho algoritmu vypsala vyznamna zahranicni firma Babacus Systems
+Engineering Inc. vyberove rizeni, v nemz zvitezila skupina
+studentu katedry pocitacu CVUT FEL, tvorici take tym organizatoru
+programatorske souteze, ktere se prave ucastnite. Protoze se
+ale oproti ocekavani tento tym musi zabyvat nekterymi jinymi problemy
+typu nefunkcni name server, stojite pred ukolem navrhnout
+zjednodusenou variantu algoritmu a napsat program, ktery
+dokaze secist <VAR>2</VAR> az <VAR>10</VAR> nezapornych celych cisel
+z&nbsp;intervalu <VAR>&lt;0; 10<SUP>250</SUP>)</VAR>.</P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z&nbsp;<VAR>N</VAR> zadani. Prvni radek obsahuje
+cele kladne cislo <VAR>N</VAR>. Dale nasleduji jednotliva zadani. Kazde
+zadani zacina jednim radkem, ktery obsahuje pocet cisel urcenych
+k&nbsp;secteni. Cisel neni vice nez deset a vzdy jsou alespon dve.
+Dale nasleduji jednotliva cisla. Kazde z&nbsp;cisel je na samostatnem
+radku. Zadny radek neni delsi nez <VAR>250</VAR> znaku. Za poslednim cislem
+zadani nasleduje jeden prazdny radek.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat jeden radek obsahujici
+soucet zadanych cisel. Nevyznamne nuly musi byt ve vystupu
+potlaceny.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>2
+2
+011111111111111111111111111111111111111111111111111
+0000000888888888888888888888888888888888888888888888888888888
+
+3
+0001234
+000000000034568145
+100000000000000000000000000000000000000000000000000000785632</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>888899999999999999999999999999999999999999999999999999
+100000000000000000000000000000000000000000000000000035355011</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="D"></A><H1 ALIGN="Center">Problem D</H1>
+<H2 ALIGN="Center">Tlumocnici</H2>
+
+<P>Agentura CNN (Co nechci neprekladam) poskytuje
+sluzby v oblasti tlumocnictvi. Evidenci vsech tlumocniku
+agentury CNN zajistuje pocitac. Pri prichodu pozadavku na tlumoceni
+z&nbsp;jednoho jazyka do druheho chce agentura co nejdrive zjistit, zda je
+schopna tomuto pozadavku vyhovet. Vasim ukolem je napsat program, ktery
+toto zjisti.</P>
+
+<P>V&nbsp;agenture pracuje <VAR>T</VAR> tlumocniku, z&nbsp;nichz kazdy
+ovlada alespon jeden jazyk. Celkovy pocet jazyku oznacme <VAR>J</VAR>.
+Kazdy tlumocnik je jednoznacne identifikovan celym kladnym cislem
+<VAR>t</VAR>, <VAR>1 &lt;= t &lt;= T</VAR>, kazdy jazyk ma prirazeno
+unikatni cele kladne cislo <VAR>j</VAR>, <VAR>1 &lt;= j &lt;= J</VAR>.
+Pro kazdeho tlumocnika je zadana mnozina jazyku, ktere ovlada.</P>
+
+<P>Napiste program, ktery pro dane dva jazyky <VAR>j<SUB>1</SUB></VAR> a
+<VAR>j<SUB>2</SUB></VAR> rozhodne, zda agentura muze zajistit tlumoceni
+mezi temito dvema jazyky, tj. zda existuje posloupnost jazyku
+<VAR>l<SUB>1</SUB></VAR>, <VAR>l<SUB>2</SUB></VAR>, <VAR>...</VAR>,
+<VAR>l<SUB>n</SUB></VAR> takova, ze <VAR>l<SUB>1</SUB> =
+j<SUB>1</SUB></VAR>, <VAR>l<SUB>n</SUB> = j<SUB>2</SUB></VAR> a
+pro vsechna <VAR>i</VAR>, <VAR>1 &lt;= i &lt; n</VAR> existuje
+<VAR>t</VAR>, <VAR>1 &lt;= t &lt;= T</VAR> takove, ze tlumocnik
+<VAR>t</VAR> ovlada jazyky <VAR>l<SUB>i</SUB></VAR> a
+<VAR>l<SUB>i+1</SUB></VAR>. Pokud agentura muze vyhovet pozadavku
+na tlumoceni, je ukolem programu najit minimalni mnozinu tlumocniku, kteri
+jsou schopni toto tlumoceni zajistit. Tj. najit takovou minimalni mnozinu
+<VAR>{t<SUB>i<SUB>1</SUB></SUB>, t<SUB>i<SUB>2</SUB></SUB>, ...,
+t<SUB>i<SUB>m</SUB></SUB>}</VAR>, pro kterou existuje posloupnost
+jazyku <VAR>l<SUB>1</SUB></VAR>, <VAR>l<SUB>2</SUB></VAR>, <VAR>...</VAR>,
+<VAR>l<SUB>m+1</SUB></VAR> takova, ze <VAR>l<SUB>1</SUB> =
+j<SUB>1</SUB></VAR>, <VAR>l<SUB>m+1</SUB> = j<SUB>2</SUB></VAR> a
+tlumocnik <VAR>t<SUB>i<SUB>k</SUB></SUB></VAR> ovlada jazyky
+<VAR>l<SUB>k</SUB></VAR> a <VAR>l<SUB>k+1</SUB></VAR>, pro vsechna
+<VAR>k</VAR>, <VAR>1 &lt;= k &lt;= m</VAR>. Pokud existuje vice reseni
+(tj. mnozina <VAR>{t<SUB>i<SUB>1</SUB></SUB>, t<SUB>i<SUB>2</SUB></SUB>,
+..., t<SUB>i<SUB>m</SUB></SUB>}</VAR> neni urcena jednoznacne),
+staci nalezt libovolne z&nbsp;nich.</P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z&nbsp;<VAR>N</VAR> zadani. Prvni radek vstupniho souboru
+obsahuje cele kladne cislo <VAR>N</VAR>. Dale nasleduji jednotliva zadani.
+Na prvnim radku kazdeho zadani jsou uvedena cisla <VAR>T</VAR> (pocet
+tlumocniku) a <VAR>J</VAR> (pocet jazyku) oddelena mezerou, <VAR>1 &lt;=
+T,J &lt;= 500</VAR>. Dale nasleduje <VAR>T</VAR> radku, z&nbsp;nichz vzdy
+<VAR>t</VAR>-ty radek udava, jake jazyky ovlada tlumocnik cislo
+<VAR>t</VAR>. Cisla jazyku na radku jsou oddelena mezerou, mohou byt
+uvedena v&nbsp;libovolnem poradi a jsou ukoncena cislem <VAR>0</VAR>.
+Zadne cislo se na jednom radku nevyskytne vice nez jednou. Posledni
+radek zadani tvori cisla <VAR>j<SUB>1</SUB></VAR> a
+<VAR>j<SUB>2</SUB></VAR>, <VAR>j<SUB>1</SUB> &lt;&gt; j<SUB>2</SUB></VAR>,
+oddelena mezerou. Za kazdym zadanim nasleduje jeden prazdny radek. Prazdny
+radek obsahuje znak 'prechod na novy radek' predchazeny libovolnym
+poctem mezer.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat prave jeden radek textu.
+Pokud je agentura schopna vyhovet pozadavku na tlumoceni z&nbsp;jazyka
+<VAR>j<SUB>1</SUB></VAR> do jazyka <VAR>j<SUB>2</SUB></VAR>, ma vystup
+tento tvar: <TT>Agentura pouzije tyto tlumocniky: <VAR>t<SUB>1</SUB></VAR>
+<VAR>t<SUB>2</SUB></VAR> <VAR>...</VAR> <VAR>t<SUB>m</SUB></VAR>.</TT>, kde
+za <VAR>t<SUB>1</SUB></VAR>, <VAR>t<SUB>2</SUB></VAR>, <VAR>...</VAR>,
+<VAR>t<SUB>m</SUB></VAR> se dosadi cisla tlumocniku. Cisla tlumocniku jsou
+oddelena prave jednou mezerou. Pokud agentura nemuze zajistit tlumoceni
+mezi jazyky <VAR>j<SUB>1</SUB></VAR> a <VAR>j<SUB>2</SUB></VAR>, ma
+vystup tento tvar: <TT>Agentura nemuze zajistit tlumoceni z&nbsp;jazyka
+<VAR>j<SUB>1</SUB></VAR> do jazyka <VAR>j<SUB>2</SUB></VAR>.</TT>, kde
+za <VAR>j<SUB>1</SUB></VAR> a <VAR>j<SUB>2</SUB></VAR> se dosadi cisla
+jazyku.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>3
+2 4
+2 3 4 0
+1 2 0
+1 4
+
+2 4
+1 2 0
+3 4 0
+4 1
+
+4 6
+6 3 4 0
+1 2 0
+5 2 0
+4 5 0
+1 3</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>Agentura pouzije tyto tlumocniky: 2 1.
+Agentura nemuze zajistit tlumoceni z jazyka 4 do jazyka 1.
+Agentura pouzije tyto tlumocniky: 2 3 4 1.</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="E"></A><H1 ALIGN="Center">Problem E</H1>
+<H2 ALIGN="Center">Kdo za to muze</H2>
+
+<P>Ekonomicka situace naseho statu neni dobra. Lze rici, ze v&nbsp;tom se
+dnes shodne nejen lid prosty, ale i skupina lidi v&nbsp;teto veci obzvlaste
+angazovana, nazyvana vladou. Vlada je ovsem od toho, aby vladla a
+vyrovnavala se i s&nbsp;takto neprijemnymi zalezitostmi. Nase vlada zvolila
+jako reseni nepriznive ekonomicke situace soubor ekonomickych opatreni,
+takzvany balicek. Jak ale byva zvykem v&nbsp;nasich koncinach, neni jasne,
+kdo je vlastne odpovedny za to, ze vubec takovyto balicek potrebujeme.
+Je ale mozne, ze to jednou jasne bude a vinici patrne vladu opusti.
+Protoze nechceme zadneho clena vlady rozzlobit, pouzijeme spravedlivy
+zpusob, jak vinika oznacit - rozpocitavani. Jedna, dva, tri, my jsme
+bratri. Ale podle hesla <CITE>vsichni jsou si rovni, nekteri jsou si
+rovnejsi</CITE> bychom radi provedli rozpocitani tak, abychom urcili
+nekoho, koho si predem vybereme.</P>
+
+<P>A vy mate za ukol pomoci vlade tim, ze napisete program, ktery dovoli
+urcit, u&nbsp;ktereho clena vlady mame zacit s&nbsp;rozpocitavanim, kdyz
+vime, u&nbsp;ktereho chceme skoncit a jak dlouhe je rozpocitavadlo.</P>
+
+<P>Postup je takovyto: pohledneme do oci clenu vlady, ktery je prvni na
+rade, a pravime pevnym hlasem <B>jedna</B>. Pote pohledneme na nejblizsiho
+clena smerem vpravo (mame pravicovou vladu) a proneseme <B>dve</B>. Tak
+cyklicky postupujeme stale dokola, az dojdeme na konec rozpocitavadla.
+Clena, na ktereho padne posledni cislo rozpocitavadla, oznacime jako
+nevinneho a vyjmeme ho z&nbsp;kruhu. Pokud zbyva v&nbsp;kruhu vice lidi,
+pokracujeme v&nbsp;rozpocitavani od vyrazeneho clena dale. Pokud zbyde
+posledni clen vlady, mame vinika a koncime.</P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z&nbsp;<VAR>N</VAR> zadani. Prvni radek vstupniho souboru
+obsahuje cele kladne cislo <VAR>N</VAR>. Dale nasleduji na samostatnych
+radcich jednotliva zadani. Na kazdem radku jsou uvedena cisla <VAR>P</VAR>
+(pocet clenu vlady), <VAR>D</VAR> (delka rozpocitavadla) a <VAR>V</VAR>
+(cislo vinika) oddelena mezerou, <VAR>1 &lt;= P,D,V &lt;= 5000</VAR>.
+Clenove vlady jsou cislovani <VAR>1 ... P</VAR>.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat prave jeden radek textu,
+na kterem je jedno cislo <VAR>S</VAR>, <VAR>1 &lt;= S &lt;= P</VAR>,
+udavajici cislo clena vlady, u&nbsp;ktereho mame zacit
+s&nbsp;rozpocitavanim.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>3
+3 1 3
+3 3 1
+5 6 4</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>1
+3
+1</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="F"></A><H1 ALIGN="Center">Problem F</H1>
+<H2 ALIGN="Center">Most pres reku</H2>
+
+<P>Dnes je tomu jiz nekolik let, kdy domorody africky kmen Hulvatu vykopal
+valecnou sekeru. Tento kmen je velmi moderne vyzbrojen a pouziva na
+svych tazenich tak pokrokovou techniku, jako jsou kulomety a tanky.
+Takova vyzbroj poskytuje sice znacnou vyhodou proti souperum,
+predstavuje vsak nemaly problem v&nbsp;pripade prekonavani vodniho toku.
+Jelikoz hulvatska domovina obsahuje nespocet ruznych rek, ricek, potoku
+a jezer, je tento problem velmi aktualni.</P>
+
+<P>Vsechny hranice mezi sousi a vodou jsou vzdy pravouhle a kopiruji presne
+jednotkove ctverecky ortogonalni site, kterou si kdysi Hulvati stanovili
+jako zakladni podklad pro vytvareni svych map.
+Protoze hulvatske mapy jsou pocitacem zpracovany na velmi dobre urovni,
+neni problem ziskat z&nbsp;nich tvar vodniho toku, pretransformovat jej tak,
+aby probihal vzdy vertikalne (t.j. vstupoval do mapy na hornim
+okraji a vystupoval na spodnim okraji) a jeho brehy lezely presne
+na hranach ortogonalni site a stanovit souradnice obou brehu pro kazdou
+vodorovnou radu jednotkovych ctverecku. Tato transformace ma
+navic tu vlastnost, ze vysledne souradnice vsech levych brehu jsou vzdy
+mensi nez souradnice vsech pravych brehu.</P>
+
+<P>Nastesti pro spolecensky zivot Hulvatu vynalezl hulvatsky
+vedec Postolomlatos prenosne a lehko sestavitelne mosty, slozene ze stejne
+velkych ctvercovych dilu, takzvanych pontonu. Vsechny pontony maji
+presne velikost jednotkoveho ctverecku a lze je spojovat mezi sebou
+a pripojovat k&nbsp;brehu pouze jejich celymi stranami. V&nbsp;ramci nove
+stanoveneho balicku ekonomickych opatreni vydal nacelnik kmene Velky Mlask
+narizeni, ze k&nbsp;prekonani kazdeho vodniho toku se smi pouzit pouze
+takove mnozstvi pontonu, jake je nezbytne nutne.</P>
+
+<P>Vasim ukolem je vytvorit program, ktery najde nejvhodnejsi misto
+k&nbsp;prechodu reky (t.j. takove misto, ve kterem je pocet pontonovych
+dilu k&nbsp;prekonani reky nejmensi) a urci pocet pontonu potrebny
+k&nbsp;postaveni souvisleho mostu z&nbsp;jednoho brehu na druhy.</P>
+
+<P>Priklad zpracovane mapy je uveden na nasledujicim obrazku vcetne
+jednoho ze spravnych reseni. V&nbsp;tomto pripade bylo k&nbsp;prechodu
+reky pouzito tri pontonu.</P>
+
+<P ALIGN="Center"><IMG SRC="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/ascii/97fee/most.gif" BORDER=0></P>
+
+<H3>Specifikace vstupu</H3>
+
+<P>Vstup se sklada z&nbsp;<VAR>N</VAR> zadani. Prvni radek vstupniho
+souboru obsahuje cele kladne cislo <VAR>N</VAR>. Dale nasleduji jednotliva
+zadani. Kazde z&nbsp;techto zadani obsahuje na prvnim radku jedno cele
+kladne cislo <VAR>K</VAR>, ktere udava delku sledovaneho useku reky.
+Nasleduje postupne <VAR>K</VAR> radku, z&nbsp;nichz kazdy se tyka jedne
+rady jednotkovych ctverecku (postupne odshora) a obsahuje dve cela cisla
+<VAR>A</VAR> a <VAR>B</VAR>, oddelena mezerou a udavajici souradnici
+leveho a praveho brehu. Vzdy bude <VAR>A &lt; B</VAR>,
+<VAR>A &lt; 100000</VAR> a <VAR>B &lt; 100000</VAR>.</P>
+
+<H3>Specifikace vystupu</H3>
+
+<P>Pro kazde zadani musi vystup obsahovat prave jeden radek s&nbsp;timto
+textem: <TT>K&nbsp;prechodu reky je treba <VAR>XX</VAR> pontonu.</TT>,
+kde misto <VAR>XX</VAR> bude uveden minimalni pocet pontonu potrebnych
+k&nbsp;postaveni mostu z&nbsp;jednoho brehu reky na druhy.</P>
+
+<H3>Priklad vstupu</H3>
+<PRE>2
+8
+2 8
+3 9
+4 9
+4 8
+2 7
+1 5
+1 6
+0 5
+5
+1 7
+2 7
+4 8
+5 6
+0 6</PRE>
+
+<H3>Priklad vystupu</H3>
+<PRE>K prechodu reky je treba 3 pontonu.
+K prechodu reky je treba 1 pontonu.</PRE>
+
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+
+<A NAME="G"></A><H1 ALIGN="Center">Problem G</H1>
+<H2 ALIGN="Center">Area</H2>
+
+<P>You are to write a program that computes the area of a rectangle
+delimited by the surrounding path. The path is allways closed and runs
+along the grid lines, i.e. between the squares of the grid. You can
+safely assume that the path never touches or crosses itself.</P>
+
+<P ALIGN="Center"><IMG SRC="https://web.archive.org/web/20001017055634/http://contest.felk.cvut.cz/ascii/97fee/rect.gif" BORDER=0></P>
+
+<H3>Input Specification</H3>
+
+<P>The first line of the input file contains the number of test cases in
+the file. Each test case that follows consists of two lines. The first line
+of each case contains two integer numbers <VAR>X</VAR> and <VAR>Y</VAR>
+specifying the starting point of the path. The second line contains a
+string of variable length. Every letter in the string symbolizes a move of
+length one along the grid. Only the letters <TT>'W'</TT> ("west"),
+<TT>'E'</TT> ("east"), <TT>'N'</TT> ("north"), <TT>'S'</TT> ("south"),
+and <TT>'.'</TT> ("end of path", no move) appear in the string. The
+end-of-path character (<TT>'.'</TT>) is immediately followed by the end
+of the line. The length of each input line will never exceed
+<VAR>100000</VAR> characters.</P>
+
+<H3>Output Specification</H3>
+
+<P>For each test case, output must contain one single line with the
+text <TT>The area is <VAR>XX</VAR> squares.</TT> - the letters
+<VAR>XX</VAR> should be replaced by the computed area of the given
+polygon.</P>
+
+<H3>Sample Input</H3>
+<PRE>1
+2 1
+EENNWNENWWWSSSES.</PRE>
+
+<H3>Output for Sample Input</H3>
+<PRE>The area is 10 squares.</PRE>
+
+</TABLE>
+
+
+<!-- ***** konec stranky (s pocitadlem pristupu) ***** -->
+
+<P><IMG SRC="../../_assets/6b/6b47aa84b35f362992fecf4c3bac1afc201a5258ce65b0fc541f8b7fe030624c.gif" WIDTH=592 HEIGHT=32 BORDER=0>
+
+<P><TABLE BORDER=0>
+<TR><TD>Na techto strankach jste navstevnikem cislo
+<TD><IMG SRC="https://web.archive.org/web/20001017055634/http://hpk.felk.cvut.cz/cgi-bin/contest/counter.cgi?97fee"
+WIDTH=128 HEIGHT=48>
+<TD>od 19.&nbsp;zari 1998.
+</TABLE>
+
+</CENTER>
+
+
+</BODY>
+</HTML>
+
+

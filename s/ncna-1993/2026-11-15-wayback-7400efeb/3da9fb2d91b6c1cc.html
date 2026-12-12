@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/98/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1998 ACM Finals, Problem C - Lead or Gold</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/98/prob_c.html">http://karrels.org/Ed/ACM/98/prob_c.html (2023-10-02 10:37)</a> (Wayback snapshot 2023-10-02 10:37; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002103754/http://karrels.org/Ed/ACM/98/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/98/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="f4a3852e773a5ef6.html"> Problem D </a>
+ | <a href="495769bc2b6b8e22.html">1998 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002103754/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=-1>The 1998 22nd Annual
+<font size=+4><strong>acm</strong></font>
+International Collegiate</font><br>
+<font size=+2>Programming Contest World Finals</font><br>
+<font size=+1>sponsored by <strong>IBM</strong></font><br>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem C <br>
+Lead or Gold
+</h2>
+</center>
+<br>
+
+How to make gold from lead has baffled alchemists for centuries. At
+the last Alchemists Club Meeting (ACM), a sensational breakthrough was
+announced. By mixing the three chemicals Algolene, Basicine and
+Cobolase in the correct ratio, one can create a mixture that
+transforms lead into gold.  Since Algolene, Basicine and Cobolase (or
+A, B, C for short) are generally not sold individually, but rather
+mixed into solutions, this may not be easy as it seems.
+<p>
+
+Consider the following example. Two mixtures of Algolene, Basicine and
+Cobolase are available, in ratios of 1:2:3 and 3:7:1, respectively. By
+mixing these solutions in a ratio of 1:2 we obtain a solution of A, B,
+C with ratio 7:16:5.  But there is no way to combine these mixtures
+into a new one with ratio 3:4:5. If we additionally had a solution of
+ratio 2:1:2, then a 3:4:5 mixture would be possible by combining eight
+parts of 1:2:3, one part of 3:7:1 and five parts of 2:1:2.
+<p>
+
+Determining which mixing ratios we can obtain from a given set of
+soluti ons is no trivial task. But, as the ACM has shown, it is
+possibly a very profitable one. You must write a program to find
+mixing ratios.
+<p>
+
+
+<h3>Input</h3>
+
+The input file contains several test cases. The first line of each
+test case contains an integer <em>n</em> (0 &lt;= <em>n</em> &lt; 100)
+that represents the number of mixtures in the test case. The next
+<em>n</em> lines each contain three non-negative integers
+<em>a<sub>i</sub></em>, <em>b<sub>i</sub></em>,
+<em>c<sub>i</sub></em>, specifying the ratio
+<em>a<sub>i</sub></em>&nbsp;:&nbsp;<em>b<sub>i</sub></em>&nbsp;:&nbsp;<em>c<sub>i</sub></em>
+in which A, B, C occur in the <em>i</em><sup>th</sup> mixture. At
+least one of these integers is positive for each mixture.
+<p>
+
+Finally, there is one line containing three non-negative integers
+<em>a</em>, <em>b</em>, <em>c</em>, which specify the ratio
+<em>a</em>&nbsp;:&nbsp;<em>b</em>&nbsp;:&nbsp;<em>c</em> in the
+desired solution. At least one of these integers is positive.
+<p>
+
+The input file is terminated with the integer 0 on a line by itself
+foll owing the last test case.
+<p>
+
+<h3>Output</h3>
+
+For each test case, output the word <code>"Mixture"</code>, followed
+by the ordinal number of the test case. On the next line, if it is
+possible to obtain the desired solution by mixing the input solutions,
+output the word <code>"Possible"</code>.  Otherwise, output the word
+<code>"Impossible"</code>.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+2
+1 2 3
+3 7 1
+3 4 5
+3
+1 2 3
+3 7 1
+2 1 2
+3 4 5
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Mixture 1
+Impossible
+
+Mixture 2
+Possible
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 8, 1999
+</body>
+</html>

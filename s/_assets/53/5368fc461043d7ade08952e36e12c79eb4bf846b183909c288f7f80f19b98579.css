@@ -1,0 +1,181 @@
+/* Algemene instellingen*/
+body {
+	padding-top:20px;
+	font-family: 'Open Sans', sans-serif;
+	/*source background image: http://www.flash-screen.com/free-wallpaper/gorgeous-dark-green-windows-8-wallpaper-for-make-trends/abstract-lines-dark-green-windows-8-wallpaper,1366x768,65948.html*/
+	background-image:url('https://web.archive.org/web/20250623144828im_/https://2013.bapc.eu/img/background.jpg');
+	margin:auto;
+	width:80%;
+	max-width:1200px;
+	background-color:#00AA00;
+}
+h1 {
+	margin:25px;
+	margin-top:40px;
+	font-size:30px;
+}
+h2 {
+	margin:15px;
+	margin-top:30px;
+	font-size:18px;
+}
+h4 {
+	margin-left:15px;
+}
+p {
+	margin:15px;
+}
+article{
+	margin:10px;
+}
+.clear {
+clear:both;
+}
+
+/*Menubar
+alles tot en met de zwart groene balk*/
+.extrawidth{
+ 	width:10%;
+	float:left;
+}
+#menubar {
+	text-align:center;
+    background-color:#000000;	
+}
+#menubar ul {
+	float:left;
+	width:90%;
+	list-style-type:none;
+    margin:0;
+	padding:0;
+}
+#menubar li {
+	margin: 0px;
+    display:inline;
+}
+#menubar a:link  {
+    padding:10px;
+	border-right:solid white 3px;
+	font-weight:normal;
+	text-align:center;
+	text-decoration:none;
+    display:inline-block;
+	color:white;
+}
+#menubar a:visited{
+	padding:10px;
+	border-right:solid white 3px;
+	font-weight:normal;
+	text-align:center;
+	text-decoration:none;
+    display:inline-block;
+	color:white;
+}
+.first{
+	border-left:solid white 3px;
+}
+#menubar a:hover { 
+    color:#00FF00;
+}
+/*Header
+de header is het plaatje bovenin*/
+#header {
+	background-color:white;
+}
+#header img{
+	width:100%;
+	border:none;
+}
+
+/*Sidebar
+de sidebar zit links en bevat alle kopjes van de huidige site*/
+#menubar {
+	text-align:center;
+    background-color:black;	
+}
+#sidebar {
+	float:left;
+	width:15%;
+	min-height:550px;
+	background-color:green;
+	border-left: solid black 1px;
+}
+#sidebar ul {
+	float:left;
+	list-style-type:none;
+	margin:0px;
+	padding:0;	
+}
+#sidebar li{
+	display:inline-block;
+	width:100%;
+    padding:10px 50px 10px 0px;
+	margin-left:-10px;
+}
+#sidebar a:link, a:visited{
+	margin:10px;
+    padding:10px 200px 10px 20px;
+	text-decoration:none;
+	text-align:center;
+	color:white;
+}
+#sidebar a:hover {
+	color:#00ff00;
+}
+
+/*Content
+de content zit in t midden*/
+#content {
+	background-color:white;
+	float:left;
+	margin:0px -6px 0px 0px;
+	border-left:solid #00EE00 3px;
+	width:60%;
+	min-height:550px;
+}
+#content a:visited{
+	color:green;
+}
+#content a:link{
+	color:#00AA00;
+	text-decoration:none;
+}
+#content a:hover{
+	color:#00FF00;
+}
+
+/*Sponsorbar
+de sponsorbar zit rechts en bevat alle logo's met links naar bedrijven*/
+#sponsorbar {
+	float:right;
+	width:25%;
+	min-height:550px;
+	text-align:center;
+	background-color:white;
+	border-right: solid black 1px;
+}
+#sponsorbar img {
+	padding-top:5px;
+	width:80%;
+}
+/*Footer
+de footer zit helemaal onderaan*/
+#footer {
+	background-color:black;
+}
+#footer a:link {
+	color:white;
+	font-weight:bold;
+	padding:10px;
+}
+#footer a:hover{
+	color:#00ff00;
+}
+#footerspan {
+	text-align:center;
+	float:left;
+	width:90%;
+}
+#footerspan a {
+	text-decoration:none;
+}

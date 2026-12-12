@@ -1,0 +1,44 @@
+A:link {
+   color: #063e5e;   
+}
+
+A:active {
+   color: #063e5e;   
+}
+
+A:visited {
+   color:#066292;    
+}
+
+P {
+   font-family: sans-serif;   
+   color: #00546a;           
+}
+
+H1, H2, H3 {
+   font-family: sans-serif;   
+   color: #020209;           
+}
+
+SPAN.comments {
+   font-family: sans-serif;  
+   font-size: 10pt;          
+   font-style: italic;     
+   color: #066292;        
+}
+
+SPAN.in {
+   font-family: sans-serif; 
+   font-size: 14pt;
+   font-weight: bold;
+   color: #020206;         
+}
+
+SPAN.text {
+   font-family: sans-serif;
+}
+
+SPAN.nav {
+   font-family: sans-serif;  
+   color: #00546a;          
+}

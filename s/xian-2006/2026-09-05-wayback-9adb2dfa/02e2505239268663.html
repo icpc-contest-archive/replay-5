@@ -1,0 +1,128 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1065">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Efficent Allocation</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/submitpage.php?id=1065">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1065">http://acm.xidian.edu.cn/problem.php?id=1065 (2019-07-22 08:31)</a> (Wayback snapshot 2019-07-22 08:31; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/problem.php?id=1065">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1065">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1065. -- Efficent Allocation</title><center><h2>1065: Efficent Allocation</h2><span class=green>时间限制: </span>8 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>256 MB<br><span class=green>提交: </span>73&nbsp;&nbsp;<span class=green>解决: </span>17<br>[<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/submitpage.php?id=1065">提交</a>][<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/problemstatus.php?id=1065">状态</a>][<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1065">讨论版</a>]</center><h2>题目描述</h2><div class=content><p><span style="font-size: medium;">由于XDOJ评测机的一些奇怪行为，本题时限调整到<strong><span style="color: rgb(255, 0, 0);">8s</span></strong>。</span></p>
+<hr />
+<p><span style="font-size: medium;">lx正在写一个内存分配器，支持下列操作：</span></p>
+<p><span style="font-size: medium;">（1） malloc(size)，分配一个大小为size字节的内存块，返回指向该内存块的指针。</span></p>
+<p><span style="font-size: medium;">（2） free(p)，释放<strong>起始地址</strong>是p的内存块。</span></p>
+<p><span style="font-size: medium;">lx使用的分配策略是：每次找出一段<strong>地址最低</strong>的，大小<strong>不小于</strong>size字节的未分配内存，然后把这段内存的<strong>前</strong>size字节分配出来，剩余的部分仍然是未分配内存。在释放内存时，把被释放的内存块和前后的未分配内存合并成一块更大的未分配内存。</span></p>
+<p><span style="font-size: medium;">这时lw告诉lx，该分配器可能运行缓慢，并且产生大量内存碎片。lx承认了前一点，但是对于后一点十分不服气。于是，lw决定模拟该分配器的行为以证明这一点。但是，这个分配器太慢了，因此lw需要用一个较快的方法模拟该分配器的行为。</span></p>
+<p><span style="font-size: medium;">假设分配器管理的内存地址从<strong>1</strong>开始，即<strong>可供分配的内存是[1,n]</strong>。</span></p></div><h2>输入</h2><div class=content><p><span style="font-size: medium;">多组数据（最多5组）。</span></p>
+<p><span style="font-size: medium;">每组数据，第一行，两个整数n、q，表示分配器管理的内存大小和操作的个数。<br />
+之后q行，每行是malloc(size)或free(p)，含义如题目描述所述。</span></p>
+<p><span style="font-size: medium;">数据保证：1&lt;=n&lt;=10<sup>9</sup>，1&lt;=q&lt;=100000，1&lt;=size&lt;=n，p是之前<strong>已经分配</strong>的某个内存块的<strong>起始</strong>地址。</span></p></div><h2>输出</h2><div class=content><p><span style="font-size: medium;">对于每次malloc操作输出1行，若操作成功，输出分配的内存块的<strong>起始</strong>地址（十进制）。若分配失败，输出<strong>0</strong>。</span><font size="3" class="Apple-style-span"><br />
+</font></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>100 2
+malloc(100)
+free(1)
+5 8
+malloc(1)
+malloc(1)
+malloc(1)
+malloc(1)
+free(1)
+free(3)
+malloc(2)
+free(4)</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>1
+1
+2
+3
+4
+0</span></pre><h2>提示</h2>
+			<div class=content><p><p><span style="font-size: medium;">对于第二组样例，在第6次操作后，已经分配的内存块是</span><span style="font-size: medium;"><span style="font-size: medium;">[2,2]和[4,4]</span>，空闲内存块是</span><span style="font-size: medium;"><span style="font-size: medium;">[1,1]、[3,3]和[5,5]</span>。它们的大小都小于2，因此分配失败。</span></p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/problemset.php?search=XDU%202015.6月赛">XDU 2015.6月赛</a></p></div><center>[<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/submitpage.php?id=1065">提交</a>][<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/problemstatus.php?id=1065">状态</a>][<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1065">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190722083106/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190722083106/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

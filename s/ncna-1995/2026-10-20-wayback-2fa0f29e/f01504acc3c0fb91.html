@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 plus SQ/ICADD Tables//EN" "html.dtd"
+>
+<HTML><HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/whatbase.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<TITLE>Problem 6</TITLE></HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/whatbase.htm">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/whatbase.htm (2009-07-13 22:46)</a> (Wayback snapshot 2009-07-13 22:46; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1995.html">ncna-1995</a> &middot; <a href="https://web.archive.org/web/20090713224646/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/whatbase.htm">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/whatbase.htm">live</a></div>
+<H1>Problem 6 - What Base Is This? - Filename <TT>WHATBASE</TT>
+
+</H1>In positional notation we know the position of a digit indicates
+the weight of that digit toward the  value of a number.  For example, in
+the base 10 number 362 we know that 2 has the weight 100, 6  has the
+weight 101, and 3 has the weight 102, yielding the value 3 &#215; 100 +
+6 &#215; 10 + 2 &#215; 1, or  just 300 + 60 + 2.  The same mechanism is
+used for numbers expressed in other bases.  While  most people assume
+the numbers they encounter everyday are expressed using base 10, we know
+ that other bases are possible.  In particular, the number 362 in base 9
+or base 14 represents a  totally different value than 362 in base 10. 
+<P></P>For this problem your program will presented with a sequence of
+pairs of integers.  Lets call the  members of a pair X and Y.  What
+your program is to do is determine the smallest base for X and  the
+smallest base for Y (likely different from that for X) so that X and Y
+represent the same value. 
+<P></P>Consider, for example, the integers 12 and 5.  Certainly these
+are not equal if base 10 is used for  each.  But suppose 12 was a base 3
+number and 5 was a base 6 number?  12 base 3 = 1 &#215; 3 + 2 &#215;  1,
+or 5 base 10, and certainly 5 in any base is equal to 5 base 10.  So 12
+and 5 can be equal, if  you select the right bases for each of them! 
+<H3>Input</H3> On each line of the input data there will be a pair of
+integers, X and Y, separated by one or more  blanks; leading and
+trailing blanks may also appear on each line, are are to be ignored. 
+The bases  associated with X and Y will be between 1 and 36 (inclusive),
+and as noted above, need not be the  same for X and Y.  In representing
+these numbers the digits 0 through 9 have their usual decimal 
+interpretations.  The uppercase alphabetic characters A through Z
+represent digits with values 10  through 35, respectively.  The last
+line of the input will contain nothing but zero or more blanks  (and an
+end of line, of course), and represents the end of the data.  There will
+be no incorrectly  formatted data in the input. 
+<H3>Output</H3> For each pair of integers in the input display a
+message similar to those shown in the examples  shown below.  Of course
+if the two integers cannot be equal regardless of the assumed base for 
+each, then print an appropriate message; a suitable illustration is
+given in the examples.   
+<H3>Example Input</H3>
+<PRE>12   5
+    10     A
+12 34
+  123   456
+  1    2
+  10   2
+(blank)
+
+
+
+</PRE><H3>Expected Output</H3>
+<PRE>12 (base 3) = 5 (base 6)
+10 (base 10) = A (base 11)
+12 (base 17) = 34 (base 5)
+123 is not equal to 456 in any base 2..36
+1 is not equal to 2 in any base 2..36
+10 (base 2) = 2 (base 3)
+</PRE></BODY></HTML>
+

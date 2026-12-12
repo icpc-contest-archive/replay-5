@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+          <HTML>
+          <HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2005.scusa.lsu.edu/problems/prb.php?prob=6&amp;print=1">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+              <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+              <META NAME="author" CONTENT="Isaac Traxler">
+              <META NAME="keywords" CONTENT="programming contest acm regional">
+              <META NAME="description" CONTENT="This is the web site for the ACM South Central Region Programming Contest.">
+              <META NAME="resource-type" CONTENT="document">
+              <META NAME="distribution" CONTENT="Global">
+              <LINK REL="stylesheet" HREF="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/print-style.css" TYPE="text/css">
+              <TITLE>2005 South Central USA Regional Programming Contest</TITLE>
+          
+          </HEAD>
+          <body style=body
+<a name="top">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2005.scusa.lsu.edu/problems/prb.php?prob=6&amp;print=1">https://acm2005.scusa.lsu.edu/problems/prb.php?prob=6&amp;print=1 (2024-11-01 20:26)</a> (Wayback snapshot 2024-11-01 20:26; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2005.html">scusa-2005</a> &middot; <a href="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/prb.php?prob=6&amp;print=1">wayback</a> &middot; <a href="https://acm2005.scusa.lsu.edu/problems/prb.php?prob=6&amp;print=1">live</a></div>
+</a><p>
+<table border="0" cellspacing="2" cellpadding="1" width="100%">
+<tr align="center">
+<td width="20%" align=center>
+<center><a href="https://web.archive.org/web/20241101202604/http://icpc.baylor.edu/icpc/"><img src="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/img/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo"></a></center>
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="58%" align=center>
+<center><h1 class="h1.hd">2005 South Central USA Regional Programming Contest</h1></center>
+
+<center>
+<i>Bingo!
+</i></center>
+
+</td>
+<td width="1%">
+&nbsp;
+</td>
+<td width="20%" align="center">
+<center><a href="https://web.archive.org/web/20241101202604/http://www.lsu.edu"><img src="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/img/lsu-logo.gif" width=42 height=60 border=0 alt="LSU Clocktower Logo"></a><br><a href="https://web.archive.org/web/20241101202604/http://www.cse.uta.edu/"><img src="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/img/cselogohome.jpg" width=86 height=36 border=0 alt="UTA CSE Logo"></a></center>
+</td>
+<!--
+	<td WIDTH="20%"><center><a HREF="https://web.archive.org/web/20241101202604/http://www.lsu.edu/"><img SRC="https://web.archive.org/web/20241101202604/https://acm2005.scusa.lsu.edu/problems/img/lsu-logo.gif" WIDTH="42" HEIGHT="60" BORDER="0"></a></center></td>
+-->
+</tr>
+</table>
+<p>
+<b>Introduction:</b>
+<p>
+Bingo is a game in which players try to form patterns on a 5 x 5 grid (or
+<i>card</i>). Each column on the card is represented by a letter in the
+game's namesake:  B, I, N, G, or O.  Each square on the grid contains a
+number.  Players mark numbers as they are chosen randomly until a person
+has a card with a winning pattern marked (or <i>bingo</i>).  An exception
+to this is the center square in the grid, which is a <i>free spot</i> and
+is already marked for all players at the beginning of each game.  The
+possible numbers called are 1-75, inclusive, with each set of fifteen
+numbers corresponding to a letter: B for 1-15, I for 16-30, N for 31-45,
+G for 46-60, and O for 61-75.   
+<p>
+Given the amount of numbers for each letter already called and information
+used to determine the set of winning patterns, write a program to
+determine the fewest amount of numbers that still need to be called for a
+possible bingo.
+<p>
+<p>
+<b>Input:</b>
+<p>
+Input to this problem will begin with a line containing a single integer
+<i>n</i> indicating the number of data sets. The first line in each data
+set will be in the format <i>B I N G O X Y</i> where:
+<ol>
+<li><i>B</i> is the amount of numbers in the B category that have already
+been called;</li>
+<li><i>I</i> is the amount of numbers in the I category that have already
+been called;</li>
+<li><i>N</i> is the amount of numbers in the N category that have already
+been called;</li>
+<li><i>G</i> is the amount of numbers in the G category that have already
+been called;</li>
+<li><i>O</i> is the amount of numbers in the O category that have already
+been called;</li>
+<li><i>X</i> (where 1 &lt;= <i>X</i> &lt;= 19) is the number of input
+patterns (the winning patterns are described through combinations of the
+input patterns);</li>
+<li>and <i>Y</i> (where 1 &lt;= <i>Y</i> &lt;= minimum (5, <i>X</i>)) is
+the minimum number of input patterns that must be combined to form a
+winning pattern.</li>
+</ol>
+The next 5 lines in each data set will be a series of 5 x 5 grids of the
+input patterns in a format where <tt>X</tt> represents a square that must
+be marked and <tt>O</tt> represents a square that does not have to be
+marked.  Using the input patterns and <i>Y</i> given above, the entire set
+of winning patterns can be determined.
+<p>
+For example, given an <i>X</i> of 4, a <i>Y</i> of 2, and a set of input
+patterns as follows:
+<pre>
+XXOOO OOOXX OOOOO OOOOO
+XXOOO OOOXX OOOOO OOOOO
+OOOOO OOOOO OOOOO OOOOO
+OOOOO OOOOO XXOOO OOOXX
+OOOOO OOOOO XXOOO OOOXX
+</pre>
+the set of winning patterns (of which only one must be marked to have a
+bingo) is:
+<pre>
+XXOXX XXOOO XXOOO OOOXX OOOXX OOOOO
+XXOXX XXOOO XXOOO OOOXX OOOXX OOOOO
+OOOOO OOOOO OOOOO OOOOO OOOOO OOOOO
+OOOOO XXOOO OOOXX XXOOO OOOXX XXOXX
+OOOOO XXOOO OOOXX XXOOO OOOXX XXOXX
+</pre>
+<b>Output:</b>
+<p>
+For each data set, output a single line containing the fewest amount of
+numbers that still need to be called to form a bingo.
+<p>
+<b>Sample Input:</b>
+<pre>
+3
+0 1 0 2 1 4 2
+XXOOO OOOXX OOOOO OOOOO
+XXOOO OOOXX OOOOO OOOOO
+OOOOO OOOOO OOOOO OOOOO
+OOOOO OOOOO XXOOO OOOXX
+OOOOO OOOOO XXOOO OOOXX
+1 1 0 1 1 5 1
+XXXXX OOOOO OOOOO OOOOO OOOOO
+OOOOO XXXXX OOOOO OOOOO OOOOO
+OOOOO OOOOO XXXXX OOOOO OOOOO
+OOOOO OOOOO OOOOO XXXXX OOOOO
+OOOOO OOOOO OOOOO OOOOO XXXXX
+15 15 15 15 4 1 1
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+</pre>
+<p>
+<b>Sample Output:</b>
+<pre>
+4
+0
+1
+</pre>
+<p>
+<center><font class="ft"><br>
+The statements and opinions included in these pages are those
+of <I>Hosts of the South Central USA Regional Programming Contest</I> only. Any statements and opinions included in
+these pages are not those of <A HREF="https://web.archive.org/web/20241101202604/http://www.lsu.edu/" class="ft"><I>Louisiana
+State University</I></A> or the <I>LSU</I> Board of Supervisors.<BR>&copy;
+1999, 2000, 2001, 2002, 2003, 2004, 2005 <A HREF="mailto:acm2005@acm2005.scusa.lsu.edu"class="ft">Isaac Traxler</A></font></center>
+</BODY>
+</HTML>

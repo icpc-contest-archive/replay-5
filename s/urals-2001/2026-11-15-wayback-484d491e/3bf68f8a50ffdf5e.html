@@ -1,0 +1,252 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sp.urfu.ru/school/obl2001/infzao.html?print">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta name="viewport" content="width=768">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>
+    
+      Задачи заочного тура по предмету Информатика фестиваля "Юные интеллектуалы среднего Урала"  
+      &mdash;
+    
+    Областная олимпиада по информатике - 2000/01
+  </title>
+  <link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20211206202102/https://sp.urfu.ru/design/style3.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://web.archive.org/web/20211206202102/https://sp.urfu.ru/design/favicon3.png">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://sp.urfu.ru/school/obl2001/infzao.html?print">https://sp.urfu.ru/school/obl2001/infzao.html?print (2021-12-06 20:21)</a> (Wayback snapshot 2021-12-06 20:21; website copy, 28 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/urals-2001.html">urals-2001</a> &middot; <a href="https://web.archive.org/web/20211206202102/https://sp.urfu.ru/school/obl2001/infzao.html?print">wayback</a> &middot; <a href="https://sp.urfu.ru/school/obl2001/infzao.html?print">live</a></div>
+
+  
+  <h1>
+    Областная олимпиада по информатике - 2000/01
+  </h1>
+  <h2>
+    Задачи заочного тура по предмету Информатика фестиваля "Юные интеллектуалы среднего Урала"  
+  </h2>
+  
+
+
+<P>Перед Вами задачи по информатике заочного тура
+фестиваля "Юные интеллектуалы Среднего Урала".</P>
+<P>Не смущайтесь, если Вам не удалось решить все задачи или Вы
+сомневаетесь в правильности их решения. Присылайте! Жюри по
+результатам проверки определит, кого пригласить на очный тур.
+Может быть, удачное решение всего одной задачи обеспечит Вам приглашение.</P>
+<P>Поскольку тур - заочный, и Вы можете использовать необходимую литературу и
+консультироваться у преподавателей, то среди предлагаемых ниже задач не
+введено градации по классам. Каждый может решать любую задачу.</P>
+<B><P ALIGN="CENTER">Требования к оформлению:</P>
+</B>
+<P>Работа должна быть оформлена аккуратно и разборчиво. Оформление каждой
+решенной задачи следует начинать на отдельном листе. Там, где это требуется,
+решение должно содержать краткое, но ясное изложение избранной математической
+модели. Необходимо четко описывать и обосновывать алгоритм решения. Текст
+программы следует сопроводить поясняющими комментариями, включая инструкцию
+по пользованию программой. Желательно приложить дискеты с текстами программ
+и исполняемыми программами. </P>
+<P>Дискеты могут быть возвращены на областной олимпиаде или при личном
+обращении в Институт математики и механики УрО РАН
+(обратиться к Сидоровой Е.В.).</P>
+<P>Решения следует выслать до 15 декабря по
+адресу 620219, ГСП-384, Екатеринбург, ул. С.&nbsp;Ковалевской, 16, Институт математики и механики УрО РАН, с пометкой "олимпиада по информатике"</P>
+<OL>
+
+<li>
+<P>Заданы четыре группы чисел: </P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1>
+<TR><TD VALIGN="TOP">
+<P>1-ая группа</FONT></TD>
+<TD VALIGN="TOP">
+<P>2-ая группа</FONT></TD>
+<TD VALIGN="TOP">
+<P>3-ая группа</FONT></TD>
+<TD WIDTH="27%" VALIGN="TOP">
+<P>4-ая группа</FONT></TD>
+</TR>
+<TR><TD VALIGN="TOP">
+<P>0 1 2 3 4 5 6 7</TD>
+<TD VALIGN="TOP">
+<P>0 1 2 3 8 9 10 11</TD>
+<TD VALIGN="TOP">
+<P>0 1 4 5 8 9 12 13</TD>
+<TD WIDTH="27%" VALIGN="TOP">
+<P>0 2 4 6 8 10 12 14</TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+
+<P>Задумывается целое число от 0 до 15 включительно. В компьютер вводятся номера групп, в которых находится это число. Составьте эффективный алгоритм отгадывания числа, исключающий перебор, и реализуйте его на компьютере.</P>
+<P>Пример: Если задумано число 5, то в компьютер вводятся номера групп: 1, 3. Компьютер должен вывести сообщение: "Задуманное число - 5".</P>
+</li>
+
+<LI>
+<P>Написать программу расшифровки сообщения, закодированного по описанному
+ниже принципу. Пусть дан шифр (набор цифр 432513 и текст -
+"настоящий виновник кражи алмазов".
+Записываем текст без пробелов и под ним цифры шифра:</P>
+<pre>
+   настоящийвиновниккражиалмазов
+   43251343251343251343251343251
+   сгучпвэллжйртепнлнфгинборгйуг
+</Pre>
+<P>Каждая буква алфавита заменяется на букву номер которой равен номеру
+исходной буквы в алфавите плюс цифра, стоящая под ней. При
+этом буква с номером 33+К есть буква с номером К.</P>
+<I><P>Входные данные:</P>
+</I><P>Шифр  -  строка из шести цифр;</P>
+<P>зашифрованное сообщение - строка не более чем из 64-х  символов.</P>
+<I><P>Выходные данные:</P>
+</I><P>расшифрованное сообщение.</P>
+<P></P>
+<P>&nbsp;</P>
+</LI>
+
+<LI>
+<P>Квадратное болото разделено на одинаковые клетки, образующие 8 строк и 8 столбцов. Положение каждой клетки определяется номерами строки и столбца, в которых она находится. Нумерация начинается с левого верхнего угла. </P>
+<TABLE BORDER CELLSPACING=3 WIDTH=320 bgcolor=#cccccc>
+<TR><TD width=36>
+<FONT SIZE=1>(1,1)</FONT></TD>
+<TD width=36 BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD width=36 BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD width=36 BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD width=36 HEIGHT=30><P><br></P></TD>
+<TD width=36 HEIGHT=30><P><br></P></TD>
+<TD width=36 BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD width=36 HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30>
+<B><FONT FACE="Arial"><P ALIGN="CENTER">К</B></FONT></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30>
+<B><FONT FACE="Arial"><P ALIGN="CENTER">Л</B></FONT></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+<TR><TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+<TD BGCOLOR="#ffffff" HEIGHT=30><P><br></P></TD>
+<TD HEIGHT=30><P><br></P></TD>
+</TR>
+</TABLE>
+
+
+<P>На одной из клеток сидит лягушка, а на какой-то другой - комар. Лягушка хочет съесть комара, а комар старается этого избежать. В любой момент лягушка и комар знают текущее положение друг друга. Перемещаются лягушка и комар по очереди. Первый ход за лягушкой. </P>
+<P>За один ход лягушка может прыгнуть на любую клетку болота, находящуюся в той же строке или в том же столбце. Кроме того, лягушка может прыгнуть и на соседнюю по диагонали клетку, если в этой клетке сидит комар.</P>
+<P>Комар за один ход может перелететь на одну из (максимум 8-ми) соседних клеток болота.</P>
+<P>Если лягушка прыгает на клетку, на которой находится комар, или пролетает над ней в прыжке, то она съедает комара. </P>
+<P>Требуется найти оптимальные (в смысле количества ходов до развязки) стратегии поведения лягушки и комара. Написать  моделирующую ход событий программу, которая: </P>
+<P>запрашивает начальные положения лягушки и комара;</P>
+<P>запрашивает у пользователя, чьими ходами (лягушки или комара) он будет распоряжаться;</P>
+<P>циклически  (в должной очередности) запрашивает ходы пользователя и совершает свои ходы (в соответствии с предлагаемой стратегией), отображая каждый раз на экране текущие положения лягушки и комара. </P>
+</LI>
+
+<LI>
+<P>Дано N целых чисел (1&lt;N&lt;100). Каждое из них можно изменить не более чем на величину L (целую), как в сторону увеличения, так и в сторону уменьшения, или оставить без изменения. Если после такой операции некоторые из чисел оказываются равными, то они засчитываются за одно. Написать программу поиска такой операции, в результате которой остается наименьшее количество чисел.</P>
+<I><P>Входные данные:</P>
+</I><P>в первой строке значения L (1&lt;=L&lt;=32000) и N;</P>
+<P>во второй строке N чисел (-32000 &lt;= N &lt;=32000), записанных через пробел.</P>
+<I><P>Выходные данные:</I> </P>
+<P>количество оставшихся чисел.</P>
+
+<I><P>Пример.</P>
+</I><P>10 3</P>
+<P>11 21 27</P>
+<P>Результат -  <b>1</b>.</P>  
+
+<p><b>Внимание! Здесь был неверный ответ в примере.
+Правильный ответ - 1.</b>
+</LI>
+
+<LI>
+
+<P>На координатной плоскости XOY имеется замкнутая  ломаная
+без самопересечений.  Она задана целочисленными координатами точек
+излома (x<SUB>1</SUB>,y<SUB>1</SUB>), ... ,(x<SUB>n</SUB>,y<SUB>n</SUB>), перечисленных в порядке обхода вдоль ломаной против часовой стрелки. </P>
+<P>Требуется написать программу, определяющую площадь области, которую ограничивает данная ломаная.</P>
+
+</LI>
+</OL>
+
+  
+  <p style="color: black; text-align: center;">
+    Эту страницу можно найти на сайте
+      <a href="https://web.archive.org/web/20211206202102/http://sp.urfu.ru/" style="color:black;">Уральские олимпиады</a>
+    по адресу
+      <a href="dffacd2e3edab253.html" style="color:black;">http://sp.urfu.ru/school/obl2001/infzao.html</a>
+  </p>
+  
+  
+
+  <!-- VK Widget -->
+  <div id="vk_community_messages"></div>
+  
+</body>
+</html>
+

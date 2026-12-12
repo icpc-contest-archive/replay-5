@@ -1,0 +1,273 @@
+<HTML xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://midatl.cs.vt.edu/local/Prob2.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<META name=ProgId content=Word.Document>
+<META name=Generator content="Microsoft Word 9">
+<META name=Originator content="Microsoft Word 9">
+<TITLE>Problem 2</TITLE>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Chad Wingrave</o:Author>
+  <o:LastAuthor>Tim McGaughey</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>0</o:TotalTime>
+  <o:LastPrinted>1601-01-01T04:00:00Z</o:LastPrinted>
+  <o:Created>1999-09-21T01:32:00Z</o:Created>
+  <o:LastSaved>1999-09-21T01:32:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>314</o:Words>
+  <o:Characters>1792</o:Characters>
+  <o:Lines>14</o:Lines>
+  <o:Paragraphs>3</o:Paragraphs>
+  <o:CharactersWithSpaces>2200</o:CharactersWithSpaces>
+  <o:Version>9.2720</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DrawingGridHorizontalSpacing>6 pt</w:DrawingGridHorizontalSpacing>
+  <w:DrawingGridVerticalSpacing>6 pt</w:DrawingGridVerticalSpacing>
+  <w:DisplayVerticalDrawingGridEvery>0</w:DisplayVerticalDrawingGridEvery>
+  <w:UseMarginsForDrawingGridOrigin/>
+  <w:Compatibility>
+   <w:BalanceSingleByteDoubleByteWidth/>
+   <w:DoNotLeaveBackslashAlone/>
+   <w:ULTrailSpace/>
+   <w:DoNotExpandShiftReturn/>
+   <w:UsePrinterMetrics/>
+   <w:WW6BorderRules/>
+   <w:FootnoteLayoutLikeWW8/>
+   <w:ShapeLayoutLikeWW8/>
+   <w:AlignTablesRowByRow/>
+   <w:ForgetLastTabAlignment/>
+   <w:AutoSpaceLikeWord95/>
+   <w:LayoutRawTableWidth/>
+   <w:LayoutTableRowsApart/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<STYLE>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:TIMES;
+	panose-1:2 2 6 3 5 4 5 2 3 4;
+	mso-font-charset:0;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:647 0 0 0 159 0;}
+@font-face
+	{font-family:Courier;
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:0;
+	mso-generic-font-family:modern;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:3 0 0 0 1 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	mso-hyphenate:none;
+	mso-layout-grid-align:none;
+	punctuation-wrap:simple;
+	text-autospace:none;
+	font-size:12.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:TIMES;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+span.MsoFootnoteReference
+	{vertical-align:super;}
+span.WW-DefaultParagraphFont
+	{mso-style-name:"WW-Default Paragraph Font";
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</STYLE>
+</HEAD>
+
+<BODY lang=EN-US style='tab-interval:.5in'>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://midatl.cs.vt.edu/local/Prob2.html">http://midatl.cs.vt.edu/local/Prob2.html (2004-01-07 19:28)</a> (Wayback snapshot 2004-01-07 19:28; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mausa-2003.html">mausa-2003</a> &middot; <a href="https://web.archive.org/web/20040107192845/http://midatl.cs.vt.edu/local/Prob2.html">wayback</a> &middot; <a href="http://midatl.cs.vt.edu/local/Prob2.html">live</a></div>
+
+
+<DIV class=Section1>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'>Program 2<O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'>THE CARD TRICK PROBLEM<O:P></O:P></B></P>
+
+<P class=MsoNormal align=center style='text-align:center'><B style='mso-bidi-font-weight:
+normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal>Write a program to perform this simple card trick.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>1.<SPAN
+style="mso-spacerun: yes">  </SPAN>Give a pack of cards to a member of the
+audience.</P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>2.<SPAN
+style="mso-spacerun: yes">  </SPAN>Have them cut the cards into to
+approximately equal piles and recombine the piles into one pack by shuffling them
+together.</P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>3.<SPAN
+style="mso-spacerun: yes">  </SPAN>Repeat step 2 a few more times to ensure the
+cards are thoroughly shuffled.</P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>4.<SPAN
+style="mso-spacerun: yes">  </SPAN>Without showing you, have them take the top
+card, remember which card it is, and replace it somewhere in the middle of the
+pack.</P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>5.<SPAN
+style="mso-spacerun: yes">  </SPAN>Take the pack and find which card was
+replaced in the middle of the pack.<SPAN style="mso-spacerun: yes"> 
+</SPAN>Show it to the audience to demonstrate your conjuring prowess!</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>To see how this amazing feat is performed, consider the pack
+ABCDEFGHIJKLMNOPQRST with 20 cards.<SPAN style="mso-spacerun: yes"> 
+</SPAN>Cutting and shuffling twice, then hiding the top card in the middle of
+the pack gives:</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>Cut:<SPAN
+style='mso-tab-count:5'>                                                      </SPAN><SPAN
+style='font-family:Courier'>ABCDEFGHIJ<SPAN style="mso-spacerun: yes">   
+</SPAN>KLMNOPQRST<O:P></O:P></SPAN></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>Shuffle:<SPAN
+style='mso-tab-count:4'>                                     </SPAN><SPAN
+style='font-family:Courier'>AKBLCMDNEOFPGQHRISJT<O:P></O:P></SPAN></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>Cut:<SPAN
+style='mso-tab-count:5'>                                                      </SPAN><SPAN
+style='font-family:Courier'>AKBLCMDNEO<SPAN style="mso-spacerun: yes">   
+</SPAN>FPGQHRISJT<O:P></O:P></SPAN></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>Shuffle:<SPAN
+style='mso-tab-count:4'>                                     </SPAN><SPAN
+style='font-family:Courier'>AFKPBGLQCHMRDINSEJOT<O:P></O:P></SPAN></P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>Hide top
+card in middle:<SPAN style='mso-tab-count:2'>                        </SPAN><SPAN
+style='font-family:Courier'>FKPBGLQCH<U>A</U>MRDINSEJOT<O:P></O:P></SPAN></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>????</P>
+
+<P class=MsoNormal>If the initial order of the pack is known, cutting and
+shuffling k times produces 2 to the power of k interleaved sequences.<SPAN
+style="mso-spacerun: yes">  </SPAN>Moving the top card produces 2^k-1
+sequences, one of which contains only one card.<SPAN style="mso-spacerun:
+yes">  </SPAN>So taking out the JKLMN sequence leaves ABOCDE and taking out ABCDE
+leave O.<SPAN style="mso-spacerun: yes">  </SPAN>We know this is the card which
+was moved because there are 2k-1 (K is a power) sequences, and only one
+contains this card</P>
+
+<P class=MsoNormal>????</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'>INPUT<O:P></O:P></B></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>Each line of the input is the order of cards in the pack
+after step 4 of the trick.<SPAN style="mso-spacerun: yes">  </SPAN>The pack
+will contain between 4 and 52 cards and have been cut and shuffled between one
+and four times.<SPAN style="mso-spacerun: yes">  </SPAN>Each card is
+represented by a single letter and the initial order of a full 52 card pack
+is<SPAN style="mso-spacerun: yes"> 
+</SPAN>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.<SPAN
+style="mso-spacerun: yes">   </SPAN></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>???? Packs with n &lt; 52 cards contain the first n of these
+beginning with A.<SPAN style="mso-spacerun: yes">  </SPAN>???</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>The end of the input is indicated by a line containing only
+a #.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'>OUTPUT<O:P></O:P></B></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal>For each pack of cards in the input when the chosen card can
+be determined, output a line of the form:</P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>The card
+was q.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><SPAN style="mso-spacerun: yes"> </SPAN>or if not
+determinable: </P>
+
+<P class=MsoNormal><SPAN style='mso-tab-count:1'>            </SPAN>I've
+failed.</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'>SAMPLE INPUT<O:P></O:P></B></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal>BDEACFG</P>
+
+<P class=MsoNormal>AEIBCHFGDJKL</P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'>SAMPLE OUTPUT<O:P></O:P></B></P>
+
+<P class=MsoNormal><B style='mso-bidi-font-weight:normal'><![if !supportEmptyParas]>&nbsp;<![endif]><O:P></O:P></B></P>
+
+<P class=MsoNormal>The cards was A.</P>
+
+<P class=MsoNormal>I've failed.</P>
+
+</DIV>
+
+</BODY>
+
+</HTML>

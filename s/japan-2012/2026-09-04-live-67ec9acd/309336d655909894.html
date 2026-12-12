@@ -1,0 +1,169 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_en.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/fe/fec2a346dfff86f8f5e1348954ac5cc9bab112d529f9e18ff743946589356a9a.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>Problem A</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_en.html">http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_en.html</a> (live crawl 2026-09-03; website copy, 52 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2012.html">japan-2012</a> &middot; <a href="https://web.archive.org/web/*/http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_en.html">wayback</a> &middot; <a href="http://www.cs.titech.ac.jp/icpc2012/icpc2012-mondai/icpc2012/contest/A_en.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2012/7/6 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href="386019fb3e1d0544.html">B</a>
+<a href="eea9e6ce8bc48bea.html">C</a>
+<a href="10aafead15030092.html">D</a>
+<a href="35341df89ffbdad9.html">E</a>
+<a href="41254981fce32648.html">F</a>
+<a href="b8ac55a278513077.html">G</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+
+<!-- begin en only -->
+<h3><U>Millennium</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+
+<p>
+A wise king declared a new calendar. "Tomorrow shall be the first day of the calendar, that is, the day 1 of the month 1 of the year 1.  Each year consists of 10 months, from month 1 through month 10, and starts from a <i>big month</i>.  A common year shall start with a big month, followed by <i>small months</i> and big months one after another.  Therefore the first month is a big month, the second month is a small month, the third a big month, ..., and the 10th and last month a small one.  A big month consists of 20 days and a small month consists of 19 days.  However years which are multiples of three, that are year 3, year 6, year 9, and so on, shall consist of 10 big months and no small month."</p>
+
+<p>Many years have passed since the calendar started to be used.  For celebration of the millennium day (the year 1000, month 1, day 1), a royal lottery is going to be organized to send gifts to those who have lived as many days as the number chosen by the lottery.  Write a program that helps people calculate the number of days since their birthdate to the millennium day.
+</p>
+
+<!-- end en only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input is formatted as follows.
+</p>
+<!-- end en only -->
+
+
+<blockquote>
+    <i>n</i><br>
+    <i>Y<sub>1</sub> M<sub>1</sub> D<sub>1</sub></i><br>
+    <i>Y<sub>2</sub> M<sub>2</sub> D<sub>2</sub></i><br>
+    ...<br>
+    <i>Y<sub>n</sub> M<sub>n</sub> D<sub>n</sub></i>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+Here, the first line gives the number of datasets as a positive integer <i>n</i>, which is less than or equal to 100.  It is followed by <i>n</i> datasets.  Each dataset is formatted in a line and gives three positive integers, <i>Y<sub>i</sub></i> (&lt; 1000), <i>M<sub>i</sub></i> (&le; 10), and <i>D<sub>i</sub></i> (&le; 20), that correspond to the year, month and day, respectively, of a person's birthdate in the king's calendar.  These three numbers are separated by a space.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+
+<!-- begin en only -->
+<p>
+For the birthdate specified in each dataset, print in a line the number of days from the birthdate, inclusive, to the millennium day, exclusive.  Output lines should not contain any character other than this number.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+8
+1 1 1
+344 3 1
+696 5 1
+182 9 5
+998 8 7
+344 2 19
+696 4 19
+999 10 20
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+196470
+128976
+59710
+160715
+252
+128977
+59712
+1
+</pre>
+</div>
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href="386019fb3e1d0544.html">B</a>
+<a href="eea9e6ce8bc48bea.html">C</a>
+<a href="10aafead15030092.html">D</a>
+<a href="35341df89ffbdad9.html">E</a>
+<a href="41254981fce32648.html">F</a>
+<a href="b8ac55a278513077.html">G</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

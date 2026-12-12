@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.upm.si/publictasks/index/14/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>Bogataši</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <link href="https://web.archive.org/web/20071223130436/http://www.upm.si:80/publictasks/index/14/default.css" type="text/css" rel="StyleSheet" />
+  <link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20071223130436/http://www.upm.si:80/publictasks/index/14/print.css" media="print">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.upm.si/publictasks/index/14/">http://www.upm.si/publictasks/index/14/ (2007-12-23 13:04)</a> (Wayback snapshot 2007-12-23 13:04; website copy, 40 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/slovenia-2011.html">slovenia-2011</a> &middot; <a href="https://web.archive.org/web/20071223130436/http://www.upm.si/publictasks/index/14/">wayback</a> &middot; <a href="http://www.upm.si/publictasks/index/14/">live</a></div>
+
+<h1>Bogati</h1>
+<h2 class="filename">bogati.c, bogati.cpp, bogati.pas, bogati.java</h2>
+<p>
+V Evropi je precej bogatašev, ki izkoriščajo množice nebogljenih delavcev.
+Nekateri živijo tudi pri nas. V duhu zdrave slovenske nevoščljivosti bi radi izvedeli,
+koliko takih se skriva med nami. Prepričani smo, da se jih med nekaj najbogatejšimi evropejci skriva kar nekaj, vaša naloga pa je, da ugotovite, koliko jih je. Da bi to lahko storili, smo vam priskrbeli sezname stanj na računih v zadnjih nekaj letih ter celo v prihodnosti !
+</p>
+<h2>Vhod</h2>
+<p>
+Na vhodu boste dobili stanja na računih (skoraj) vseh evropejcev.
+Vsa stanja (tudi za nazaj) smo pretvorili v evre in jih zaokrožili na 1 evro.
+Na prvi vrstici vhoda boste dobili tri številke.
+Prva predstavlja leto (1980 &lt leto &lt 2027), druga (N; N &lt 300000000) število evropejcev, za katere imamo podane podatke o računih, tretja pa število evropejcev, ki jih še smatramo za najbogatejše (0 &lt M &le 1000).
+</p><p>
+Sledilo bo N vrstic, v katerih bodo predstavljena stanja na računih.
+Vsako stanje bo predstavljeno s tremi podatki - EMŠE, st in d:
+0 &lt EMŠE &lt 4G (Enotna Matična Številka Evropejca), -500G &lt st &gt 500G (stanje na računu), d pa je največ trimestni telefonski prefiks države (številka Slovenije je 386).
+EMŠE se ne ponavljajo, stanja na računih pa niso urejena.
+Vrsticam s stanji na računih spet sledi vrstica z novo letnico in novim N, čemur nato spet sledijo informacije
+o računih. Vhod se konča z vrstico, v kateri so namesto letnice, M in N tri ničle (0 0 0).
+</p><p>
+Zaradi negotovosti nekaterih podatkov se lahko v vhodnih podatkih isto leto pojavi večkrat, z različnimi števili
+znanih evropejcev.
+</p>
+<h2>Izhod<h2>
+<p>
+Za vsako leto izpišite število slovencev, ki so se uvrstili med prvih M
+najbogatejših evropejcev.
+</p>
+<h2>Primer vhoda</h2>
+<pre>
+2005 2 3
+62 12 372
+84 14 34
+87 414 386
+2000 1 2
+87 505 385
+183 13 380
+1994 2 3
+3234322 50 386
+754542 20 7
+8676559 500 386
+0 0 0
+</pre>
+<h2>Primer izhoda</h2>
+<pre>
+2005 1
+2000 0
+1994 2
+</pre>
+</body>
+</html>
+

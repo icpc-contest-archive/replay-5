@@ -1,0 +1,328 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/6.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;math.h&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;fstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iomanip&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;queue&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;set&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, each data set will print a C*C table</font></i>
+<i><font color="#9A1900"> * showing the distances in kilometers between every pair of cities in the data</font></i>
+<i><font color="#9A1900"> * set. It also prints the distances that were selected for the minimum</font></i>
+<i><font color="#9A1900"> * spanning tree along with the total minimum cost of the tree. Finally, it</font></i>
+<i><font color="#9A1900"> * also produces a series of files named "planetsN.dot" (one for each data set)</font></i>
+<i><font color="#9A1900"> * which are Graphviz representations of the minimum spanning tree that was</font></i>
+<i><font color="#9A1900"> * computed. These can be fed to the "neato" program to produce a visual graph</font></i>
+<i><font color="#9A1900"> * layout for verification purposes.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: The "neato" output file currently being written out</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+ofstream graphout<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Data type for decimal numbers. This can be changed from double</font></i>
+<i><font color="#9A1900"> * precision to single precision float in order to evaluate the effect of</font></i>
+<i><font color="#9A1900"> * round off errors on the final answer.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> <font color="#009900">double</font> decimal_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * This data structure holds the distances (in km) between every pair of cities</font></i>
+<i><font color="#9A1900"> * in the data set. It maps a pair of city numbers to the scalar distance</font></i>
+<i><font color="#9A1900"> * between them. Even though distances are commutative (i.e. distnace (N. M) is</font></i>
+<i><font color="#9A1900"> * the same as (M, N)), this data structure holds the full C*C matrix simply</font></i>
+<i><font color="#9A1900"> * because it's easier to look up these values when running the minimum spanning</font></i>
+<i><font color="#9A1900"> * tree algorithm.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> edge_t<font color="#990000">;</font>
+<b><font color="#0000FF">typedef</font></b> map<font color="#990000">&lt;</font>edge_t<font color="#990000">,</font> decimal_t<font color="#990000">&gt;</font> distmap_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Priority queue for selecting the next lowest cost edge in Prim's minimum</font></i>
+<i><font color="#9A1900"> * spanning tree algorithm. The priority queue is ordered in ascending order by</font></i>
+<i><font color="#9A1900"> * edge cost (i.e. distance) and each queue entry also contains the (from, to)</font></i>
+<i><font color="#9A1900"> * city numbers that define this edge. The TO city number is needed to find the</font></i>
+<i><font color="#9A1900"> * next set of outgoing edges from this city on the next iteration of Prim's</font></i>
+<i><font color="#9A1900"> * algorithm. The FROM city number is there purely for debug output purposes.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font>decimal_t<font color="#990000">,</font> edge_t<font color="#990000">&gt;</font> queuedata_t<font color="#990000">;</font>
+<b><font color="#0000FF">typedef</font></b> priority_queue<font color="#990000">&lt;</font>queuedata_t<font color="#990000">,</font> vector<font color="#990000">&lt;</font>queuedata_t<font color="#990000">&gt;,</font> greater<font color="#990000">&lt;</font>queuedata_t<font color="#990000">&gt;</font> <font color="#990000">&gt;</font>
+    queue_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A (latitude, longitude) coordinate pair */</font></i>
+<b><font color="#0000FF">typedef</font></b> pair<font color="#990000">&lt;</font>decimal_t<font color="#990000">,</font> decimal_t<font color="#990000">&gt;</font> coord_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* A 3D vector in rectangular coordinates */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font> decimal_t x<font color="#990000">,</font> y<font color="#990000">,</font> z<font color="#990000">;</font> <font color="#FF0000">}</font> rect_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Multiplying 3D vectors together computes dot product */</font></i>
+<b><font color="#0000FF">inline</font></b> decimal_t <b><font color="#0000FF">operator</font></b><font color="#990000">*(</font>rect_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> rect_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> <font color="#990000">(</font>a<font color="#990000">.</font>x <font color="#990000">*</font> b<font color="#990000">.</font>x<font color="#990000">)</font> <font color="#990000">+</font> <font color="#990000">(</font>a<font color="#990000">.</font>y <font color="#990000">*</font> b<font color="#990000">.</font>y<font color="#990000">)</font> <font color="#990000">+</font> <font color="#990000">(</font>a<font color="#990000">.</font>z <font color="#990000">*</font> b<font color="#990000">.</font>z<font color="#990000">);</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * The (latitude, longitude) coordinate pair can be treated as spherical</font></i>
+<i><font color="#9A1900"> * coordinates in 3D space, where latitude is theta (i.e. zenith) and longitude</font></i>
+<i><font color="#9A1900"> * is phi (i.e. azimuth). This allows us to convert the coordinates into a</font></i>
+<i><font color="#9A1900"> * rectangular form. For this conversion we assume a unit sphere (radius 1).</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * Since the rectangular coordinates are only used for computing angles between</font></i>
+<i><font color="#9A1900"> * pairs of vectors, the sphere radius does not actually matter at this point.</font></i>
+<i><font color="#9A1900"> * In fact, using a unit sphere means that we don't have to find the magnitude</font></i>
+<i><font color="#9A1900"> * of each vector later on since all the vectors we return are of unit length.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * Finally, the angular measurements in the dataset are given as degrees while</font></i>
+<i><font color="#9A1900"> * the math.h trigonometric functions expect radians so we have to do the</font></i>
+<i><font color="#9A1900"> * conversion before calling sin() and cos().</font></i>
+<i><font color="#9A1900"> */</font></i>
+rect_t <b><font color="#000000">torect</font></b><font color="#990000">(</font>coord_t coord<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Convert angle measurements from degrees to radians */</font></i>
+    coord<font color="#990000">.</font>first <font color="#990000">=</font> coord<font color="#990000">.</font>first <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">*</font> M_PI <font color="#990000">/</font> <font color="#993399">360</font><font color="#990000">;</font>
+    coord<font color="#990000">.</font>second <font color="#990000">=</font> coord<font color="#990000">.</font>second <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">*</font> M_PI <font color="#990000">/</font> <font color="#993399">360</font><font color="#990000">;</font>
+   
+    <i><font color="#9A1900">/* Convert spherical coordinates to rectangular */</font></i>
+    rect_t rect<font color="#990000">;</font>   
+    rect<font color="#990000">.</font>x <font color="#990000">=</font> <b><font color="#000000">cos</font></b><font color="#990000">(</font>coord<font color="#990000">.</font>first<font color="#990000">)</font> <font color="#990000">*</font> <b><font color="#000000">sin</font></b><font color="#990000">(</font>coord<font color="#990000">.</font>second<font color="#990000">);</font>
+    rect<font color="#990000">.</font>y <font color="#990000">=</font> <b><font color="#000000">cos</font></b><font color="#990000">(</font>coord<font color="#990000">.</font>first<font color="#990000">)</font> <font color="#990000">*</font> <b><font color="#000000">cos</font></b><font color="#990000">(</font>coord<font color="#990000">.</font>second<font color="#990000">);</font>
+    rect<font color="#990000">.</font>z <font color="#990000">=</font> <b><font color="#000000">sin</font></b><font color="#990000">(</font>coord<font color="#990000">.</font>first<font color="#990000">);</font>
+    
+    <b><font color="#0000FF">return</font></b> rect<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Given two points on the surface of the sphere (specified a two 3D vectors)</font></i>
+<i><font color="#9A1900"> * and given the diameter of the planet, compute the distance between the two</font></i>
+<i><font color="#9A1900"> * points along the surface of the sphere.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * The two vectors define a plane that passes through the origin of the sphere,</font></i>
+<i><font color="#9A1900"> * and the intersection of this plane with the surface of the sphere forms</font></i>
+<i><font color="#9A1900"> * a great circle (i.e. a circle that passes through the sphere's origin).</font></i>
+<i><font color="#9A1900"> * The shortest distance between the two points will be an arc along the</font></i>
+<i><font color="#9A1900"> * perimiter of this great circle.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * The dot product formula states: x * y = cos(A) |x| |y|</font></i>
+<i><font color="#9A1900"> * In other words, the dot product of two vectors equals the product of the</font></i>
+<i><font color="#9A1900"> * magnitudes multiplied by the cosine of the angle between the two vectors.</font></i>
+<i><font color="#9A1900"> * By re-arranging the formula we can calculate the angle A with acos().</font></i>
+<i><font color="#9A1900"> * Also since we know that torect() only returns unit length vectors, we can</font></i>
+<i><font color="#9A1900"> * simplify the magnitude multiplication out of the dot product equation.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * Once we know angle A, we can calculate the arc length by first computing</font></i>
+<i><font color="#9A1900"> * the perimeter of the great circle and then multiplying it by the fraction</font></i>
+<i><font color="#9A1900"> * A/2pi. Also note that the longest distance you can possibly have is half</font></i>
+<i><font color="#9A1900"> * the perimeter (i.e. opposite ends of the sphere like the North and South</font></i>
+<i><font color="#9A1900"> * poles).</font></i>
+<i><font color="#9A1900"> */</font></i>
+decimal_t <b><font color="#000000">distance</font></b><font color="#990000">(</font>rect_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> rect_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">,</font> decimal_t diameter<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    decimal_t perimeter <font color="#990000">=</font> M_PI <font color="#990000">*</font> diameter<font color="#990000">;</font>
+    decimal_t fraction <font color="#990000">=</font> <b><font color="#000000">acos</font></b><font color="#990000">(</font>a <font color="#990000">*</font> b<font color="#990000">)</font> <font color="#990000">/</font> <font color="#990000">(</font><font color="#993399">2</font> <font color="#990000">*</font> M_PI<font color="#990000">);</font>
+    <b><font color="#0000FF">return</font></b> fraction <font color="#990000">*</font> perimeter<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Add "city" to the "visited" set and add to the priority "queue" any edges</font></i>
+<i><font color="#9A1900"> * from "city" to all other unvisitied cities.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">prim_visit</font></b><font color="#990000">(</font><font color="#009900">int</font> city<font color="#990000">,</font> <font color="#009900">int</font> city_num<font color="#990000">,</font> distmap_t distmap<font color="#990000">,</font> set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> <font color="#990000">&amp;</font>visited<font color="#990000">,</font>
+    queue_t <font color="#990000">&amp;</font>queue<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    visited<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>city<font color="#990000">);</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> city_num<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>visited<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>i<font color="#990000">)</font> <font color="#990000">==</font> visited<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+            edge_t <b><font color="#000000">edge</font></b><font color="#990000">(</font>city<font color="#990000">,</font> i<font color="#990000">);</font>
+            queue<font color="#990000">.</font><b><font color="#000000">push</font></b><font color="#990000">(</font><b><font color="#000000">queuedata_t</font></b><font color="#990000">(</font>distmap<font color="#990000">[</font>edge<font color="#990000">],</font> edge<font color="#990000">));</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Use Prim's algorithm to compute a minimum spanning tree that connects all of</font></i>
+<i><font color="#9A1900"> * the cities together. We start with a complete graph that connects every</font></i>
+<i><font color="#9A1900"> * pair of cities together. We then arbitrarily pick city number 0 as the</font></i>
+<i><font color="#9A1900"> * starting point of the algorithm.</font></i>
+<i><font color="#9A1900"> *</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Print out the edge costs of the select minimum spanning tree</font></i>
+<i><font color="#9A1900"> * to stderr, and write out the complete minimum spanning tree in Graphviz</font></i>
+<i><font color="#9A1900"> * format to "planetsX.neato" files.</font></i>
+<i><font color="#9A1900"> */</font></i>
+decimal_t <b><font color="#000000">prim</font></b><font color="#990000">(</font>distmap_t <font color="#990000">&amp;</font>distmap<font color="#990000">,</font> vector<font color="#990000">&lt;</font>coord_t<font color="#990000">&gt;</font> city<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    decimal_t total <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">/* Accumulated total length of visited edges */</font></i>    
+    set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> visited<font color="#990000">;</font>    <i><font color="#9A1900">/* Track which cities have been visited already */</font></i>
+    queue_t queue<font color="#990000">;</font>       <i><font color="#9A1900">/* Priority queue to select next minimum cost edge */</font></i>
+    
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"MSP: "</font><font color="#990000">;</font>
+    graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"graph G {"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+    <i><font color="#9A1900">/* Arbitrarily begin with the 0th city. */</font></i>
+    <b><font color="#000000">prim_visit</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">,</font> city<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">(),</font> distmap<font color="#990000">,</font> visited<font color="#990000">,</font> queue<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Keep running until all cities are visited */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(</font>visited<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">!=</font> city<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+        queuedata_t data<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Get minimum cost edge to an unvisited city from any visited one */</font></i>
+        <b><font color="#0000FF">do</font></b> <font color="#FF0000">{</font> 
+            <i><font color="#9A1900">/* SANITY CHECK: If unvisited cities remain then so must an edge */</font></i>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>queue<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">());</font>
+            
+            data <font color="#990000">=</font> queue<font color="#990000">.</font><b><font color="#000000">top</font></b><font color="#990000">();</font>
+            queue<font color="#990000">.</font><b><font color="#000000">pop</font></b><font color="#990000">();</font>
+            
+        <i><font color="#9A1900">/* Skip over edges pointing TO already visited cities */</font></i>
+        <font color="#FF0000">}</font> <b><font color="#0000FF">while</font></b><font color="#990000">(</font>visited<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>data<font color="#990000">.</font>second<font color="#990000">.</font>second<font color="#990000">)</font> <font color="#990000">!=</font> visited<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG        
+        coord_t from <font color="#990000">=</font> city<font color="#990000">[</font>data<font color="#990000">.</font>second<font color="#990000">.</font>first<font color="#990000">];</font>
+        coord_t to <font color="#990000">=</font> city<font color="#990000">[</font>data<font color="#990000">.</font>second<font color="#990000">.</font>second<font color="#990000">];</font>
+        
+        graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"    </font><font color="#CC33CC">\"</font><font color="#FF0000">"</font> <font color="#990000">&lt;&lt;</font> from<font color="#990000">.</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"  "</font> <font color="#990000">&lt;&lt;</font> from<font color="#990000">.</font>second <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\"</font><font color="#FF0000">"</font><font color="#990000">;</font>
+        graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" -- "</font><font color="#990000">;</font>
+        graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\"</font><font color="#FF0000">"</font> <font color="#990000">&lt;&lt;</font> to<font color="#990000">.</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"  "</font> <font color="#990000">&lt;&lt;</font> to<font color="#990000">.</font>second <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"</font><font color="#CC33CC">\"</font><font color="#FF0000">"</font><font color="#990000">;</font>
+        graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" [label = "</font> <font color="#990000">&lt;&lt;</font> distmap<font color="#990000">[</font>data<font color="#990000">.</font>second<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"]"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+
+        cerr <font color="#990000">&lt;&lt;</font> data<font color="#990000">.</font>first <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+
+        <i><font color="#9A1900">/* Accumulate edge cost and add the next set of edges to queue */</font></i>
+        total <font color="#990000">+=</font> data<font color="#990000">.</font>first<font color="#990000">;</font>
+        <b><font color="#000000">prim_visit</font></b><font color="#990000">(</font>data<font color="#990000">.</font>second<font color="#990000">.</font>second<font color="#990000">,</font> city<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">(),</font> distmap<font color="#990000">,</font> visited<font color="#990000">,</font> queue<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    graphout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"}"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+    
+    <b><font color="#0000FF">return</font></b> total<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        decimal_t diameter<font color="#990000">,</font> length<font color="#990000">;</font>
+        vector<font color="#990000">&lt;</font>coord_t<font color="#990000">&gt;</font> city<font color="#990000">;</font>
+        distmap_t distmap<font color="#990000">;</font>
+        <font color="#009900">int</font> city_num<font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in diameter, length, and city count */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> diameter <font color="#990000">&gt;&gt;</font> length <font color="#990000">&gt;&gt;</font> city_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> diameter <font color="#990000">&amp;&amp;</font> diameter <font color="#990000">&lt;=</font> <font color="#993399">1000000</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> length <font color="#990000">&amp;&amp;</font> length <font color="#990000">&lt;=</font> <font color="#993399">1000000</font><font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> city_num <font color="#990000">&amp;&amp;</font> city_num <font color="#990000">&lt;=</font> <font color="#993399">100</font><font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Read in the list of city coordinates */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> city_num<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            decimal_t latitude<font color="#990000">,</font> longitude<font color="#990000">;</font>
+
+            cin <font color="#990000">&gt;&gt;</font> latitude <font color="#990000">&gt;&gt;</font> longitude<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(-</font><font color="#993399">90</font> <font color="#990000">&lt;=</font> latitude <font color="#990000">&amp;&amp;</font> latitude <font color="#990000">&lt;=</font> <font color="#993399">90</font><font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(-</font><font color="#993399">180</font> <font color="#990000">&lt;=</font> longitude <font color="#990000">&amp;&amp;</font> longitude <font color="#990000">&lt;=</font> <font color="#993399">180</font><font color="#990000">);</font>
+            
+            city<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font><b><font color="#000000">coord_t</font></b><font color="#990000">(</font>latitude<font color="#990000">,</font> longitude<font color="#990000">));</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Precompute the C*C matrix of distances (in km) between all cities</font></i>
+<i><font color="#9A1900">         * and store the results in the "distance map" for later use by the</font></i>
+<i><font color="#9A1900">         * minimum spanning tree algorithm.</font></i>
+<i><font color="#9A1900">         *</font></i>
+<i><font color="#9A1900">         * DEBUG ONLY: Print a C*C table showing the computed distances to</font></i>
+<i><font color="#9A1900">         * verify that the calculations are correct and to evaluate the effect</font></i>
+<i><font color="#9A1900">         * due to round off errors with floats vs doubles.         </font></i>
+<i><font color="#9A1900">         */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> city_num<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> j <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> j <font color="#990000">&lt;</font> city_num<font color="#990000">;</font> j<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                decimal_t dist <font color="#990000">=</font> <b><font color="#000000">distance</font></b><font color="#990000">(</font><b><font color="#000000">torect</font></b><font color="#990000">(</font>city<font color="#990000">[</font>i<font color="#990000">]),</font> <b><font color="#000000">torect</font></b><font color="#990000">(</font>city<font color="#990000">[</font>j<font color="#990000">]),</font>
+                    diameter<font color="#990000">);</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> <b><font color="#000000">setw</font></b><font color="#990000">(</font><font color="#993399">4</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> dist <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+                distmap<font color="#990000">[</font><b><font color="#000000">edge_t</font></b><font color="#990000">(</font>i<font color="#990000">,</font> j<font color="#990000">)]</font> <font color="#990000">=</font> dist<font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>            
+        <font color="#FF0000">}</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        <i><font color="#9A1900">/* DEBUG ONLY: Open "neato" graph file for output */</font></i>
+        ostringstream filename<font color="#990000">;</font>
+        filename <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"planets"</font> <font color="#990000">&lt;&lt;</font> data_idx <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">".neato"</font><font color="#990000">;</font>
+        graphout<font color="#990000">.</font><b><font color="#000000">open</font></b><font color="#990000">(</font>filename<font color="#990000">.</font><b><font color="#000000">str</font></b><font color="#990000">().</font><b><font color="#000000">c_str</font></b><font color="#990000">(),</font> ios<font color="#990000">::</font>trunc<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>        
+        <i><font color="#9A1900">/* Compute the minimum cost spanning tree */</font></i>
+        decimal_t mincost <font color="#990000">=</font> <b><font color="#000000">prim</font></b><font color="#990000">(</font>distmap<font color="#990000">,</font> city<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Print the answer for the dataset */</font></i>        
+<b><font color="#000080">#ifdef</font></b> DEBUG
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"= "</font> <font color="#990000">&lt;&lt;</font> mincost <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>mincost <font color="#990000">&lt;=</font> length <font color="#990000">?</font> <font color="#FF0000">"IS POSSIBLE"</font> <font color="#990000">:</font> <font color="#FF0000">"IS NOT POSSIBLE"</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        graphout<font color="#990000">.</font><b><font color="#000000">close</font></b><font color="#990000">();</font>
+<b><font color="#000080">#endif</font></b>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>mincost <font color="#990000">&lt;=</font> length <font color="#990000">?</font> <font color="#FF0000">"IS POSSIBLE"</font> <font color="#990000">:</font> <font color="#FF0000">"IS NOT POSSIBLE"</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>eofbit <font color="#990000">|</font> ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+
+<b><font color="#000080">#ifdef</font></b> DEBUG
+    <i><font color="#9A1900">/* DEBUG ONLY: Setup floating point format for debug output on stderr */</font></i>
+    cerr<font color="#990000">.</font><b><font color="#000000">precision</font></b><font color="#990000">(</font><font color="#993399">0</font><font color="#990000">);</font>
+    cerr<font color="#990000">.</font><b><font color="#000000">setf</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>fixed<font color="#990000">);</font>
+    cerr<font color="#990000">.</font><b><font color="#000000">fill</font></b><font color="#990000">(</font><font color="#FF0000">'0'</font><font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/6.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/6.cpp.html (2024-06-20 12:43)</a> (Wayback snapshot 2024-06-20 12:43; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620124358/https://acm2008.scusa.lsu.edu/results/problems/6.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/6.cpp.html">live</a></div>

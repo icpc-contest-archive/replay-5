@@ -1,0 +1,45 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94b.c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Problem B sample solution</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94b.c">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94b.c (2008-05-08 03:21)</a> (Wayback snapshot 2008-05-08 03:21; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1994.html">ncna-1994</a> &middot; <a href="https://web.archive.org/web/20080508032136/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94b.c">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94b.c">live</a></div>
+
+
+<PRE>
+/*
+   ACM North Central Region, 1994-95
+   Problem B, Rational Numbers from Repeating Fractions
+
+   Ed Karrels, May 1996
+*/
+
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+   double x, y;
+   int k, j, i, a, b, c=1;
+
+   scanf(&quot;%d %lf&quot;, &amp;j, &amp;x);
+   while (j != -1) {
+      y = x * pow(10, j);
+      for (k=0; y != (double)((long)y); y*=10,k++);
+      a = (int)(pow(10, k+j)*x) - (int)(pow(10,k)*x);
+      b = pow(10, k+j) - pow(10,k);
+      for (i=a&lt;b ? a : b; a%i || b%i; i--);
+      a/=i; b/=i;
+      printf(&quot;Case %d: %d/%d\n&quot;, c++, a, b);
+      scanf(&quot;%d %lf&quot;, &amp;j, &amp;x);
+   }
+   return 0;
+}</PRE>
+</BODY>
+</HTML>

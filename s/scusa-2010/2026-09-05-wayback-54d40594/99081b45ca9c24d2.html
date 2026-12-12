@@ -1,0 +1,151 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2010.scusa.lsu.edu/c_guide/2.10.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+C Guide--2.10 stdarg.h
+</title>
+<!-- Changed by: eric huss, 12-Mar-1997 -->
+</head>
+<body text="#000000" bgcolor="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2010.scusa.lsu.edu/c_guide/2.10.html">http://ld2010.scusa.lsu.edu/c_guide/2.10.html (2024-11-13 16:13)</a> (Wayback snapshot 2024-11-13 16:13; website copy, 134 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2010.html">scusa-2010</a> &middot; <a href="https://web.archive.org/web/20241113161327/http://ld2010.scusa.lsu.edu/c_guide/2.10.html">wayback</a> &middot; <a href="http://ld2010.scusa.lsu.edu/c_guide/2.10.html">live</a></div>
+
+
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="0abab67a99580cae.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+2.9 signal.h</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="0e2504795e1c18fd.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.11 stddef.h</a></td>
+</tr>
+</table>
+</center>
+<hr>
+
+
+<h1> 2.10 stdarg.h</h1>
+<p>
+     The stdarg header defines several macros used to get the arguments in a function when
+the number of arguments is not known.
+<p>
+Macros:
+<blockquote><code><b>
+     va_start();<br>
+     va_arg();<br>
+     va_end();<br>
+</b></code></blockquote>
+<p>
+Variables:
+<blockquote><code><b>
+     typedef va_list
+</b></code></blockquote>
+<a name="variables"></a>
+<h2>2.10.1    Variables and Definitions</h2>
+<p>
+     The <code><b>va_list</b></code> type is a type suitable for use in accessing the arguments of a function with
+the stdarg macros.
+<p>
+     A function of variable arguments is defined with the ellipsis <code><b>(,...)</b></code> at the end of the
+parameter list.
+<p>
+<a name="va_start"></a>
+<h2>2.10.2    va_start</h2>
+<p>
+Declaration:
+<blockquote>
+     <code><b>void va_start(va_list</b></code><i> ap</i><code><b>,</b></code><i> last_arg</i><code><b>);</b></code>
+</blockquote>
+     Initializes <i>ap</i> for use with the <code><b>va_arg</b></code> and <code><b>va_end</b></code> macros.  <i>last_arg</i> is the last known fixed
+argument being passed to the function (the argument before the ellipsis).
+<p>
+     Note that <code><b>va_start</b></code> must be called before using <code><b>va_arg</b></code> and <code><b>va_end</b></code>.
+<p>
+<a name="va_arg"></a>
+<h2>2.10.3    va_arg</h2>
+<p>
+Declaration:
+<blockquote>
+     <i>type</i><code><b> va_arg(va_list</b></code><i> ap</i><code><b>,</b></code><i> type</i><code><b>);</b></code>
+</blockquote>
+     Expands to the next argument in the paramater list of the function with type <i>type</i>.  Note
+that <i>ap</i> must be initialized with <code><b>va_start</b></code>.  If there is no next argument, then the result is
+undefined.
+<p>
+<a name="va_end"></a>
+<h2>2.10.4    va_end</h2>
+<p>
+Declaration:
+<blockquote>
+     <code><b>void va_end(va_list</b></code><i> ap</i><code><b>);</b></code>
+</blockquote>
+<p>
+     Allows a function with variable arguments which used the <code><b>va_start</b></code> macro to return.  If
+<code><b>va_end</b></code> is not called before returning from the function, the result is undefined.  The variable
+argument list<i> ap</i> may no longer be used after a call to <code><b>va_end</b></code> without a call to <code><b>va_start</b></code>.
+<p>
+Example:
+<blockquote><code><b><pre>
+#include&lt;stdarg.h&gt;
+#include&lt;stdio.h&gt;
+
+void sum(char *, int, ...);
+
+int main(void)
+{
+  sum("The sum of 10+15+13 is %d.\n",3,10,15,13);
+  return 0;
+}
+
+void sum(char *string, int num_args, ...)
+{
+  int sum=0;
+  va_list ap;
+  int loop;
+
+  va_start(ap,num_args);
+  for(loop=0;loop&lt;num_args;loop++)
+    sum+=va_arg(ap,int);
+
+  printf(string,sum);
+  va_end(ap);
+}
+</pre></b></code></blockquote>
+<hr>
+
+<center>
+<table border=0 width=100%>
+<tr>
+<td align=left width=20% valign=top>
+<a href="0abab67a99580cae.html">
+<img src="../../_assets/c3/c36002256e3db12cd67bc7ec0d5d7027d943f366d3fef92838858e86fb286fb2.gif" border=0>
+Previous Section<br>
+2.9 signal.h</a></td>
+<td align=center width=60% valign=top>
+| <a href="a4870284bded76c7.html">Table of Contents</a> | 
+<a href="1c50902d793adb11.html">Index</a> |</td>
+<td align=right width=20% valign=top>
+<a href="0e2504795e1c18fd.html">
+Next Section
+<img src="../../_assets/f5/f54381cdcf7c83a0dfc1af92ed606f73ddba9cadd8c8574951ea2abaf470f680.gif" border=0><br>
+2.11 stddef.h</a></td>
+</tr>
+</table>
+</center>
+
+</body></html>
+
+

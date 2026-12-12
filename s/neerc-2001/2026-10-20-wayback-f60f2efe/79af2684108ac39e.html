@@ -1,0 +1,67 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/b-bracket.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Brackets sequence</title>
+<style xml:space="preserve"> h1 { text-align: center; font-size: large; text-decoration: underline }  h2 { text-align: center; font-size: large; margin-bottom: 0 } </style></head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/b-bracket.htm">http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/b-bracket.htm (2002-06-26 09:06)</a> (Wayback snapshot 2002-06-26 09:06; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/neerc-2001.html">neerc-2001</a> &middot; <a href="https://web.archive.org/web/20020626090652/http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/b-bracket.htm">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/b-bracket.htm">live</a></div>
+
+
+<h1>2001-2002 ACM Northeastern European Regional Programming Contest</h1><h2>Problem B<br></br>&quot;Brackets sequence&quot;</h2>
+
+<table>
+<tr><td colspan="1" rowspan="1"><strong>Input file</strong></td><td colspan="1" rowspan="1"><tt>bracket.in</tt></td></tr>
+<tr><td colspan="1" rowspan="1"><strong>Output file</strong></td><td colspan="1" rowspan="1"><tt>bracket.out</tt></td></tr>
+</table>
+
+<p>Let us define a regular brackets sequence in the following way:</p>
+
+<ol>
+<li>Empty sequence is a regular sequence.</li>
+<li>If S is a regular sequence, then (S) and [S] are both regular sequences.</li>
+<li>If A and B are regular sequences, then AB is a regular sequence.</li>
+</ol>
+
+<p>For example, all of the following sequences of characters are regular 
+brackets sequences:</p>
+
+<p><tt>()</tt>, <tt>[]</tt>, <tt>(())</tt>, <tt>([])</tt>, <tt>()[]</tt>, <tt>()[()]</tt></p>
+
+<p>And all of the following character sequences are not:</p>
+
+<p><tt>(</tt>, <tt>[</tt>, <tt>)</tt>, <tt>)(</tt>, <tt>([)]</tt>, <tt>([(]</tt></p>
+
+<p>Some sequence of characters '(', ')', '[', and ']' is given. You are to find
+the shortest possible regular brackets sequence, that contains the given
+character sequence as a subsequence. Here, a string
+a<sub>1</sub>a<sub>2</sub>...a<sub>n</sub> is called a subsequence of the string
+b<sub>1</sub>b<sub>2</sub>...b<sub>m</sub>, if there exist such indices
+1 &le; i<sub>1</sub> &lt; i<sub>2</sub> &lt; ... &lt; i<sub>n</sub> &le; m,
+that a<sub>j</sub>=b<sub>i<sub>j</sub></sub> for all 1 &le; j &le; n.</p>
+
+<h3>Input</h3>
+
+<p>The input file contains at most 100 brackets (characters '(', ')', '[' and ']')
+that are situated on a single line without any other characters among them.</p>
+
+<h3>Output</h3>
+
+<p>Write to the output file a single line that contains some regular brackets sequence
+that has the minimal possible length and contains the given sequence as a
+subsequence.</p>
+
+<h3>Sample input</h3>
+
+<pre xml:space="preserve"><tt>([(]</tt></pre>
+
+<h3>Sample output for the sample input</h3>
+
+<pre xml:space="preserve"><tt>()[()]</tt></pre>
+
+</body>
+</html>

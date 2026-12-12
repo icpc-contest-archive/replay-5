@@ -1,0 +1,112 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1018">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Josephus环的复仇的复仇</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/submitpage.php?id=1018">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1018">http://acm.xidian.edu.cn/problem.php?id=1018 (2019-08-18 12:13)</a> (Wayback snapshot 2019-08-18 12:13; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/problem.php?id=1018">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1018">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1018. -- Josephus环的复仇的复仇</title><center><h2>1018: Josephus环的复仇的复仇</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>67&nbsp;&nbsp;<span class=green>解决: </span>26<br>[<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/submitpage.php?id=1018">提交</a>][<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/problemstatus.php?id=1018">状态</a>][<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1018">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>数据结构老师听说xry111把一道上机题（1008）搞得那么疯狂（1009），非常生气，扔给他一道新题：</p>
+<p>任给正整数n、k（<strong>1&lt;=n&lt;=10<sup>9</sup></strong>，1&lt;=k&lt;=min(n,10000)），按下述方法可得排列1，2，&hellip;&hellip;,n的一个置换：将数字1，2，..  .,n环形排列，按顺时针方向从1开始计数；计满K时输出该为之上的数字(并从环中删去该数字)，然后从下一个数字开始继续计数，直到环中所有数字均被输出为止。</p>
+<p>由于n太大，不可能输出整个置换，只要输出置换中的t个数就行了。</p>
+<p>数据结构老师威胁xry111：&ldquo;你要是连这题也不会做，期末给你打59.99分。&rdquo;快帮帮可怜的xry111吧。</p></div><h2>输入</h2><div class=content><p>输入包含多组数据。</p>
+<p>每组数据，第一行包含3个整数n、k、t。<br />
+第二行，包含t个用空格分割的整数q<sub>1</sub>,q<sub>2</sub>,...,q<sub>t</sub>。</p>
+<p>对于100%的数据，有1&lt;=n&lt;=10<sup>9</sup>，1&lt;=k&lt;=min(n, 10000)，1&lt;=t&lt;=20，1&lt;=q<sub>i</sub>&lt;=n。<br />
+数据组数不超过100组。</p></div><h2>输出</h2><div class=content><p>对于每组数据，输出1行，包含t个用空格分割（行末不要有多余空格）的整数p<sub>1</sub>,p<sub>2</sub>,...,p<sub>t</sub>，p<sub>i</sub>表示生成的置换中的第q<sub>i</sub>个数。</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>10 3 10
+1 2 3 4 5 6 7 8 9 10
+18 4 1
+18</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>3 6 9 2 7 1 8 5 10 4
+9</span></pre><h2>提示</h2>
+			<div class=content><p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/problemset.php?search=数据结构上机题">数据结构上机题</a></p></div><center>[<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/submitpage.php?id=1018">提交</a>][<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/problemstatus.php?id=1018">状态</a>][<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1018">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190818121330/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190818121330/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

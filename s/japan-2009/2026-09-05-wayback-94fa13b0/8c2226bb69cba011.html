@@ -1,0 +1,1292 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_en.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/3f/3fd8031665e9d1b2cfda67122abe521fb8508a256eadc85a3f2c4d7fb5a3a02b.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>All Problems</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_en.html">http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_en.html (2018-08-25 05:37)</a> (Wayback snapshot 2018-08-25 05:37; website copy, 28 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2009.html">japan-2009</a> &middot; <a href="https://web.archive.org/web/20180825053744/http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_en.html">wayback</a> &middot; <a href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_en.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2009/7/3 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+<!-- begin en only -->
+<h3><U>Next Mayor</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+One of the oddest traditions of the town of Gameston may be that even
+the town mayor of the next term is chosen according to the result of a game.
+When the expiration of the term of the mayor approaches, at least
+three candidates, including the mayor of the time, play a game of
+pebbles, and the winner will be the next mayor.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The rule of the game of pebbles is as follows.
+In what follows, <I>n</I> is the number of participating candidates.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<DL>
+<DT>Requisites
+<DD>A round table, a bowl, and plenty of pebbles.
+<DT>Start of the Game
+<DD>
+A number of pebbles are put into the bowl;
+the number is decided by the Administration Commission using
+some secret stochastic process.
+All the candidates, numbered from 0 to <I>n</I>-1 sit around the round table, 
+in a counterclockwise order.  Initially, the bowl is handed to the 
+serving mayor at the time, who is numbered 0.
+<DT>Game Steps
+<DD>
+When a candidate is handed the bowl and if any pebbles are in it,
+one pebble is taken out of the bowl and is
+kept, together with those already at hand, if any.
+If no pebbles are left in the bowl, the candidate puts
+all the kept pebbles, if any, into the bowl.  Then, in either case, the bowl is
+handed to the next candidate to the right.
+<!-- The process from receiving the bowl to handing it to the next candidate is defined to be a step of this game. -->
+This step is repeated until the winner is decided.
+<DT>End of the Game
+<DD>
+When a candidate takes the last pebble in the bowl, and no other
+candidates keep any pebbles, the game ends and that candidate with all
+the pebbles is the winner.
+</DL>
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+A math teacher of Gameston High, through his analysis, concluded that this game will always end within a finite number of steps, although the number of required steps can be very large.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input is a sequence of datasets.  Each dataset is a line
+containing two integers <I>n</I> and <I>p</I> separated by a single
+space.  The integer <I>n</I> is the number of the candidates including
+the current mayor, and the integer <I>p</I> is the total number of the
+pebbles initially put in the bowl.  You may assume 3 &le; <I>n</I> &le; 50
+and 2 &le; <I>p</I> &le; 50.
+</p>
+<p>
+With the settings given in the input datasets, the game will end within 1000000 (one million) steps.
+</p>
+<p>
+The end of the input is indicated by a line
+containing two zeros separated by a single space.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+The output should be composed of lines corresponding to input datasets
+in the same order, each line of which containing the candidate number
+of the winner.
+No other characters should appear in the output.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 2
+3 3
+3 50
+10 29
+31 32
+50 2
+50 50
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+1
+0
+1
+5
+30
+1
+13
+</pre>
+</div>
+
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_B><h2>Problem B</h2>
+
+<!-- begin en only -->
+<h3><U>How Many Islands?</U></h3>
+<!-- end en only -->
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+You are given a marine area map that is a mesh of squares, each
+representing either a land or sea area.
+Figure B-1 is an example of a map.
+</p>
+<!-- end en only -->
+<!-- begin en only -->
+<p>
+<center>
+<img src="https://web.archive.org/web/20180825053744/http://www.waseda.jp:80/assoc-icpc2009/preliminary/contest/B1.png"><br>
+Figure B-1: A marine area map 
+</center>
+</p>
+<!-- end en only -->
+<!-- begin en only -->
+<p>
+You can walk from a square land area to another if they are horizontally,
+vertically, or diagonally adjacent to each other on the map.
+Two areas are on the same island if and only if you can
+walk from one to the other possibly through other land areas.
+The marine area on the map is surrounded by the sea and therefore you
+cannot go outside of the area on foot.
+</p>
+<p>
+You are requested to write a program that reads the map and counts the
+number of islands on it. 
+For instance, the map in Figure B-1 includes three islands.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input consists of a series of datasets, each being in the following format.
+</p>
+<!-- end en only -->
+<blockquote>
+<i>w h</i><br>
+<i>c</i><sub>1,1</sub> <i>c</i><sub>1,2</sub> ... <i>c</i><sub>1,<i>w</i></sub><br>
+<i>c</i><sub>2,1</sub> <i>c</i><sub>2,2</sub> ... <i>c</i><sub>2,<i>w</i></sub><br>
+...<br>
+<i>c</i><sub><i>h</i>,1</sub> <i>c</i><sub><i>h</i>,2</sub> ... <i>c</i><sub><i>h</i>,<i>w</i></sub><br>
+</blockquote>
+<!-- begin en only -->
+<p>
+<i>w</i> and <i>h</i> are positive integers no more than 50 that
+represent the width and the height of the given map, respectively.
+In other words, the map consists of <i>w</i>&times;<i>h</i> squares of the same size.
+<i>w</i> and <i>h</i> are separated by a single space.
+</p>
+<p>
+<i>c</i><sub><i>i</i>, <i>j</i></sub> is either 0 or 1 and delimited by a single space.
+If <i>c</i><sub><i>i</i>, <i>j</i></sub> = 0, the square that is the <i>i</i>-th from
+the left and <i>j</i>-th from the top on the map represents a sea
+area.
+Otherwise, that is, if c<sub><i>i</i>, <i>j</i></sub> = 1, it represents a land area.
+</p>
+<p>
+The end of the input is indicated by a line containing two zeros
+separated by a single space.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output the number of the islands in a line.
+No extra characters should occur in the output.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+1 1
+0
+2 2
+0 1
+1 0
+3 2
+1 1 1
+1 1 1
+5 4
+1 0 1 0 0
+1 0 0 0 0
+1 0 1 0 1
+1 0 0 1 0
+5 4
+1 1 1 0 1
+1 0 1 0 1
+1 0 1 0 1
+1 0 1 1 1
+5 5
+1 0 1 0 1
+0 0 0 0 0
+1 0 1 0 1
+0 0 0 0 0
+1 0 1 0 1
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+0
+1
+1
+3
+1
+9
+</pre>
+</div>
+
+<div align=right>(End of Problem B) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_C><h2>Problem C</h2>
+
+<!-- begin en only -->
+<h3><U>Verbal Arithmetic</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+Let's think about <i>verbal arithmetic.</i>
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The material of this puzzle is a summation
+of non-negative integers represented in a decimal format,
+for example, as follows.
+</p>
+<!-- end en only -->
+
+<pre>
+    905 +  125 = 1030
+</pre>
+
+<!-- begin en only -->
+<p>
+In verbal arithmetic, every digit appearing in the equation is masked with an alphabetic character.  A problem which has the above equation as one of its answers, for example, is the following.
+</p>
+<!-- end en only -->
+
+<pre>
+    ACM + IBM = ICPC
+</pre>
+
+<!-- begin en only -->
+<p>
+Solving this puzzle means finding possible digit assignments
+to the alphabetic characters in the verbal equation.
+</p>
+
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The rules of this puzzle are the following.
+</p>
+
+<ul>
+<li>
+Each integer in the equation is expressed in terms of one or more
+digits '0'-'9', but all the digits are masked with some alphabetic
+characters 'A'-'Z'.
+</li>
+
+<li>
+The same alphabetic character appearing in multiple places 
+of the equation masks the same digit.
+Moreover, all appearances of the same digit are masked with a single
+alphabetic character.
+That is, different alphabetic characters mean different digits.
+</li>
+
+<li>
+The most significant digit must not be '0',
+except when a zero is expressed as a single digit '0'.
+That is, expressing numbers as "00" or "0123" is not permitted.
+</li>
+</ul>
+
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+There are 4 different digit assignments for the verbal equation above
+as shown in the following table.
+</p>
+<!-- end en only -->
+
+
+<table border>
+<tr><th>Mask</th><th>A</th><th>B</th><th>C</th><th>I</th><th>M</th><th>P</th></tr>
+<tr><td>Case 1</td><td>9</td><td>2</td><td>0</td><td>1</td><td>5</td><td>3</td></tr>
+<tr><td>Case 2</td><td>9</td><td>3</td><td>0</td><td>1</td><td>5</td><td>4</td></tr>
+<tr><td>Case 3</td><td>9</td><td>6</td><td>0</td><td>1</td><td>5</td><td>7</td></tr>
+<tr><td>Case 4</td><td>9</td><td>7</td><td>0</td><td>1</td><td>5</td><td>8</td></tr>
+</table>
+
+<!-- begin en only -->
+<p>
+Your job is to write a program which solves this puzzle.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>The input consists of a number of datasets.
+The end of the input is indicated by a line containing a zero.
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The number of datasets is no more than 100.
+Each dataset is formatted as follows.
+</blockquote>
+<!-- end en only -->
+
+<blockquote>
+<i>N</i> <br />
+<i>STRING</i> <sub>1</sub> <br />
+<i>STRING</i> <sub>2</sub> <br />
+... <br />
+<i>STRING</i> <sub><i>N</i></sub> <br />
+</blockquote>
+
+
+<!-- begin en only -->
+<p>
+The first line of a dataset contains an integer <i>N </i> 
+which is the number of integers appearing in the equation.
+Each of the following <i>N </i>  lines contains a string
+composed of uppercase alphabetic characters 'A'-'Z'
+which mean masked digits.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>Each dataset expresses the following equation.</p>
+<!-- end en only -->
+
+
+<blockquote>
+  <i>STRING</i> <sub>1</sub> + <i>STRING</i> <sub>2</sub> + ... + <i>STRING</i> <sub><i>N</i> -1</sub> = <i>STRING</i> <sub><i>N</i></sub>
+</blockquote>
+
+
+<!-- begin en only -->
+<p>
+The integer <i>N </i>  is greater than 2 and less than 13.
+The length of <i>STRING</i> <sub><i>i</i></sub> is greater than 0
+and less than 9.
+The number of different alphabetic characters appearing 
+in each dataset is greater than 0 and less than 11.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output a single line containing 
+the number of different digit assignments that satisfy the equation.
+</p>
+<p>
+The output must not contain any superfluous characters.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3
+ACM
+IBM
+ICPC
+3
+GAME
+BEST
+GAMER
+4
+A
+B
+C
+AB
+3
+A
+B
+CD
+3
+ONE
+TWO
+THREE
+3
+TWO
+THREE
+FIVE
+3
+MOV
+POP
+DIV
+9
+A
+B
+C
+D
+E
+F
+G
+H
+IJ
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+4
+1
+8
+30
+0
+0
+0
+40320
+</pre>
+</div>
+
+<div align=right>(End of Problem C) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_D><h2>Problem D</h2>
+<!-- begin en only -->
+<h3><U>Discrete Speed</U></h3>
+<!-- end en only -->
+
+
+<div>
+
+<!-- begin en only -->
+<p>
+Consider car trips in a country where there is no friction.
+Cars in this country do not have engines.
+Once a car started to move at a speed, it keeps moving at the same speed.
+There are acceleration devices on some points on the road,
+where a car can increase or decrease its speed by 1.
+It can also keep its speed there.
+Your job in this problem is to write a program
+which determines the route with the shortest time
+to travel from a starting city to a goal city.
+</p>
+
+<p>
+There are several cities in the country,
+and a road network connecting them.
+Each city has an acceleration device.
+As mentioned above, if a car arrives at a city at a speed <i>v </i>,
+it leaves the city at one of <i>v </i>- 1, <i>v </i>, or <i>v </i>+ 1.
+The first road leaving the starting city must be run at the speed 1.
+Similarly, the last road arriving at the goal city must be run at the speed 1.
+</p>
+
+<p>
+The starting city and the goal city are given.
+The problem is to find the best route which leads to the goal city
+going through several cities on the road network.
+When the car arrives at a city, it cannot immediately go back the road
+it used to reach the city.  No U-turns are allowed.
+Except this constraint, one can choose any route on the road network.
+It is allowed to visit the same city or use the same road multiple times.
+The starting city and the goal city may be visited during the trip.
+</p>
+
+<p>
+For each road on the network, its distance and speed limit are given.
+A car must run a road at a speed less than or equal to its speed limit.
+The time needed to run a road is the distance divided by the speed.
+The time needed within cities including that for acceleration or deceleration should be ignored. </li></ul>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+<!-- begin en only -->
+<p>
+The input consists of multiple datasets, each in the following format.
+</p>
+<!-- end en only -->
+
+
+<blockquote>
+<i>n </i> <i>m </i><br>
+<i>s </i> <i>g </i><br>
+<i>x</i><sub> 1</sub> <i>y</i><sub> 1</sub> <i>d</i><sub> 1</sub> <i>c</i><sub> 1</sub><br>
+...<br>
+<i>x<sub>m</sub> </i> <i>y<sub>m</sub> </i> <i>d<sub>m</sub> </i> <i>c<sub>m</sub> </i><br>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+Every input item in a dataset is a non-negative integer.
+Input items in the same line are separated by a space.
+</p>
+
+<p>
+The first line gives the size of the road network.
+<i>n </i> is the number of cities in the network.
+You can assume that the number of cities is between 2 and 30, inclusive.
+<i>m </i> is the number of roads between cities, which may be zero.
+</p>
+
+<p>
+The second line gives the trip.
+<i>s </i> is the city index of the starting city.
+<i>g </i> is the city index of the goal city.
+<i>s </i> is not equal to <i>g </i>.
+You can assume that all city indices in a dataset (including the above two)
+are between 1 and <i>n </i>, inclusive.
+</p>
+
+<p>
+The following <i>m </i> lines give the details of roads between cities.
+The <i>i </i>-th road connects two cities with city indices
+<i>x<sub>i</sub> </i> and <i>y<sub>i</sub> </i>,
+and has a distance <i>d<sub>i</sub> </i> (1 &le; <i>i </i>&le; <i>m </i>).
+You can assume that the distance is between 1 and 100, inclusive.
+The speed limit of the road is specified by <i>c<sub>i</sub> </i>.
+You can assume that the speed limit is between 1 and 30, inclusive.
+</p>
+
+<p>
+No two roads connect the same pair of cities.
+A road never connects a city with itself.
+Each road can be traveled in both directions.
+</p>
+
+<p>
+The last dataset is followed by a line containing two zeros
+(separated by a space).
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+
+<div>
+
+<!-- begin en only -->
+<p> 
+For each dataset in the input, one line should be output as specified below.
+An output line should not contain extra characters such as spaces.
+</p>
+
+<p>
+If one can travel from the starting city to the goal city,
+the time needed for the best route (a route with the shortest time)
+should be printed.
+The answer should not have an error greater than 0.001.
+You may output any number of digits after the decimal point,
+provided that the above accuracy condition is satisfied.
+</p>
+
+<p>
+If it is impossible to reach the goal city,
+the string "<tt>unreachable</tt>" should be printed.
+Note that all the letters of "<tt>unreachable</tt>" are in lowercase.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Sample Input</h3>
+
+<div>
+<pre>
+2 0
+1 2
+5 4
+1 5
+1 2 1 1
+2 3 2 2
+3 4 2 2
+4 5 1 1
+6 6
+1 6
+1 2 2 1
+2 3 2 1
+3 6 2 1
+1 4 2 30
+4 5 3 30
+5 6 2 30
+6 7
+1 6
+1 2 1 30
+2 3 1 30
+3 1 1 30
+3 4 100 30
+4 5 1 30
+5 6 1 30
+6 4 1 30
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+
+<div>
+<pre>
+unreachable
+4.00000
+5.50000
+11.25664
+</pre>
+</div>
+<div align=right>(End of Problem D) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_E><h2>Problem E</h2>
+
+<!-- begin en only -->
+<h3><U>Cards</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+There are many blue cards and red cards on the table.
+For each card, an integer number greater than 1 is printed on its face.
+The same number may be printed on several cards.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+A blue card and a red card can be paired when both of the numbers
+printed on them have a common divisor greater than 1.
+There may be more than one red card that can be paired with one blue card.
+Also, there may be more than one blue card that can be paired with one red card.
+When a blue card and a red card are chosen and paired,
+these two cards are removed from the whole cards on the table.
+</p>
+<!-- end en only -->
+
+
+<center>
+<img src="../../_assets/ce/ce430a5371dc978c78acb816df2d132d9899cf490f594886d4c2d5b082e59af0.png" width=300 ><br>
+<!-- begin en only -->
+Figure E-1: Four blue cards and three red cards
+<!-- end en only -->
+</center>
+
+
+
+<!-- begin en only -->
+<p>
+For example, in Figure E-1,
+there are four blue cards and three red cards.
+Numbers 2, 6, 6 and 15 are printed on the faces of the four blue cards, 
+and 2, 3 and 35 are printed on those of the three red cards.
+Here, you can make pairs of blue cards and red cards as follows.
+First,
+the blue card with number 2 on it and the red card with 2 are paired and removed.
+Second,
+one of the two blue cards with 6 and the red card with 3 are paired and removed.
+Finally,
+the blue card with 15 and the red card with 35 are paired and removed.
+Thus the number of removed pairs is three.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+Note that the total number of the pairs depends on
+the way of choosing cards to be paired.
+The blue card with 15 and the red card with 3 might be paired 
+and removed at the beginning.
+In this case, there are only one more pair that can be removed
+and the total number of the removed pairs is two.
+</p>
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+Your job is to find the largest number of pairs that can be removed from the given set of cards on the table.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input is a sequence of datasets.
+The number of the datasets is less than or equal to 100.
+Each dataset is formatted as follows.
+</p>
+<!-- end en only -->
+
+<p>
+<blockquote>
+<i>m</i> <i>n</i> <br>
+<i>b</i><sub>1</sub> ... <i>b</i><sub><i>k</i></sub>
+... <i>b</i><sub><i>m</i></sub> <br>
+<i>r</i><sub>1</sub> ... <i>r</i><sub><i>k</i></sub>
+... <i>r</i><sub><i>n</i></sub> <br>
+</blockquote>
+</p>
+
+
+<!-- begin en only -->
+<p>
+The integers <i>m</i> and <i>n</i> are the number of blue cards
+and that of red cards, respectively.
+You may assume 1 &le; <i>m</i> &le; 500 and 1&le; <i>n</i> &le; 500.
+<i>b</i><sub><i>k</i></sub> (1 &le; <i>k</i> &le; <i>m</i>) and
+<i>r</i><sub><i>k</i></sub> (1 &le; <i>k</i> &le; <i>n</i>) are
+numbers printed on the blue cards and the red cards respectively,
+that are integers greater than or equal to 2 and less than 
+10000000 (=10<sup>7</sup>). 
+The input integers are separated by a space or a newline.
+Each of <i>b</i><sub><i>m</i></sub> and <i>r</i><sub><i>n</i></sub> is
+followed by a newline.
+There are no other characters in the dataset.
+</p>
+
+<!-- end en only -->
+
+
+<!-- begin en only -->
+<p>
+The end of the input is indicated by a line containing two zeros
+separated by a space.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, output a line containing an integer that indicates
+the maximum of the number of the pairs. 
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4 3
+2 6 6 15
+2 3 5
+2 3
+4 9
+8 16 32
+4 2
+4 9 11 13
+5 7
+5 5
+2 3 5 1001 1001
+7 11 13 30 30
+10 10
+2 3 5 7 9 11 13 15 17 29
+4 6 10 14 18 22 26 30 34 38
+20 20
+195 144 903 63 137 513 44 626 75 473
+876 421 568 519 755 840 374 368 570 872
+363 650 155 265 64 26 426 391 15 421
+373 984 564 54 823 477 565 866 879 638
+100 100
+195 144 903 63 137 513 44 626 75 473
+876 421 568 519 755 840 374 368 570 872
+363 650 155 265 64 26 426 391 15 421
+373 984 564 54 823 477 565 866 879 638
+117 755 835 683 52 369 302 424 513 870
+75 874 299 228 140 361 30 342 750 819
+761 123 804 325 952 405 578 517 49 457
+932 941 988 767 624 41 912 702 241 426
+351 92 300 648 318 216 785 347 556 535
+166 318 434 746 419 386 928 996 680 975
+231 390 916 220 933 319 37 846 797 54
+272 924 145 348 350 239 563 135 362 119
+446 305 213 879 51 631 43 755 405 499
+509 412 887 203 408 821 298 443 445 96
+274 715 796 417 839 147 654 402 280 17
+298 725 98 287 382 923 694 201 679 99
+699 188 288 364 389 694 185 464 138 406
+558 188 897 354 603 737 277 35 139 556
+826 213 59 922 499 217 846 193 416 525
+69 115 489 355 256 654 49 439 118 961
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+3
+1
+0
+4
+9
+18
+85
+</pre>
+</div>
+<div align=right>(End of Problem E) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_F><h2>Problem F</h2>
+<!-- begin en only -->
+<h3><U>Tighten Up!</U></h3>
+<!-- end en only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin en only -->
+<p>
+We have a flat panel with two holes.  Pins are nailed on its
+surface.  From the back of the panel, a string comes out through one
+of the holes to the surface.  The string is then laid on the surface
+in a form of a polygonal chain, and goes out to the panel's back through
+the other hole.  Initially, the string does not touch any pins.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+Figures F-1, F-2, and F-3 show three example layouts of holes, pins and
+strings.  In each layout, white squares and circles denote holes and
+pins, respectively.  A polygonal chain of solid segments denotes the
+string.
+</p>
+<!-- end en only -->
+
+<p>
+<center>
+<img src="../../_assets/9f/9f2d6b385ae4ec2229302f945e6403ebda361d801950a739a8adee11c501443f.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-1: An example layout of holes, pins and a string
+<!-- end en only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/16/16b35a266d462e1e0d3f277c0567dfdeae02cc67df1ff9f12704e2863d2ec4c5.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-2: An example layout of holes, pins and a string
+<!-- end en only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/e6/e65bd3dc13a76fb2ca5bb3753ad18c719425124fffbcfaec8032c630e7076e37.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-3: An example layout of holes, pins and a string
+<!-- end en only -->
+</center>
+</p>
+
+<!-- begin en only -->
+<p>
+When we tie a pair of equal weight stones to the both ends of the
+string, the stones slowly straighten the string until there is no
+loose part.  The string eventually forms a different polygonal chain as it is
+obstructed by some of the pins.  (There are also cases when the
+string is obstructed by no pins, though.)
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+The string does not hook itself while being straightened. A fully
+tightened string thus draws a polygonal chain on the surface of the
+panel, whose vertices are the positions of some pins with the end
+vertices at the two holes. The layouts in Figures F-1, F-2, and F-3 result in the
+respective polygonal chains in Figures F-4, F-5, and F-6. Write a program that
+calculates the length of the tightened polygonal chain.
+</p>
+<!-- end en only -->
+
+<p>
+<center>
+<img src="../../_assets/2e/2e7bc31cd095973bc2bd210e3e213991b4842b822eda45f966676c94f0978d2f.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-4: Tightened polygonal chains from the example in Figure F-1.
+<!-- end en only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/46/46f264b0251a014bad468648ccdb0e347349e94e78bb44d353cebb7df112723c.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-5: Tightened polygonal chains from the example in Figure F-2.
+<!-- end en only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/b3/b30994e9301086147db0980be014b168daad57af6fdd8240ba2fb9f8d175eb36.png" width="400"><br/>
+<!-- begin en only -->
+Figure F-6: Tightened polygonal chains from the example in Figure F-3.
+<!-- end en only -->
+</center>
+</p>
+
+<!-- begin en only -->
+<p>
+Note that the strings, pins and holes are thin enough so that you
+can ignore their diameters.
+</p>
+<!-- end en only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin en only -->
+<p>
+The input consists of multiple datasets, followed by a line containing
+two zeros separated by a space.  Each dataset gives the initial shape of the string (i.e., the positions of holes and vertices) and the positions of
+pins in the
+following format.
+</p>
+<!-- end en only -->
+
+<blockquote>
+<i>m n</i>			   <br>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <br>
+...                                <br>
+<i>x<sub>l</sub> y<sub>l</sub></i> <br>
+</blockquote>
+
+<!-- begin en only -->
+<p>
+The first line has two integers <i>m</i> and <i>n</i> (2 &le; <i>m</i> 
+&le; 100, 0 &le; <i>n</i> &le; 100), representing the number of
+vertices including two holes that give the initial string shape (<i>m</i>) and the number
+of pins (<i>n</i>).  Each of the following <i>l</i> = <i>m</i>
++ <i>n</i> lines has two integers <i>x<sub>i</sub></i>
+and <i>y<sub>i</sub></i> (0 &le; <i>x<sub>i</sub></i> &le; 1000, 0 &le; <i>y<sub>i</sub></i> &le; 1000), representing a position <i>P<sub>i</sub></i> =
+(<i>x<sub>i</sub></i> ,<i>y<sub>i</sub></i> ) on the surface of the
+panel.
+<ul>
+
+  <li>Positions <i>P</i><sub>1</sub>, ..., <i>P<sub>m</sub></i> give the initial shape of
+   the string; i.e., the two holes are at <i>P</i><sub>1</sub>
+   and <i>P<sub>m</sub></i> , and the string's shape is a polygonal
+   chain whose vertices are <i>P<sub>i</sub></i> (<i>i</i> =
+   1, ..., <i>m</i>), in this order.
+
+  <li>Positions <i>P</i><sub><i>m</i>+1</sub>, ..., <i>P</i><sub><i>m</i>+<i>n</i></sub> are the positions of
+  the pins.
+  </ul>
+</p>
+<!-- end en only -->
+</p>
+
+
+<!-- begin en only -->
+<p>
+Note that no two points are at the same position.  No three points are
+exactly on
+a straight line.
+</p>
+<!-- end en only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin en only -->
+<p>
+For each dataset, the length of the part of the tightened string that
+remains on the surface of the panel should be output in a line.
+No extra characters
+should appear in the output.
+</p>
+<!-- end en only -->
+
+<!-- begin en only -->
+<p>
+No lengths in the output should have an error greater than 0.001.
+</p>
+<!-- end en only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+6 16
+5 4
+11 988
+474 975
+459 16
+985 12
+984 982
+242 227
+140 266
+45 410
+92 570
+237 644
+370 567
+406 424
+336 290
+756 220
+634 251
+511 404
+575 554
+726 643
+868 571
+907 403
+845 283
+10 4
+261 196
+943 289
+859 925
+56 822
+112 383
+514 0
+1000 457
+514 1000
+0 485
+233 224
+710 242
+850 654
+485 915
+140 663
+26 5
+0 953
+180 0
+299 501
+37 301
+325 124
+162 507
+84 140
+913 409
+635 157
+645 555
+894 229
+598 223
+783 514
+765 137
+599 445
+695 126
+859 462
+599 312
+838 167
+708 563
+565 258
+945 283
+251 454
+125 111
+28 469
+1000 1000
+185 319
+717 296
+9 315
+372 249
+203 528
+15 15
+200 247
+859 597
+340 134
+967 247
+421 623
+1000 427
+751 1000
+102 737
+448 0
+978 510
+556 907
+0 582
+627 201
+697 963
+616 608
+345 819
+810 809
+437 706
+702 695
+448 474
+605 474
+329 355
+691 350
+816 231
+313 216
+864 360
+772 278
+756 747
+529 639
+513 525
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+2257.0518296609
+3609.92159564177
+2195.83727086364
+3619.77160684813
+</pre>
+</div>
+
+<div align=right>(End of Problem F) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

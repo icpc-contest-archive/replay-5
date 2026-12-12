@@ -1,0 +1,181 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1006">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BJTU OnlineJudge -- ACM/ICPC Contest version 2008</title>
+<link href="https://web.archive.org/web/20081003205110/http://acm.bjtu.edu.cn:80/OnlineJudge/style.css" rel="stylesheet" type="text/css" />
+<style>
+#problem
+{
+	background:#eee;
+} 
+h4
+{
+	padding-left:5px;
+}
+h2
+{
+	text-align:center;
+	margin-bottom:5px;
+	margin-top:0px;
+}
+p.center
+{
+	margin-top:0.2em;
+	margin-bottom:0.2em;
+	text-align:center;
+	color:green;
+	font-weight:bold;
+}
+
+.p_sub
+{
+	text-align:center;
+}
+
+.p_sub a
+{
+	border:1px solid #ddd;
+	text-decoration:none;
+	color:#000;
+	padding:8px;
+	
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:hover
+{
+	background:#ff0;
+}
+
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1006">http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1006 (2008-10-03 20:51)</a> (Wayback snapshot 2008-10-03 20:51; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20081003205110/http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1006">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1006">live</a></div>
+
+	ï»¿
+	<!--Barner: Fify -->
+    <div id="head">
+    </div> 
+    <!-- -->
+
+<h3 style="text-align:right;float:right;">ACM/ICPC 2008 Asia Beijing Regional Contest Online<BR></h3>
+
+
+<!-- if the user hasn't logged in -->
+<form id="login" method="post" action="https://web.archive.org/web/20081003205110/http://acm.bjtu.edu.cn:80/OnlineJudge/Login?action=submit" >
+      <p><label> Team : </label> <input class="text" type="text" name="user" id="user" /></p>
+      <p><label> Pass : </label> <input class="text" type="password" name="pass" id="pass" /><input name="" type="submit" value="Login" id="btn" /></p>
+</form>
+
+<!-- end if -->
+
+    <!-- -->
+    <ul id="nav">
+    	<li><a href="b606f28726e64258.html">News</a></li>
+        <li><a href="3fb94307f2a3de9c.html">Problem</a></li>
+        <li><a href="2eba4c6a8114e69b.html">Status</a></li>
+        <li><a href="1d49d5ed0682a054.html">My Status</a></li>
+        <li><a href="389386ca43f38d4f.html" target="_blank">Team Rank</a></li>
+        <li><a href="05ef2f82fa80e661.html">FAQ</a></li>
+        <li>2008-10-04 04:51:09</li>
+    </ul>
+
+    
+    <h3>Problem&nbsp;&nbsp;1006</h3>
+    
+    <h2>As Fast as Possible
+</h2>
+    
+    
+    <p class="center">Time Limit : 2000MS&nbsp;&nbsp;&nbsp;Memory Limit : 65536Kb
+</p>
+    <p class="center">Accepted : 241&nbsp;&nbsp;&nbsp;Submit : 2036
+</p>
+ 	
+ 	<div id="problem">
+<h4>Description</h4>
+<p>Larry likes program recently. And his motto is "AS FAST AS POSSIBLE". One day he reads a program written by a guy whose motto is "AS SHORT AS POSSIBLE". Of cause Larry wants to rewrite it, because it is toooooo slow, but Larry don't have enough time for this easy problem. So he asks you to write another program to get the same answer but faster than that guy's.<br>
+<br>
+The program written by that guy is:<br>
+<br>
+#include&nbsp;&lt;stdio.h&gt;<br>
+typedef long long int64;<br>
+int64 gcd(int64 n,int64 m)<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if(n%m) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return gcd(m,n%m);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return m;<br>
+}<br>
+int main()<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int t,n;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int64 i,j;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scanf("%d",&t);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;while(t--)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scanf("%d",&n);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int ans=0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(i=1;i&lt;=n;i++)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(j=i;j&lt;=n;j++)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(n==i*j/gcd(i,j)) ans++;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("%d\n",ans);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+}<br>
+</p>
+
+<h4>Input</h4>
+<p>Input contains multiple test cases.<br>
+First line: one integer T (the number of the test case),T&lt;20000.<br>
+Next T lines, each line contain an integer n (1&lt;= n &lt;=1000000).<br>
+</p>
+
+<h4>Output</h4>
+<p>For each n, output the same answer got from the program above.
+
+</p>
+
+<h4>Sample Input</h4>
+<p>
+3<br>
+1<br>
+2<br>
+3<br>
+
+</p>
+
+<h4>Sample Output</h4>
+<p>
+1<br>
+2<br>
+2<br>
+
+</p>
+</div>
+
+ 	<p class="p_sub"><a href="https://web.archive.org/web/20081003205110/http://acm.bjtu.edu.cn:80/OnlineJudge/submit?pid=1006">Submit</a></p>
+    <div id="bottom">
+    <p>BJTU Online Judge For ACM/ICPC 2008 Special version 0.2</p>
+    </div> 
+</body>
+
+</html>

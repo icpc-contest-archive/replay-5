@@ -1,0 +1,232 @@
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2012.scusa.lsu.edu/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>2012 SCUSA Regional Programming Contest Local Doc Server</title>
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2012.scusa.lsu.edu/">http://ld2012.scusa.lsu.edu/ (2013-04-15 17:46)</a> (Wayback snapshot 2013-04-15 17:46; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2012.html">scusa-2012</a> &middot; <a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/">wayback</a> &middot; <a href="http://ld2012.scusa.lsu.edu/">live</a></div>
+
+<a name="top"></a>
+<center><h3>2012 SCUSA Regional Programming Contest Local Doc Server</h3></center>
+<p>
+This documentation will be available to teams during contst.</p>
+<ul>
+    <li>Documentation
+        <ul>
+        <li><a href="9e7533e4794a09e4.html">PC^2</a>
+        <li><b>C/C++</b>
+        <ul>
+            <li><a href="a5bbae95d560d345.html">C/C++ Reference</a> (from <a href="https://web.archive.org/web/20130415174643/http://www.cppreference.com/wiki/">www.cppreference.com</a>)
+            <li><a href="0ee3acfe533852da.html">Eric Huss's C Library Reference Guide</a>
+            <li><a href="109c6fa1ec432918.html">STL (Standard Template Library for C++)</a>
+        </ul>
+        <li><b>Java Doc</b>
+        <ul>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/5-docs">Java 1.5</a>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/6-docs">Java 6</a>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/7-docs">Java 7</a>
+        </ul>
+        <li><b>Complete Java JDK</b> (installed JDKs have demo, db removed)
+        <ul>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/5-jdk">Java 1.5 JDK</a>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/6-jdk">Java 6 JDK</a>
+    	<li><a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/java/7-jdk">Java 7 JDK</a>
+        </ul>
+        <li><b>Scripting Languages</b> (only to be used in Scripting Contest)
+        <ul>
+            <li><a href="1928b51eaebce988.html">Perl</a></li>
+            <li><a href="13faf99ad6e4128a.html">PHP</a></li>
+            <li><a href="cb3d78225e1ff91d.html">Python</a></li>
+            <li><a href="7d9cf6adc3628df2.html">Ruby</a></li>
+        </ul>
+        </li>
+        <li><a href="e10661359fbd1ffe.html">STDIO Examples</a></li>
+        </ul></li>
+    <li>Problem Sets and Scoreboards<br>
+        <table border=1 cellpadding=4>
+        <tr>
+            <td>Scripting Contest</td>
+            <td><a href="bc0e15cba34c1083.html">Problem Set</a> </td>
+            <td><a href="cd1f912da426f97b.html">Scoreboard</a></td>
+        </tr>
+        <tr>
+           <td>Practice</td>
+           <td><a href="c08235df47d863a1.html">Problem Set</a></td>
+           <td><a href="df876874dbdea5d1.html">Scoreboard</a> </td>
+        </tr>
+        <tr>
+            <td>Regional</td>
+            <td> <a href="a50e9e4f5d9c5a86.html">Problem Set</a> </td>
+            <td> <a href="https://web.archive.org/web/20130415174643/http://ld2012.scusa.lsu.edu/scoreboard-regional-previous/">Scoreboard</a> (as of 1 hour before end)<br>
+                 <a href="98fe78f60dc2fba1.html">Scoreboard</a> (final scoreboard)</td>
+        </tr>
+        </table></li>
+    <li><a href="#errata">Errata</a>
+    <ul>
+	<li><a href="#errata-global">Contest Wide</a>
+	<li><a href="#errata-baylor">Baylor</a>
+	<li><a href="#errata-letu">LETU</a>
+	<li><a href="#errata-lsu">LSU</a>
+    </ul>
+</ul>
+<p>
+Please use this documentation as you see fit. A best effort has been made to provide
+this info accurately. 
+<p>
+<hr>
+<a name="errata"></a>
+<h2>Errata</h2>
+<p>
+<hr width="75%" align=left>
+<a name="errata-global"></a>
+<h3>Contest Wide Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<h3>Problem 1 :: Bolinger Bands</h3>
+Clarifications: <br>
+The range for price is supposed to be &ge; 0.00 and &le; 2000.00<br>
+The SMA and Sigma should be updated before making a sell/buy decision at the end of the day.<br>
+Input:<br>
+All prices are listed in chronological order ragardless of what the date is<br><br>
+Sample Input:<br>
+The line with: <br><br>
+ACME 09/06/012 678<br><br>
+Should be:<br><br>
+ACME 09/16/012 678<br><br>
+Sample output:<br>
+The output should include 2 digits after the decimal.<br>
+<h3>Problem 3 :: Abusive Tactics</h3>
+<ul>
+<li>
+Clarification: The definition of a word as stated in the problem is ambiguous and has been updated on the web site. The correct definition is as follows:<br>
+A word is any sequence of uninterrupted alphabetic characters (i.e. [a-z][A-Z]). Anything that is not an alphabetic character terminates a word. A word begins with an alphabetic character no matter what comes before it.<br>
+Sample Input in the problem statement:<br>
+<br>The word "and" is missing form the ignore list
+<br>Additionally, new lines are considered whitespace.
+</li>
+<li>
+Sample Input:
+The sample input in the both test cases are missing the bars indicating the end of a document.
+</li>
+<li>
+Output:
+In the output description, the colon ':' for each test case is followed by a space
+</li>
+<li>
+Sample Output:<br>
+In Case 1, Jonathon Joestar should appear after Dio Brando. <br>
+Corrected output for Case 2 is as follows: <br>
+<br>
+</li>
+<pre>
+Case 2
+you : [ Isaac Traxler, Kathy Traxler, Ken Don]
+is : [ Isaac Traxler, Kathy Traxler, Ken Don]
+of : [ Isaac Traxler, Ken Don]
+</pre>
+</ul>
+
+<h3>Problem 5 :: Flood fill</h3>
+<br>
+Same input:<br>
+The sample input should be as follows <br>
+2<br>
+4<br>
+4<br>
+1 1 1 1<br>
+1 1 1 1<br>
+1 1 1 1<br>
+1 1 1 1<br>
+4<br>
+0 0 16<br>
+2 2 16<br>
+1 1 16<br>
+3 3 16<br>
+4<br>
+4<br>
+1 1 1 1<br>
+1 1 1 1<br>
+1 1 1 1<br>
+1 1 1 1<br>
+2<br>
+0 0 4<br>
+3 3 4<br>
+
+
+
+Output:<br>
+Disregard the comments on printing saturation levels. There are two possible outputs, atlantis survived or it flooded. See the sample output for formatting.
+
+<h3>Problem 6 :: Build Engineer</h3>
+
+<br>
+Sample Output:
+<br>
+The final test case should be as follows:
+<br><br>
+Product 3:<br>
+Build 1:<br>
+ProjectB<br>
+ProjectC<br>
+ProjectA<br>
+<br>
+<br>
+Clarification:
+<br>
+Project names do not inlude spaces
+<br>
+
+<h3>Problem 7 :: Mission Impossible</h3>
+
+<br>
+Clarification: The rover will move to the exact location of the waypoint at an undefined speed while performing its experiment and incur no addition time/energy cost. 
+<br>
+<br>
+<h3>Problem 8 :: Golumb Cages</h3>
+<br>
+Clarification: Assume division is only possible where there is no remainder.<br>
+<br>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-baylor"></a>
+<h3>Baylor Errata</h3>
+<p>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<hr width="75%" align=left>
+<a name="errata-letu"></a>
+<h3>LETU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+   <li></li>
+   
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+<hr width="75%" align=left>
+<a name="errata-lsu"></a>
+<h3>LSU Errata</h3>
+<p>
+<!-- html goes after this comment -->
+<ol>
+	<li></li>
+</ol>
+<p>
+Return to <a Href="#errata">Errata Top</a><br>
+Return to <a Href="#top">Top of Page</a>
+<p>
+
+</body>
+</html>

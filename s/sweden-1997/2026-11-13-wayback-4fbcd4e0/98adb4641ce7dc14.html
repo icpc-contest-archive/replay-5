@@ -1,0 +1,128 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c97/uppgB.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+   Problem B, DNA-koder
+</title>
+<BODY bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c97/uppgB.html">https://fileadmin.cs.lth.se/contest/c97/uppgB.html (2019-12-08 16:02)</a> (Wayback snapshot 2019-12-08 16:02; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1997.html">sweden-1997</a> &middot; <a href="https://web.archive.org/web/20191208160206/https://fileadmin.cs.lth.se/contest/c97/uppgB.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c97/uppgB.html">live</a></div>
+
+   <center>
+      <font size=+4>
+         Problem B<br>
+      </font>
+      <font size=+3>
+         DNA-koder<br>
+      </font>
+      <tt>
+         K&auml;llkod: dna.pas, dna.p, dna.c eller dna.cc<br>
+      </tt>
+   </center>
+   <p>
+   &nbsp;&nbsp;&nbsp;Esa (fingerat namn) jobbar som DNA-forskare. Han har p&aring; egen hand uppfunnit ett eget 
+   s&auml;tt att katalogisera och systematisera olika genupps&auml;ttningar, helt skillt fr&aring;n de 
+   g&auml;ngse metoderna. Han har uppfunnit en maskin som utf&ouml;r analysen av genmaterialet &aring;t honom,
+   men han har ett litet problem. Hans maskin producerar en massa utdata. Esa har lite sv&aring;rt att 
+   sortera ut vad det &auml;r som han letar efter i det analyserade materialet, helt enkelt f&ouml;r 
+   den stora m&auml;ngden utdata. Maskinens utdata ser ut som ett slags l&aring;ng str&ouml;m av 
+   bokst&auml;ver och siffror blandat huller om buller, vad Esa vill ha ut &auml;r antalet 
+   f&ouml;rekomster av vissa DNA-koder. Dessa koder best&aring;r av alla unika permutationer av en viss 
+   kombination av bokst&auml;ver och siffror.<br>
+   &nbsp;&nbsp;&nbsp;<b>Notera</b> 
+   En str&auml;ng med flera kopior av samma tecken ger upphov till flera likadana permutationer. Esa vill 
+   att A<b>B</b>B och AB<b>B</b> skall bara skall generera <b>en</b> tr&auml;ff i str&auml;ngen <tt>GABBU</tt>.<br>
+   &nbsp;&nbsp;&nbsp;Esa anv&auml;nder bara bokst&auml;ver A-Z, a-z och siffror 0-9<br>
+   &nbsp;&nbsp;&nbsp;Utdata fr&aring;n maskinen &auml;r max <i>255</i> tecken och den l&auml;ngsta DNA-kod som Esa s&ouml;ker 
+   &auml;r p&aring; <i>15</i> tecken.<br>
+	<p>
+   <em>Exempel1:</em><br>
+   &nbsp;&nbsp;&nbsp;Esa s&ouml;ker DNA-koden: <tt>AB</tt><br>
+   &nbsp;&nbsp;&nbsp;Det vill s&auml;ga att du skall hitta alla f&ouml;rekomster av <tt>AB</tt> och <tt>BA</tt> i utdata 
+   fr&aring;n maskinen.<br>
+   &nbsp;&nbsp;&nbsp;Utdata fr&aring;n maskinen: <tt>ABCACBABC</tt><br>
+   &nbsp;&nbsp;&nbsp;Resultat: <tt>3</tt> (<b>AB</b>CAC<b>B<font size=+2>A</font>B</b>C)<br>
+   &nbsp;&nbsp;&nbsp;Observera att 'A':t i mitten ing&aring;r i tv&aring; f&ouml;rekomster av det s&ouml;kta m&ouml;nstret.<br>
+   <p>
+   <em>Exempel2:</em><br>
+   &nbsp;&nbsp;&nbsp;Esa s&ouml;ker DNA-koden: <tt>ABC</tt><br>
+   &nbsp;&nbsp;&nbsp;Det vill s&auml;ga att du skall hitta alla f&ouml;rekomster av <tt>ABC</tt>, <tt>ACB</tt>, <tt>BAC</tt>, <tt>BCA</tt>, 
+   <tt>CAB</tt> och <tt>CBA</tt> i utdata fr&aring;n maskinen.<br>
+   &nbsp;&nbsp;&nbsp;Utdata fr&aring;n maskinen: <tt>ABCPCBAOBC</tt><br>
+   &nbsp;&nbsp;&nbsp;Resultat: <tt>2</tt> (<b>ABC</b>P<b>CBA</b>OBC)<br>
+   <p>
+   &nbsp;&nbsp;&nbsp;<b>INDATA:</b> Best&aring;r av heltalet <i>n</i> p&aring; rad 1 och d&auml;refter <i>n</i> bekrivningar av s&ouml;kningar. 
+   F&ouml;rsta raden av varje s&ouml;kning best&aring;r av DNA-koden och den andra av utdata fr&aring;n maskinen.<br>
+   &nbsp;&nbsp;&nbsp;<b>UTDATA:</b> Skall vara ett heltal f&ouml;r antalet g&aring;nger som Esas s&ouml;kta DNA-kod finns i utdata 
+   fr&aring;n maskinen. Ett tal f&ouml;r var och en av de <i>n</i> beskrivningarna.<br>
+   <p>
+   <em>Exempel p&aring; indatafilen:</em><br>
+   <table cellpadding =0>
+      <tr>
+         <td>
+            <b>Filen</b>
+         </td>
+         <td>
+            <b>Kommentarer</b>
+         </td>
+      </tr>
+      <tr>
+         <td>
+            2
+         </td>
+         <td>
+            Antalet &quot;deluppgifter&quot; som finns i filen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>AB</tt>
+         </td>
+         <td>
+            Esas f&ouml;rsta s&ouml;kta kombination
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>ABCACBABC</tt>
+         </td>
+         <td>
+            F&ouml;rsta utdata fr&aring;n maskinen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>C1A</tt>
+         </td>
+         <td>
+            Esas andra och sista s&ouml;kta kombination
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>1ACB3FKkL3ioR98JKJKSSSD</tt>
+         </td>
+         <td>
+            Andra och sista utdata fr&aring;n maskinen
+         </td>
+      </tr>
+   </table>            
+   <p>            
+   <em>Resultatet av en k&ouml;rning av ovanst&aring;ende fil skall vara:</em><br>
+   <tt>
+      3<br>
+      1<br>
+   </tt>
+   <br>
+   <br>
+   <br>
+<HR>
+<em>
+   The translation was made by <a href="https://web.archive.org/web/20191208160206/http://www.sm.luth.se/~andreas">Andreas Nilsson</a> on Mon Sep  29 15:30:00 MET DST 1997<BR>
+</em>
+<hr>
+</body>
+</html>
+

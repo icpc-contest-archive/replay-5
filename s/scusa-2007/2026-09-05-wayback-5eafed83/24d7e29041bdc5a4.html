@@ -1,0 +1,142 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/6.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;math.h&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, the parameters computed for each stronghold</font></i>
+<i><font color="#9A1900"> * will be printed out to stderr.</font></i>
+<i><font color="#9A1900"> */</font></i>
+ 
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: maximum input values as defined in problem statement */</font></i>
+<b><font color="#000080">#define</font></b> MAX_N <font color="#993399">100</font>
+<b><font color="#000080">#define</font></b> MAX_E <font color="#993399">20</font>
+<b><font color="#000080">#define</font></b> MAX_D <font color="#993399">10000</font>
+<b><font color="#000080">#define</font></b> MAX_J <font color="#993399">10000</font>
+<b><font color="#000080">#define</font></b> MAX_S <font color="#993399">50</font>
+<b><font color="#000080">#define</font></b> MAX_I <font color="#993399">30000</font>
+
+<i><font color="#9A1900">/* Data structure representing a single stronghold from the input */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font>
+    <font color="#009900">int</font> D<font color="#990000">;</font>  <i><font color="#9A1900">/* Distance of stronghold from invader's starting position */</font></i>
+    <font color="#009900">int</font> J<font color="#990000">;</font>  <i><font color="#9A1900">/* Strength of defenders */</font></i>
+    <font color="#009900">int</font> S<font color="#990000">;</font>  <i><font color="#9A1900">/* Strength of the stronghold */</font></i>
+<font color="#FF0000">}</font> hold_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Less than operator for sorting a vector&lt;hold_t&gt; by stronghold distance */</font></i>
+<b><font color="#0000FF">inline</font></b> <font color="#009900">bool</font> <b><font color="#0000FF">operator</font></b><font color="#990000">&lt;(</font>hold_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>a<font color="#990000">,</font> hold_t <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>b<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> a<font color="#990000">.</font>D <font color="#990000">&lt;</font> b<font color="#990000">.</font>D<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_idx<font color="#990000">,</font> data_num<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many datasets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>data_num <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> data_num <font color="#990000">&lt;=</font> MAX_N<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Simulate each dataset separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        vector<font color="#990000">&lt;</font>hold_t<font color="#990000">&gt;</font> holds<font color="#990000">;</font>
+        <font color="#009900">int</font> hold_idx<font color="#990000">,</font> hold_num<font color="#990000">;</font>
+        
+        <font color="#009900">int</font> start <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> <i><font color="#9A1900">/* Current position of invading force */</font></i>
+        <font color="#009900">int</font> I<font color="#990000">;</font>         <i><font color="#9A1900">/* Current strength of invading force */</font></i>
+
+        <i><font color="#9A1900">/* Read in total number of strongholds */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> hold_num<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>hold_num <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> hold_num <font color="#990000">&lt;=</font> MAX_E<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Read in each stronghold definition */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>hold_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> hold_idx <font color="#990000">&lt;</font> hold_num<font color="#990000">;</font> hold_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            hold_t hold<font color="#990000">;</font>
+
+            cin <font color="#990000">&gt;&gt;</font> hold<font color="#990000">.</font>D <font color="#990000">&gt;&gt;</font> hold<font color="#990000">.</font>J <font color="#990000">&gt;&gt;</font> hold<font color="#990000">.</font>S<font color="#990000">;</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>D <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> hold<font color="#990000">.</font>D <font color="#990000">&lt;=</font> MAX_D<font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>J <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> hold<font color="#990000">.</font>J <font color="#990000">&lt;=</font> MAX_J<font color="#990000">);</font>
+            <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>hold<font color="#990000">.</font>S <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> hold<font color="#990000">.</font>S <font color="#990000">&lt;=</font> MAX_S<font color="#990000">);</font>
+            
+            holds<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font>hold<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Sort the list of strongholds by their distance */</font></i>
+        <b><font color="#000000">sort</font></b><font color="#990000">(</font>holds<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> holds<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">());</font>
+
+        <i><font color="#9A1900">/* Read in initial strengh of the invading force */</font></i>
+        cin <font color="#990000">&gt;&gt;</font> I<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>I <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> I <font color="#990000">&lt;=</font> MAX_I<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/* Run through each of the strongholds in order */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>hold_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> hold_idx <font color="#990000">&lt;</font> hold_num<font color="#990000">;</font> hold_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            hold_t <font color="#990000">&amp;</font>hold <font color="#990000">=</font> holds<font color="#990000">[</font>hold_idx<font color="#990000">];</font>   <i><font color="#9A1900">/* Current hold being processed */</font></i>
+            <font color="#009900">int</font> F <font color="#990000">=</font> I <font color="#990000">*</font> <font color="#990000">(</font>hold<font color="#990000">.</font>D <font color="#990000">-</font> start<font color="#990000">);</font>     <i><font color="#9A1900">/* Invading force */</font></i>
+            <font color="#009900">int</font> B <font color="#990000">=</font> hold<font color="#990000">.</font>J <font color="#990000">*</font> hold<font color="#990000">.</font>S <font color="#990000">*</font> hold<font color="#990000">.</font>S<font color="#990000">;</font> <i><font color="#9A1900">/* Defending force */</font></i>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+            <i><font color="#9A1900">/* DEBUG ONLY: Print out current stronghold being processed */</font></i>
+            cerr <font color="#990000">&lt;&lt;</font> hold<font color="#990000">.</font>D <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> hold<font color="#990000">.</font>J <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font> <font color="#990000">&lt;&lt;</font> hold<font color="#990000">.</font>S <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+
+            <i><font color="#9A1900">/* DEBUG ONLY: Print out computed parameters for this stronghold */</font></i>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"I="</font> <font color="#990000">&lt;&lt;</font> I <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" D="</font> <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>hold<font color="#990000">.</font>D <font color="#990000">-</font> start<font color="#990000">);</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" F="</font> <font color="#990000">&lt;&lt;</font> F <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" B="</font> <font color="#990000">&lt;&lt;</font> B <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+            <i><font color="#9A1900">/* Check if the invading force has been stopped */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>F <font color="#990000">&lt;=</font> B<font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"RETREAT!"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>                
+                cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"RETREAT!"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            
+            <i><font color="#9A1900">/* Adjust invador's current strength and position */</font></i>
+            I <font color="#990000">=</font> <font color="#990000">(</font><font color="#009900">int</font><font color="#990000">)</font> <b><font color="#000000">ceil</font></b><font color="#990000">(</font> I <font color="#990000">*</font> <font color="#990000">(</font><font color="#993399">1.0</font> <font color="#990000">-</font> <font color="#990000">((</font><font color="#009900">float</font><font color="#990000">)</font>B<font color="#990000">)</font> <font color="#990000">/</font> F<font color="#990000">)</font> <font color="#990000">);</font>
+            start <font color="#990000">=</font> hold<font color="#990000">.</font>D<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Check if the invaders made it through all strongholds */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>hold_idx <font color="#990000">==</font> hold_num<font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> DEBUG
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"ROUT!"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>                
+                cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"ROUT!"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+        <font color="#FF0000">}</font>    
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/6.cpp.html">https://acm2007.scusa.lsu.edu/regional/6.cpp.html (2024-10-13 05:09)</a> (Wayback snapshot 2024-10-13 05:09; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013050943/https://acm2007.scusa.lsu.edu/regional/6.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/6.cpp.html">live</a></div>

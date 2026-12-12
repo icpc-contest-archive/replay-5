@@ -1,0 +1,110 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/pB.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem B</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/pB.html">http://swerc.up.pt/2002/Data/pB.html (2007-07-09 12:22)</a> (Wayback snapshot 2007-07-09 12:22; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122235/http://swerc.up.pt/2002/Data/pB.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/pB.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem B</H1>
+
+<H1 align="center">Rising or Falling Sequences</H1>
+</font>
+
+<P align="justify">
+In <EM>The man who loved  only numbers</EM>, Paul Hoffman gives a very
+absorving memoir of the brilliant number theorist Paul Erd&#246;s through
+the recollections of many of his collaborators, specially the
+mathematician Ronald L. Graham. One area were Erd&#246;s and Graham got
+very much involved was the Ramsey theory.
+
+<P align="justify">
+Here we take a simple example of Ramsey theory to pose a challenge to
+you. Consider the first 101 integers and arrange them in any order you
+like. No matter the arrangement, you will always be able to find 11
+integers that form an increasing or a decreasing sequence. As said by
+Graham: "You don't have to pick the integers consecutively. You can
+jump. You might pick the first one, then the thirty-eighth one - but
+they all have to be going up or going down". This would not
+necessarily be true if you only had the first 100 integers, as it is
+possible to give a sequence of those 100 integers such that there is
+no increasing or decreasing sequence of 11 integers.
+
+<P align="justify">
+Ramsey theory generalizes this result: "to guarantee either a rising
+or falling sequence of length <it>n+1</it>, you need
+<it>n<sup>2</sup>+1</it> numbers; with <it>n<sup>2</sup></it> numbers,
+you may not get it". 
+
+<P align="justify">
+Discovering such a sequence is challenging, but we invite you for a
+slightly bigger challenge, that is, to determine the longest rising
+(increasing) or falling (decreasing) sequence for a given <it>n</it>. It
+follows from the above result that the sequence has at least <it>n+1</it>
+numbers.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+<P align="justify">
+Your task is to write a program to compute the longest rising or
+falling sequence of integers, given an arrangement of the first
+<it>n<sup>2</sup>+1</it> integers. 
+
+<P align="justify">
+You should always output the longest rising or falling sequence that
+appears first in the given sequence of numbers. If this rule is not
+enough to take a decision, then you should output the rising sequence.
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The input is composed by the integer value of <it>n</it> (<it>0 &lt; n
+&le; 100</it>) in the first line, followed by <it>n<sup>2</sup>+1</it> 
+different integers, each in a separate line, comprehended between
+<it>1</it> and <it>n<sup>2</sup>+1</it>.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+Your output should be the first longest rising or falling sequence of
+integers, from the arrangement given as input, considering the
+rules above. Each number in the sequence should be printed in a
+separate line.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+3
+5
+6
+3
+2
+9
+1
+8
+4
+7
+10
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+5
+6
+9
+10
+</PRE>
+
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

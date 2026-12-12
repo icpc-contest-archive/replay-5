@@ -1,0 +1,91 @@
+<HTML>
+
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgb.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1991/Opgave B</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041110225409/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgb.html">http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgb.html (2004-11-10 22:54)</a> (Wayback snapshot 2004-11-10 22:54; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041110225409/http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgb.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1991/1991.opgb.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1991</CENTER></H1>
+
+<H2>Opgave B - DJ "Koker"</H2>
+
+DJ "Koker" is een vreemde vogel. Hij is een uitstekende platendraaier, hij
+kan de plaatjes lekker aan elkaar praten en hij is van tijd tot tijd ook
+goed voor "een strakke mix". Hij heeft echter ‚‚n eigenaardigheid; het is
+nog nooit voorgekomen dat hij twee platen achter elkaar heeft gedraaid
+zonder dat er in de titel van deze platen een woord van overeenkomst zat
+(en hij is ook niet van plan om van deze gewoonte af te wijken).  Het
+spreekt voor zich dat het een heidens karwei is om steeds weer uit een
+aantal verzoeknummers een maximale serie platen te halen zodanig dat "de
+koker" niet breekt met zijn traditie. Hij wil dus jullie hulp inroepen
+voor dit probleem. <P>
+
+Er wordt gevraagd om een programma te schrijven dat uitgaande van een
+groep nummers bepaalt hoelang een "koker-serie" maximaal kan duren. Het is
+niet toegestaan om een nummer meer dan ‚‚n keer te draaien. Het kan wel
+voorkomen dat twee nummers uit een groep dezelfde titel hebben. Daarnaast
+is het een gegeven dat de eerste plaat uit de groep al bij voorbaat op de
+draaitafel wordt gelegd; de andere platen moeten hier op aansluiten. Twee
+nummers mogen alleen na elkaar gedraaid worden wanneer er <B>hele</B>
+woorden uit de titels overeenkomen (Kenny G's "songbird" en "your song"
+van Elton John voldoen dus niet aan de gestelde eisen). <P>
+
+De invoer bevat een aantal runs. Op de eerste regel van een run staat het
+aantal platen in een groep (maximaal 10). Elk nummer van een groep neemt
+twee regels in beslag. Op de eerste regel staat de titel van het nummer.
+Een titel bevat maximaal 20 woorden die gescheiden zijn door ‚‚n spatie.
+De woorden (lengte &LT;= 15) bestaan uit uitsluitend kleine letters (a...z).
+V••r het eerste woord en n… het laatste woord staan geen spaties. Op de
+tweede regel staat de duur van het nummer in hele seconden (maximaal 500
+seconden). Na de laatste groep nummers volgt een regel met het getal 0. De
+invoerfile bevat geen lege regels (behalve na de laatste 0). <P>
+
+De uitvoer bevat voor elke run (op een eigen regel) de maximale tijdsduur
+van een koker-serie. <P>
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+5
+een nacht alleen
+210
+een kopje koffie
+240
+alleen met jou
+220
+even aan mijn moeder vragen
+300
+belgie
+275
+5
+the year of the cat
+375
+moments in love
+300
+in between days
+260
+in the air tonight
+180
+sowing the seeds of love
+320
+0
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+450
+1435
+</PRE>
+
+Bij het testen van het programma wordt er een tijds-tolerantie van
+<B>vier</B> minuten gehanteerd.
+
+</BODY>
+</HTML>

@@ -1,0 +1,387 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.sjtu.edu.cn/ds/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>
+    start    [Data Structure 2012]
+  </title>
+
+  <meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="date" content="2012-05-11T11:17:23+0800"/>
+<meta name="keywords" content="start"/>
+<link rel="search" type="application/opensearchdescription+xml" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/exe/opensearch.php" title="Data Structure 2012"/>
+<link rel="start" href="99993b68e1806b1d.html"/>
+<link rel="contents" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/start?do=index" title="Sitemap"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/feed.php?mode=list&amp;ns="/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_export/xhtml/start"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_export/raw/start"/>
+<link rel="canonical" href="143a633a53a3b59a.html"/>
+<link rel="stylesheet" media="screen" type="text/css" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/exe/css.php?t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="all" type="text/css" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/exe/css.php?s=all&amp;t=default&amp;tseed=1330182366"/>
+<link rel="stylesheet" media="print" type="text/css" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/exe/css.php?s=print&amp;t=default&amp;tseed=1330182366"/>
+
+
+  <link rel="shortcut icon" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/favicon.ico" />
+<link rel="apple-touch-icon" href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/apple-touch-icon.png" />
+
+  </head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.sjtu.edu.cn/ds/">http://acm.sjtu.edu.cn/ds/ (2015-02-02 18:23)</a> (Wayback snapshot 2015-02-02 18:23; website copy, 107 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/shanghai-2004.html">shanghai-2004</a> &middot; <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn/ds/">wayback</a> &middot; <a href="http://acm.sjtu.edu.cn/ds/">live</a></div>
+
+<div class="dokuwiki">
+  
+  <div class="stylehead">
+
+    <div class="header">
+      <div class="pagename">
+        [[<a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/start?do=backlink"  title="Backlinks">start</a>]]
+      </div>
+      <div class="logo">
+        <a href="99993b68e1806b1d.html"  name="dokuwiki__top" id="dokuwiki__top" accesskey="h" title="[H]">Data Structure 2012</a>      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+    
+    <div class="bar" id="bar__top">
+      <div class="bar-left" id="bar__topleft">
+        <form class="button btn_source" method="post" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>      </div>
+
+      <div class="bar-right" id="bar__topright">
+        <form class="button btn_recent" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="recent" /><input type="submit" value="Recent changes" class="button" accesskey="r" title="Recent changes [R]" /></div></form>        <form action="99993b68e1806b1d.html" accept-charset="utf-8" class="search" id="dw__search" method="get"><div class="no"><input type="hidden" name="do" value="search" /><input type="text" id="qsearch__in" accesskey="f" name="id" class="edit" title="[F]" /><input type="submit" value="Search" class="button" title="Search" /><div id="qsearch__out" class="ajax_qsearch JSpopup"></div></div></form>&nbsp;
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+
+        <div class="breadcrumbs">
+      <span class="bchead">Trace:</span> <span class="bcsep">&bull;</span> <span class="curid"><a href="143a633a53a3b59a.html"  class="breadcrumbs" title="start">start</a></span>          </div>
+    
+    
+  </div>
+  
+  
+  <div class="page">
+    <!-- wikipage start -->
+    <!-- TOC START -->
+<div class="toc">
+<div class="tocheader toctoggle" id="toc__header">Table of Contents</div>
+<div id="toc__inside">
+
+<ul class="toc">
+<li class="level3"><div class="li"><span class="li"><a href="#news" class="toc">News</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#grading_items" class="toc">Grading items</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#schedule" class="toc">Schedule</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#resources" class="toc">Resources</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#contact" class="toc">Contact</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#google_group" class="toc">Google Group</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="#clustrmaps" class="toc">ClustrMaps</a></span></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h3 class="sectionedit1"><a name="news" id="news">News</a></h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> see <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/final_presentation" class="wikilink1" title="final_presentation">Final Project Presentation</a> <img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/images/smileys/icon_smile.gif" class="middle" alt=":-)" /></div>
+</li>
+<li class="level1"><div class="li"> standard for submission</div>
+<ul>
+<li class="level2"><div class="li"> 提交一个压缩包，文件名：姓名_学号.zip，里面不要有其他文件夹。</div>
+</li>
+<li class="level2"><div class="li"> 压缩包里有6个.h文件，以及一个document一个slide文件(不需要提交Utility.h)。</div>
+</li>
+<li class="level2"><div class="li"> document统一命名为“姓名_document.pdf”，slide统一命名为“姓名_slide.pdf”，谢谢配合！</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> May. 5    23:59:59  Deadline for Project Phase2, see <a href="https://web.archive.org/web/20150202182321/http://www.timeanddate.com/worldclock/city.html?n=237" class="urlextern" title="http://www.timeanddate.com/worldclock/city.html?n=237"  rel="nofollow">Current Local Time</a> <img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/images/smileys/icon_exclaim.gif" class="middle" alt=":!:" /></div>
+<ul>
+<li class="level2"><div class="li"> submit ArrayList, LinkedList, TreeSet, TreeMap, HashSet, HashMap</div>
+</li>
+<li class="level2"><div class="li"> submit project documents(tentative)</div>
+<ul>
+<li class="level3"><div class="li"> contents</div>
+<ul>
+<li class="level4"><div class="li"> report &amp; slide</div>
+</li>
+</ul>
+</li>
+<li class="level3"><div class="li"> report</div>
+<ul>
+<li class="level4"><div class="li"> 完成情况</div>
+</li>
+<li class="level4"><div class="li"> 感想</div>
+</li>
+<li class="level4"><div class="li"> 建议</div>
+</li>
+</ul>
+</li>
+<li class="level3"><div class="li"> report是代数论文和物理实验报告的综合体，但是理论性的东西要少，重点说实现的亮点，并附上对比的数据图表</div>
+</li>
+<li class="level3"><div class="li"> slide是report的精简版，几句话说清楚你做了些什么、怎么做的，然后把数据图表贴过来，不需要文字说明，展示的时候口头说</div>
+</li>
+<li class="level3"><div class="li"> 要事先对多组数据进行测试，并把性能结果做成数据表格，放到ppt里，作为展示的一部分。</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Apr. 15   23:59:59  Deadline for Project Phase1, see <a href="https://web.archive.org/web/20150202182321/http://www.timeanddate.com/worldclock/city.html?n=237" class="urlextern" title="http://www.timeanddate.com/worldclock/city.html?n=237"  rel="nofollow">Current Local Time</a></div>
+<ul>
+<li class="level2"><div class="li"> submit ArrayList, LinkedList</div>
+</li>
+<li class="level2"><div class="li"> standard for submission</div>
+<ul>
+<li class="level3"><div class="li"> 大作业的ArrayList.h和LinkedList.h可以提交了。注意打包成.zip，文件名为：姓名_学号.zip。里面不要有其他文件夹和文件，解压缩以后不要有嵌套。</div>
+</li>
+<li class="level3"><div class="li"> 提交前先在g++环境下编译通过。</div>
+</li>
+<li class="level3"><div class="li"> 每个人提交给自己的助教，邮件标题为”bees phase1提交”+姓名_学号。</div>
+</li>
+<li class="level3"><div class="li"> 不按照标准提交（邮件标题，压缩包格式）的程序一律不予以测试，谢谢配合！</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Mar. 31   Final Project Introduction</div>
+</li>
+<li class="level1"><div class="li"> Feb. 25   Hello, world! <img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/images/smileys/icon_smile.gif" class="middle" alt=":-)" /></div>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit2"><a name="grading_items" id="grading_items">Grading items</a></h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Attendance</div>
+</li>
+<li class="level1"><div class="li"> Homework</div>
+<ul>
+<li class="level2"><div class="li"> Submitted to Online Judge</div>
+</li>
+<li class="level2"><div class="li"> Reviewed by TAs</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Exams</div>
+<ul>
+<li class="level2"><div class="li"> 5 in total, top 4 scores selected</div>
+</li>
+<li class="level2"><div class="li"> NO absence, NO cheating</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Final Project</div>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit3"><a name="schedule" id="schedule">Schedule</a></h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> (Feb. 27)   <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/introduction.pdf" class="media mediafile mf_pdf" title="introduction.pdf">Introduction</a></div>
+</li>
+<li class="level1"><div class="li"> (Mar. 5)    <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=11" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=11"  rel="nofollow">Exam 1</a></div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://en.wikipedia.org/wiki/Huffman_tree" class="urlextern" title="http://en.wikipedia.org/wiki/Huffman_tree"  rel="nofollow">Huffman Tree</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://en.wikipedia.org/wiki/Breadth-first_search" class="urlextern" title="http://en.wikipedia.org/wiki/Breadth-first_search"  rel="nofollow">BFS</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=12" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=12"  rel="nofollow">Homework1</a> Due 2012-03-19 <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1025" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1025"  rel="nofollow">1025</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1028" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1028"  rel="nofollow">1028</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1030" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1030"  rel="nofollow">1030</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1051" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1051"  rel="nofollow">1051</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1053" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1053"  rel="nofollow">1053</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (Mar.12)    <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/expression_evaluation.pdf" class="media mediafile mf_pdf" title="expression_evaluation.pdf">Expr eval</a></div>
+</li>
+<li class="level1"><div class="li"> (Mar.19)    <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=18" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=18"  rel="nofollow">Exam 2</a></div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=23" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=23"  rel="nofollow">Homework2</a> Due 2012-04-01 <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1036" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1036"  rel="nofollow">1036</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1039" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1039"  rel="nofollow">1039</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=2103" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=2103"  rel="nofollow">2103</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=2104" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=2104"  rel="nofollow">2104</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=2105" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=2105"  rel="nofollow">2105</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (Mar.26)    <a href="https://web.archive.org/web/20150202182321/http://www.cppblog.com/zoyi-zhang/articles/72430.html" class="urlextern" title="http://www.cppblog.com/zoyi-zhang/articles/72430.html"  rel="nofollow">Searching Techiques</a></div>
+</li>
+<li class="level1"><div class="li"> (Mar.31)     <a href="16d3944e1c19c210.html" class="wikilink1" title="final_project">Final Project</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/framework.zip" class="media mediafile mf_zip" title="framework.zip">framework</a></div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=24" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=24"  rel="nofollow">Homework3</a> Due 2012-04-14 <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1050" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1050"  rel="nofollow">1050</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1052" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1052"  rel="nofollow">1052</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1056" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1056"  rel="nofollow">1056</a> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/problem?id=1057" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/problem?id=1057"  rel="nofollow">1057</a></div>
+</li>
+<li class="level2"><div class="li"> Tips: <a href="https://web.archive.org/web/20150202182321/http://en.wikipedia.org/wiki/Skew_heap" class="urlextern" title="http://en.wikipedia.org/wiki/Skew_heap"  rel="nofollow">Skew Heap</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (Apr.9)     <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=25" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=25"  rel="nofollow">Exam 3</a> <a href="e67eac2fc8f7e5ef.html" class="wikilink1" title="exam3">Exam 3 Solution</a> </div>
+</li>
+<li class="level1"><div class="li"> (Apr.16)    <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=27" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=27"  rel="nofollow">Exam 4(The use of STL is forbidden)</a></div>
+</li>
+<li class="level1"><div class="li"> (Apr.23)    <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/finding_shortest_paths.pdf" class="media mediafile mf_pdf" title="finding_shortest_paths.pdf">Finding Shortest Paths</a></div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://en.wikipedia.org/wiki/Hash_table" class="urlextern" title="http://en.wikipedia.org/wiki/Hash_table"  rel="nofollow">Hash reference</a> 解决冲突的方法有多种，推荐拉链</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (Apr.30)    <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org/OnlineJudge/report?id=32" class="urlextern" title="http://oj.acm-project.org/OnlineJudge/report?id=32"  rel="nofollow">Exam 5</a></div>
+</li>
+<li class="level1"><div class="li"> (May.7)     <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/final_presentation" class="wikilink1" title="final_presentation">Final Project Presentation</a></div>
+<ul>
+<li class="level2"><div class="li"> Final Project Presentation 1: <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E9%99%88%E7%88%BD_slide.pdf" class="media mediafile mf_pdf" title="陈爽_slide.pdf">陈爽</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E4%BD%95%E7%91%9E%E9%98%B3_slide.pdf" class="media mediafile mf_pdf" title="何瑞阳_slide.pdf">何瑞阳</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E7%8E%8B%E6%B5%A9%E7%84%B6_slide.pdf" class="media mediafile mf_pdf" title="王浩然_slide.pdf">王浩然</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%9D%A8%E6%80%9D%E9%80%B8_slide.pdf" class="media mediafile mf_pdf" title="杨思逸_slide.pdf">杨思逸</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%9C%B1%E6%97%BB%E7%94%B3_slide.pdf" class="media mediafile mf_pdf" title="朱旻申_slide.pdf">朱旻申</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E5%88%98%E7%88%BD_slide.pdf" class="media mediafile mf_pdf" title="刘爽_slide.pdf">刘爽</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%9D%8E%E9%9C%84%E6%97%AD_slide.pdf" class="media mediafile mf_pdf" title="李霄旭_slide.pdf">李霄旭</a></div>
+</li>
+<li class="level2"><div class="li"> Final Project Presentation 2: <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E8%91%A3%E5%8D%9A%E7%94%B7_slide.pdf" class="media mediafile mf_pdf" title="董博男_slide.pdf">董博男</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E9%BB%84%E6%96%87%E7%80%9A_slide.pdf" class="media mediafile mf_pdf" title="黄文瀚_slide.pdf">黄文瀚</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E5%88%98%E8%BD%A9_slide.pdf" class="media mediafile mf_pdf" title="刘轩_slide.pdf">刘轩</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%BD%98%E5%93%B2%E9%80%B8_slide.pdf" class="media mediafile mf_pdf" title="潘哲逸_slide.pdf">潘哲逸</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E5%BC%A0%E6%96%B9%E9%AD%81_slide.pdf" class="media mediafile mf_pdf" title="张方魁_slide.pdf">张方魁</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E9%83%91%E8%BE%89%E7%85%8C_slide.pdf" class="media mediafile mf_pdf" title="郑辉煌_slide.pdf">郑辉煌</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (May.14)</div>
+<ul>
+<li class="level2"><div class="li"> Final Project Presentation 3: <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%B2%88%E6%80%9D%E4%BA%AE_slide.pdf" class="media mediafile mf_pdf" title="沈思亮_slide.pdf">沈思亮</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E8%B0%A2%E4%BD%B3%E6%98%8E_slide.pdf" class="media mediafile mf_pdf" title="谢佳明_slide.pdf">谢佳明</a> 郭晓旭<img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/images/smileys/icon_cool.gif" class="middle" alt="8-)" /> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E9%87%91%E5%A4%A9%E8%A1%8C_slide.pdf" class="media mediafile mf_pdf" title="金天行_slide.pdf">金天行</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E6%9D%8E%E4%B8%80%E5%90%8C_slide.pdf" class="media mediafile mf_pdf" title="李一同_slide.pdf">李一同</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E7%8E%8B%E6%98%9F%E5%87%AF_slide.pdf" class="media mediafile mf_pdf" title="王星凯_slide.pdf">王星凯</a></div>
+</li>
+<li class="level2"><div class="li"> Final Project Presentation 4: <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E4%BD%98%E5%8F%AC%E8%87%A3_slide.pdf" class="media mediafile mf_pdf" title="佘召臣_slide.pdf">佘召臣</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E7%BD%97%E7%92%87_slide.pdf" class="media mediafile mf_pdf" title="罗璇_slide.pdf">罗璇</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E9%AB%98%E5%B2%A9%E6%9D%BE_slide.pdf" class="media mediafile mf_pdf" title="高岩松_slide.pdf">高岩松</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E8%92%8B%E8%88%9C%E5%AE%81_slide.pdf" class="media mediafile mf_pdf" title="蒋舜宁_slide.pdf">蒋舜宁</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E5%90%B4%E8%88%AA_slide.pdf" class="media mediafile mf_pdf" title="吴航_slide.pdf">吴航</a> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/%E5%BC%A0%E6%83%A0%E6%A5%9A_slide.pdf" class="media mediafile mf_pdf" title="张惠楚_slide.pdf">张惠楚</a></div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit4"><a name="resources" id="resources">Resources</a></h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://oj.acm-project.org" class="urlextern" title="http://oj.acm-project.org"  rel="nofollow">Online Judge</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://www.cs.cmu.edu/~mrmiller/15-121/" class="urlextern" title="http://www.cs.cmu.edu/~mrmiller/15-121/"  rel="nofollow">CMU Introduction to Data Structures (Fall 2010)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://www.cs.berkeley.edu/~jrs/61b/" class="urlextern" title="http://www.cs.berkeley.edu/~jrs/61b/"  rel="nofollow">Berkeley Data Structures</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/https://pt.sjtu.edu.cn/details.php?id=1149" class="urlextern" title="https://pt.sjtu.edu.cn/details.php?id=1149"  rel="nofollow">Introduction to Algorithms</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://comic.sjtu.edu.cn/down/network/ChromeStandaloneSetup.exe" class="urlextern" title="http://comic.sjtu.edu.cn/down/network/ChromeStandaloneSetup.exe"  rel="nofollow">Chrome</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://msysgit.googlecode.com/files/Git-1.7.9-preview20120201.exe" class="urlextern" title="http://msysgit.googlecode.com/files/Git-1.7.9-preview20120201.exe"  rel="nofollow">gitHub</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/_media/example-1001.7z" class="media mediafile mf_7z" title="example-1001.7z">Example for adding a new problem to OJ</a></div>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit5"><a name="contact" id="contact">Contact</a></h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Binyi Chen (陈彬毅) chancharles92 [at] gmail [dot] com</div>
+</li>
+<li class="level1"><div class="li"> Kelu Diao (刁克路) diaokelu [at] gmail [dot] com</div>
+</li>
+<li class="level1"><div class="li"> Yixin Tao (陶亦心) zealot1992 [at] hotmail [dot] com</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn/~xcyan" class="urlextern" title="http://acm.sjtu.edu.cn/~xcyan"  rel="nofollow">Xinchen Yan (严欣辰)</a> skywalkeryxc [at] gmail [dot] com 一叁玖一仈肆六二三六零</div>
+</li>
+</ul>
+
+</div>
+
+<h3 class="sectionedit6"><a name="google_group" id="google_group">Google Group</a></h3>
+<div class="level3">
+
+<p>
+
+<table border=0 style="background-color: #fff; padding: 5px;" cellspacing=0>
+  <tr><td>
+  <img src="https://web.archive.org/web/20150202182321/http://groups.google.com/intl/en/images/logos/groups_logo_sm.gif"
+         height=30 width=140 alt="Google Groups">
+  </td></tr>
+  <tr><td style="padding-left: 5px">
+  <b>Subscribe to ACM Data Structure Students List</b>
+  </td></tr>
+  <form action="https://web.archive.org/web/20150202182321/http://groups.google.com/group/acm-data-structure-students-list/boxsubscribe">
+  <tr><td style="padding-left: 5px;">
+  Email: <input type=text name=email>
+  <input type=submit name="sub" value="Subscribe">
+  </td></tr>
+</form>
+<tr><td align=right>
+  <a href="https://web.archive.org/web/20150202182321/http://groups.google.com/group/acm-data-structure-students-list">Visit this group</a>
+</td></tr>
+</table>
+
+</p>
+
+</div>
+
+<h3 class="sectionedit7"><a name="clustrmaps" id="clustrmaps">ClustrMaps</a></h3>
+<div class="level3">
+
+<p>
+
+<a href="https://web.archive.org/web/20150202182321/http://www3.clustrmaps.com/counter/maps.php?url=http://ds.acm-project.org/start?" id="clustrMapsLink"><img src="https://web.archive.org/web/20150202182321/http://www3.clustrmaps.com/counter/index2.php?url=http://ds.acm-project.org/start?" style="border:0px;" alt="Locations of visitors to this page" title="Locations of visitors to this page" id="clustrMapsImg" />
+</a>
+
+
+</p>
+
+</div>
+
+    <!-- wikipage stop -->
+  </div>
+
+  <div class="clearer"></div>
+
+  
+  <div class="stylefoot">
+
+    <div class="meta">
+      <div class="user">
+              </div>
+      <div class="doc">
+        start.txt &middot; Last modified: 2012/05/11 11:17 by xcyan      </div>
+    </div>
+
+   
+    <div class="bar" id="bar__bottom">
+      <div class="bar-left" id="bar__bottomleft">
+        <form class="button btn_source" method="post" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="edit" /><input type="hidden" name="rev" value="" /><input type="submit" value="Show pagesource" class="button" accesskey="v" title="Show pagesource [V]" /></div></form>        <form class="button btn_revs" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="revisions" /><input type="submit" value="Old revisions" class="button" accesskey="o" title="Old revisions [O]" /></div></form>              </div>
+      <div class="bar-right" id="bar__bottomright">
+                <form class="button btn_media" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="media" /><input type="submit" value="Media Manager" class="button" title="Media Manager" /></div></form>                        <form class="button btn_login" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="login" /><input type="hidden" name="sectok" value="df35b612e562af2611e34739c2799b67" /><input type="submit" value="Login" class="button" title="Login" /></div></form>        <form class="button btn_index" method="get" action="143a633a53a3b59a.html"><div class="no"><input type="hidden" name="do" value="index" /><input type="submit" value="Sitemap" class="button" accesskey="x" title="Sitemap [X]" /></div></form>        <a class="nolink" href="#dokuwiki__top"><input type="button" class="button" value="Back to top" onclick="window.scrollTo(0, 0)" title="Back to top" /></a>&nbsp;
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+  </div>
+
+  
+</div>
+
+<div class="footerinc">
+
+  <a  href="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/feed.php" title="Recent changes RSS feed"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-rss.png" width="80" height="15" alt="Recent changes RSS feed" /></a>
+
+  
+  <a  href="https://web.archive.org/web/20150202182321/http://www.dokuwiki.org/donate" title="Donate"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-donate.gif" alt="Donate" width="80" height="15" /></a>
+
+  <a  href="https://web.archive.org/web/20150202182321/http://www.php.net" title="Powered by PHP"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-php.gif" width="80" height="15" alt="Powered by PHP" /></a>
+
+  <a  href="https://web.archive.org/web/20150202182321/http://validator.w3.org/check/referer" title="Valid XHTML 1.0"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-xhtml.png" width="80" height="15" alt="Valid XHTML 1.0" /></a>
+
+  <a  href="https://web.archive.org/web/20150202182321/http://jigsaw.w3.org/css-validator/check/referer?profile=css3" title="Valid CSS"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-css.png" width="80" height="15" alt="Valid CSS" /></a>
+
+  <a  href="https://web.archive.org/web/20150202182321/http://dokuwiki.org/" title="Driven by DokuWiki"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/tpl/default/images/button-dw.png" width="80" height="15" alt="Driven by DokuWiki" /></a>
+
+
+
+</div>
+
+<div class="no"><img src="https://web.archive.org/web/20150202182321/http://acm.sjtu.edu.cn:80/ds/lib/exe/indexer.php?id=start&amp;1422900391" width="2" height="1" alt="" /></div>
+</body>
+</html>

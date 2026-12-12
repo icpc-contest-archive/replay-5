@@ -1,0 +1,2485 @@
+﻿/* begin Page */
+
+/* file checksum is 625D4934. */
+
+body
+{
+	margin: 0 auto;
+	padding: 0;
+	background-color: #DADBD6;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Page-BgTexture.jpg');
+	background-repeat: repeat;
+	background-attachment: scroll;
+	background-position: top left;
+}
+
+#art-main
+{
+	position: relative;
+	width: 100%;
+	left: 0;
+	top: 0;
+}
+
+
+
+#art-page-background-gradient
+{
+	position: absolute;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Page-BgGradient.jpg');
+	background-repeat: repeat-x;
+	top:0;
+	width:100%;
+	height: 100%;
+	
+}
+
+#art-page-background-gradient
+{
+	background-position: top left;
+}
+
+
+.cleared
+{
+	float: none;
+	clear: both;
+	margin: 0;
+	padding: 0;
+	border: none;
+	font-size:1px;
+}
+
+
+form
+{
+	padding:0 !important;
+	margin:0 !important;
+}
+
+table.position
+{
+	position: relative;
+	width: 100%;
+	table-layout: fixed;
+}
+/* end Page */
+
+/* begin Box, Sheet */
+.art-Sheet
+{
+	position:relative;
+	z-index:0;
+	margin:0 auto;
+	width: 900px;
+	min-width:53px;
+	min-height:53px;
+}
+
+.art-Sheet-body
+{
+	position: relative;
+	z-index:1;
+	padding: 6px;
+}
+
+.art-Sheet-cl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-cr
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-bc
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-tc
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-bl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-br
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-tl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-tr
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Sheet-bl
+{
+	width: 72px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-s.png');
+}
+
+.art-Sheet-br
+{
+	width: 72px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-s.png');
+}
+
+.art-Sheet-tl
+{
+	width: 72px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-s.png');
+}
+
+.art-Sheet-tr
+{
+	width: 72px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-s.png');
+}
+
+.art-Sheet-tl
+{
+	top:0;
+	left:0;
+	clip: rect(auto, 36px, 36px, auto);
+}
+
+.art-Sheet-tr
+{
+	top: 0;
+	right: 0;
+	clip: rect(auto, auto, 36px, 36px);
+}
+
+.art-Sheet-bl
+{
+	bottom: 0;
+	left: 0;
+	clip: rect(36px, 36px, auto, auto);
+}
+
+.art-Sheet-br
+{
+	bottom: 0;
+	right: 0;
+	clip: rect(36px, auto, auto, 36px);
+}
+
+.art-Sheet-bc
+{
+	left: 36px;
+	right: 36px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-h.png');
+}
+
+.art-Sheet-tc
+{
+	left: 36px;
+	right: 36px;
+	height: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-h.png');
+}
+
+.art-Sheet-tc
+{
+	top: 0;
+	clip: rect(auto, auto, 36px, auto);
+}
+
+.art-Sheet-bc
+{
+	bottom: 0;
+	clip: rect(36px, auto, auto, auto);
+}
+
+.art-Sheet-cl
+{
+	top: 36px;
+	bottom: 36px;
+	width: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-v.png');
+}
+
+.art-Sheet-cr
+{
+	top: 36px;
+	bottom: 36px;
+	width: 72px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Sheet-v.png');
+}
+
+.art-Sheet-cr
+{
+	right:0;
+	clip: rect(auto, auto, auto, 36px);
+}
+
+.art-Sheet-cl
+{
+	left:0;
+	clip: rect(auto, 36px, auto, auto);
+}
+
+.art-Sheet-cc
+{
+	position:absolute;
+	z-index:-1;
+	top: 36px;
+	left: 36px;
+	right: 36px;
+	bottom: 36px;
+	background-color: #FFFFFF;
+}
+
+
+.art-Sheet
+{
+	margin-top: 75px !important;
+}
+
+#art-page-background-glare
+{
+	min-width:900px;
+}
+
+#art-page-background-gradient
+{
+	min-width:900px;
+}
+
+#art-page-background-simple-gradient
+{
+	min-width:900px;
+}
+
+/* end Box, Sheet */
+
+/* begin Menu */
+/* menu structure */
+
+.art-menu a:hover
+{
+	text-align:left;
+	text-decoration:none;
+	outline:none;
+	letter-spacing:normal;
+	word-spacing:normal;
+}
+
+.art-menu a:visited
+{
+	text-align:left;
+	text-decoration:none;
+	outline:none;
+	letter-spacing:normal;
+	word-spacing:normal;
+}
+
+.art-menu a:link
+{
+	text-align:left;
+	text-decoration:none;
+	outline:none;
+	letter-spacing:normal;
+	word-spacing:normal;
+}
+
+.art-menu a
+{
+	text-align:left;
+	text-decoration:none;
+	outline:none;
+	letter-spacing:normal;
+	word-spacing:normal;
+}
+
+.art-menu ul
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	list-style-type: none;
+	display: block;
+}
+
+.art-menu
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	list-style-type: none;
+	display: block;
+}
+
+.art-menu li
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: block;
+	float: left;
+	position: relative;
+	z-index: 5;
+	background:none;
+}
+
+.art-menu li:hover
+{
+	z-index: 10000;
+	white-space: normal;
+}
+
+.art-menu li li
+{
+	float: none;
+}
+
+.art-menu ul
+{
+	visibility: hidden;
+	position: absolute;
+	z-index: 10;
+	left: 0;
+	top: 0;
+	background:none;
+}
+
+.art-menu li:hover>ul
+{
+	visibility: visible;
+	top: 100%;
+}
+
+.art-menu li li:hover>ul
+{
+	top: 0;
+	left: 100%;
+}
+
+.art-menu ul:after
+{
+	content: ".";
+	height: 0;
+	display: block;
+	visibility: hidden;
+	overflow: hidden;
+	clear: both;
+}
+
+.art-menu:after
+{
+	content: ".";
+	height: 0;
+	display: block;
+	visibility: hidden;
+	overflow: hidden;
+	clear: both;
+}
+.art-menu ul
+{
+	min-height: 0;
+}
+
+.art-menu
+{
+	min-height: 0;
+}
+
+.art-menu ul
+{
+	background-image: url(https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/spacer.gif);
+	padding: 10px 30px 30px 30px;
+	margin: -10px 0 0 -30px;
+}
+
+.art-menu ul ul
+{
+	padding: 30px 30px 30px 10px;
+	margin: -30px 0 0 -10px;
+}
+
+
+
+
+
+/* menu structure */
+
+.art-menu
+{
+	padding: 3px 15px 3px 15px;
+}
+
+.art-nav
+{
+	position: relative;
+	height: 28px;
+	z-index: 100;
+}
+
+
+/* end Menu */
+
+/* begin MenuItem */
+.art-menu ul li
+{
+	clear: both;
+}
+
+.art-menu a
+{
+	position:relative;
+	display: block;
+	overflow:hidden;
+	height: 22px;
+	cursor: pointer;
+	text-decoration: none;
+	margin-right: 2px;
+	margin-left: 2px;
+}
+
+
+.art-menu a .l
+{
+	position:absolute;
+	display: block;
+	top:0;
+	z-index:-1;
+	height: 66px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/MenuItem.png');
+}
+
+
+.art-menu a .r
+{
+	position:absolute;
+	display: block;
+	top:0;
+	z-index:-1;
+	height: 66px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/MenuItem.png');
+}
+
+.art-menu a .l
+{
+	left:0;
+	right:3px;
+}
+
+.art-menu a .r
+{
+	width:406px;
+	right:0;
+	clip: rect(auto, auto, auto, 403px);
+}
+
+.art-menu a .t 
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: #000000;
+	padding: 0 20px;
+	margin: 0 3px;
+	line-height: 22px;
+	text-align: center;
+}
+
+.art-menu a:hover .r
+{
+	top:-22px;
+}
+
+.art-menu a:hover .l
+{
+	top:-22px;
+}
+
+.art-menu li:hover > a .r
+{
+	top:-22px;
+}
+
+.art-menu li:hover > a .l
+{
+	top:-22px;
+}
+
+.art-menu li:hover a .r
+{
+	top:-22px;
+}
+
+.art-menu li:hover a .l
+{
+	top:-22px;
+}
+.art-menu a:hover .t
+{
+	color: #ECF3ED;
+}
+
+.art-menu li:hover a .t
+{
+	color: #ECF3ED;
+}
+
+.art-menu li:hover>a .t
+{
+	color: #ECF3ED;
+}
+
+
+.art-menu a.active .r
+{
+	top: -44px;
+}
+
+
+.art-menu a.active .l
+{
+	top: -44px;
+}
+
+.art-menu a.active .t
+{
+	color: #BFCFC0;
+}
+
+
+/* end MenuItem */
+
+/* begin MenuSeparator */
+.art-nav .art-menu-separator
+{
+	display: block;
+	width: 1px;
+	height: 22px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/MenuSeparator.png');
+}
+
+/* end MenuSeparator */
+
+/* begin MenuSubItem */
+.art-menu ul a
+{
+	display:block;
+	text-align: center;
+	white-space: nowrap;
+	height: 26px;
+	width: 180px;
+	overflow:hidden;
+	line-height: 26px;
+	margin-right: auto;
+
+
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/subitem-bg.png');
+	background-position: left top;
+	background-repeat: repeat-x;
+	border-width: 1px;
+	border-style: solid;
+	border-color: #445A46;
+}
+
+.art-nav ul.art-menu ul span span
+{
+	display: inline;
+	float: none;
+	margin: inherit;
+	padding: inherit;
+	background-image: none;
+	text-align: inherit;
+	text-decoration: inherit;
+}
+
+.art-nav ul.art-menu ul span
+{
+	display: inline;
+	float: none;
+	margin: inherit;
+	padding: inherit;
+	background-image: none;
+	text-align: inherit;
+	text-decoration: inherit;
+}
+
+.art-nav ul.art-menu ul span span
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-nav ul.art-menu ul span
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul a:active
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul a:hover
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul a:visited
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul a:link
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul a
+{
+	text-align: left;
+	text-indent: 12px;
+	text-decoration: none;
+	line-height: 26px;
+	color: #F0F1EF;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+}
+
+.art-menu ul ul a
+{
+	margin-left: auto;
+}
+
+.art-menu ul li a:hover
+{
+	color: #000000;
+	border-color: #9FB7A1;
+	background-position: 0 -26px;
+}
+
+.art-menu ul li:hover>a
+{
+	color: #000000;
+	border-color: #9FB7A1;
+	background-position: 0 -26px;
+}
+
+.art-nav .art-menu ul li a:hover span span
+{
+	color: #000000;
+}
+
+.art-nav .art-menu ul li a:hover span
+{
+	color: #000000;
+}
+
+.art-nav .art-menu ul li:hover > a span span
+{
+	color: #000000;
+}
+
+
+.art-nav .art-menu ul li:hover > a span
+{
+	color: #000000;
+}
+
+
+/* end MenuSubItem */
+
+/* begin Header */
+div.art-Header
+{
+	margin: 0 auto;
+	position: relative;
+	z-index:0;
+	width: 888px;
+	height: 250px;
+}
+
+
+div.art-Header-jpeg
+{
+	position: absolute;
+	z-index:-1;
+	top: 0;
+	left: 0;
+	width: 888px;
+	height: 250px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Header.jpg');
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+/* end Header */
+
+/* begin Logo */
+.art-Logo
+{
+	display : block;
+	position: absolute;
+	left: 10px;
+	top: 92px;
+	width: 868px;
+}
+
+h1.art-Logo-name
+{
+	display: block;
+	text-align: center;
+}
+
+h1.art-Logo-name a:hover
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 39px;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+h1.art-Logo-name a:visited
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 39px;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+h1.art-Logo-name a:link
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 39px;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+h1.art-Logo-name a
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 39px;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+h1.art-Logo-name
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 39px;
+	font-style: normal;
+	font-weight: bold;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+.art-Logo-text
+{
+	display: block;
+	text-align: center;
+}
+
+.art-Logo-text a
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 19px;
+	font-style: normal;
+	font-weight: bold;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+
+.art-Logo-text
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 19px;
+	font-style: normal;
+	font-weight: bold;
+	text-transform: uppercase;
+	padding:0;
+	margin:0;
+	color: #000000 !important;
+}
+/* end Logo */
+
+/* begin ContentLayout */
+.art-contentLayout
+{
+	position: relative;
+	margin-bottom: 2px;
+	width: 888px;
+}
+/* end ContentLayout */
+
+/* begin Box, Block */
+.art-Block
+{
+	position:relative;
+	z-index:0;
+	margin:0 auto;
+	min-width:15px;
+	min-height:15px;
+}
+
+.art-Block-body
+{
+	position: relative;
+	z-index:1;
+	padding: 8px;
+}
+
+.art-Block-cl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-cr
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-bc
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-tc
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-bl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-br
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-tl
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-tr
+{
+	position:absolute;
+	z-index:-1;
+}
+
+.art-Block-bl
+{
+	width: 26px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-s.png');
+}
+
+.art-Block-br
+{
+	width: 26px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-s.png');
+}
+
+.art-Block-tl
+{
+	width: 26px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-s.png');
+}
+
+.art-Block-tr
+{
+	width: 26px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-s.png');
+}
+
+.art-Block-tl
+{
+	top:0;
+	left:0;
+	clip: rect(auto, 13px, 13px, auto);
+}
+
+.art-Block-tr
+{
+	top: 0;
+	right: 0;
+	clip: rect(auto, auto, 13px, 13px);
+}
+
+.art-Block-bl
+{
+	bottom: 0;
+	left: 0;
+	clip: rect(13px, 13px, auto, auto);
+}
+
+.art-Block-br
+{
+	bottom: 0;
+	right: 0;
+	clip: rect(13px, auto, auto, 13px);
+}
+
+.art-Block-bc
+{
+	left: 13px;
+	right: 13px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-h.png');
+}
+
+.art-Block-tc
+{
+	left: 13px;
+	right: 13px;
+	height: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-h.png');
+}
+
+.art-Block-tc
+{
+	top: 0;
+	clip: rect(auto, auto, 13px, auto);
+}
+
+.art-Block-bc
+{
+	bottom: 0;
+	clip: rect(13px, auto, auto, auto);
+}
+
+.art-Block-cl
+{
+	top: 13px;
+	bottom: 13px;
+	width: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-v.png');
+}
+
+.art-Block-cr
+{
+	top: 13px;
+	bottom: 13px;
+	width: 26px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Block-v.png');
+}
+
+.art-Block-cr
+{
+	right:0;
+	clip: rect(auto, auto, auto, 13px);
+}
+
+.art-Block-cl
+{
+	left:0;
+	clip: rect(auto, 13px, auto, auto);
+}
+
+.art-Block-cc
+{
+	position:absolute;
+	z-index:-1;
+	top: 13px;
+	left: 13px;
+	right: 13px;
+	bottom: 13px;
+	background-color: #DFE7E0;
+}
+
+
+.art-Block
+{
+	margin: 10px;
+}
+
+/* end Box, Block */
+
+/* begin BlockHeader */
+.art-BlockHeader
+{
+	position:relative;
+	z-index:0;
+	height: 30px;
+	padding: 0 11px;
+	margin-bottom: 0px;
+}
+
+.art-BlockHeader .t
+{
+	height: 30px;
+	color: #000000;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: bold;
+	text-transform: uppercase;
+	white-space : nowrap;
+	padding: 0 6px;
+	line-height: 30px;
+}
+
+
+
+
+
+.art-header-tag-icon
+{
+	display:inline-block;
+	background-position:left top;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/BlockHeaderIcon.png');
+	padding:0 0 0 15px;
+	background-repeat: no-repeat;
+	min-height: 15px;
+	margin: 0 0 0 5px;
+}
+
+
+/* end BlockHeader */
+
+/* begin Box, BlockContent */
+.art-BlockContent
+{
+	position:relative;
+	z-index:0;
+	margin:0 auto;
+	min-width:1px;
+	min-height:1px;
+}
+
+.art-BlockContent-body
+{
+	position: relative;
+	z-index:1;
+	padding: 11px;
+}
+
+
+
+.art-BlockContent-body
+{
+	color:#35372F;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+}
+
+.art-BlockContent-body a:link
+{
+	color: #3B5E3E;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: underline;
+}
+
+.art-BlockContent-body a.visited
+{
+	color: #4F5247;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: underline;
+}
+
+.art-BlockContent-body a:visited
+{
+	color: #4F5247;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: underline;
+}
+
+.art-BlockContent-body a.hover
+{
+	color: #359C3E;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: none;
+}
+
+.art-BlockContent-body a:hover
+{
+	color: #359C3E;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: none;
+}
+
+.art-BlockContent-body ul
+{
+	list-style-type: none;
+	color: #5A5D51;
+	margin:0;
+	padding:0;
+}
+
+.art-BlockContent-body li
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+}
+
+.art-BlockContent-body ul li
+{
+	padding:0px 0 0px 12px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/BlockContentBullets.png');
+	background-repeat:no-repeat;
+	margin:0.5em 0 0.5em 0;
+	line-height:1.2em;
+}
+
+/* end Box, BlockContent */
+
+/* begin Box, Post */
+.art-Post
+{
+	position:relative;
+	z-index:0;
+	margin:0 auto;
+	min-width:1px;
+	min-height:1px;
+}
+
+.art-Post-body
+{
+	position: relative;
+	z-index:1;
+	padding: 10px;
+}
+
+
+
+.art-Post
+{
+	margin: 10px;
+}
+
+/* Start images */
+a img
+{
+	border: 0;
+}
+
+img.art-article
+{
+	margin: 1em;
+}
+
+.art-article img
+{
+	margin: 1em;
+}
+
+.art-metadata-icons img
+{
+	border: none;
+	vertical-align: middle;
+	margin:2px;
+}
+/* Finish images */
+
+/* Start tables */
+
+table.art-article
+{
+	border-collapse: collapse;
+	margin: 1px;
+	width:auto;
+}
+
+.art-article table
+{
+	border-collapse: collapse;
+	margin: 1px;
+	width:auto;
+}
+
+.art-article td
+{
+	background-color:Transparent;
+}
+
+.art-article th
+{
+	background-color:Transparent;
+}
+
+table.art-article .art-article tr
+{
+	background-color:Transparent;
+}
+
+.art-article table
+{
+	background-color:Transparent;
+}
+
+.art-article td
+{
+	padding: 2px;
+	border: solid 1px #252621;
+	vertical-align: top;
+	text-align:left;
+}
+
+.art-article th
+{
+	padding: 2px;
+	border: solid 1px #252621;
+	vertical-align: top;
+	text-align:left;
+}
+
+.art-article th
+{
+	text-align:center;
+	vertical-align:middle;
+	padding: 7px;
+}
+
+/* Finish tables */
+/* end Box, Post */
+
+/* begin PostHeaderIcon */
+.art-PostHeaderIcon-wrapper
+{
+	text-decoration:none;
+	margin: 0.2em 0;
+	padding: 0;
+	font-weight:normal;
+	font-style:normal;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-variant:normal;
+	text-decoration:none;
+	font-variant:normal;
+	text-transform:none;
+	text-align:left;
+	text-indent:0;
+	line-height:inherit;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper a:hover
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper a:visited
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper a:link
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper a
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 0px;
+	text-transform: uppercase;
+	color: #314E34;
+}
+
+.art-PostHeaderIcon-wrapper img
+{
+	border:none;
+	vertical-align: middle;
+	margin:0;
+}
+/* end PostHeaderIcon */
+
+/* begin PostHeader */
+.art-PostHeader a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #3B5E3E;
+}
+
+.art-PostHeader a.visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: none;
+  color: #58745A;
+}
+
+.art-PostHeader a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: none;
+  color: #58745A;
+}
+
+.art-PostHeader a.hovered
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  color: #359C3E;
+}
+
+.art-PostHeader a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  color: #359C3E;
+}
+/* end PostHeader */
+
+/* begin PostContent */
+/* Content Text Font & Color (Default) */
+body
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: normal;
+  color: #42443B;
+}
+
+.art-PostContent
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-align: justify;
+  color: #42443B;
+}
+
+
+/* Start Content link style */
+/*
+The right order of link pseudo-classes: Link-Visited-Hover-Focus-Active.
+http://www.w3schools.com/CSS/css_pseudo_classes.asp
+http://meyerweb.com/eric/thoughts/2007/06/11/who-ordered-the-link-states/
+*/
+a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  letter-spacing: 1px;
+  color: #456E48;
+}
+
+/* Adds special style to an unvisited link. */
+a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  letter-spacing: 1px;
+  color: #456E48;
+}
+
+/* Adds special style to a visited link. */
+a.visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  letter-spacing: 1px;
+  color: #797E6D;
+}
+
+a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: underline;
+  letter-spacing: 1px;
+  color: #797E6D;
+}
+
+/* :hover - adds special style to an element when you mouse over it. */
+a.hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: none;
+  letter-spacing: 1px;
+  color: #359C3E;
+}
+
+a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  text-decoration: none;
+  letter-spacing: 1px;
+  color: #359C3E;
+}
+
+/* Finish Content link style */
+
+/* Resert some headings default style & links default style for links in headings*/
+h6 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h5 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h4 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h3 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h2 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h6 a:hover h1 a:visited
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h5 a:hover
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h4 a:hover
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h3 a:hover
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h2 a:hover
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h6 a h1 a:hover
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h5 a
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h4 a
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h3 a
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h2 a
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h1 a
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h6
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h5
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h4
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h3
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h2
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+h1
+{
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+
+/* Start Content headings Fonts & Colors  */
+h1 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h1 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h1 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h1 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h1
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h2 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h2 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h2 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h2 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h2
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: left;
+  color: #456E48;
+}
+
+h3 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #658668;
+}
+
+h3 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #658668;
+}
+
+h3 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #658668;
+}
+
+h3 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #658668;
+}
+
+h3
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #658668;
+}
+
+h4 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h4 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h4 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h4 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h4
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h5 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h5 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h5 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h5 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h5
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h6 a:hover
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h6 a:visited
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h6 a:link
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h6 a
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+
+h6
+{
+  font-family: Georgia, "Times New Roman", Times, Serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #42443B;
+}
+/* Finish Content headings Fonts & Colors  */
+/* end PostContent */
+
+/* begin PostBullets */
+/* Start Content list */
+ul
+{
+	color: #151613;
+	margin:1em 0 1em 2em;
+	padding:0;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	text-align: left;
+	margin-left: 12px;
+}
+
+ol
+{
+	color: #151613;
+	margin:1em 0 1em 2em;
+	padding:0;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 12px;
+	text-align: left;
+	margin-left: 12px;
+}
+
+li ul
+{
+	margin:0.5em 0 0.5em 2em;
+	padding:0;
+}
+
+li ol
+{
+	margin:0.5em 0 0.5em 2em;
+	padding:0;
+}
+
+li 
+{
+	margin:0.2em 0;
+	padding:0;
+}
+
+ul
+{
+	list-style-type: none;
+}
+
+ol
+{
+	list-style-position:inside;
+	
+}
+
+
+
+.art-Post li
+{
+	padding:0px 0 0px 18px;
+	line-height:1.2em;
+}
+
+.art-Post ul ol li
+{
+	background: none;
+	padding-left:0;
+}
+
+.art-Post ol li
+{
+	background: none;
+	padding-left:0;
+}
+
+.art-Post ol ul li 
+{
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/PostBullets.png');
+	background-repeat:no-repeat;
+	padding-left:18px;
+}
+
+
+.art-Post ul li 
+{
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/PostBullets.png');
+	background-repeat:no-repeat;
+	padding-left:18px;
+}
+
+
+/* Finish Content list */
+/* end PostBullets */
+
+/* begin PostQuote */
+/* Start blockquote */
+blockquote p
+{
+	color:#0B0F0B;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-style: italic;
+	font-weight: normal;
+	text-align: left;
+}
+
+blockquote
+{
+		margin:10px 10px 10px 50px;
+	padding:5px 5px 5px 28px;
+	background-color:#C0D8C2;
+	background-image:url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/PostQuote.png');
+	background-position:left top;
+	background-repeat:no-repeat;
+}
+
+
+/* Finish blockuote */
+/* end PostQuote */
+
+/* begin Button */
+.art-button-wrapper .art-button
+{
+	display:inline-block;
+	width: auto;
+	outline:none;
+	border:none;
+	background:none;
+	line-height:29px;
+	margin:0 !important;
+	padding:0 !important;
+	overflow: visible;
+	cursor: default;
+	text-decoration: none !important;
+	z-index:0;
+}
+
+.art-button-wrapper
+{
+	display:inline-block;
+	position:relative;
+	height: 29px;
+	overflow:hidden;
+	white-space: nowrap;
+	width: auto;
+	z-index:0;
+}
+
+.art-button-wrapper .art-button
+{
+	display:block;
+	height: 29px;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: bold;
+	white-space: nowrap;
+	text-align: left;
+	padding: 0 14px !important;
+	line-height: 29px;
+	text-decoration: none !important;
+	color: #EEEEEC !important;
+}
+
+select
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: bold;
+}
+
+input
+{
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: bold;
+}
+
+.art-button:hover
+{
+	color: #B3C6B5 !important;
+	text-decoration: none !important;
+}
+
+.art-button-wrapper.hover .art-button
+{
+	color: #B3C6B5 !important;
+	text-decoration: none !important;
+}
+
+.art-button-wrapper.active .art-button
+{
+	color: #ECF3ED !important;
+}
+
+.art-button-wrapper .r
+{
+	display:block;
+	position:absolute;
+	z-index:-1;
+	height: 87px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Button.png');
+}
+
+.art-button-wrapper .l
+{
+	display:block;
+	position:absolute;
+	z-index:-1;
+	height: 87px;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Button.png');
+}
+
+.art-button-wrapper .l
+{
+	left:0;
+	right:14px;
+}
+
+.art-button-wrapper .r
+{
+	width:421px;
+	right:0;
+	clip: rect(auto, auto, auto, 407px);
+}
+
+.art-button-wrapper.hover .r
+{
+	top: -29px;
+}
+
+.art-button-wrapper.hover .l
+{
+	top: -29px;
+}
+
+.art-button-wrapper.active .r
+{
+	top: -58px;
+}
+
+
+.art-button-wrapper.active .l
+{
+	top: -58px;
+}
+
+
+/* end Button */
+
+/* begin Footer */
+.art-Footer
+{
+	position:relative;
+	z-index:0;
+	overflow:hidden;
+	width: 888px;
+	margin: 5px auto 0px auto;
+}
+
+.art-Footer .art-Footer-inner
+{
+	height:1%;
+	position: relative;
+	z-index: 0;
+	padding: 8px;
+	text-align: center;
+}
+
+.art-Footer .art-Footer-background
+{
+	position:absolute;
+	z-index:-1;
+	background-repeat:no-repeat;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/Footer.png');
+	width: 888px;
+	height: 150px;
+	bottom:0;
+	left:0;
+}
+
+
+.art-rss-tag-icon
+{
+	position: relative;
+	display:block;
+	float:left;
+	background-image: url('https://web.archive.org/web/20140501084027im_/http://web.cs.dal.ca/~anh/images/rssIcon.png');
+	background-position: center right;
+	background-repeat: no-repeat;
+	margin: 0 5px 0 0;
+	height: 24px;
+	width: 24px;
+}
+
+
+
+
+.art-Footer .art-Footer-text p
+{
+	margin: 0;
+}
+
+.art-Footer .art-Footer-text
+{
+	display:inline-block;
+	color:#42443B;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	font-size: 11px;
+	font-style: italic;
+	font-weight: normal;
+}
+
+.art-Footer .art-Footer-text a:link
+{
+	text-decoration: none;
+	color: #3B5E3E;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: underline;
+}
+
+.art-Footer .art-Footer-text a:visited
+{
+	text-decoration: none;
+	color: #696D5F;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: underline;
+}
+
+.art-Footer .art-Footer-text a:hover
+{
+	text-decoration: none;
+	color: #161D17;
+	font-family: Georgia, "Times New Roman", Times, Serif;
+	text-decoration: none;
+}
+/* end Footer */
+
+/* begin PageFooter */
+.art-page-footer a:hover
+{
+	font-family:Arial;
+	font-size:10px;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-style:normal;
+	font-weight:normal;
+	text-decoration:underline;
+	color:#58745A;
+}
+
+.art-page-footer a:visited
+{
+	font-family:Arial;
+	font-size:10px;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-style:normal;
+	font-weight:normal;
+	text-decoration:underline;
+	color:#58745A;
+}
+
+.art-page-footer a:link
+{
+	font-family:Arial;
+	font-size:10px;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-style:normal;
+	font-weight:normal;
+	text-decoration:underline;
+	color:#58745A;
+}
+
+.art-page-footer a
+{
+	font-family:Arial;
+	font-size:10px;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-style:normal;
+	font-weight:normal;
+	text-decoration:underline;
+	color:#58745A;
+}
+
+.art-page-footer
+{
+	font-family:Arial;
+	font-size:10px;
+	letter-spacing:normal;
+	word-spacing:normal;
+	font-style:normal;
+	font-weight:normal;
+	text-decoration:underline;
+	color:#58745A;
+}
+
+.art-page-footer
+{
+	margin:1em;
+	text-align:center;
+	text-decoration:none;
+	color:#696D5F;
+}
+/* end PageFooter */
+
+/* begin LayoutCell */
+.art-contentLayout .art-content
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 445px;
+}
+.art-contentLayout .art-content-sidebar1
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 666px;
+}
+.art-contentLayout .art-content-sidebar2
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 666px;
+}
+.art-contentLayout .art-content-wide
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 887px;
+}
+/* end LayoutCell */
+
+/* begin LayoutCell */
+.art-contentLayout .art-sidebar1
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 221px;
+}
+/* end LayoutCell */
+
+/* begin LayoutCell */
+.art-contentLayout .art-sidebar2
+{
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	float: left;
+	overflow: hidden;
+	width: 221px;
+}
+/* end LayoutCell */
+
+

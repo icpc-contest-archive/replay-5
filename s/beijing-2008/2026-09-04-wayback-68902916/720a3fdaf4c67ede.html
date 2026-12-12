@@ -1,0 +1,133 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/FAQ">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<TITLE>北京交通大学ACM网站</TITLE>
+<link href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/index.css" rel="stylesheet" type="text/css" />
+<link rel="icon" href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/images/favicon.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/images/favicon.ico" type="image/x-icon" />
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/FAQ">http://acm.bjtu.edu.cn/OnlineJudge/FAQ (2009-02-12 12:27)</a> (Wayback snapshot 2009-02-12 12:27; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn/OnlineJudge/FAQ">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/FAQ">live</a></div>
+
+
+
+<div id="all_head">
+<div id="bjtu_oj" ><img  alt="北京交通大学Online Judge"src="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/images/bjtu_oj.png" /></div>
+<div  id="nav" align="center">
+ <table>
+  <tr class="guider_title">
+	<td width="20%">Online Judge</td>
+	<td width="20%">Contests</td>
+	<td width="20%">Problems</td>
+	<td width="20%">Discuss</td>
+	<td>Users</td>
+  </tr>
+  <tr class="guider">
+    <td><a  href="">Home Page</a><br />
+     <a  href="6ab15e6404a10588.html">Hall of Frame</a><br/>
+<a  href="4d8d45c23d2b5afb.html">计科06级算法课</a> 
+    <td><a href="c8a5f018efa7fd60.html" >Running Contests</a><br />
+      <a href="2b527265fbdfffa0.html">Scheduled Contests</a><br />
+      <a href="8237773cc1617c8c.html" >All Contests</a>
+      </td>
+    <td><form name="problem_id" action="3fb94307f2a3de9c.html"><a href="2caf88434f530293.html"  >Problems List</a><br/>
+	<a href="2eba4c6a8114e69b.html" >Online Status</a><br/>
+      Prob ID:<input size=4 width=4 name="problem_id"/><input type="submit" value="Go" height=200/></form> </td>
+    <td><a href="720a3fdaf4c67ede.html">F.A.Q.</a><br />
+      <a href="363b2df34e60bb50.html">Discussion Board</a><br />
+      <a href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/contact">Contact Admin</a>
+      </td>
+    <td>
+     <a href="https://web.archive.org/web/20090212122749/http://acm.bjtu.edu.cn:80/OnlineJudge/Login">Login</a><br />     
+      <a href="9bbdc9f530cd2b6a.html">Register</a><br />
+      
+	<a href="5ecc1262dee011c7.html">User Rank</a>
+	</td>
+  </tr></table>
+</div>
+<div  id="news"><span>
+      <marquee direction="left" loop="-1"  id="sliding" onmouseover="this.stop()" onmouseout="this.start()">
+        
+  </marquee></span>
+</div></div>
+
+<div id="all_middle">
+<H1>F.A.Q.(Chinese)</H1>
+<div id="faq">
+<TABLE cellSpacing=0 cellPadding=10 width="100%" >
+<TBODY><!-- ================================================================================== -->
+<TR class=question>
+<TD colSpan=2>我的程序为什么不能编译通过呢？</TD></TR>
+<TR class=answer>
+<TD width=0></TD>
+<TD>
+</br>
+<P><STRONG>Online Judge 要求C/C++程序符合Ansi标准：</STRONG></P>
+<P>ANSI 标准和 Microsoft Visual C++ 存在一些不同的地方，比如：</P><PRE>0)  main函数必须声明为int ，也就是<STRONG> void main()</STRONG> 必须变成<STRONG> int main()</STRONG> 
+VC同样可使用int main，只是程序最后需要 return 0;。
+1)  Microsoft Visual C++ 可以将 main 函数声明为 void，而 ANSI 中必须为 int main
+2)  sqrt() 的可能用法：  sqrt(double (x)); //强制转换为double
+3)  OnlineJudge 中如何使用64位数？ 
+定义64位数使用 long long 类型，输出格式串中使用 %lld 表示64位数。 
+
+</PRE></TD></TR>
+<TR class=question>
+<TD colSpan=2>Online Judge 评判结果分别表示什么意思？</TD></TR>
+<TR class=answer>
+<TD width=0></TD>
+<TD>
+</br>
+<P>当你提交的程序被Online Judge评判完毕后，通常结果将立刻返回，或者你也可以在“Solutions”页看到评判结果。<BR><BR>详细测试多数据测试模式下，将显示出各个测试数据的测试结果，并且无论结果如何，都会用所有测试数据进行测试。<BR>而一般多测试模式下，如果全对，则为Accepted；若其中某次数据出错，则评测中止，并返回此数据出错的信息。<BR><BR>常见的Online Judge将评判结果分为如下几类：</P>
+<P><SPAN class=STYLE1><FONT color=#ff0000>Accepted</FONT></SPAN><BR>　　 程序的输出完全满足题意，通过了全部的测试数据的测试。</P>
+<P><SPAN class=STYLE1><FONT color=#666600>Wrong Answer</FONT></SPAN><BR>　　 你的程序顺利地运行完毕并正常退出，但是输出的结果却是错误的。<BR>　　 注意：有的题包含多组测试数据，你的程序只要有一组数据是错误的，结果就是WA。</P>
+<P><SPAN class=STYLE1><FONT color=#669933>Presentation Error</FONT></SPAN> <BR>　　 你的程序输出的答案是正确的，但输出格式不对，比如多写了一些空格、换行。<BR>　　 请注意，大部分程序的输出，都要求最终输出一个换行。<BR>　　 不过，计算机程序是很难准确判断PE错误的，所以，很多PE错误都会被评判成WA。</P>
+<P><SPAN class=STYLE1>Compile Error</SPAN><BR>　　 你的程序没有通过编译。你可以点击文字上的链接，查看详细的出错信息，对照此信息，可以找出出错原因。<BR>一般来说，这种错误主要是由 Linux 环境下相关编译器与你使用的本地编译器之间的差异造成的<BR></P>
+<P><SPAN class=STYLE1><FONT color=orange>Time Limit Exceeded</FONT></SPAN><BR>　　 你的程序运行的时间超过了该题规定的最大时间，你的程序被Online Judge强行终止。<BR>　　 注意：TE并不能说明你的程序的运行结果是对还是错，只能说明你的程序用了太多的时间。</P>
+<P><SPAN class=STYLE1><FONT color=orange>Memory Limit Exceeded</FONT> </SPAN><BR>　　 你的程序运行时使用的内存，超过了该题规定的最大限制，或者你的程序申请内存失败，你的程序将被Online Judge强行终止。<BR>　　 注意：ML并不能说明你的程序的运行结果是对还是错，只能说明你的程序用了或者申请了太多的内存。</P>
+<P><SPAN class=STYLE1><FONT color=orange>Runtime Error</FONT></SPAN><BR>　　 你的程序出现了“运行时错误”。<BR>　　 大部分情况下，系统将返回给你一个Runtime Error的编号，由SIG或FPE开头，后面跟随一个整数。具体的解释请点击此处查看。</A><BR></P>
+<P><SPAN class=STYLE1><FONT color=#000000>System Error</FONT></SPAN><BR>　　 系统发生了错误。由于异常因素导致系统没有正常运作。我们尽力保证系统的稳定运行，但如您遇此情况，请联系管理员。</P></TD></TR><!-- ================================================================================== -->
+</br>
+<TR class=question>
+<TD colSpan=2>Online Judge 支持哪些编程语言？</TD></TR>
+<TR class=answer>
+<TD width=0></TD>
+<TD><PRE></br>到目前为止，本 Online Judge 已经支持 C、C++、JAVA 编程语言
+
+</PRE></TD></TR>
+<TR class=question>
+<TD colSpan=2>如果题目包含多组测试数据，我应该在何时输出我的结果？</TD></TR>
+<TR class=answer>
+<TD width=0></TD>
+
+<TD><pre>
+
+OnlineJudge中，你的程序的输入和输出是相互独立的，因此，每当处理完一组测试数据，就应当按题目要求进行相应的输出操作。而<STRONG>不必</STRONG>将所有结果储存起来一起输出。
+
+</pre></TD></TR>
+<TR class=question>
+<TD colSpan=2>GCC 中如何使用64位数？</TD></TR>
+<TR class=answer>
+<TD width=0></TD>
+<TD><pre>
+
+定义64位数使用 long long 类型，输出格式串中使用 <STRONG>%<SPAN class=STYLE2>ll</SPAN>d</STRONG> 表示64位数。
+
+</pre></TD></TR>
+</TBODY>
+</TABLE>
+</div><div id="tail"><hr />
+Copyright &copy; 2008 BJTU-OJ Web Team. All Rights Reserved.<br />
+Beijing Jiaotong University Online Judge Version 2 Beta 2
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/6.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>SCUSA</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20250208121652/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/main-style.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/6.php">https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/6.php (2025-02-08 12:16)</a> (Wayback snapshot 2025-02-08 12:16; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20250208121652/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/6.php">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/6.php">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20250208121652/http://acm.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20250208121652/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/scusa.gif" width=95 height=76 border=0 alt="South Central Regional"></a>
+<a href="https://web.archive.org/web/20250208121652/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20250208121652/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20250208121652/http://acm.cct.lsu.edu/"><img src="https://web.archive.org/web/20250208121652/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/aaa.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+</div>
+
+
+
+<div class="">
+<center>
+<h2>1997-98 North Central Regionals</h2>
+<strong><font face="Arial,Helvetica">Numerically Speaking -- Problem 6</font></strong>
+</center>
+<p>
+
+
+A developer of crossword puzzles (and other similar word games) has decided
+to develop a mapping between every possible word with from one to twenty
+characters and unique integers.  The mapping is very simple, with the ordering
+being done first by the length of the word, and then alphabetically.
+Part of the list is shown below.
+<p>
+
+<pre>
+    a          1
+    b          2
+    ...
+    z          26
+    aa         27
+    ab         28
+    ...
+    snowfall   157,118,051,752
+    ...
+</pre>
+<p>
+
+Your job in this problem is to develop a program which can translate, bidirectionally,
+between the unique word numbers and the corresponding words.
+<p>
+
+<h3>Input</h3>
+Input to the program is a list of words and numbers, one per line starting
+in column one, followed by a line containing a single asterisk in column one.
+A number will consist only of decimal digits (0 through 9) followed immediately
+by the end of line (that is, there will be no commas in input numbers).  A word
+will consist of between one and twenty lowercase alphabetic characters (a
+through z).
+
+<h3>Output</h3>
+The output is to contain a single line for each word or number in the input data.
+This line is to contain the word starting in column one, followed by an appropriate
+number of blanks, and the corresponding word number starting in column 23.  Word
+numbers that have more than three digits must be separated by commas at thousands,
+millions, and so forth.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+29697684282993
+transcendental
+28011622636823854456520
+computationally
+zzzzzzzzzzzzzzzzzzzz
+*
+</pre>
+
+<h3>Expected Output</h3>
+<pre>
+elementary            29,697,684,282,993
+transcendental        51,346,529,199,396,181,750
+prestidigitation      28,011,622,636,823,854,456,520
+computationally       232,049,592,627,851,629,097
+zzzzzzzzzzzzzzzzzzzz  20,725,274,851,017,785,518,433,805,270
+</pre>
+<p>
+
+</div>
+<div class="footer">The statements and opinions included in these pages are those of the  only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 </div>
+</div>
+
+</body>
+</html>
+
+

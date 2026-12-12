@@ -1,0 +1,207 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/6.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Planets</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> math
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># The maximum diameter of a planet is 1,000,000 km, which means that</font></i>
+<i><font color="#9A1900"># the maximum distance between two cities is half of the circumference.</font></i>
+<i><font color="#9A1900"># pi * 1000000 / 2 = ~1570796 ... so let's call infinity 100,000,000.</font></i>
+<font color="#009900">INFINITY</font> <font color="#990000">=</font> <font color="#993399">100000000.0</font>
+
+<i><font color="#9A1900"># Yeah, classes structures blah.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">###</font></i>
+<i><font color="#9A1900"># llToVector takes a latitude and longitude and returns a unit vector</font></i>
+<i><font color="#9A1900"># pointing from the center of the planet to that point on the globe.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">llToVector</font></b><font color="#990000">(</font>latitude<font color="#990000">,</font> longitude<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First, let's get them in degrees.</font></i>
+   theta <font color="#990000">=</font> <b><font color="#000000">float</font></b><font color="#990000">(</font><font color="#993399">90</font> <font color="#990000">-</font> latitude<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Note that this is probably not the /real/ longitudinal degrees,</font></i>
+   <i><font color="#9A1900"># but as long as we're consistent with this calculation, it's</font></i>
+   <i><font color="#9A1900"># irrelevant; even if the cities are all 180 degrees away from</font></i>
+   <i><font color="#9A1900"># their "real" locations, they're /all/ 180 degrees away, so the</font></i>
+   <i><font color="#9A1900"># relative distances are identical.</font></i>
+   phi <font color="#990000">=</font> <b><font color="#000000">float</font></b><font color="#990000">(</font>longitude<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Math functions require radians.  I would like to point out that</font></i>
+   <i><font color="#9A1900"># I've been in the workforce for five years since graduating from</font></i>
+   <i><font color="#9A1900"># college and I've never used a radian other than for writing</font></i>
+   <i><font color="#9A1900"># these solutions.  Thanks, trig and calculus!</font></i>
+   theta <font color="#990000">=</font> <font color="#990000">(</font>theta <font color="#990000">/</font> <font color="#993399">360</font><font color="#990000">)</font> <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">*</font> math<font color="#990000">.</font>pi
+   phi <font color="#990000">=</font> <font color="#990000">(</font>phi <font color="#990000">/</font> <font color="#993399">360</font><font color="#990000">)</font> <font color="#990000">*</font> <font color="#993399">2</font> <font color="#990000">*</font> math<font color="#990000">.</font>pi
+
+   <i><font color="#9A1900"># Now to calculate the components of this vector.</font></i>
+   x <font color="#990000">=</font> math<font color="#990000">.</font><b><font color="#000000">sin</font></b><font color="#990000">(</font>theta<font color="#990000">)</font> <font color="#990000">*</font> math<font color="#990000">.</font><b><font color="#000000">cos</font></b><font color="#990000">(</font>phi<font color="#990000">)</font>
+   y <font color="#990000">=</font> math<font color="#990000">.</font><b><font color="#000000">sin</font></b><font color="#990000">(</font>theta<font color="#990000">)</font> <font color="#990000">*</font> math<font color="#990000">.</font><b><font color="#000000">sin</font></b><font color="#990000">(</font>phi<font color="#990000">)</font>
+   z <font color="#990000">=</font> math<font color="#990000">.</font><b><font color="#000000">cos</font></b><font color="#990000">(</font>theta<font color="#990000">)</font>
+
+   <b><font color="#0000FF">return</font></b> <font color="#990000">(</font>x<font color="#990000">,</font> y<font color="#990000">,</font> z<font color="#990000">)</font>
+
+<i><font color="#9A1900">###</font></i>
+<i><font color="#9A1900"># angleBetweenVectors calculates the angle between two 3D vectors.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">angleBetweenVectors </font></b><font color="#990000">(</font>v1<font color="#990000">,</font> v2<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># This is more bleh maths.  The proper equation is that</font></i>
+   <i><font color="#9A1900"># the magnitudes of the vectors times the cosine of the angle</font></i>
+   <i><font color="#9A1900"># equals their cross product.  Now, we're using unit vectors,</font></i>
+   <i><font color="#9A1900"># so all of their magnitudes are 1.  So it becomes the rather</font></i>
+   <i><font color="#9A1900"># simple:</font></i>
+   <i><font color="#9A1900">#    angle = cos^-1(v1 * v2)</font></i>
+   <i><font color="#9A1900"># where * is the cross-product.  So let's do that.</font></i>
+   cross<font color="#009900">_</font>product <font color="#990000">=</font> v1<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">*</font> v2<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+</font> v1<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">*</font> v2<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> v1<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font> <font color="#990000">*</font> v2<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font>
+   angle <font color="#990000">=</font> math<font color="#990000">.</font><b><font color="#000000">acos</font></b><font color="#990000">(</font>cross<font color="#009900">_</font>product<font color="#990000">)</font>
+
+   <b><font color="#0000FF">return</font></b> angle
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># prim runs Prim's Algorithm with the given edges, returning the total length</font></i>
+<i><font color="#9A1900"># of all edges selected to be part of the minimal spanning tree.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">prim</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>count<font color="#990000">,</font> edges<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First, we build a list of vertices.</font></i>
+   vertex<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> v <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>count<font color="#990000">):</font>
+      vertex <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+      vertex<font color="#990000">.</font>number <font color="#990000">=</font> v
+      vertex<font color="#990000">.</font>distance <font color="#990000">=</font> <font color="#009900">INFINITY</font>
+      vertex<font color="#990000">.</font>edge<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> edges <b><font color="#0000FF">if</font></b> x<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">==</font> v<font color="#990000">]</font>
+
+      vertex<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>vertex<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Set the very first vertex's distance to 0 to start.</font></i>
+   vertex<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">].</font>distance <font color="#990000">=</font> <font color="#993399">0</font>
+
+   <i><font color="#9A1900"># Set the total length of the MST to 0.</font></i>
+   length <font color="#990000">=</font> <font color="#993399">0</font>
+
+   <i><font color="#9A1900"># The list of unhandled vertices ...</font></i>
+   unhandled<font color="#009900">_</font>vertices <font color="#990000">=</font> <b><font color="#000000">range</font></b><font color="#990000">(</font>vertex<font color="#009900">_</font>count<font color="#990000">)</font>
+
+   <b><font color="#0000FF">while</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>unhandled<font color="#009900">_</font>vertices<font color="#990000">)</font> <font color="#990000">&gt;</font> <font color="#993399">0</font><font color="#990000">:</font>
+      best<font color="#009900">_</font>distance <font color="#990000">=</font> <font color="#009900">INFINITY</font>
+      best<font color="#009900">_</font>vertex <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font>
+      <b><font color="#0000FF">for</font></b> vertex <b><font color="#0000FF">in</font></b> unhandled<font color="#009900">_</font>vertices<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> vertex<font color="#009900">_</font>list<font color="#990000">[</font>vertex<font color="#990000">].</font>distance <font color="#990000">&lt;</font> best<font color="#009900">_</font>distance<font color="#990000">:</font>
+            best<font color="#009900">_</font>vertex <font color="#990000">=</font> vertex
+            best<font color="#009900">_</font>distance <font color="#990000">=</font> vertex<font color="#009900">_</font>list<font color="#990000">[</font>vertex<font color="#990000">].</font>distance
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Best new distance: %f (vertex %d)"</font> <font color="#990000">%</font> <font color="#990000">(</font>best<font color="#009900">_</font>distance<font color="#990000">,</font> best<font color="#009900">_</font>vertex<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Got a vertex.  Add its length to the total and remove it from the list.</font></i>
+      unhandled<font color="#009900">_</font>vertices<font color="#990000">.</font><b><font color="#000000">remove</font></b><font color="#990000">(</font>best<font color="#009900">_</font>vertex<font color="#990000">)</font>
+
+      real<font color="#009900">_</font>vertex <font color="#990000">=</font> vertex<font color="#009900">_</font>list<font color="#990000">[</font>best<font color="#009900">_</font>vertex<font color="#990000">]</font>
+      length <font color="#990000">+=</font> real<font color="#009900">_</font>vertex<font color="#990000">.</font>distance
+
+      <i><font color="#9A1900"># For every unvisited vertex adjacent to this one, if this distance plus</font></i>
+      <i><font color="#9A1900"># the edge length is less than its current distance, update.</font></i>
+      <b><font color="#0000FF">for</font></b> edge <b><font color="#0000FF">in</font></b> real<font color="#009900">_</font>vertex<font color="#990000">.</font>edge<font color="#009900">_</font>list<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> edge<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <b><font color="#0000FF">in</font></b> unhandled<font color="#009900">_</font>vertices<font color="#990000">:</font>
+            new<font color="#009900">_</font>distance <font color="#990000">=</font> edge<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font>
+            <b><font color="#0000FF">if</font></b> new<font color="#009900">_</font>distance <font color="#990000">&lt;</font> vertex<font color="#009900">_</font>list<font color="#990000">[</font>edge<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]].</font>distance<font color="#990000">:</font>
+               vertex<font color="#009900">_</font>list<font color="#990000">[</font>edge<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]].</font>distance <font color="#990000">=</font> new<font color="#009900">_</font>distance
+
+   <i><font color="#9A1900"># Return the length we determined.</font></i>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Total length of cable required: %f"</font> <font color="#990000">%</font> length<font color="#990000">)</font>
+   <b><font color="#0000FF">return</font></b> length
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># calculateCableNeeded does the gruntwork of determining how much cable a</font></i>
+<i><font color="#9A1900"># planet needs to be fully connected.  It first calculates distances between</font></i>
+<i><font color="#9A1900"># each city, building a full graph out of that, then runs Prim's over that</font></i>
+<i><font color="#9A1900"># graph to determine the length of a minimal spanning tree.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">calculateCableNeeded</font></b><font color="#990000">(</font>planet<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First we build a full list of edges, potentially connecting every city</font></i>
+   <i><font color="#9A1900"># to every other city.  We build edges in both directions at the same</font></i>
+   <i><font color="#9A1900"># time.  Because of that, we can optimize a bit and only loop over half</font></i>
+   <i><font color="#9A1900"># of the full N*N city "grid."</font></i>
+
+   edges <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>planet<font color="#990000">.</font>city<font color="#009900">_</font>count <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">):</font>
+      <b><font color="#0000FF">for</font></b> j <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> planet<font color="#990000">.</font>city<font color="#009900">_</font>count<font color="#990000">):</font>
+         angle <font color="#990000">=</font> <b><font color="#000000">angleBetweenVectors</font></b><font color="#990000">(</font>planet<font color="#990000">.</font>cities<font color="#990000">[</font>i<font color="#990000">],</font> planet<font color="#990000">.</font>cities<font color="#990000">[</font>j<font color="#990000">])</font>
+
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Angle between city %d and %d: %f"</font> <font color="#990000">%</font> <font color="#990000">(</font>i<font color="#990000">,</font> j<font color="#990000">,</font> angle<font color="#990000">))</font>
+
+         <i><font color="#9A1900"># The distance between the two cities is the percentage of the</font></i>
+         <i><font color="#9A1900"># great arc between the two of them.  A great arc is the same</font></i>
+         <i><font color="#9A1900"># length as the circumference of the planet, which is pi*d,</font></i>
+         <i><font color="#9A1900"># and the angle returned above is some fraction of that.  Thus</font></i>
+         <i><font color="#9A1900"># the distance!</font></i>
+         distance <font color="#990000">=</font> <font color="#990000">(</font>angle <font color="#990000">/</font> <font color="#990000">(</font><font color="#993399">2</font> <font color="#990000">*</font> math<font color="#990000">.</font>pi<font color="#990000">))</font> <font color="#990000">*</font> math<font color="#990000">.</font>pi <font color="#990000">*</font> planet<font color="#990000">.</font>diameter
+
+         <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+            <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Distance between city %d and %d: %f"</font> <font color="#990000">%</font> <font color="#990000">(</font>i<font color="#990000">,</font> j<font color="#990000">,</font> distance<font color="#990000">))</font>
+
+         <i><font color="#9A1900"># Add edges in both directions.</font></i>
+         edges<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>i<font color="#990000">,</font> j<font color="#990000">,</font> distance<font color="#990000">))</font>
+         edges<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>j<font color="#990000">,</font> i<font color="#990000">,</font> distance<font color="#990000">))</font>
+
+   <i><font color="#9A1900"># Now that we're done with that, we run Prim's and get the distance</font></i>
+   <i><font color="#9A1900"># returned.</font></i>
+
+   <b><font color="#0000FF">return</font></b> <b><font color="#000000">prim</font></b><font color="#990000">(</font>planet<font color="#990000">.</font>city<font color="#009900">_</font>count<font color="#990000">,</font> edges<font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># A new planet to cable up.</font></i>
+      planet <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Get the diameter.</font></i>
+      planet<font color="#990000">.</font>diameter <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Get the amount of cable we have.</font></i>
+      planet<font color="#990000">.</font>cable <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Get the number of cities we have to connect.</font></i>
+      planet<font color="#990000">.</font>city<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      planet<font color="#990000">.</font>cities <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <i><font color="#9A1900"># Read the cities in, converting their coordinates to vectors.</font></i>
+      <b><font color="#0000FF">for</font></b> city<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>planet<font color="#990000">.</font>city<font color="#009900">_</font>count<font color="#990000">):</font>
+         latitude<font color="#990000">,</font> longitude <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">float</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b>
+          sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">().</font><b><font color="#000000">split</font></b><font color="#990000">()]</font>
+
+         planet<font color="#990000">.</font>cities<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">llToVector</font></b><font color="#990000">(</font>latitude<font color="#990000">,</font> longitude<font color="#990000">))</font>
+
+      <i><font color="#9A1900"># Get how much cable we need.</font></i>
+      cable<font color="#009900">_</font>needed <font color="#990000">=</font> <b><font color="#000000">calculateCableNeeded</font></b><font color="#990000">(</font>planet<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> cable<font color="#009900">_</font>needed <font color="#990000">&lt;=</font> planet<font color="#990000">.</font>cable<font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"IS POSSIBLE"</font><font color="#990000">)</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"IS NOT POSSIBLE"</font><font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/6.python.html">https://acm2008.scusa.lsu.edu/results/problems/6.python.html (2024-06-20 12:23)</a> (Wayback snapshot 2024-06-20 12:23; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620122356/https://acm2008.scusa.lsu.edu/results/problems/6.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/6.python.html">live</a></div>

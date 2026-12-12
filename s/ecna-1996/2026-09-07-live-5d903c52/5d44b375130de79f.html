@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.karrels.org/Ed/ACM/ec96/prob_7.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Problem 7 - Enigmatic Encryption</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.karrels.org/Ed/ACM/ec96/prob_7.html">http://www.karrels.org/Ed/ACM/ec96/prob_7.html</a> (live crawl 2026-09-07; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1996.html">ecna-1996</a> &middot; <a href="https://web.archive.org/web/*/http://www.karrels.org/Ed/ACM/ec96/prob_7.html">wayback</a> &middot; <a href="http://www.karrels.org/Ed/ACM/ec96/prob_7.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="6a3cf9764a3a44d4.html">1996 East-Central problem set</a>
+ | <a href="http://www.karrels.org/Ed/ACM/index.html">My ACM problem archive</a>
+ | <a href="http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h2> ACM East Central Region<br>
+1996 Regional Programming Contest</h2>
+</center>
+
+<h3> Problem 7 - Enigmatic Encryption </h3>
+
+One Saturday morning, Valentine McKee attempted to log into <code>kevin.bit.edu</code>, the new BIT 
+supercomputer, to work on her new MPI implementation. After a few failed login attempts, 
+Valentine put her head in her hands.  "I can't believe it! I've forgotten my password!" 
+<p>
+
+Valentine thought for a few minutes. She remembered choosing her password as a
+combination of two words from the body of her thesis. The password program on <code>kevin</code> had required 
+her to make the password between 5 and 8 characters long with at least one "special" character 
+(non-alpha), so Valentine had also incorporated a numeral into the password.  "Either 0, 2, 4, 
+or 8, between the two words," she recalled. Also, to save typing effort, the she had used only 
+lowercase for the letters. She could not recall, however, whether or not the original words had 
+been all lowercase. She did recall that both words were longer than just a single character. 
+<p>
+
+Valentine started to read through the most recent printout of her thesis, trying to jog her 
+memory of the password, but to no avail. Finally, she said, "My thesis is on line in my lab and I 
+have a record there of my encrypted password. I never thought I would have to use it, though."
+<p>
+
+She sighed as she invoked <code>man crypt</code> to determine how <code>crypt()</code> processes passwords.
+<p>
+
+<pre>
+crypt(3C)                      C Library Functions                       crypt(3C)
+
+<strong>NAME</strong>
+        crypt -- generate encryption 
+
+<strong>SYNOPSIS
+        char *crypt(const char *<em>key</em>, const char *<em>salt</em>); 
+
+DESCRIPTION 
+        crypt()</strong> is the password encryption function. It is based on a one-way
+        encryption algorithm with variations intended (among other things) to
+        frustrate use of hardware implementations of a key search.
+
+        <em>key</em> is the input string to encrypt, for instance, a user's typed password.
+        Only the first eight characters are used; the rest are ignored.  <em>salt</em> is
+        a two-character string chosen from the set <code>[a-zA-Z0-9./]</code>; this string is
+        used to perturb the hashing algorithm in one of 4096 different ways,
+        after which the input string is used as the key to repeatedly encrypt a
+        constant string.  The returned value points to the encrypted input string.
+        The first two characters of the return value are the <em>salt</em> itself.
+
+<strong>NOTES</strong>
+        The return value for <strong>crypt()</strong> points to static data that are overwritten by
+        each call.
+
+        The <strong>crypt()</strong> function is provided for you. You do not have to write it
+        yourself. 
+
+
+
+ApollOS 1.3                      Last change: 17 Apr 1970 1                       1
+</pre>
+
+
+<h3>Input</h3>
+The first line of input is the encrypted password. The next lines of input are the contents of 
+Valentine's thesis. Each input line will consist of 80 or fewer characters of printable ASCII 
+text and will be terminated by a newline. No lines will be empty. Words are assumed to be 
+any contiguous set of alphabetic characters (upper or lower case), separated by whitespace or 
+punctuation. 
+<p>
+
+<h3>Output</h3>
+The output of the program is Valentine's original password. 
+<p>
+
+<em>Note from Ed.: This problem requires the system
+function <strong>crypt()</strong>.  If your system does not have
+a compatible implementation, <a href="http://www.karrels.org/Ed/ACM/ec96/crypt.c">try using this</a>.
+It is from the BSD sources.  It worked on my IRIX 6.3 box, but had
+slight problems when compiled with Borland C++ 3.1 under MS-DOS.
+</em>
+<p>
+
+
+<h3>Sample Input</h3>
+<pre>
+h8E6dqt5lkL9o 
+The parallel algorithms were executed on the Connection Machine model 
+CM-2 --- a single-instruction multiple data (SIMD) parallel computer 
+which, in its largest configuration, contains 65,536 bit-serial 
+processors and 2048 Weitek floating-point units (FPU's). 
+The bit-serial processors are clustered together into groups of 16 
+within a single integrated circuit, and these IC's are connected 
+together in a 12-dimensional hypercube. Two IC's, or 32 processors, 
+share a single Weitek FPU. Note that a fully configured CM-2 contains 
+2048 times as much floating point hardware as a conventional computer 
+containing a single Weitek FPU (e.g., a SUN-4). 
+</pre>
+
+
+<h3>Output for the Sample Input</h3>
+<pre>
+bit0note 
+</pre>
+
+<h3>Judge's Data</h3>
+Set 1 <a href="http://www.karrels.org/Ed/ACM/ec96/7in1">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/7out1">output</a><br>
+Set 2 <a href="http://www.karrels.org/Ed/ACM/ec96/7in2">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/7out2">output</a><br>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 25, 1997
+</body>
+</html>

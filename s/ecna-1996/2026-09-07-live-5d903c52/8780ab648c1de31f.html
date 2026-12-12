@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.karrels.org/Ed/ACM/ec96/prob_1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>Problem 1 - Matching Meetings</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.karrels.org/Ed/ACM/ec96/prob_1.html">http://www.karrels.org/Ed/ACM/ec96/prob_1.html</a> (live crawl 2026-09-07; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1996.html">ecna-1996</a> &middot; <a href="https://web.archive.org/web/*/http://www.karrels.org/Ed/ACM/ec96/prob_1.html">wayback</a> &middot; <a href="http://www.karrels.org/Ed/ACM/ec96/prob_1.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="e82193c0aacc827d.html">Problem 2</a>
+ | <a href="6a3cf9764a3a44d4.html">1996 East-Central problem set</a>
+ | <a href="http://www.karrels.org/Ed/ACM/index.html">My ACM problem archive</a>
+ | <a href="http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<h2> ACM East Central Region<br>
+1996 Regional Programming Contest</h2>
+</center>
+
+<h3> Problem 1 - Matching Meetings </h3>
+"Argh! I can't stand it anymore!"  exclaimed Dan Hanson, CS Department administrative
+assistant, as he slammed down the phone. 
+<p>
+"What's the matter, Dan?"  asked Valentine McKee, who happened to be in the office making 
+some copies. <p>
+"Professors and scheduling.  I'm trying to schedule this SSC meeting but as soon as I pick a 
+time and start making calls to confirm it, one of the committee members has a conflict. I feel 
+like this is going to go on forever!" He said.<p>
+
+"Maybe the computer can help," suggested Valentine. "This is the computer science
+department, after all," she said. <p>
+
+<h3>Input</h3>
+The first line of input will be the "current" date. <p>
+
+All dates will be specified in the form: <code>dayname month date</code>, where:
+<ul> 
+   <li><code>dayname</code> is single character from the set <code>{M, T, W, R, F}</code>
+       representing Monday, Tuesday, Wednesday, Thursday, and Friday, respectively. 
+   <li><code>month</code> is an integer such that 1 &lt;= <code>month</code> &lt;= 12. 
+   <li><code>date</code> is an integer such that 1 &lt;= <code>date</code> &lt;= 31. 
+</ul>
+
+The next line of input will contain two integers, <em>n</em> and <em>t</em>.  <em>n</em>
+specifies how many meetings should be scheduled, while <em>t</em> indicates how long
+each meeting will last.  <em>t</em> will be specified in increments of 15 minutes. 
+<p>
+
+All times will be specified as zero padded 4 digit integers in military time. The first two 
+digits indicate the hour (00 corresponds to midnight).  The appointment times in the input will 
+be in the range of 09 &lt;= <code>hour</code> &lt;= 17.  The last two digits indicate the minute, and will be in the 
+be from the set <code> {00, 15, 30, 45} </code>.
+<p>
+
+You may assume that date, while formally bounded by 31, will not be greater than the 
+number of days in the month. You may also assume that all years will <em>not</em> be leap years.
+<p>
+
+The rest of the input will contain the schedules for at most 100 individuals. Each schedule 
+will begin with a line specifying the individual's name, followed by a list of appointments for 
+that individual, ending with the word "<code>done</code>" on a line by itself. No individual will have more 
+than 100 appointments scheduled. Each appointment will be a date followed by a start time 
+and an end time. No appointment will extend before 9am or after 5pm.
+<p>
+
+The last line of input will be the word "<code>done</code>" on a line by itself.
+<p>
+
+No appointment will be before the current date, or more than 1 year after the current date. 
+<p>
+
+
+<h3>Output</h3>
+Your program should output the first <em>n</em> possible meeting times when all the people from the 
+input can meet for the specified amount of time (<em>t</em>). Each line of output should contain one 
+meeting date and time. Once a common meeting time is found, it should be considered allocated 
+for all people, and cannot be used to schedule other meetings. 
+<p>
+
+The meetings should be sorted by date and time, with the earliest meeting first.
+<p>
+
+If less than <em>n</em> meeting times are available, print all possible meeting times followed by
+"<code>No more times available</code>". 
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+M 8 21 
+2 60 
+Jack Casey 
+M 8 21 0900 1015 
+done 
+Jack Ross 
+M 8 21 1000 1100 
+M 8 21 1200 1700 
+done 
+Jack Swigert 
+M 8 21 1600 1700 
+T 8 22 0900 1000 
+done 
+done 
+</pre>
+
+
+<h3>Output for the Sample Input</h3>
+<pre>
+M 8 21 1100 
+T 8 22 1000 
+</pre>
+
+<h3>Judge's Data</h3>
+Set 1 <a href="http://www.karrels.org/Ed/ACM/ec96/1in1">input</a>, <a href="http://www.karrels.org/Ed/ACM/ec96/1out1">output</a>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated November 25, 1997
+</body>
+</html>

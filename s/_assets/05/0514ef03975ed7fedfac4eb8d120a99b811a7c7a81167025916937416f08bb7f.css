@@ -1,0 +1,67 @@
+.txt10 {
+	FONT-SIZE: 60%
+}
+.txt10-125 {
+	FONT-SIZE: 60%; LINE-HEIGHT: 125%
+}
+.txt12 {
+	FONT-SIZE: 75%
+}
+.txt12-125 {
+	FONT-SIZE: 75%; LINE-HEIGHT: 125%
+}
+.txt12-150 {
+	FONT-SIZE: 75%; LINE-HEIGHT: 150%
+}
+.txt12-170 {
+	FONT-SIZE: 75%; LINE-HEIGHT: 170%
+}
+.txt13-170 {
+	FONT-SIZE: 80%; LINE-HEIGHT: 170%
+}
+.txt14 {
+	FONT-SIZE: 90%
+}
+.txt14-125 {
+	FONT-SIZE: 90%; LINE-HEIGHT: 125%
+}
+.txt14-150 {
+	FONT-SIZE: 90%; LINE-HEIGHT: 150%
+}
+.txt14-170 {
+	FONT-SIZE: 90%; LINE-HEIGHT: 170%
+}
+.txt16 {
+	FONT-SIZE: 100%
+}
+.txt16b-gray {
+	FONT-WEIGHT: bold; FONT-SIZE: 100%; COLOR: #666666
+}
+.txt16b-orange {
+	FONT-WEIGHT: bold; FONT-SIZE: 100%; COLOR: #7d451c
+}
+.txt18 {
+	FONT-SIZE: 150%
+}
+.txt18b-gray {
+	FONT-WEIGHT: bold; FONT-SIZE: 150%; COLOR: #666666
+}
+
+A {
+	COLOR: #003300; TEXT-DECORATION: none
+}
+A:visited {
+	COLOR: #660066; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #ff3300; TEXT-DECORATION: underline
+}
+body {
+	font-family: "Arial", "Helvetica", "sans-serif";
+}
+.ti {
+	font-family: "Times New Roman", "Times", "serif";
+	font-size: 14px;
+	font-weight: bold;
+}
+

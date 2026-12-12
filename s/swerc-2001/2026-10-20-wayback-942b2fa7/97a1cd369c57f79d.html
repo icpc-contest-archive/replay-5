@@ -1,0 +1,149 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/index.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem E</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/index.htm">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/index.htm (2002-06-28 00:23)</a> (Wayback snapshot 2002-06-28 00:23; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628002310/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/index.htm">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/index.htm">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;E: Puzzle</h1>
+</font>
+
+<P align="justify">
+This is a puzzle game to be played by two persons, Alice and Bob.
+Alice draws an <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$">-vertex convex polygon and numbers its vertices
+with integers <IMG
+ WIDTH="79" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ca/cafbdda901ebda80920e4eb5727c9725c90374b95a7015e54fdb626ad8e82f7e.gif"
+ ALT="$1,2,\ldots, n$"> in an arbitrary way. Then she draws
+a number of non-crossing diagonals (the vertices
+of the polygon are not considered to be crossing points).
+She keeps the drawing secret and
+tells Bob the polygon's sides and diagonals, without 
+revealing which are which.
+Each side or diagonal is specified by its endpoints.
+Bob has to guess the order of the vertices on the border of the
+polygon. Help him solve the puzzle.
+
+<font color="#0000FF"><H2>Example</H2></font>
+
+<P align="justify">
+If <IMG
+ WIDTH="47" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/45/45e4f688933303878a4b0148c7b555619d9090c8f4aeaaaa0c3c280e9678cb26.gif"
+ ALT="$n=4$"> and (1,3), (4,2), (1,2), (4,1), (2,3) are the endpoints of
+the four sides and one diagonal then the ordering of the vertices 
+on the border of the polygon is 1, 3, 2, 4 (up-to shifting and reversing).
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that
+reads the description of sides and diagonals given to Bob by Alice,
+computes the order of vertices on the border of the polygon
+and writes the result.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The first two lines of the input
+contain two integers <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> and <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$">,
+such that <!-- MATH
+ $4\le n \le 10\,000$
+ -->
+<IMG
+ WIDTH="117" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://web.archive.org/web/20020628002310/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/imagens/img18.gif"
+ ALT="$4\le n \le 10 000$"> and <!-- MATH
+ $0\le m \le n-3$
+ -->
+<IMG
+ WIDTH="115" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/37/37c7f321f84745b488773406c957a2fd7466db6d0392cb87cbe6c91a22494256.gif"
+ ALT="$0\le m \le n-3$">. 
+Integer <IMG
+ WIDTH="15" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f3/f3e508f2aaffa45ce9010265c2ac48be4872d511f3b72928fd1e642bc6e4404d.gif"
+ ALT="$n$"> is
+the number of vertices of the polygon and integer <IMG
+ WIDTH="20" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/52/52dd68ebc8df88e695a6075c8cf4a1b95f3645affba2c53fbcf0c73a23cf50aa.gif"
+ ALT="$m$"> is the number of its
+diagonals, respectively.
+
+<P align="justify">
+The third line contains exactly <IMG
+ WIDTH="74" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/24/24b190bd8ef8d19c517a2142f6f57d2f89f5f9e08456502a6f04bbbc7d925e45.gif"
+ ALT="$2(m+n)$"> integers separated by
+single spaces, specifying all sides and some 
+diagonals of the polygon. 
+Integers on positions <IMG
+ WIDTH="51" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/7d/7d40f5671771b1537dcb2ea3f3aafa84407565424dac83b5b0c778d03208bf76.gif"
+ ALT="$2j-1$"> and <IMG
+ WIDTH="21" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/20/2080a49f97b861c6edb80c22571343c256a469a4f0a3ff0a0f5946e1d732589c.gif"
+ ALT="$2j$">, <!-- MATH
+ $1\le j \le m+n$
+ -->
+<IMG
+ WIDTH="115" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/58/58fea87e09c68d12710e5496be5b5e635f9e736e4fd0edae881ef9618024e7d4.gif"
+ ALT="$1\le j \le m+n$">, specify
+the two endpoints of a side or a diagonal. The sides and the
+diagonals can be given in an arbitrary order. There are no duplicates.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output should consist of a single line
+containing a permutation of <IMG
+ WIDTH="79" HEIGHT="30" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/ca/cafbdda901ebda80920e4eb5727c9725c90374b95a7015e54fdb626ad8e82f7e.gif"
+ ALT="$1,2,\ldots, n$"> separated
+by spaces. This sequence corresponds to the numbers of
+vertices on the border of the polygon;
+the sequence should always start with vertex number 1 
+and its second element should be
+the smaller vertex of the two neighbor vertices of vertex 1.
+
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+4
+1
+1 3 4 2 1 2 4 1 2 3
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+1 3 2 4
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,58 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94c.c">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Problem C sample solution</TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94c.c">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94c.c (2008-05-08 03:59)</a> (Wayback snapshot 2008-05-08 03:59; website copy, 15 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1994.html">ncna-1994</a> &middot; <a href="https://web.archive.org/web/20080508035922/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94c.c">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1994/acmreg94c.c">live</a></div>
+
+
+<PRE>
+/*
+   ACM North Central Region, 1994-95
+   Problem C, Recognizing Good ISBNs
+
+   Ed Karrels, May 1996
+*/
+
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+   int s, s2, i, fail;
+   char str[100], *p;
+
+   while (1 == scanf(&quot;%s&quot;, str)) {
+      p = str;
+      i = s = s2 = fail = 0;
+      while (*p &amp;&amp; !fail) {
+	 if (isdigit(*p)) {
+	    s += *p - '0';
+	    s2 += s;
+	    i++;
+	 } else if (*p == 'X') {
+	    s += 10;
+	    s2 += s;
+	    i++;
+	 } else if (*p != '-') {
+	    fail = 1;
+	 }
+	 p++;
+      }
+      if (i != 10 || s2%11) fail = 1;
+      printf(&quot;%s is %scorrect.\n&quot;, str, fail ? &quot;in&quot; : &quot;&quot;);
+      scanf(&quot;%*[^\n]&quot;);
+   }
+
+   return 0;
+}
+
+      </PRE>
+</BODY>
+</HTML>

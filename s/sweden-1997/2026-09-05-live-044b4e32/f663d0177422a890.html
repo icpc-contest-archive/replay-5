@@ -1,0 +1,164 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c97/uppgF.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+   Problem F, Frim&auml;rksproblemet
+</title>
+<BODY bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c97/uppgF.html">https://fileadmin.cs.lth.se/contest/c97/uppgF.html</a> (live crawl 2026-09-05; website copy, 11 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1997.html">sweden-1997</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c97/uppgF.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c97/uppgF.html">live</a></div>
+
+   <center>
+      <font Size=+4>
+         Problem F<br>
+      </font>
+      <font Size=+3>
+         Frim&auml;rksproblemet<br>
+      </font>
+      <tt>
+         K&auml;llkod: frim.pas, frim.p, frim.c </tt>eller <tt>frim.cc
+      </tt>
+   </center>
+   <p>
+   &nbsp;&nbsp;&nbsp;Skotten McSnik sitter med en kaffekopp (surrogat) vid sitt skrivbord en sen kv&auml;ll. 
+   Framf&ouml;r sig har han en h&ouml;g med frim&auml;rken (begagnade, men utan att st&auml;mpeln 
+   syns), en portotabell och en massa brev som han ska skicka. Eftersom McSnik &auml;r <em>extremt</em> 
+   sn&aring;l s&aring; kan han inte t&auml;nka sig att frankera ett brev med mer &auml;n vad som kr&auml;vs 
+   enligt portotabellen. Lyckas han frankera samtliga brev med minimiporto blir han glad. Tvingas han 
+   &ouml;verfrankera n&aring;got brev eller f&aring;r han inte iv&auml;g alla breven blir han ledsen.<br>
+   <p>
+   &nbsp;&nbsp;&nbsp;Eftersom McSnik har funnit det ganska jobbigt att sitta och kombinera frim&auml;rken p&aring; brev s&aring; 
+   vill han ha ett datorprogram f&ouml;r det &auml;ndam&aring;let. Eftersom denna uppgift ing&aring;r 
+   i en t&auml;vling s&aring; kostar utvecklandet av programmet inte McSnik n&aring;gonting, vilket g&ouml;r 
+   att han anser sig ha r&aring;d med det.<br>
+   &nbsp;&nbsp;&nbsp;Skriv ett program som avg&ouml;r om McSnik kan frankera alla brev utan att &ouml;verfrankera 
+   n&aring;got. Klarar han det blir han glad, m&aring;ste han &ouml;verfrankera n&aring;got blir 
+   han ledsen. I sin str&auml;van att spara kombinerar naturligtvis McSnik frim&auml;rken med 
+   liten val&ouml;r p&aring; ett och samma brev om detta &auml;r l&auml;mpligt.<br>
+   &nbsp;&nbsp;&nbsp;Portotabellen fungerar i Skottland precis som i Sverige, det vill s&auml;ga de i 
+   portotabellen angivna vikterna &auml;r f&ouml;r brev upp till den angivna vikten. 
+   Har portotabellen tre steg, <i>10</i>, <i>20</i>, <i>30</i> gram s&aring; betyder det att 
+   brev mellan <i>0</i> och <i>10</i> gram f&aring;r l&auml;gst porto, <i>11</i>-<i>20</i> 
+   det h&ouml;gre, och <i>21</i>-<i>30</i> gram det h&ouml;gsta. Eftersom skotten McSnik 
+   &auml;r s&aring; <b>extremt</b> sn&aring;l s&aring; fyller han p&aring; med sand i breven till dess att 
+   de precis n&aring;r den &ouml;versta vikten i brevets korrekta intervall. Det vill 
+   s&auml;ga att om McSnik har ett brev som v&auml;ger <i>14</i> gram, vilket i portotabellen 
+   ovan skulle passa in i intervallet <i>11</i>-<i>20</i> s&aring; fyller McSnik p&aring; med <i>6</i> gram 
+   sand s&aring; att brevet kommer upp till precis <i>20</i> gram. <em>&quot;Har man betalt f&ouml;r 
+   ett brev p&aring; 20 gram s&aring; skall man minsan skicka ett som v&auml;ger 20 gram ocks&aring;!&quot;</em><br>
+   <p>
+   &nbsp;&nbsp;&nbsp;<b>INDATA:</b> Best&aring;r av heltalet <i>n</i> p&aring; rad <i>1</i> och d&auml;refter <i>n</i> 
+   bekrivningar av frim&auml;rksh&ouml;g (pund (£)), portotabell (vikt i gram -&gt; £), brevh&ouml;g (vikt i gram). 
+   En frim&auml;rksh&ouml;g beskrivs som en rad med belopp(val&ouml;r) &aring;tskiljda med komma (,). 
+   Beloppen &auml;r decimaltal med <i>2</i> decimaler, decimalpunkt (.) anv&auml;nds. Varje rad i 
+   portotabellen best&aring;r av ett tal, en pil (-&gt; (<em>&quot;minus st&ouml;rre &auml;n&quot;</em>)) 
+   och ett belopp. Portotabellen har flera rader, men i filen kommer hela tabellen att skrivas p&aring; en enda 
+   rad, varf&ouml;r komma(,) kommer att anv&auml;ndas som skiljetecken mellan raderna i portotabellen. 
+   En brevh&ouml;g beskrivs som en rad med vikter (heltal) &aring;tskiljda med komma (,). 
+   En frim&auml;rksh&ouml;g kan h&ouml;gst best&aring; av <i>10</i> frim&auml;rken, en portotabell kan h&ouml;gst 
+   best&aring; av <i>10</i> rader och en brevh&ouml;g kan h&ouml;gst best&aring; av <i>10</i> brev.<br>
+   <p>
+   &nbsp;&nbsp;&nbsp;<b>UTDATA:</b> Ska f&ouml;r varje beskrivning vara en rad med de fyra bokst&auml;verna <tt>GLAD</tt> 
+   om McSnik, lyckades frankera alla breven <em>utan</em> att &ouml;verfrankera n&aring;got brev, och 
+   annars de sex bokst&auml;verna <tt>LEDSEN</tt>.<br>
+   <p>
+   <em>Exempel p&aring; indatafilen:</em><br>
+   <table cellpadding =0>
+      <tr>
+         <td>
+            <b>
+               Filen 
+            </b>
+         </td>
+         <td>
+            <b>
+               Kommentarer
+            </b>
+         </td>
+      </tr>
+      <tr>
+         <td>
+            2
+         </td>
+         <td>
+            Antalet deluppgifter
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               0.05,2.00,0.10,0.10,1.00,8.00
+            </tt>
+         </td>
+         <td>
+            frim&auml;rksh&ouml;gen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               10-&gt;1.00,20-&gt;2.00,30-&gt;3.00
+            </tt>
+         </td>
+         <td>
+            portotabellen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               10,20,10
+            </tt>
+         </td>
+         <td>
+            brevh&ouml;gen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               0.50,1.00,0.50,1.00,1.00
+            </tt>
+         </td>
+         <td>
+            frim&auml;rksh&ouml;gen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               20-&gt;0.50,40-&gt;1.50,60-&gt;2.00
+            </tt>
+         </td>
+         <td>
+            portotabellen
+         </td>
+      </tr>
+      <tr>
+         <td>
+            <tt>
+               20,60,40
+            </tt>
+         </td>
+         <td>
+            brevh&ouml;gen
+         </td>
+      </tr>
+   </table>
+               
+   <em>Vilket skall resultera i en utdatafil som ser ut s&aring; h&auml;r:</em><br>
+   <tt>LEDSEN</tt><br>
+   <tt>GLAD</tt><br>
+   <br>
+   <br>
+   <br>
+   <br>
+<HR>
+<em>
+   The translation was made by <a href="http://www.sm.luth.se/~andreas">Andreas Nilsson</a> on Mon Sep  29 15:30:00 MET DST 1997<BR>
+</em>
+<hr>
+</body>
+</html>

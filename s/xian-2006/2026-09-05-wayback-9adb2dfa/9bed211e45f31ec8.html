@@ -1,0 +1,106 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1082">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>锘爷与羽毛球</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/submitpage.php?id=1082">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1082">http://acm.xidian.edu.cn/problem.php?id=1082 (2019-08-18 05:49)</a> (Wayback snapshot 2019-08-18 05:49; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/problem.php?id=1082">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1082">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1082. -- 锘爷与羽毛球</title><center><h2>1082: 锘爷与羽毛球</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>178&nbsp;&nbsp;<span class=green>解决: </span>55<br>[<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/submitpage.php?id=1082">提交</a>][<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/problemstatus.php?id=1082">状态</a>][<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1082">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>锘爷作为实验室里为数不多的非单身汪，为了避免下次出校约（yue）会（囧）的时候变成一个死宅，锘爷决定带领实验室众码农去锻炼变成阳光宅男，鉴于实验室里的杰师傅海拔太高，打篮球其他众农会被虐爆，有违党的和谐之路，于是大家一致同意去打羽毛球&hellip;&hellip;现在，对于每个码农i，都有一个想参与的最多打球的场次ai，现在问在所有的码农之间最多可以进行多少次1vs1的比赛场数？（我们认为两个人之间是可以重复solo的&hellip;&hellip;）</p></div><h2>输入</h2><div class=content><p>第一行，T，表示总的测试组数。之后对于每组测试数据，第一行是一个数字n（1&lt;=n&lt;=10^5，不要问我实验室哪来这么多码农），第二行是n个数字，依次表示每个码农想参与的最多赛场数（0&lt;=ai&lt;=10^9，不要问我为什么可以打这么多场羽毛球，作为一个码农，有些与众不同是可以理解的）。</p></div><h2>输出</h2><div class=content><p>每组一行输出，输出最多可以进行的比赛场数</p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>2
+3
+2 3 3
+3
+6 6 6</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>4
+9</span></pre><h2>提示</h2>
+			<div class=content><p><p>我不会告诉你这是一道挺简单的送分题&hellip;&hellip;</p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/problemset.php?search=暑期集训-2015A">暑期集训-2015A</a></p></div><center>[<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/submitpage.php?id=1082">提交</a>][<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/problemstatus.php?id=1082">状态</a>][<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1082">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190818054926/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190818054926/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

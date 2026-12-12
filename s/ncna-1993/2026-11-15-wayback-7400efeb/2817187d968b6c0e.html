@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem C - A Dicey Problem</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_c.html">http://karrels.org/Ed/ACM/99/prob_c.html (2023-10-03 09:56)</a> (Wayback snapshot 2023-10-03 09:56; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003095624/http://karrels.org/Ed/ACM/99/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="958035abe41cfe78.html"> Problem D </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003095624/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003095624/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem C <br>
+A Dicey Problem
+</h2>
+</center>
+<br>
+
+The three-by-three array in Figure 1 is a maze. A standard six-sided
+die is needed to traverse the maze (the layout of a standard six-sided
+die is shown in Figure 2). Each maze has an initial position and an
+initial die configuration. In Figure 1, the starting position is row
+1, column 2-the "2" in the top row of the maze-and the initial die
+configuration has the "5" on top of the die and the "1" facing the
+player (assume the player is viewing the maze from the bottom edge of
+the figure).
+<p>
+
+<center>
+<table>
+<tr>
+<td><img src="https://web.archive.org/web/20231003095624/http://karrels.org/Ed/ACM/99/die_1.gif" width=213 height=211>
+<td><img src="https://web.archive.org/web/20231003095624/http://karrels.org/Ed/ACM/99/die_2.gif" width=287 height=213>
+<tr>
+<td align=center><strong>Figure 1: Sample Dice Maze</strong>
+<td align=center><strong>Figure 2: Standard Layout of Six-Sided Die</strong>
+</table>
+</center>
+<p>
+
+To move through the maze you must tip the die over on an edge to land
+on an adjacent square, effecting horizontal or vertical movement from
+one square to another. However, you can only move onto a square that
+contains the same number as the number displayed on the top of the die
+before the move, or onto a "wild" square which contains a
+star. Movement onto a wild square is always allowed regardless of the
+number currently displayed on the top of the die. The goal of the maze
+is to move the die off the starting square and to then find a way back
+to that same square.
+<p>
+
+For example, at the beginning of the maze there are two possible
+moves. Since the 5 is on top of the die, it is possible to move down
+one square, and since the square to the left of the starting position
+is wild it is also possible to move left. If the first move chosen is
+to move down, this brings the 6 to the top of the die and moves are
+now possible both to the right and down. If the first move chosen is
+instead to the left, this brings the 3 to the top of the die and no
+further moves are possible.
+<p>
+
+If we consider maze locations as ordered pairs of row and column
+numbers (<em>row</em>, <em>column</em>) with row indexes starting at 1
+for the top row and increasing toward the bottom, and column indexes
+starting at 1 for the left column and increasing to the right, the
+solution to this simple example maze can be specified as: (1,2),
+(2,2), (2,3), (3,3), (3,2), (3,1), (2,1), (1,1), (1,2). A bit more
+challenging example maze is shown in Figure 3.
+<p>
+
+The goal of this problem is to write a program to solve dice
+mazes. The input file will contain several mazes for which the program
+should search for solutions. Each maze will have either a unique
+solution or no solution at all. That is, each maze in the input may or
+may not have a solution, but those with a solution are guaranteed to
+have only one unique solution. For each input maze, either a solution
+or a message indicating no solution is possible will be sent to the
+output.
+<p>
+
+<center>
+<table>
+<tr><td align=center><img src="https://web.archive.org/web/20231003095624/http://karrels.org/Ed/ACM/99/die_3.gif" width=459 height=265>
+<tr><td align=center><strong>Figure 3: Start at (2,6) with the 3 on top and the 6 facing you.</strong>
+</table>
+</center>
+
+
+<h3>Input</h3>
+
+The input file begins with a line containing a string of no more than
+20 non-blank characters that names the first maze. The next line
+contains six integers delimited by single spaces. These integers are,
+in order, the number of rows in the maze (an integer from 1 to 10,
+call this value <em>R</em>), the number of columns in the maze (an
+integer from 1 to 10, call this value <em>C</em>), the starting row,
+the starting column, the number that should be on top of the die at
+the starting position, and finally the number that should be facing
+you on the die at the starting position. The next <em>R</em> lines
+contain <em>C</em> integers each, again delimited by single
+spaces. This <em>R</em>&nbsp;&#215;&nbsp;<em>C</em> array of integers
+defines the maze. A value of zero indicates an empty location in the
+maze (such as the two empty squares in the center column of the maze
+in Figure 3), and a value of -1 indicates a wild square. This input
+sequence is repeated for each maze in the input. An input line
+containing only the word "<code>END</code>" (without the quotes) as
+the name of the maze marks the end of the input.
+
+<h3>Output</h3>
+
+The output should contain the name of each maze followed by its
+solution or the string "No Solution Possible" (without the
+quotes). All lines in the output file except for the maze names should
+be indented exactly two spaces. Maze names should start in the
+leftmost column. Solutions should be output as a comma-delimited
+sequence of the consecutive positions traversed in the solution,
+starting and ending with the same square (the starting square as
+specified in the input). Positions should be specified as ordered
+pairs enclosed in parentheses. The solution should list 9 positions
+per line (with the exception of the last line of the solution for
+which there may not be a full 9 positions to list), and no spaces
+should be present within or between positions.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+DICEMAZE1
+3 3 1 2 5 1
+-1 2 4
+5 5 6
+6 -1 -1
+DICEMAZE2
+4 7 2 6 3 6
+6 4 6 0 2 6 4
+1 2 -1 5 3 6 1
+5 3 4 5 6 4 2
+4 1 2 0 3 -1 6
+DICEMAZE3
+3 3 1 1 2 4
+2 2 3
+4 5 6
+-1 -1 -1
+END
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+DICEMAZE1
+  (1,2),(2,2),(2,3),(3,3),(3,2),(3,1),(2,1),(1,1),(1,2)
+DICEMAZE2
+  (2,6),(2,5),(2,4),(2,3),(2,2),(3,2),(4,2),(4,1),(3,1),
+  (2,1),(2,2),(2,3),(2,4),(2,5),(1,5),(1,6),(1,7),(2,7),
+  (3,7),(4,7),(4,6),(3,6),(2,6)
+DICEMAZE3
+  No Solution Possible
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

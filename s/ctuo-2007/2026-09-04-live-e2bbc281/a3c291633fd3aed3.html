@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contest.felk.cvut.cz/07prg/solved/i">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:13px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#000000;}
+.ft3{font-style:normal;font-weight:bold;font-size:18px;font-family:Arial;color:#ffffff;}
+.ft4{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft5{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft6{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+.ft7{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://contest.felk.cvut.cz/07prg/solved/i">https://contest.felk.cvut.cz/07prg/solved/i</a> (live crawl 2026-09-03; website copy, 16 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ctuo-2007.html">ctuo-2007</a> &middot; <a href="https://web.archive.org/web/*/https://contest.felk.cvut.cz/07prg/solved/i">wayback</a> &middot; <a href="https://contest.felk.cvut.cz/07prg/solved/i">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://contest.felk.cvut.cz/07prg/solved/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:12;left:205"><span class="ft0">Czech ACM Student Chapter</span></div>
+<div style="position:absolute;top:27;left:170"><span class="ft1">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:45;left:199"><span class="ft1">Charles University in Prague</span></div>
+<div style="position:absolute;top:12;left:461"><span class="ft0"> Technical University of Ostrava</span></div>
+<div style="position:absolute;top:27;left:450"><span class="ft1">Slovak University of Technology</span></div>
+<div style="position:absolute;top:45;left:491"><span class="ft1">Masaryk University</span></div>
+<div style="position:absolute;top:22;left:712"><span class="ft2"> acm</span></div>
+<div style="position:absolute;top:38;left:720"><span class="ft2">cz</span></div>
+<div style="position:absolute;top:21;left:711"><span class="ft3">acm</span></div>
+<div style="position:absolute;top:37;left:720"><span class="ft3">cz</span></div>
+<div style="position:absolute;top:89;left:320"><span class="ft4">CTU Open Contest 2007</span></div>
+<div style="position:absolute;top:178;left:323"><span class="ft5">Corporate Identity</span></div>
+<div style="position:absolute;top:224;left:230"><span class="ft1">identity.c, identity.C, identity.p, identity.java</span></div>
+<div style="position:absolute;top:268;left:100"><span class="ft1">Beside other services, ACM helps companies to clearly state their "corporate identity&quot;, which</span></div>
+<div style="position:absolute;top:287;left:100"><span class="ft1">includes company logo but also other signs, like trademarks. One of such companies is Internet</span></div>
+<div style="position:absolute;top:306;left:100"><span class="ft1">Building Masters (IBM), which has recently asked ACM for a help with their new identity. IBM</span></div>
+<div style="position:absolute;top:325;left:100"><span class="ft1">do not want to change their existing logos and trademarks completely, because their customers</span></div>
+<div style="position:absolute;top:343;left:100"><span class="ft1">are used to the old ones. Therefore, ACM will only change existing trademarks instead of</span></div>
+<div style="position:absolute;top:362;left:100"><span class="ft1">creating new ones.</span></div>
+<div style="position:absolute;top:389;left:100"><span class="ft1">After several other proposals, it was decided to take all existing trademarks and find the longest</span></div>
+<div style="position:absolute;top:408;left:100"><span class="ft1">common sequence of letters that is contained in all of them. This sequence will be graphically</span></div>
+<div style="position:absolute;top:427;left:100"><span class="ft1">emphasized to form a new logo. Then, the old trademarks may still be used while showing the</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft1">new identity.</span></div>
+<div style="position:absolute;top:473;left:100"><span class="ft1">Your task is to find such a sequence.</span></div>
+<div style="position:absolute;top:516;left:100"><span class="ft6">Input Specification</span></div>
+<div style="position:absolute;top:554;left:100"><span class="ft1">The input contains several tasks. Each task begins with a line containing a positive integer N,</span></div>
+<div style="position:absolute;top:573;left:100"><span class="ft1">the number of trademarks (2 . N . 4000). The number is followed by N lines, each containing</span></div>
+<div style="position:absolute;top:592;left:100"><span class="ft1">one trademark. Trademarks will be composed only from lowercase letters, the length of each</span></div>
+<div style="position:absolute;top:610;left:100"><span class="ft1">trademark will be at least 1 and at most 200 characters.</span></div>
+<div style="position:absolute;top:638;left:100"><span class="ft1">After the last trademark, the next task begins. The last task is followed by a line containing</span></div>
+<div style="position:absolute;top:656;left:100"><span class="ft1">zero.</span></div>
+<div style="position:absolute;top:704;left:100"><span class="ft6">Output Specification</span></div>
+<div style="position:absolute;top:742;left:100"><span class="ft1">For each task, output a single line containing the longest string contained as a substring in all</span></div>
+<div style="position:absolute;top:761;left:100"><span class="ft1">trademarks. If there are several strings of the same length, print the one that is lexicographically</span></div>
+<div style="position:absolute;top:780;left:100"><span class="ft1">smallest. If there is no such non-empty string, output the words "IDENTITY LOST&quot;instead.</span></div>
+<div style="position:absolute;top:834;left:100"><span class="ft6">Sample Input</span></div>
+<div style="position:absolute;top:864;left:100"><span class="ft1">3</span></div>
+<div style="position:absolute;top:883;left:100"><span class="ft1">aabbaabb</span></div>
+<div style="position:absolute;top:901;left:100"><span class="ft1">abbababb</span></div>
+<div style="position:absolute;top:920;left:100"><span class="ft1">bbbbbabb</span></div>
+<div style="position:absolute;top:939;left:100"><span class="ft1">2</span></div>
+<div style="position:absolute;top:958;left:100"><span class="ft1">xyz</span></div>
+<div style="position:absolute;top:977;left:100"><span class="ft1">abc</span></div>
+<div style="position:absolute;top:995;left:100"><span class="ft1">0</span></div>
+<div style="position:absolute;top:834;left:309"><span class="ft6"> Output for Sample Input</span></div>
+<div style="position:absolute;top:864;left:309"><span class="ft1">abb</span></div>
+<div style="position:absolute;top:883;left:309"><span class="ft1">IDENTITY LOST</span></div>
+</body>
+</html>

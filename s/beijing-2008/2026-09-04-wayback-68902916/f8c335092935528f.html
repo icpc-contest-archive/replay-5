@@ -1,0 +1,166 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1008">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BJTU OnlineJudge -- ACM/ICPC Contest version 2008</title>
+<link href="https://web.archive.org/web/20081003205120/http://acm.bjtu.edu.cn:80/OnlineJudge/style.css" rel="stylesheet" type="text/css" />
+<style>
+#problem
+{
+	background:#eee;
+} 
+h4
+{
+	padding-left:5px;
+}
+h2
+{
+	text-align:center;
+	margin-bottom:5px;
+	margin-top:0px;
+}
+p.center
+{
+	margin-top:0.2em;
+	margin-bottom:0.2em;
+	text-align:center;
+	color:green;
+	font-weight:bold;
+}
+
+.p_sub
+{
+	text-align:center;
+}
+
+.p_sub a
+{
+	border:1px solid #ddd;
+	text-decoration:none;
+	color:#000;
+	padding:8px;
+	
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:visited
+{
+	text-decoration:none;
+}
+
+.p_sub a:hover
+{
+	background:#ff0;
+}
+
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1008">http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1008 (2008-10-03 20:51)</a> (Wayback snapshot 2008-10-03 20:51; website copy, 101 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2008.html">beijing-2008</a> &middot; <a href="https://web.archive.org/web/20081003205120/http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1008">wayback</a> &middot; <a href="http://acm.bjtu.edu.cn/OnlineJudge/problem?pid=1008">live</a></div>
+
+	ï»¿
+	<!--Barner: Fify -->
+    <div id="head">
+    </div> 
+    <!-- -->
+
+<h3 style="text-align:right;float:right;">ACM/ICPC 2008 Asia Beijing Regional Contest Online<BR></h3>
+
+
+<!-- if the user hasn't logged in -->
+<form id="login" method="post" action="https://web.archive.org/web/20081003205120/http://acm.bjtu.edu.cn:80/OnlineJudge/Login?action=submit" >
+      <p><label> Team : </label> <input class="text" type="text" name="user" id="user" /></p>
+      <p><label> Pass : </label> <input class="text" type="password" name="pass" id="pass" /><input name="" type="submit" value="Login" id="btn" /></p>
+</form>
+
+<!-- end if -->
+
+    <!-- -->
+    <ul id="nav">
+    	<li><a href="b606f28726e64258.html">News</a></li>
+        <li><a href="3fb94307f2a3de9c.html">Problem</a></li>
+        <li><a href="2eba4c6a8114e69b.html">Status</a></li>
+        <li><a href="1d49d5ed0682a054.html">My Status</a></li>
+        <li><a href="389386ca43f38d4f.html" target="_blank">Team Rank</a></li>
+        <li><a href="05ef2f82fa80e661.html">FAQ</a></li>
+        <li>2008-10-04 04:51:19</li>
+    </ul>
+
+    
+    <h3>Problem&nbsp;&nbsp;1008</h3>
+    
+    <h2>Sequence
+</h2>
+    
+    
+    <p class="center">Time Limit : 2000MS&nbsp;&nbsp;&nbsp;Memory Limit : 65536Kb
+</p>
+    <p class="center">Accepted : 253&nbsp;&nbsp;&nbsp;Submit : 1121
+</p>
+ 	
+ 	<div id="problem">
+<h4>Description</h4>
+<p>Suppose we have a sequence A, each element of A linearly depends on the previous five elements. And we use a vector of size 5 to describe the coefficients. <br>
+For example, if we have a coefficients vector &lt; 1, 2, -3, 4, 3&gt;, then we can calculate any element in A by following equation:<br>
+A<sub>i</sub> = A<sub>i-5</sub> + 2A<sub>i-4</sub> – 3A<sub>i-3</sub> + 4A<sub>i-2</sub> + 3A<sub>i-1</sub> (i&gt;0)<br>
+A<sub>i</sub> = 0(i&lt;0)<br>
+And you can suppose that you have known the A<sub>0</sub>. Given N, you should tell me the A<sub>n</sub>.<br>
+For each test case, output a number of A<sub>i</sub> mod 9973.<br>
+
+</p>
+
+<h4>Input</h4>
+<p>The first line of input will contain the number of the test cases.<br>
+The first line of input will contain five integers describe the coefficients vector and the next line will contain an integer which tells the A<sub>0</sub>. All of these numbers will between 0 and 9972, inclusively.<br>
+The next line contains a number T describe the number of element An required to be calculated. And the following T lines will describe the n. The T will be less than 1,000, and the n will between 0 and 1,000,000,000 inclusively.<br>
+
+</p>
+
+<h4>Output</h4>
+<p>For each n, output a number A<sub>n</sub> mod 9973 at each separate line.
+
+</p>
+
+<h4>Sample Input</h4>
+<p>
+1<br>
+1 2 3 4 5<br>
+1<br>
+4<br>
+1<br>
+2<br>
+3<br>
+4
+
+</p>
+
+<h4>Sample Output</h4>
+<p>
+5<br>
+29<br>
+168<br>
+973<br>
+
+</p>
+
+</div>
+ 	<p class="p_sub"><a href="https://web.archive.org/web/20081003205120/http://acm.bjtu.edu.cn:80/OnlineJudge/submit?pid=1008">Submit</a></p>
+    <div id="bottom">
+    <p>BJTU Online Judge For ACM/ICPC 2008 Special version 0.2</p>
+    </div> 
+</body>
+
+</html>

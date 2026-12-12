@@ -1,0 +1,202 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/9.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Countdown</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># The handy Collection class, empty but useful.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Collection</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">readCountdown</font></b><font color="#990000">():</font>
+
+   <i><font color="#9A1900"># The first element in a given dataset is the number of lines</font></i>
+   <i><font color="#9A1900"># in the countdown definition.  After that, it's a series of</font></i>
+   <i><font color="#9A1900"># strings that define the countdown.</font></i>
+   command<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   <i><font color="#9A1900"># Initialize the countdown 'object'.  This is really just two</font></i>
+   <i><font color="#9A1900"># different things we track: the start time of the countdown,</font></i>
+   <i><font color="#9A1900"># and the various conditions and the time costs associated with</font></i>
+   <i><font color="#9A1900"># them.</font></i>
+   countdown <font color="#990000">=</font> <b><font color="#000000">Collection</font></b><font color="#990000">()</font>
+   countdown<font color="#990000">.</font>start<font color="#009900">_</font>time <font color="#990000">=</font> <font color="#009900">None</font>
+   countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict <font color="#990000">=</font> <font color="#990000">{}</font>
+
+   <i><font color="#9A1900"># We're going to temporarily store conditions in the condition</font></i>
+   <i><font color="#9A1900"># list, until we populate the dictionary.  We do this because</font></i>
+   <i><font color="#9A1900"># there are potentially conditions that don't actually effect</font></i>
+   <i><font color="#9A1900"># the countdown: those that occur "before" the countdown starts.</font></i>
+   <i><font color="#9A1900"># (Devious?  Yes.  I didn't even think of this when I came up with</font></i>
+   <i><font color="#9A1900"># the problem; it just came to me when I sat down to write this</font></i>
+   <i><font color="#9A1900"># solution.  And it was too good of a "gotcha" to pass up.  I'd</font></i>
+   <i><font color="#9A1900"># apologise, but I used to be a contestant too, and these sorts of</font></i>
+   <i><font color="#9A1900"># head-slapping moments are worth any bad mojo you may send my way.)</font></i>
+   possible<font color="#009900">_</font>condition<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> command<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>command<font color="#009900">_</font>count<font color="#990000">):</font>
+      line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+
+      <i><font color="#9A1900"># Break the line down into elements.  'time' is always the first</font></i>
+      <i><font color="#9A1900"># one.</font></i>
+      line<font color="#009900">_</font>elements <font color="#990000">=</font> line<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">()</font>
+      <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">)</font> <font color="#990000">&lt;</font> <font color="#993399">2</font><font color="#990000">:</font>
+         sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid command line '%s'!"</font> <font color="#990000">%</font> line<font color="#990000">)</font>
+      time <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">])</font>
+      <b><font color="#0000FF">if</font></b> time <font color="#990000">&lt;=</font> <font color="#993399">0</font> <b><font color="#0000FF">or</font></b> time <font color="#990000">&gt;</font> <font color="#993399">1440</font><font color="#990000">:</font>
+         sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid time %d!"</font> <font color="#990000">%</font> time<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># The next word is either 'START' or 'HOLD' (with lots of stuff</font></i>
+      <i><font color="#9A1900"># after it).</font></i>
+      start<font color="#009900">_</font>or<font color="#009900">_</font>hold <font color="#990000">=</font> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font>
+      <b><font color="#0000FF">if</font></b> start<font color="#009900">_</font>or<font color="#009900">_</font>hold <font color="#990000">==</font> <font color="#FF0000">"START"</font><font color="#990000">:</font>
+         
+         <i><font color="#9A1900"># This is the start time.  Important!  Store it.</font></i>
+         <b><font color="#0000FF">if</font></b> countdown<font color="#990000">.</font>start<font color="#009900">_</font>time<font color="#990000">:</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Two start times (%d and %s)!"</font> <font color="#990000">%</font> <font color="#990000">(</font>countdown<font color="#990000">.</font>start<font color="#009900">_</font>time<font color="#990000">,</font> time<font color="#990000">))</font>
+         countdown<font color="#990000">.</font>start<font color="#009900">_</font>time <font color="#990000">=</font> time
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># All other 'time' values are actually completely worthless in terms</font></i>
+         <i><font color="#9A1900"># of computation ... except that we need to ignore directives that</font></i>
+         <i><font color="#9A1900"># happen at starting numbers "earlier" than the starting value. So</font></i>
+         <i><font color="#9A1900"># stuff it in the list of /possible/ directives, and then later save</font></i>
+         <i><font color="#9A1900"># it if we need it.</font></i>
+         
+         <i><font color="#9A1900"># All holds are of the format:</font></i>
+         <i><font color="#9A1900">#</font></i>
+         <i><font color="#9A1900">#    time HOLD length [IF [NOT] condition]</font></i>
+         <i><font color="#9A1900">#</font></i>
+         <i><font color="#9A1900"># We can pull 'length' out now.</font></i>
+         length <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">])</font>
+
+         <i><font color="#9A1900"># See if this is a boring hold, or an 'if' hold, based on the number</font></i>
+         <i><font color="#9A1900"># of elements in the string.</font></i>
+         <b><font color="#0000FF">if</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">)</font> <font color="#990000">==</font> <font color="#993399">3</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Boring mandatory hold, like "30 HOLD 50".</font></i>
+            possible<font color="#009900">_</font>condition<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>time<font color="#990000">,</font> length<font color="#990000">,</font> <font color="#009900">None</font><font color="#990000">,</font> <font color="#009900">None</font><font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">)</font> <font color="#990000">==</font> <font color="#993399">5</font><font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># Hold IF condition, like "40 HOLD 10 IF philfixedit".</font></i>
+            <b><font color="#0000FF">if</font></b> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">3</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">"IF"</font><font color="#990000">:</font>
+               sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: No 'IF' in command '%s'!"</font> <font color="#990000">%</font> line<font color="#990000">)</font>
+
+            condition <font color="#990000">=</font> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">4</font><font color="#990000">]</font>
+
+            <i><font color="#9A1900"># We store possible conditions in a tuple of the format:</font></i>
+            <i><font color="#9A1900">#</font></i>
+            <i><font color="#9A1900">#    (time, length, condition, if_or_if_not)</font></i>
+            <i><font color="#9A1900">#</font></i>
+            <i><font color="#9A1900"># We could just use the Collection object again, but, uh, it</font></i>
+            <i><font color="#9A1900"># seems that I didn't do that when I wrote this.</font></i>
+            possible<font color="#009900">_</font>condition<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>time<font color="#990000">,</font> length<font color="#990000">,</font> condition<font color="#990000">,</font> <font color="#009900">True</font><font color="#990000">))</font>
+         <b><font color="#0000FF">elif</font></b> <b><font color="#000000">len</font></b><font color="#990000">(</font>line<font color="#009900">_</font>elements<font color="#990000">)</font> <font color="#990000">==</font> <font color="#993399">6</font><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Hold IF NOT condition, like "40 HOLD 10 IF NOT underattack".</font></i>
+            <b><font color="#0000FF">if</font></b> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">3</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">"IF"</font> <b><font color="#0000FF">or</font></b> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">4</font><font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">"NOT"</font><font color="#990000">:</font>
+               sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: No 'IF NOT' in command '%s'!"</font> <font color="#990000">%</font> line<font color="#990000">)</font>
+
+            condition <font color="#990000">=</font> line<font color="#009900">_</font>elements<font color="#990000">[</font><font color="#993399">5</font><font color="#990000">]</font>
+            possible<font color="#009900">_</font>condition<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>time<font color="#990000">,</font> length<font color="#990000">,</font> condition<font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">))</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            sys<font color="#990000">.</font><b><font color="#000000">exit</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Invalid command line '%s'!"</font> <font color="#990000">%</font> line<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Now that we've pulled in all of the conditions, we only want the ones</font></i>
+   <i><font color="#9A1900"># where the time is less than the countdown start time.</font></i>
+   condition<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[</font>x <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> possible<font color="#009900">_</font>condition<font color="#009900">_</font>list <b><font color="#0000FF">if</font></b>
+                     x<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">&lt;</font> countdown<font color="#990000">.</font>start<font color="#009900">_</font>time<font color="#990000">]</font>
+
+   <i><font color="#9A1900"># Now we convert the list of countdowns into a dictionary keyed off of the</font></i>
+   <i><font color="#9A1900"># condition.  There will be a certain amount of extra time that will be</font></i>
+   <i><font color="#9A1900"># charged if conditions are true, and a certain amount of extra time that</font></i>
+   <i><font color="#9A1900"># will be charged if conditions are false.  Since conditions don't change</font></i>
+   <i><font color="#9A1900"># during a given countdown, we can simply track the total of all of the</font></i>
+   <i><font color="#9A1900"># 'if true' lines, and all the 'if false' lines.  We can also track the</font></i>
+   <i><font color="#9A1900"># mandatory holds by summing them up.</font></i>
+   condition<font color="#009900">_</font>dict <font color="#990000">=</font> countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict
+
+   <i><font color="#9A1900"># Initialize the dictionary with the MANDATORY hold object; the first</font></i>
+   <i><font color="#9A1900"># element in the list is the 'if true' value, and the second is the</font></i>
+   <i><font color="#9A1900"># 'if false' value.  MANDATORY conditions could be considered to always</font></i>
+   <i><font color="#9A1900"># be true /or/ false, so that we don't have to special-case our math later.</font></i>
+   condition<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"MANDATORY"</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">]</font>
+   <b><font color="#0000FF">for</font></b> condition <b><font color="#0000FF">in</font></b> condition<font color="#009900">_</font>list<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Break the tuple back out to its constitutent bits.  'time' is useless</font></i>
+      <i><font color="#9A1900"># now, as we've already removed all of the events that occur before the</font></i>
+      <i><font color="#9A1900"># countdown starts, but it's clearer to see it than to use slices.</font></i>
+      time<font color="#990000">,</font> length<font color="#990000">,</font> condition<font color="#990000">,</font> true<font color="#009900">_</font>or<font color="#009900">_</font>false <font color="#990000">=</font> condition
+
+      <i><font color="#9A1900"># Check condition to see if it's 'None', in which case it's mandatory.</font></i>
+      <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> condition<font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Since this is a mandatory hold, it happens whether or not we want</font></i>
+         <i><font color="#9A1900"># it to; simulate that by adding to both the true and false bits.</font></i>
+         condition<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"MANDATORY"</font><font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+=</font> length
+         condition<font color="#009900">_</font>dict<font color="#990000">[</font><font color="#FF0000">"MANDATORY"</font><font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+=</font> length
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Create a new entry in the dictionary if one doesn't already</font></i>
+         <i><font color="#9A1900"># exist; if it does, this is just another hold dependent on a</font></i>
+         <i><font color="#9A1900"># condition that's already come up, and we'll just be adding to</font></i>
+         <i><font color="#9A1900"># the true or false costs for that condition.</font></i>
+         <b><font color="#0000FF">if</font></b> condition <b><font color="#0000FF">not</font></b> <b><font color="#0000FF">in</font></b> condition<font color="#009900">_</font>dict<font color="#990000">:</font>
+            condition<font color="#009900">_</font>dict<font color="#990000">[</font>condition<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">[</font><font color="#993399">0</font><font color="#990000">,</font> <font color="#993399">0</font><font color="#990000">]</font>
+
+         <i><font color="#9A1900"># Add to the proper value.</font></i>
+         <b><font color="#0000FF">if</font></b> true<font color="#009900">_</font>or<font color="#009900">_</font>false<font color="#990000">:</font>
+            condition<font color="#009900">_</font>dict<font color="#990000">[</font>condition<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+=</font> length
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            condition<font color="#009900">_</font>dict<font color="#990000">[</font>condition<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+=</font> length
+
+   <i><font color="#9A1900"># Thanks to the magic of Python, condition_dict == countdown.condition_dict,</font></i>
+   <i><font color="#9A1900"># so we're done.  Return the countdown object.</font></i>
+   <b><font color="#0000FF">return</font></b> countdown
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">calculateCountdown</font></b><font color="#990000">(</font>countdown<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Calculate the maximum and minimum countdown times.  This is easy; for the</font></i>
+   <i><font color="#9A1900"># minimum, we pick the smallest of the two times for each condition, and for</font></i>
+   <i><font color="#9A1900"># the maximum we pick the largest.</font></i>
+   minimum<font color="#009900">_</font>time <font color="#990000">=</font> countdown<font color="#990000">.</font>start<font color="#009900">_</font>time
+   maximum<font color="#009900">_</font>time <font color="#990000">=</font> countdown<font color="#990000">.</font>start<font color="#009900">_</font>time
+   <b><font color="#0000FF">for</font></b> condition <b><font color="#0000FF">in</font></b> countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict<font color="#990000">:</font>
+      true<font color="#009900">_</font>num<font color="#990000">,</font> false<font color="#009900">_</font>num <font color="#990000">=</font> countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict<font color="#990000">[</font>condition<font color="#990000">]</font>
+      minimum<font color="#009900">_</font>time <font color="#990000">+=</font> <b><font color="#000000">min</font></b><font color="#990000">(</font>true<font color="#009900">_</font>num<font color="#990000">,</font> false<font color="#009900">_</font>num<font color="#990000">)</font>
+      maximum<font color="#009900">_</font>time <font color="#990000">+=</font> <b><font color="#000000">max</font></b><font color="#990000">(</font>true<font color="#009900">_</font>num<font color="#990000">,</font> false<font color="#009900">_</font>num<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Print!</font></i>
+   <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%d TO %d"</font> <font color="#990000">%</font> <font color="#990000">(</font>minimum<font color="#009900">_</font>time<font color="#990000">,</font> maximum<font color="#009900">_</font>time<font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Read the countdown in ...</font></i>
+      countdown <font color="#990000">=</font> <b><font color="#000000">readCountdown</font></b><font color="#990000">()</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">for</font></b> condition <b><font color="#0000FF">in</font></b> countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict<font color="#990000">:</font>
+            condition<font color="#009900">_</font>list <font color="#990000">=</font> countdown<font color="#990000">.</font>condition<font color="#009900">_</font>dict<font color="#990000">[</font>condition<font color="#990000">]</font>
+            <b><font color="#0000FF">print</font></b> <font color="#FF0000">"%s: %d, %d"</font> <font color="#990000">%</font> <font color="#990000">(</font>condition<font color="#990000">,</font> condition<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font> condition<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">])</font>
+
+      <i><font color="#9A1900"># ... and calculate the minimum and maximum values.  Easy.</font></i>
+      <b><font color="#000000">calculateCountdown</font></b><font color="#990000">(</font>countdown<font color="#990000">)</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/9.python.html">https://acm2007.scusa.lsu.edu/regional/9.python.html (2024-10-13 04:53)</a> (Wayback snapshot 2024-10-13 04:53; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013045329/https://acm2007.scusa.lsu.edu/regional/9.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/9.python.html">live</a></div>

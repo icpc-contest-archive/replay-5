@@ -1,0 +1,266 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/7.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;iostream&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;vector&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;map&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;queue&gt;</font>
+
+<b><font color=#0000FF>using</font></b> <b><font color=#0000FF>namespace</font></b> std<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* For debug only: assertion macro for verifying input data */</font></i>
+<b><font color=#000080>#define</font></b> <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>e<font color=#990000>)</font> <font color=#FF0000>{</font> <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><font color=#990000>(</font>e<font color=#990000>)</font><font color=#990000>)</font> <b><font color=#0000FF>throw</font></b> <b><font color=#000080>#e;</font></b> <font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Min/max corn maze dimensions as specified in the problem statement */</font></i>
+<b><font color=#000080>#define</font></b> MINSIZE <font color=#993399>3</font>
+<b><font color=#000080>#define</font></b> MAXSIZE <font color=#993399>40</font>
+
+<i><font color=#9A1900>/* Size of the current maze */</font></i>
+<font color=#009900>int</font> row_size<font color=#990000>,</font> col_size<font color=#990000>;</font>
+
+<i><font color=#9A1900>/* String representation of the maze. Upper left corner is (0, 0) */</font></i>
+<font color=#009900>char</font> maze<font color=#990000>[</font>MAXSIZE<font color=#990000>]</font><font color=#990000>[</font>MAXSIZE<font color=#990000>]</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Prototype for inside() which is used by coord::operator char const &amp;() */</font></i>
+<b><font color=#0000FF>class</font></b> coord<font color=#990000>;</font>
+<b><font color=#0000FF>inline</font></b> <font color=#009900>bool</font> <b><font color=#000000>inside</font></b><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Represents a location within the maze of the form (row, col). It can also</font></i>
+<i><font color=#9A1900> * represent a direction of the form (row offset, col offset) such as (0, +1)</font></i>
+<i><font color=#9A1900> * for right and (-1, 0) for up.</font></i>
+<i><font color=#9A1900> * </font></i>
+<i><font color=#9A1900> * This is specified as a class derived from pair&lt;&gt; instead of a simple</font></i>
+<i><font color=#9A1900> * typecast because C++ requires that type conversion operators be a member</font></i>
+<i><font color=#9A1900> * of the class.</font></i>
+<i><font color=#9A1900> */</font></i>
+<b><font color=#0000FF>class</font></b> coord <font color=#990000>:</font> <b><font color=#0000FF>public</font></b> pair<font color=#990000>&lt;</font><font color=#009900>int</font><font color=#990000>,</font> <font color=#009900>int</font><font color=#990000>&gt;</font> <font color=#FF0000>{</font>
+<b><font color=#0000FF>public</font></b><font color=#990000>:</font>
+    
+    <i><font color=#9A1900>/* Public constructor */</font></i>
+    <b><font color=#000000>coord</font></b><font color=#990000>(</font><font color=#009900>int</font> row<font color=#990000>,</font> <font color=#009900>int</font> col<font color=#990000>)</font> <font color=#990000>:</font> pair<font color=#990000>&lt;</font><font color=#009900>int</font><font color=#990000>,</font> <font color=#009900>int</font><font color=#990000>&gt;</font><font color=#990000>(</font>row<font color=#990000>,</font> col<font color=#990000>)</font> <font color=#FF0000>{</font><font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Converting to a char is a shortcut for accessing maze data */</font></i>
+    <b><font color=#0000FF>operator</font></b> <font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font><b><font color=#000000>inside</font></b><font color=#990000>(</font><font color=#990000>*</font><b><font color=#0000FF>this</font></b><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>return</font></b> maze<font color=#990000>[</font>first<font color=#990000>]</font><font color=#990000>[</font>second<font color=#990000>]</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/* Return true if coordinate is within the bounds of the maze */</font></i>
+<b><font color=#0000FF>inline</font></b> <font color=#009900>bool</font> <b><font color=#000000>inside</font></b><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>p<font color=#990000>.</font>first <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>first <font color=#990000>&gt;</font><font color=#990000>=</font> row_size<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    <b><font color=#0000FF>if</font></b><font color=#990000>(</font>p<font color=#990000>.</font>second <font color=#990000>&lt;</font> <font color=#993399>0</font> <font color=#990000>|</font><font color=#990000>|</font> p<font color=#990000>.</font>second <font color=#990000>&gt;</font><font color=#990000>=</font> col_size<font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>false</font></b><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Adding coordinates together adds their dimensions */</font></i>
+<b><font color=#0000FF>inline</font></b> coord <b><font color=#0000FF>operator</font></b><font color=#990000>+</font><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>a<font color=#990000>,</font> coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>b<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>coord</font></b><font color=#990000>(</font>a<font color=#990000>.</font>first <font color=#990000>+</font> b<font color=#990000>.</font>first<font color=#990000>,</font> a<font color=#990000>.</font>second <font color=#990000>+</font> b<font color=#990000>.</font>second<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Turn 90 degrees to the left (assuming this coord is a direction) */</font></i>
+coord <b><font color=#000000>left</font></b><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>coord</font></b><font color=#990000>(</font><font color=#990000>-</font>p<font color=#990000>.</font>second<font color=#990000>,</font> p<font color=#990000>.</font>first<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Turn 90 degrees to the right (assuming this coord is a direction) */</font></i>
+coord <b><font color=#000000>right</font></b><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font> <font color=#FF0000>{</font>
+    <b><font color=#0000FF>return</font></b> <b><font color=#000000>coord</font></b><font color=#990000>(</font>p<font color=#990000>.</font>second<font color=#990000>,</font> <font color=#990000>-</font>p<font color=#990000>.</font>first<font color=#990000>)</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>        
+
+<i><font color=#9A1900>/* Typedef for a function pointer to the above left() or right() functions */</font></i>
+<b><font color=#0000FF>typedef</font></b> <b><font color=#000000>coord</font></b> <font color=#990000>(</font><font color=#990000>*</font>funcptr<font color=#990000>)</font><font color=#990000>(</font>coord <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>p<font color=#990000>)</font><font color=#990000>;</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Read one maze representation from the input, filling in the "maze" array</font></i>
+<i><font color=#9A1900> * with the string representation. This also scans the input for the 'S', and</font></i>
+<i><font color=#9A1900> * returns the initial starting location.</font></i>
+<i><font color=#9A1900> */</font></i>
+coord <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    coord <b><font color=#000000>start</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read in the puzzle size */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> col_size <font color=#990000>&gt;</font><font color=#990000>&gt;</font> row_size<font color=#990000>;</font>
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>col_size <font color=#990000>&gt;</font><font color=#990000>=</font> MINSIZE <font color=#990000>&amp;</font><font color=#990000>&amp;</font> row_size <font color=#990000>&gt;</font><font color=#990000>=</font> MINSIZE<font color=#990000>)</font><font color=#990000>;</font>
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>col_size <font color=#990000>&lt;</font><font color=#990000>=</font> MAXSIZE <font color=#990000>&amp;</font><font color=#990000>&amp;</font> row_size <font color=#990000>&lt;</font><font color=#990000>=</font> MAXSIZE<font color=#990000>)</font><font color=#990000>;</font><font color=#990000>;</font>
+        
+    <i><font color=#9A1900>/* Read in the puzzle and check for starting point */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> row <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> row <font color=#990000>&lt;</font> row_size<font color=#990000>;</font> row<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> col <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> col <font color=#990000>&lt;</font> col_size<font color=#990000>;</font> col<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+            <i><font color=#9A1900>/* Read one character of input and assign to maze array */</font></i>
+            <font color=#009900>char</font> c<font color=#990000>;</font>
+            cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> c<font color=#990000>;</font>
+            <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'.'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'S'</font> <font color=#990000>|</font><font color=#990000>|</font> c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'E'</font><font color=#990000>)</font><font color=#990000>;</font>
+            maze<font color=#990000>[</font>row<font color=#990000>]</font><font color=#990000>[</font>col<font color=#990000>]</font> <font color=#990000>=</font> c<font color=#990000>;</font>
+                
+            <i><font color=#9A1900>/* Check if this is the starting point */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font>c <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'S'</font><font color=#990000>)</font> <font color=#FF0000>{</font>        
+                start <font color=#990000>=</font> <b><font color=#000000>coord</font></b><font color=#990000>(</font>row<font color=#990000>,</font> col<font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* A starting point 'S' is required */</font></i>
+    <b><font color=#000000>ASSERT</font></b><font color=#990000>(</font>start <font color=#990000>!</font><font color=#990000>=</font> <b><font color=#000000>coord</font></b><font color=#990000>(</font><font color=#990000>-</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#990000>-</font><font color=#993399>1</font><font color=#990000>)</font><font color=#990000>)</font><font color=#990000>;</font>
+
+    <b><font color=#0000FF>return</font></b> start<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return the cost of always following one wall of the maze starting from</font></i>
+<i><font color=#9A1900> * "pos" and until we reach the exit 'E'. The "rotate1" and "rotate2" arguments</font></i>
+<i><font color=#9A1900> * are function pointers to the left() or right() functions and they determine</font></i>
+<i><font color=#9A1900> * whether we follow the left or right hand wall.</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>follow</font></b><font color=#990000>(</font>coord pos<font color=#990000>,</font> funcptr rotate1<font color=#990000>,</font> funcptr rotate2<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> cost <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>    <i><font color=#9A1900>/* 1 accounts for the initial cost of 'S' space */</font></i>
+    coord <b><font color=#000000>dir</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font> <i><font color=#9A1900>/* Current direction we are facing within the maze */</font></i>
+
+    <i><font color=#9A1900>/* Since we start along an edge, we always face away from that edge */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>4</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>,</font> dir <font color=#990000>=</font> <b><font color=#000000>left</font></b><font color=#990000>(</font>dir<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font><b><font color=#000000>inside</font></b><font color=#990000>(</font>pos <font color=#990000>+</font> dir<font color=#990000>)</font> <font color=#990000>&amp;</font><font color=#990000>&amp;</font> pos <font color=#990000>+</font> dir <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'#'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>break</font></b><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+
+    <i><font color=#9A1900>/* Keep looping until we reach the exit */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font>pos <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'E'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+        <i><font color=#9A1900>/* If no side wall, turn &amp; move toward the side we're following */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>pos <font color=#990000>+</font> <b><font color=#000000>rotate1</font></b><font color=#990000>(</font>dir<font color=#990000>)</font> <font color=#990000>!</font><font color=#990000>=</font> <font color=#FF0000>'#'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            dir <font color=#990000>=</font> <b><font color=#000000>rotate1</font></b><font color=#990000>(</font>dir<font color=#990000>)</font><font color=#990000>;</font>
+            pos <font color=#990000>=</font> pos <font color=#990000>+</font> dir<font color=#990000>;</font>
+            cost<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* If there's a wall in front, turn away from side wall we follow */</font></i>
+        <b><font color=#0000FF>else</font></b> <b><font color=#0000FF>if</font></b><font color=#990000>(</font>pos <font color=#990000>+</font> dir <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            dir <font color=#990000>=</font> <b><font color=#000000>rotate2</font></b><font color=#990000>(</font>dir<font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+        
+        <i><font color=#9A1900>/* Otherwise, move forward */</font></i>
+        <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+            pos <font color=#990000>=</font> pos <font color=#990000>+</font> dir<font color=#990000>;</font>
+            cost<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>        
+    <font color=#FF0000>}</font>
+        
+    <b><font color=#0000FF>return</font></b> cost<font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/*</font></i>
+<i><font color=#9A1900> * Return the shortest path through the maze starting at "pos" and ending</font></i>
+<i><font color=#9A1900> * at the exit 'E'. Since moving from one location to another always incurs</font></i>
+<i><font color=#9A1900> * the same edge cost, this problem can be easily solved using a breadth</font></i>
+<i><font color=#9A1900> * first traversal starting from "pos".</font></i>
+<i><font color=#9A1900> */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>search</font></b><font color=#990000>(</font>coord pos<font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    queue<font color=#FF0000>&lt;coord&gt;</font> queue<font color=#990000>;</font>             <i><font color=#9A1900>/* FIFO queue for breadth first search */</font></i>
+    map<font color=#990000>&lt;</font><b><font color=#0000FF>const</font></b> coord<font color=#990000>,</font> <font color=#009900>bool</font><font color=#990000>&gt;</font> visited<font color=#990000>;</font> <i><font color=#9A1900>/* Locations already visited */</font></i>    
+    map<font color=#990000>&lt;</font><b><font color=#0000FF>const</font></b> coord<font color=#990000>,</font> <font color=#009900>int</font><font color=#990000>&gt;</font> cost<font color=#990000>;</font>     <i><font color=#9A1900>/* Shortest path length to each location */</font></i>
+    
+    <i><font color=#9A1900>/* Add starting location to the FIFO queue; cost of 1 counts the 'S' */</font></i>
+    visited<font color=#990000>[</font>pos<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+    cost<font color=#990000>[</font>pos<font color=#990000>]</font> <font color=#990000>=</font> <font color=#993399>1</font><font color=#990000>;</font>
+    queue<font color=#990000>.</font><b><font color=#000000>push</font></b><font color=#990000>(</font>pos<font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Keep looping until there are no more locations to visit */</font></i>
+    <b><font color=#0000FF>while</font></b><font color=#990000>(</font><font color=#990000>!</font>queue<font color=#990000>.</font><b><font color=#000000>empty</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+    
+        <i><font color=#9A1900>/* Retrieve the next location from the queue in breadth first order */</font></i>
+        coord pos <font color=#990000>=</font> queue<font color=#990000>.</font><b><font color=#000000>front</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        queue<font color=#990000>.</font><b><font color=#000000>pop</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* If this is the exit, return with the shortest path length to it */</font></i>
+        <b><font color=#0000FF>if</font></b><font color=#990000>(</font>pos <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'E'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            <b><font color=#0000FF>return</font></b> cost<font color=#990000>[</font>pos<font color=#990000>]</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Explore each of the surrounding neighbors */</font></i>
+        coord <b><font color=#000000>dir</font></b><font color=#990000>(</font><font color=#993399>1</font><font color=#990000>,</font> <font color=#993399>0</font><font color=#990000>)</font><font color=#990000>;</font>
+        <b><font color=#0000FF>for</font></b><font color=#990000>(</font><font color=#009900>int</font> i <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> i <font color=#990000>&lt;</font> <font color=#993399>4</font><font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>,</font> dir <font color=#990000>=</font> <b><font color=#000000>left</font></b><font color=#990000>(</font>dir<font color=#990000>)</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+            coord newpos <font color=#990000>=</font> pos <font color=#990000>+</font> dir<font color=#990000>;</font>
+        
+            <i><font color=#9A1900>/* Skip locations out of bounds, visited, or containing a wall */</font></i>
+            <b><font color=#0000FF>if</font></b><font color=#990000>(</font><font color=#990000>!</font><b><font color=#000000>inside</font></b><font color=#990000>(</font>newpos<font color=#990000>)</font> <font color=#990000>|</font><font color=#990000>|</font> visited<font color=#990000>[</font>newpos<font color=#990000>]</font> <font color=#990000>|</font><font color=#990000>|</font> newpos <font color=#990000>=</font><font color=#990000>=</font> <font color=#FF0000>'#'</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                <b><font color=#0000FF>continue</font></b><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+
+            <i><font color=#9A1900>/* Compute shortest path to this neighbor and add to queue */</font></i>
+            visited<font color=#990000>[</font>newpos<font color=#990000>]</font> <font color=#990000>=</font> <b><font color=#0000FF>true</font></b><font color=#990000>;</font>
+            cost<font color=#990000>[</font>newpos<font color=#990000>]</font> <font color=#990000>=</font> cost<font color=#990000>[</font>pos<font color=#990000>]</font> <font color=#990000>+</font> <font color=#993399>1</font><font color=#990000>;</font>
+            queue<font color=#990000>.</font><b><font color=#000000>push</font></b><font color=#990000>(</font>newpos<font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* If we got here then there is no path from maze start to finish */</font></i>
+    <b><font color=#0000FF>throw</font></b> <font color=#FF0000>"The exit is not reachable"</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Main body of program */</font></i>
+<font color=#009900>void</font> <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <font color=#009900>int</font> maze_num<font color=#990000>,</font> maze_idx<font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Read how many puzzles are to be analyzed */</font></i>
+    cin <font color=#990000>&gt;</font><font color=#990000>&gt;</font> maze_num<font color=#990000>;</font>
+
+    <i><font color=#9A1900>/* Process each puzzle separately */</font></i>
+    <b><font color=#0000FF>for</font></b><font color=#990000>(</font>maze_idx <font color=#990000>=</font> <font color=#993399>0</font><font color=#990000>;</font> maze_idx <font color=#990000>&lt;</font> maze_num<font color=#990000>;</font> maze_idx<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> col_size<font color=#990000>,</font> row_size<font color=#990000>;</font>
+    
+        <i><font color=#9A1900>/* Read in the maze and get initial starting point */</font></i>
+        coord start <font color=#990000>=</font> <b><font color=#000000>parse_input</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute shortest path to exit (and check that exit is reachable) */</font></i>
+        <font color=#009900>int</font> shortcost <font color=#990000>=</font> <b><font color=#000000>search</font></b><font color=#990000>(</font>start<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Compute cost of following the left and right walls */</font></i>
+        <font color=#009900>int</font> leftcost  <font color=#990000>=</font> <b><font color=#000000>follow</font></b><font color=#990000>(</font>start<font color=#990000>,</font> left<font color=#990000>,</font> right<font color=#990000>)</font><font color=#990000>;</font>
+        <font color=#009900>int</font> rightcost <font color=#990000>=</font> <b><font color=#000000>follow</font></b><font color=#990000>(</font>start<font color=#990000>,</font> right<font color=#990000>,</font> left<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Print the final results */</font></i>
+        cout <font color=#990000>&lt;</font><font color=#990000>&lt;</font> leftcost <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> rightcost <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>" "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> shortcost <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+<font color=#FF0000>}</font>
+
+<i><font color=#9A1900>/* Run program and print out any exceptions that occur */</font></i>
+<font color=#009900>int</font> <b><font color=#000000>main</font></b><font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font>
+<font color=#FF0000>{</font>
+    <i><font color=#9A1900>/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color=#990000>.</font><b><font color=#000000>exceptions</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>eofbit <font color=#990000>|</font> ios<font color=#990000>:</font><font color=#990000>:</font>failbit<font color=#990000>)</font><font color=#990000>;</font>
+    
+    <i><font color=#9A1900>/* Run main body of code */</font></i>
+    <b><font color=#0000FF>try</font></b> <font color=#FF0000>{</font>
+        <b><font color=#000000>process</font></b><font color=#990000>(</font><font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch any internally generated exceptions */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font><font color=#009900>char</font> <b><font color=#0000FF>const</font></b> <font color=#990000>*</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Exception: "</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> e <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+    
+    <i><font color=#9A1900>/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color=#0000FF>catch</font></b><font color=#990000>(</font>ios<font color=#990000>:</font><font color=#990000>:</font>failure <b><font color=#0000FF>const</font></b> <font color=#990000>&amp;</font>e<font color=#990000>)</font> <font color=#FF0000>{</font>
+        cerr <font color=#990000>&lt;</font><font color=#990000>&lt;</font> <font color=#FF0000>"Unexpected EOF or data type mismatch on input"</font> <font color=#990000>&lt;</font><font color=#990000>&lt;</font> endl<font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/7.cpp.html">https://acm2006.scusa.lsu.edu/problems/7.cpp.html (2021-09-19 13:11)</a> (Wayback snapshot 2021-09-19 13:11; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919131115/https://acm2006.scusa.lsu.edu/problems/7.cpp.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/7.cpp.html">live</a></div>

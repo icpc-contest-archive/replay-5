@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/93/prob_d.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1993 ACM Finals, Problem D - Golygons</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/93/prob_d.html">http://karrels.org/Ed/ACM/93/prob_d.html (2023-10-02 12:24)</a> (Wayback snapshot 2023-10-02 12:24; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002122447/http://karrels.org/Ed/ACM/93/prob_d.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/93/prob_d.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="5433b9951ea1f079.html">Problem E</a>
+ | <a href="3ba5bb77026e5bc8.html">1993 ACM finals problem set</a>
+ | <a href="https://web.archive.org/web/20231002122447/http://karrels.org/Ed/ACM/">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002122447/http://karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1993 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem D
+<br>
+Golygons
+</h2>
+</center>
+
+Imagine a country whose cities have all their streets laid out in a
+regular grid. Now suppose that a tourist with an obsession for
+geometry is planning expeditions to several such cities. Starting each
+expedition from the central cross-roads of a city, the intersection
+labeled (0,0), our mathematical visitor wants to set off north,
+south, east or west, travel one block, and view the sights at the
+intersection (0,1) after going north, (0,-1) after going south, (1,0)
+after going east or (-1,0) after going west. Feeling ever more
+enthused by the regularity of the city, our mathematician would like
+to walk a longer segment before stopping next, going two
+blocks. What's more, our visitor doesn't want to carry on in the same
+direction as before, nor wishes to double back, so will make a 90 turn
+either left or right. The next segment should be three blocks, again
+followed by a right-angle turn, then four, five, and so on with
+ever-increasing lengths until finally, at the end of the day, our
+weary traveler returns to the starting point, (0,0).
+<p>
+
+The possibly self-intersecting figure described by these geometrical
+travels is called a golygon.
+<p>
+
+Unfortunately, our traveler will making these visits in the height of
+summer when road works will disrupt the stark regularity of the
+cities' grids. At some intersections there will be impassable
+obstructions. Luckily, however, the country's limited budget means
+there will never be more than 50 road works blocking the streets of
+any particular city. In an attempt to gain accountability to its
+citizens, the city publishes the plans of road works in advance. Our
+mathematician has obtained a copy of these plans and will ensure that
+no golygonal trips get mired in molten tar.
+<p>
+
+Write a program that constructs all possible golygons for a city.
+<p>
+
+<h3>Input</h3>
+Since our tourist wants to visit several cities, the input file will
+begin with a line containing an integer specifying the number of
+cities to be visited.
+<p>
+
+For each city there will follow a line containing a positive integer
+not greater than 20 indicating the length of the longest edge of the
+golygon. That will be the length of the last edge which returns the
+traveler to (0,0). Following this on a new line will be an integer
+from 0 to 50 inclusive which indicates how many intersections are
+blocked.  Then there will be this many pairs of integers, one pair per
+line, each pair indicating the <em>x</em> and <em>y</em> coordinates
+of one blockage.
+<p>
+
+<h3>Output</h3>
+For each city in the input, construct all possible golygons. Each
+golygon must be represented by a sequence of characters from the set
+{<em>n</em>,<em>s</em>,<em>e</em>,<em>w</em>} on a line of its
+own. Following the list of golygons should be a line indicating how
+many solutions were found. This line should be formatted as shown in
+the example output. A blank line should appear following the output
+for each city. Sample input and output are below.
+
+
+
+<table border=1>
+<tr>
+<td valign=top>
+<h3>
+Sample Input
+</h3>
+<pre>
+2
+8
+2
+-2 0
+6 -2
+8
+2
+2 1
+-2 0
+</pre>
+
+<td valign=top>
+<h3>Output for the Sample Input</h3>
+<pre>
+wsenenws
+Found 1 golygon(s).
+
+Found 0 golygon(s).
+</pre>
+
+<td valign=top>
+<h3>Diagram of the 1st City</h3>
+<img src="https://web.archive.org/web/20231002122447/http://karrels.org/Ed/ACM/93/golygon.gif">
+<p>
+</table>
+
+<hr>
+This page maintained by <a>Ed Karrels</a><br>
+<img src="https://web.archive.org/web/20231002122447/http://karrels.org/Ed/ACM/email.png"><br>
+Last updated February 12, 2010
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.cps.msu.edu/web/cgi.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<H3>Creating CGI Scripts</H3>
+
+The use of personal CGI scripts is permitted on the ACM machine.
+All CGI scripts must be setup following these rules in order to 
+run correctly:<P>
+
+<UL>
+<LI>All CGI scripts must end with '.cgi'.  This tells the web server
+they are scripts.
+<LI>All CGI scripts must be marked as executable via the chmod
+command.  The best way to do this is to run 'chmod 700 file.cgi'.
+CGI scripts run as your user id so they DO NOT need to be world
+executable.
+<LI>If a CGI script is world writable it will not be executed
+(see previous point).
+<LI>If your CGI script uses perl (as most do), the first line
+of the script should be '#!/usr/local/bin/perl'.  No spaces
+or any other format is allowed (though '#!/opt/bin/perl' is OK).
+</UL>
+
+<P>
+
+<H3>Tips:</H3>
+
+CGI scripts run as your user id.  That means your data files used
+by your CGI script only need to be readable and writable by your
+user id.  Your scripts only need to be readable and executable
+by your user id.  Don't give more access than is needed to your
+scripts.  Not only is it insecure, but it can lead to problems.<P>
+
+Since your CGI scripts run as your user id the data files they
+create count towards your quota.  If you make a web board and
+people use it a lot it can fill up your quota.<P>
+
+Most CGI scripts can be tested by simply running them from the
+command line.  If the script doesn't work via the web, try just
+running it.  If there are problems with syntax it will be
+obvious if you do this.<P>
+
+Check the log files in /user/web/logs.  The most important log
+is suexec_log.  That logs all attempts at running CGI scripts
+stored in user areas.  Also check error_log.<P>
+
+If your CGI script calls other applications make sure the paths
+are correct for those applications.  For example, if perl calls
+/usr/bin/dosomething, make sure that is the correct path to that
+program (or that the program even exists).<P>
+
+Finally, realize that CGI scripts can be computationally expensive.
+If you have a script that eats up a lot of CPU time, you will be
+asked to remove it.<P>
+
+
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.cps.msu.edu/web/cgi.html">http://acm.cps.msu.edu/web/cgi.html (2000-01-15 20:21)</a> (Wayback snapshot 2000-01-15 20:21; website copy, 92 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ecna-1995.html">ecna-1995</a> &middot; <a href="https://web.archive.org/web/20000115202139/http://acm.cps.msu.edu/web/cgi.html">wayback</a> &middot; <a href="http://acm.cps.msu.edu/web/cgi.html">live</a></div>

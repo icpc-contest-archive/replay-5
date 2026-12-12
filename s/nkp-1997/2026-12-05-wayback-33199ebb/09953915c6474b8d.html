@@ -1,0 +1,128 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opga.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Nederlands Kampioenschap Programmeren 1993/Probleem A</TITLE>
+</HEAD>
+
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#FF0000" VLINK="#990000" ALINK="#FF0000" BACKGROUND="https://web.archive.org/web/20041112005354/http://www.wing.rug.nl/~nkp/images/background.gif">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opga.html">http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opga.html (2004-11-12 00:53)</a> (Wayback snapshot 2004-11-12 00:53; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/nkp-1997.html">nkp-1997</a> &middot; <a href="https://web.archive.org/web/20041112005354/http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opga.html">wayback</a> &middot; <a href="http://www.wing.rug.nl/~nkp/opghtml/1993/1993.opga.html">live</a></div>
+
+<H1><CENTER>Nederlands Kampioenschap Programmeren 1993</CENTER></H1>
+
+<H2>Probleem A - Aircraft Conflict Detection</H2>
+
+Om de verkeersleider te assisteren bij het verwerken van de steeds maar
+toenemende verkeersdrukte is er besloten om een programma te schrijven dat
+van te voren kan bepalen of twee vliegtuigen in de (nabije) toekomst in
+een conflictsituatie betrokken zullen raken (m.a.w. te dicht bij elkaar
+komen). Bij een conflictsituatie is de horizontale afstand tussen twee
+vliegtuigen minder dan 5 nautische mijlen (9260 meter). <P>
+
+Voor het bepalen van de positie van een vliegtuig op tijdstip t, wordt er
+van uitgegaan dat een vliegtuig langs een van te voren bepaalde route
+vliegt. Deze route wordt vastgelegd door 2 of meer way-points. Voor deze
+opgave is een way-point niet meer dan een naam en een (x,y)-positie. <P>
+
+Ter vereenvoudiging van dit conflictonderzoek mag er van worden uitgegaan
+dat: <BR> 
+- de aarde plat is, <BR> 
+- vliegtuigen een constante snelheid hebben, <BR>
+- bochten instantaan genomen kunnen worden, <BR>
+- vliegtuigen niet afwijken van hun route, <BR>
+- alle vliegtuigen op dezelfde hoogte vliegen en <BR>
+- vliegtuigen bij binnenkomst (aankomst op het eerste way-point)
+conflictvrij zijn.
+
+<H2>Opgave</H2>
+
+Gevraagd is een lijst met de vliegtuigparen die in een conflictsituatie
+raken en de bijbehorende tijdsintervallen van die conflictsituaties.
+
+<H2>Beschrijving van de invoer</H2>
+
+Op de eerste regel van de invoer staat een getal t dat het aantal testruns
+aangeeft. Hierna volgt t maal een probleemspecificatie. Een
+probleemspecificatie bestaat uit een lijst van way-points gevolgd door een
+lijst van vliegtuigen.  Een lijst way-points begint op een nieuwe regel
+met het aantal way-points w. Hierna volgen w regels met op iedere regel
+een way-point. Een way-point bestaat uit een identificatie (max. 10
+letters), een spatie en de positie. De positie bestaat uit een x- en
+y-co”rdinaat gescheiden door een spatie. Zowel de x-co”rdinaat als de
+y-co”rdinaat zijn opgegeven in hele meters.  De lijst vliegtuigen begint
+op een nieuwe regel met het aantal vliegtuigen a. Hierna volgen a regels
+met op iedere regel een vliegtuig. Een vliegtuig wordt ge‹dentificeerd
+door zijn callsign (max. 9 letters en/of cijfers). Na de callsign volgt
+een spatie, een tijdstip (in hele seconden na middernacht) waarop hij het
+eerste way-point zal passeren, een spatie en de snelheid v (v &GT; 0 en in hele
+meters per seconde). Tot slot staat op dezelfde regel de route, bestaande
+uit het aantal way-points in de route (2 tot en met 9) en de namen van de
+way-points, ieder gescheiden door een spatie.
+
+<H2>Beschrijving van de uitvoer</H2>
+
+De uitvoer bestaat uit een lijst met daarop alle conflictsituaties. Iedere
+conflictsituatie komt op een aparte regel en bevat: <BR>
+- de callsigns van de twee betrokken vliegtuigen (gesorteerd op
+invoerfile-volgorde), gescheiden door 1 spatie, en daarachter, weer
+gescheiden door 1 spatie, <BR>
+- het tijdsinterval gedurende welke de conflictsituatie optrad. Dit
+tijdsinterval staat tussen ronde haken '(' en ')' en bevat de start- en
+eindtijdstippen van de conflictsituatie, gescheiden door '-'. <P>
+
+De tijdstippen dienen te zijn gegeven in hele seconden, waarbij 0.5 naar
+boven afgerond dient te worden.  Na iedere testrun dient een lege regel te
+volgen. <P>
+
+In de uitvoer dienen de betrokken vliegtuigen volledig op
+invoerfile-volgorde gesorteerd te worden. Houd er rekening mee dat twee
+vliegtuigen in uitzonderingsgevallen meerdere tijdsintervallen kunnen
+hebben waarvoor zij in conflict zijn. De conflictsituaties dienen dan in
+chronologische volgorde te worden gegeven, gescheiden door ‚‚n spatie.
+Als ‚‚n van beide vliegtuigen van een vliegtuigpaar het laatste way-point
+passeert, houdt het conflictonderzoek op. Als er op dit tijdstip sprake is
+van een conflictsituatie dient als eindtijd 'END' te worden ingevuld.
+
+<H2>Voorbeeldinvoer</H2>
+<PRE>
+1
+16
+Redfa -155111 -18830
+Rekken -137383 -17186
+Eelde 127692 97489
+Tulip -60986 7442
+Flevo 57857 9307
+Lilsi 47825 25759
+Pampus 22956 3448
+Spykerboor 6696 26302
+Nyke 52590 -7896
+Bergi -26690 49585
+Lekko 382 -43484
+Arkon 131481 -37954
+Beeno -114073 102561
+Nicky -39824 -126771
+Sitko -124556 83437
+Petik -36900 34936 
+5
+DLH5565 0 180 5 Redfa Tulip Pampus Nyke Arkon
+DLH1672 300 250 5 Rekken Flevo Spykerboor Bergi Beeno
+SAS591 360 210 5 Eelde Lilsi Pampus Lekko Nicky
+BAW5152 500 230 4 Sitko Petik Pampus Nyke
+BAW5153 40 180 5 Sitko Petik Pampus Nyke Arkon
+</PRE>
+
+<H2>Uitvoer bij de voorbeeldinvoer</H2>
+<PRE>
+DLH5565 DLH1672 (730-918)
+DLH5565 SAS591 (996-1052)
+DLH5565 BAW5153 (908-END)
+DLH1672 SAS591 (965-1002)
+DLH1672 BAW5153 (879-997)
+SAS591 BAW5153 (983-1026)
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=3">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Honeycomb, Honeycomb, Me Want Honeycomb!</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="../../_assets/6b/6b59eb2acd89ae4d45676d7fc12db2f64313d31ec58fc30801ee556d3e4c0e04.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=3">http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=3 (2022-11-28 15:26)</a> (Wayback snapshot 2022-11-28 15:26; website copy, 75 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2009.html">scusa-2009</a> &middot; <a href="https://web.archive.org/web/20221128152614/http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=3">wayback</a> &middot; <a href="http://ld2009.scusa.lsu.edu/problems-regional/prb.php?prob=3">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20221128152614/http://acm2009.cct.lsu.edu/"><img class="left" src="../../_assets/db/dbb529c3c98809c9d057530ea6386735e117b1d8af31f0c7e55f21272d7dbebe.gif" width=95 height=76 border=0 alt="SCUSA Region"></a>
+<a href="https://web.archive.org/web/20221128152614/http://icpc.baylor.edu/icpc/"><img class="right" src="../../_assets/1f/1f695863a9a9c4e3244a23d2835553216085b713ed299aaf85fa1e9a676149af.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20221128152614/http://acm2009.cct.lsu.edu/"><img src="../../_assets/f3/f3b7ef1cbe080edbb6dbc5473088cf59a64e9aeb15cd05b928da2e5eecc59750.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+2009 ACM ICPC South Central USA Regional Programming Contest</div>
+
+
+
+<div class=""><!-- <h2>Title of page</h2> --><h2 align="center">Honeycomb, Honeycomb, Me Want Honeycomb!</h2><style type="text/css">
+   img.screen, img.print {
+      width: 300px; height: 120px;
+   }
+
+   @media screen {
+      .print { display: none; }
+   }
+
+   @media print {
+      .screen { display: none; }
+   }
+</style>
+
+<p>
+<b>Introduction:</b>
+<p>
+
+A windstorm has knocked over a beekeeper's hive boxes. A hive box contains a
+number of panels. Each panel contains a honeycomb. The panels are thin enough
+that the bees create a single layer of hexagonal cells in each panel. All cells
+are hexagonal and of uniform size. <p>
+
+Upon inspecting the panels, the beekeeper discovers that many of the hexagonal
+cells have been damaged. Given as input a list of line segments representing
+undamaged cell walls, compute the number of undamaged (i.e. containing all six
+walls) hexagons in the panel. You can assume that the only damage to the
+honeycomb is that some cell walls are missing, but none of them are moved,
+broken in half, etc. Below is an example honeycomb with the undamaged hexagons
+shaded in gray:<p>
+
+<center>
+<img src="../../_assets/27/27c4718e358f26216de56a1329e1f3c5a88d74a5c1373e7f5d1db2481f5b7685.png" class="screen">
+<img src="../../_assets/b6/b690e01317fa9cb51a0826a873312e8131d10e6a3a56ca06fbb74619f0c1fbf8.png" class="print">
+</center>
+
+<p>
+<b>Input:</b>
+<p>
+
+Input to this problem will begin with a line containing a single integer
+<i>N</i> (1 &le; <i>N</i> &le; 100) indicating the number of data sets. Each
+data set begins with a line containing a single integer <i>S</i> (1 &le;
+<i>S</i> &le; 1000) specifying the number of line segments in the data set. This
+is followed by <i>S</i> lines of the form
+"<i>X<sub><small>1</small></sub></i><tt>,</tt><i>Y<sub><small>1</small></sub></i>
+&nbsp;<i>X<sub><small>2</small></sub></i><tt>,</tt><i>Y<sub><small>2</small></sub></i>"
+which specify the individual cell walls of the honeycomb. Each coordinate is a
+floating point number greater than or equal to zero but less than or equal to
+1000 and with at most 3 digits after the decimal point (i.e. rounded to the
+nearest thousandth). The coordinates will <i>not</i> use "exponent notation"
+such as "<tt>3.123e+3</tt>". <p>
+
+You can make the following assumptions about the input:
+
+<ul>
+
+<li>The length of each cell wall is 1 unit</li>
+
+<li>The honeycomb will have the same orientation as the example figure. In other
+words, if the top or bottom cell walls of a unit are present, they will be
+always parellel to the x-axis. </li>
+
+<li>There will be no duplicate or overlapping cell walls. The line segments can
+only touch each other at the endpoints.</li>
+
+</ul>
+
+<p>
+<b>Output:</b>
+<p>
+
+For each data set, print the number of undamaged hexagonal cells that were
+detected.
+
+<p>
+<b>Sample Input:</b>
+<p>
+
+<pre>
+2
+6
+0.500,1.866 1.500,1.866
+0.000,1.000 0.500,1.866
+1.500,0.134 2.000,1.000
+1.500,1.866 2.000,1.000
+0.500,0.134 1.500,0.134
+0.000,1.000 0.500,0.134
+3
+1.500,1.866 2.000,1.000
+0.500,0.134 1.500,0.134
+0.000,1.000 0.500,0.134
+</pre>
+
+<p>
+<b>Sample Output:</b>
+<p>
+
+<pre>
+1
+0
+</pre>
+<!-- Content goes here. --></div><div class="footer">The statements and opinions included in these pages are those of the Hosts of the ACM ICPC South Central USA Regional Programming Contest only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009 ACM ICPC South Central USA Regional Programming Contest</div>
+</div>
+
+</body>
+</html>
+
+

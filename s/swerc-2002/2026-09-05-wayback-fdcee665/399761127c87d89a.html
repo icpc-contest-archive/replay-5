@@ -1,0 +1,98 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/A.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem A</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/A.html">http://swerc.up.pt/2002/Data/A.html (2007-07-09 12:25)</a> (Wayback snapshot 2007-07-09 12:25; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122529/http://swerc.up.pt/2002/Data/A.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/A.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem A</H1>
+
+<H1 align="center">Solitaire</H1>
+</font>
+
+<P align="justify">
+Solitaire is a game played on a chessboard 8x8. The rows and columns of
+the chessboard are numbered from 1 to 8, from the top to the bottom
+and from left to right respectively.
+
+<P align="justify">
+There are four identical pieces on the board.
+In one move it is allowed to:
+
+<UL>
+<LI>move a piece to an empty neighboring field 
+(up, down, left or right),
+</LI>
+<LI>jump over one neighboring piece to an empty 
+field (up, down, left or right).
+</LI>
+</UL>
+
+<P>
+<DIV ALIGN="CENTER">
+<IMG
+ WIDTH="380" HEIGHT="390" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/c1/c1e39df14a9a8af2201ed0f1c7300cfc27c779612d8110406aa0676373ff6be3.gif" >
+</DIV>
+
+<P align="justify">
+There are 4 moves allowed for each piece in the configuration shown above.
+As an example let's consider a piece placed in the row 4, column 4. It can
+be moved one row up, two rows down, one column left or two columns right.
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+Write a program that:
+<UL>
+<LI>reads two chessboard configurations from the standard input,
+</LI>
+<LI>verifies whether the second one is reachable from the first one 
+in at most 8 moves,
+</LI>
+<LI>writes the result to the standard output.
+</LI>
+</UL>
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+Each of two input lines contains 8 integers <it>a<sub>1</sub></it>,
+<it>a<sub>2</sub></it>, <it>...</it>, <it>a<sub>8</sub></it> separated
+by single spaces and describes one configuration of pieces on the
+chessboard.  Integers <it>a<sub>2j-1</sub></it> and
+<it>a<sub>2j</sub></it> (<it>1 &le; j &le; 4) describe the position of
+one piece -- the row number and the column number respectively.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+The output should contain one word YES 
+if a configuration described in the second input line is reachable
+from the configuration described in the first input line in at most
+8 moves, or one word NO otherwise.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+4 4 4 5 5 4 6 5
+2 4 3 3 3 6 4 6
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+YES
+</PRE>
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

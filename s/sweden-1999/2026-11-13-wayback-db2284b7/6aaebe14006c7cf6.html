@@ -1,0 +1,105 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/volley.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <TITLE></TITLE>
+</HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/volley.html">https://fileadmin.cs.lth.se/contest/c99/problems/volley.html (2019-12-08 16:41)</a> (Wayback snapshot 2019-12-08 16:41; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/20191208164113/https://fileadmin.cs.lth.se/contest/c99/problems/volley.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/volley.html">live</a></div>
+
+<H2><CENTER>Problem A</CENTER>
+</H2>
+<P><CENTER>Volleyboll<BR>
+<BR>
+K&auml;llkod: volley.*</CENTER>
+<P>Internationella volleybollf&ouml;rbundet kommer under h&ouml;sten att
+besluta om ett nytt po&auml;ngber&auml;kningssystem f&ouml;r internationella
+volleybollmatcher. Anledningen till att man vill byta system &auml;r att
+g&ouml;ra volleybollen mer tv-anpassad. Alla matcher skall helst ha en l&auml;ngd
+p&aring; omkring 1h 45m f&ouml;r att g&ouml;ra det enklare f&ouml;r programtabl&aring;makarna
+p&aring; tv.<BR>
+Det finns fyra olika po&auml;ngber&auml;kningssystem som &auml;r aktuella.
+Tre av dem bygger p&aring; &quot;b&auml;st av fem set&quot;-principen, dvs
+det lag som f&ouml;rst n&aring;r upp till tre vunna set vinner matchen.
+En match kan allts&aring; sluta 3-0, 3-1 eller 3-2 till ett av lagen. Det
+fj&auml;rde systemet &auml;r lite annorlunda och spelas i b&auml;st av tre
+set. Det som framf&ouml;r allt skiljer de fyra systemen &aring;t &auml;r
+hur ett set spelas.<BR>
+F&ouml;ljande uppr&auml;kning beskriver de fyra olika f&ouml;rslagen:<BR>
+1.	Dagens system: Varje set spelas f&ouml;rst till 15 po&auml;ng. F&ouml;r
+att vinna en po&auml;ng m&aring;ste du sj&auml;lv ha servat, om motst&aring;ndaren
+servade vinner du bara server&auml;tten. Ett set m&aring;ste vinnas med
+minst 2 po&auml;ng, dock g&aring;r man som l&auml;ngst till 17, dvs man
+kan vinna med 17-16 i ett set. Om det st&aring;r 2-2 i set s&aring; spelas
+det femte setet med lite &auml;ndrade regler. Det &auml;r po&auml;ng p&aring;
+varje boll, dvs man f&aring;r po&auml;ng oberoende av om man servade eller
+inte, och man spelar f&ouml;rst till 15 po&auml;ng. &Auml;ven h&auml;r m&aring;ste
+man vinna med minst 2 po&auml;ng, men det finns ingen &ouml;vre gr&auml;ns
+utan man m&aring;ste verkligen vinna med 2 po&auml;ngs marginal.<BR>
+2.	Rally Point System: &Auml;r internationella volleybollf&ouml;rbundets
+utredningsgrupps f&ouml;rslag. Varje set spelas f&ouml;rst till 25 po&auml;ng
+med po&auml;ng p&aring; varje boll. Ett eventuellt femte set spelas dock
+bara f&ouml;rst till 15. Ett set m&aring;ste vinnas med minst 2 po&auml;ng.<BR>
+3.	Rally Bonus Point System: Har testats i Sverige f&ouml;r n&aring;gra
+&aring;r sedan utan n&aring;gon st&ouml;rre framg&aring;ng.Varje set spelas
+f&ouml;rst till 50 po&auml;ng. Man f&aring;r 2 po&auml;ng om man vinner
+bollen i egen serve, medan man bara f&aring;r 1 po&auml;ng om man vinner
+bollen i motst&aring;ndarens serve. Ett set kan sluta 50-49, men den 50:e
+po&auml;ngen m&aring;ste dock alltid vinnas i egen serve annars utdelas
+ingen po&auml;ng. En eventuell 51:a po&auml;ng erh&aring;lls aldrig.<BR>
+4.	Two-Set Game: Har testats med stor framg&aring;ng i Danmark och Finland
+och kommer &auml;ven att anv&auml;ndas i Sverige under innevarande s&auml;song.
+F&ouml;rsta och andra set indelas i game. I varje set spelar man tv&aring;
+game f&ouml;rst till 21 med po&auml;ng p&aring; varje boll. Vinner man b&aring;da
+gamen har man vunnit setet. Har man d&auml;remot vunnit var sitt game spelas
+ett tie-break f&ouml;rst till 7 f&ouml;r att avg&ouml;ra setsegraren. St&aring;r
+det 1-1 i set spelas ett avg&ouml;rande set (utan game) f&ouml;rst till
+21 med po&auml;ng p&aring; varje boll. Ett game eller tie-break m&aring;ste
+alltid vinnas med minst 2 po&auml;ng, vilket &auml;ven g&auml;ller ett eventuellt
+avg&ouml;rande set.<BR>
+<BR>
+F&ouml;r att verkligen kunna j&auml;mf&ouml;ra de fyra olika systemen genomf&ouml;rdes
+en internationell turnering i somras d&auml;r olika matcher spelades med
+olika system helt slumpm&auml;ssigt. Internationella volleybollf&ouml;rbundet
+har f&aring;tt de korrekta matchresultaten fr&aring;n turneringen men arrang&ouml;rerna
+har gl&ouml;mt att meddela vilka matcher som spelades med vilket system.
+Deras f&ouml;rhoppning &auml;r att ni kan hj&auml;lpa dem att reda ut detta
+genom att skriva ett program som fr&aring;n turneringsresultaten avg&ouml;r
+vilka matcher som spelades enligt vilket system.<BR>
+<BR>
+<B>Indata:</B><BR>
+F&ouml;rsta raden anger antalet matcher i turneringen (N&lt;100). D&auml;refter
+f&ouml;ljer de N matcherna, med en match per rad. Varje matchrad inneh&aring;ller
+ett matchresultat p&aring; formen:<BR>
+SWE-USA 15-3 14-16 15-10 15-8<BR>
+Lagbeteckningarna &auml;r alltid tre versaler fr&aring;n det engelska alfabetet,
+och mellan varje set/gameresultat finns det alltid exakt ett blanktecken.<BR>
+<BR>
+<B>Utdata:</B><BR>
+Skall best&aring; av N rader, en f&ouml;r varje match med en siffra som
+anger enligt vilket system aktuell match spelades. Om det finns flera m&ouml;jliga
+system s&aring; skrivs alla alternativ ut i ordning (l&auml;gst siffra f&ouml;rst)
+med ett blanktecken mellan varje siffra.<BR>
+<BR>
+<B>Exempel:	</B><BR>
+Indata:
+<PRE>5
+FRA-BRA 15-3 14-16 15-12 15-7
+COL-SWE 25-7 25-23 25-20
+BRA-USA 21-23 23-21 7-5 21-9 21-18
+SWE-USA 15-3 14-16 15-10 15-8
+SWE-FRA 25-23 25-23 23-25 23-25 21-19</PRE>
+<BR>
+Utdata:
+<PRE>1
+2
+4
+1
+2 4</PRE>
+<BR>
+</BODY>
+</HTML>

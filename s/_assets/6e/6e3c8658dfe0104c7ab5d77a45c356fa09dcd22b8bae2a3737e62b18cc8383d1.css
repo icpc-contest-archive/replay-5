@@ -1,0 +1,106 @@
+table.Hidden
+{
+  border:0px none;
+  cellspacing:0;
+  cellpadding:0;
+  background-color:white;
+}
+
+td
+{
+  vertical-align: top;
+}
+
+table
+{
+  border:1px solid black;
+  cellspacing:0;
+  cellpadding:0;
+  background-color:white;
+}
+
+a
+{
+  color:#3366FF;
+}
+
+a.ylink
+{
+  color:#FFFF00;
+}
+
+th
+{
+  background-color:#33AADD;
+  text-align:left;
+  color:#FFFF00
+}
+
+th.passed
+{
+  background-color:green;
+  text-align:left;
+  color:#FFFF00
+}
+
+th.tried
+{
+  background-color:#aa0000;
+  text-align:left;
+  color:#FFFF00
+}
+
+th.answered
+{
+  background-color:red;
+  text-align:left;
+  color:#FFFF00
+}
+
+th.sent
+{
+  background-color:blue;
+  text-align:left;
+  color:#FFFF00
+}
+
+.Copyright
+{
+  background-color:#33AADD;
+  text-align:right;
+  color:#FFFF00
+}
+
+.Desc
+{
+  background-color:#CCFFFF;
+}
+
+input
+{
+  background-color: #DDEEEE;
+  font-family: "Sans-serif";
+}
+
+button
+{
+  background-color: #DDEEEE;
+  font-family: "Sans-serif";
+}
+
+textarea
+{
+  background-color: #DDEEEE;
+  font-family: "monospace";
+}
+
+select
+{
+  background-color: #DDEEEE;
+  font-family: "Sans-serif";
+}
+
+.w
+{
+  background-color: #FFFFFF;
+}

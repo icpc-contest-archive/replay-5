@@ -1,0 +1,1182 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_ja.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link rel="STYLESHEET" 
+      href="../../_assets/3f/3fd8031665e9d1b2cfda67122abe521fb8508a256eadc85a3f2c4d7fb5a3a02b.css"
+      type="text/css">
+
+<meta http-equiv="Content-Type" 
+      content="text/html; charset=utf-8">
+
+<title>All Problems</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_ja.html">http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_ja.html (2016-06-19 13:02)</a> (Wayback snapshot 2016-06-19 13:02; website copy, 28 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/japan-2009.html">japan-2009</a> &middot; <a href="https://web.archive.org/web/20160619130229/http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_ja.html">wayback</a> &middot; <a href="http://www.waseda.jp/assoc-icpc2009/preliminary/contest/all_ja.html">live</a></div>
+
+
+<table class="main">
+<!-- ------------ 1st row ---------------- -->
+<!-- |        ACM Inter Collegiate Programming Contest       | -->
+<tr>
+ <td colspan=2 align=center>
+  
+<h1><img src="../../_assets/cf/cf9b878ec42aea396d66e4de62f8932fc4d7dfbfa869d1480c2ee64c764aa085.png" 
+alt="acm International Collegiate Programming Contest"/></h1>
+<div class=banner align=right><font size=-1>
+<i>2009/7/3 Tokyo</i></font></div> </td>
+</tr>
+
+<!-- ------------ 2nd row ---------------- -->
+<!-- menu in the 1st column. empty in the 2nd. -->
+<tr>
+ <td class=menu rowspan=4 valign=top nowrap>
+  </td>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 3rd row ---------------- -->
+<!-- no 1st column. empty in the 2nd. -->
+<tr>
+ <td>
+  </td>
+</tr>
+
+<!-- ------------ 4th row ------------ -->
+<!-- nothing in the 1st column. everything else in the 2nd -->
+<tr>
+ <td class="main">
+   <h2>Links</h2><div><a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_A><h2>Problem A</h2>
+<!-- begin ja only -->
+<h3><U>次期町長</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+芸無町の奇妙な風習のひとつは，次期町長の選出までもがゲームの結果によることだろう. 町長の任期満了が近づいてくると，現職の町長を含む少なくとも3人の候補者が小石のゲームを競い，勝者が次期町長となる. 
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+小石のゲームのルールは次の通りである. 以下で，<I>n</I>は候補者の人数である. 
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<DL>
+<DT>使うもの
+<DD>円卓と碗と十分な個数の小石. 
+<DT>ゲームの開始
+<DD>
+最初に碗に入れるのは管理委員会が秘密の確率的手段で決めた数の小石である. 0から<I>n</I>-1と番号を振った全候補者は，反時計回りの番号順に円卓を囲んで座る. 碗はまず現職の町長 (候補者0) に渡す. 
+<DT>ゲームのステップ
+<DD>
+碗を渡された候補者は，碗に小石が入っている場合は，そのうち1個を取り（すでに持っている小石があればそれらと共に）手許に置く. 碗が空の場合は，手許に小石があればその全部を碗に入れる. どちらの場合も，その後で碗を右隣の候補者に渡す. 
+<!-- ある候補者が碗を受け取ってから次の候補者に手渡すまでを, このゲームの1ステップと定義する. -->勝者が決まるまでこのステップを繰り返す. 
+<DT>ゲームの終了
+<DD>
+ある候補者が碗に残った最後の小石を取り出したとき，他のどの候補者の手元にも小石がなければ，ゲームは終わりで，全部の小石を持っているその候補者が勝者となる. 
+</DL>
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+芸無高校の数学教員の解析によると，このゲームは必ず有限のステップで終わるが，必要なステップ数は非常に多くなることもある. 
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力はデータセットの並びである. 各データセットは一文字の空白で分けられたふたつの整数 <I>n</I> と<I>p</I> からなる一行である. 整数 <I>n</I> は現町長を含む候補者の人数であり，整数 <I>p</I> は最初に碗に入れる小石の総数である. 3 &le; <I>n</I> &le; 50, 2 &le; <I>p</I> &le; 50 である. 
+</p>
+<p>
+入力データセットに含まれる設定では，ゲームは1000000(百万)ステップ以内に終了する. 
+</p>
+<p>
+入力の終わりは，ふたつの0が一文字の空白で区切られる一行で示される. 
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+出力は，入力の各データセットの表すゲームの勝者の候補者番号を示す整数ひとつからなる行を，入力データセットの順序どおりにならべたものである. それ以外の文字が出力にあってはならない. 
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3 2
+3 3
+3 50
+10 29
+31 32
+50 2
+50 50
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+1
+0
+1
+5
+30
+1
+13
+</pre>
+</div>
+
+<div align=right>(End of Problem A) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_B><h2>Problem B</h2>
+
+<!-- begin ja only -->
+<h3><U>島はいくつある？</U></h3>
+<!-- end ja only -->
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+この問題では，同じ大きさの正方形に区切られたメッシュ状の地図が与えられる．
+この地図は，ある海域を表しており，各正方形の領域が陸または海に対応する．
+図B-1は地図の一例である．
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+<center>
+<img src="../../_assets/a9/a9355c1221129c8e4404950821d1db05ee9b1ee7d94abab5da38b5965137587f.png"><br>
+図B-1：ある海域の地図
+</center>
+</p>
+<!-- end ja only -->
+<!-- begin ja only -->
+<p>
+陸に対応する二つの正方形領域が，地図上で縦，横または斜め方向に隣接しているなら，一方から他方へ歩いて行くことができる．
+陸に対応する二つの領域が同じ島に属するのは，一方から他方へ（一般には別の陸地を経由して）歩いて行ける時であり，またその時のみである．
+なお，この地図の海域は海で囲まれており，その外側へ歩いて出ることはできない．
+</p>
+<p>
+与えられた地図を読み取り，この海域に島がいくつあるか数えるプログラムを作成して欲しい．
+たとえば，図B-1の地図には，全部で三つの島がある．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力はデータセットの列であり，各データセットは次のような形式で与えられる．
+</p>
+<!-- end ja only -->
+<blockquote>
+<i>w h</i><br>
+<i>c</i><sub>1,1</sub> <i>c</i><sub>1,2</sub> ... <i>c</i><sub>1,<i>w</i></sub><br>
+<i>c</i><sub>2,1</sub> <i>c</i><sub>2,2</sub> ... <i>c</i><sub>2,<i>w</i></sub><br>
+...<br>
+<i>c</i><sub><i>h</i>,1</sub> <i>c</i><sub><i>h</i>,2</sub> ... <i>c</i><sub><i>h</i>,<i>w</i></sub><br>
+</blockquote>
+
+<!-- begin ja only -->
+<P>
+<i>w</i> と <i>h</i> は地図の幅と高さを表す50以下の正の整数であり，地図は
+<i>w</i>&times;<i>h</i> 個の同じ大きさの正方形から構成される．
+<i>w</i> と <i>h</i> の間は空白文字1個で区切られる．
+</p>
+<p>
+<i>c</i><sub><i>i</i>, <i>j</i></sub> は，0 または 1 であり，空白文字1個で区切られる．
+<i>c</i><sub><i>i</i>, <i>j</i></sub> = 0 なら，地図上で左から <i>i</i> 番目，上か
+ら <i>j</i> 番目の正方形は海であり，c<sub><i>i</i>, <i>j</i></sub> = 1 なら陸である．
+</p>
+<p>
+入力の終わりは，空白文字1個で区切られた2個のゼロのみからなる行で表される．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットに対し，島の個数を1行に出力せよ．
+それ以外の余計な文字を含んではいけない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+1 1
+0
+2 2
+0 1
+1 0
+3 2
+1 1 1
+1 1 1
+5 4
+1 0 1 0 0
+1 0 0 0 0
+1 0 1 0 1
+1 0 0 1 0
+5 4
+1 1 1 0 1
+1 0 1 0 1
+1 0 1 0 1
+1 0 1 1 1
+5 5
+1 0 1 0 1
+0 0 0 0 0
+1 0 1 0 1
+0 0 0 0 0
+1 0 1 0 1
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+0
+1
+1
+3
+1
+9
+</pre>
+</div>
+
+<div align=right>(End of Problem B) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_C><h2>Problem C</h2>
+
+<!-- begin ja only -->
+<h3><U>覆面算</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+覆面算を考えよう．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+このパズルでは，たとえば以下のような十進表現の非負整数の足し算を扱う．
+</p>
+<!-- end ja only -->
+
+<pre>
+    905 +  125 = 1030
+</pre>
+
+<!-- begin ja only -->
+<p>
+覆面算では等式の中の全ての数字はアルファベットの文字で隠されている．
+たとえば，上で示した等式を答の一つに持つ問題には次のものがある．
+</p>
+<!-- end ja only -->
+
+<pre>
+    ACM + IBM = ICPC
+</pre>
+
+<!-- begin ja only -->
+<p>
+このパズルを解くということは，与えられた覆面算において
+各文字が隠している数字を見つけることである．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+パズルの規則は以下のとおりである．
+</p>
+<ul>
+<li>
+整数の各桁は10種類の数字'0'〜'9'で表されるが，すべての数字は
+アルファベット文字'A'〜'Z'で隠されている．
+</li>
+<li>
+等式の複数箇所に現れる同一のアルファベット文字は，同じ数字を隠している．
+また，同じ数字はすべて，同じアルファベット文字で隠されている．
+すなわち，等式中の異なるアルファベット文字は異なる数字を表している．
+</li>
+
+<li>
+ゼロが'0'という一文字で表される場合を除いて，
+最上位の桁の数字は0になってはいけない．
+つまり，"00"や"0123"などの表現は許されない．
+</li>
+</ul>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+上の覆面算における可能な数字の割り当ては，
+表に示す通り4種類ある．
+</p>
+<!-- end ja only -->
+
+
+<table border>
+<tr><th>Mask</th><th>A</th><th>B</th><th>C</th><th>I</th><th>M</th><th>P</th></tr>
+<tr><td>Case 1</td><td>9</td><td>2</td><td>0</td><td>1</td><td>5</td><td>3</td></tr>
+<tr><td>Case 2</td><td>9</td><td>3</td><td>0</td><td>1</td><td>5</td><td>4</td></tr>
+<tr><td>Case 3</td><td>9</td><td>6</td><td>0</td><td>1</td><td>5</td><td>7</td></tr>
+<tr><td>Case 4</td><td>9</td><td>7</td><td>0</td><td>1</td><td>5</td><td>8</td></tr>
+</table>
+
+<!-- begin ja only -->
+<p>
+このパズルを解くプログラムを作成せよ．
+</p>
+<!-- end ja only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなる．
+入力の終わりはゼロをひとつだけ含む行で表される．
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>データセットの個数は100以下である．
+各データセットは次の形式で表される．</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>N</i> <br />
+<i>STRING</i> <sub>1</sub> <br />
+<i>STRING</i> <sub>2</sub> <br />
+... <br />
+<i>STRING</i> <sub><i>N</i></sub> <br />
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+データセットの最初の行は，等式に現れる整数の数 
+<i>N</i>  を表している．
+</p>
+<p>
+それに続く <i>N</i> 行はそれぞれ，'A' 〜 'Z'というアルファベット大文字から成る1個の文字列を含む．
+これらのアルファベット文字が隠された数字を表している．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>各データセットが表しているのは次の等式である．<p>
+<!-- end ja only -->
+
+
+<blockquote>
+  <i>STRING</i> <sub>1</sub> + <i>STRING</i> <sub>2</sub> + ... + <i>STRING</i> <sub><i>N</i> -1</sub> = <i>STRING</i> <sub><i>N</i></sub>
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+<i>N</i> は 3 以上 12以下の整数，
+各<i>STRING</i> <sub><i>i</i></sub> の長さは 1 以上 8 以下である．
+各データセットに現れるアルファベット文字の種類は
+1以上10以下である．
+</p>
+<!-- end ja only -->
+
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+等式を満たすような数字の割り当てが何通りあるかを，
+各データセットに対してそれぞれ1行で出力しなさい．
+</p>
+<p>
+それ以外の余計な文字を出力してはいけない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+3
+ACM
+IBM
+ICPC
+3
+GAME
+BEST
+GAMER
+4
+A
+B
+C
+AB
+3
+A
+B
+CD
+3
+ONE
+TWO
+THREE
+3
+TWO
+THREE
+FIVE
+3
+MOV
+POP
+DIV
+9
+A
+B
+C
+D
+E
+F
+G
+H
+IJ
+0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+4
+1
+8
+30
+0
+0
+0
+40320
+</pre>
+</div>
+
+<div align=right>(End of Problem C) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_D><h2>Problem D</h2>
+
+<!-- begin ja only -->
+<h3><U>離散的速度</U></h3>
+<!-- end ja only -->
+
+<div>
+
+
+<!-- begin ja only -->
+<p>
+摩擦のない国での自動車旅行を考える．
+この国の自動車にはエンジンがない．
+ある速さで動き出したら，その速さをずっと維持する（摩擦がないから）．
+道路上の固定設備として加減速装置が設置してあって，
+ここを通る時に速さを1だけ増やしたり，減らしたりすることができる．
+速さを変えないことも可能である．
+このような世界で，出発地から目的地まで最短の時間で移動するルートを決定するプログラムを書くことがあなたの仕事である．
+</p>
+
+<p>
+この国には複数の都市があり，それらの間を結ぶ道路網が整備されている．
+加減速装置はそれぞれの都市に設置してある．
+上に述べたとおり，ある都市に速さ<i>v </i>で到着した場合，その都市から次の都市に移動する時の速さは<i>v</i> - 1，<i>v </i>，<i>v</i> + 1 のいずれかである．
+出発地を出た直後の道路を走る速さは1に限られる．
+同様に目的地に到着する直前の道路を走る速さも1でなければならない．
+</p>
+
+<p>
+出発地と目的地（それぞれ都市である）が与えられる．
+いくつかの都市を経由しながら目的地に到達する最善のルートを求めることが問題である．
+ある都市に到着した直後に，今来たばかりの道路を引き返すことはできない（Uターン禁止）．
+この制限を除けば，経路の選び方は自由である．
+同じ都市や同じ道路を何度も通ってよいし，出発地や目的地を途中で通過してもかまわない．
+</p>
+
+<p>
+都市と都市を結ぶ道路のそれぞれに対して，その距離と制限速度が与えられる．
+その道路を走る時の速さは制限速度以下でなければならない．
+道路を通り抜ける所要時間は，距離÷速さである．
+都市の通過や加減速に要する時間は無視する．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+
+
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットから構成される．
+各データセットの形式は次に示すとおりである．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>n </i> <i>m </i><br>
+<i>s </i> <i>g </i><br>
+<i>x</i><sub> 1</sub> <i>y</i><sub> 1</sub> <i>d</i><sub> 1</sub> <i>c</i><sub> 1</sub><br>
+...<br>
+<i>x<sub>m</sub> </i> <i>y<sub>m</sub> </i> <i>d<sub>m</sub> </i> <i>c<sub>m</sub> </i><br>
+</blockquote>
+
+
+<!-- begin ja only -->
+<p>
+データセットの中の入力項目は，すべて非負の整数である．
+行中の入力項目の区切りは空白1個である．
+</p>
+
+<p>
+最初の行は，道路網の大きさを規定する．
+<i>n </i>は，都市の数である．
+2以上30以下と仮定してよい．
+<i>m </i>は，都市間道路の本数である．
+道路の本数が0のこともある．
+</p>
+
+<p>
+2行目は，実現したい旅行の記述である．
+<i>s </i>は，出発地の都市番号である．
+<i>g </i>は，目的地の都市番号である．
+<i>s </i>は<i>g </i>と等しくない．
+この二つを含めて，データセット中に現れる都市番号は1以上<i>n </i>以下と仮定してよい．
+</p>
+
+<p>
+これに続く<i>m </i>行が都市間道路の記述である．
+<i>x<sub>i</sub> </i>と<i>y<sub>i</sub> </i>が両端の都市番号，
+<i>d<sub>i</sub> </i>がその道路に沿った距離である（1 &le; <i>i  </i>&le; <i>m  </i>）．
+距離は1以上100以下と仮定してよい．
+<i>c<sub>i</sub> </i>は道路の制限速度である．
+制限速度は1以上30以下と仮定してよい．
+</p>
+
+<p>
+ある二つの都市を直接結ぶ道路が2本以上存在することはない．
+1本の道路の両端が同じ都市であることはない．
+それぞれの道路は，どちら向きの移動にも使うことができる．
+</p>
+
+<p>
+最後のデータセットの直後に，空白で区切られた二つのゼロからなる行がある．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+
+<div>
+
+
+<!-- begin ja only -->
+<p>
+入力の各データセットに対して，以下に規定する結果を一つの行として出力しなさい．
+出力行の中に，結果を表す文字以外のもの（たとえば空白）が含まれていてはならない．
+</p>
+
+<p>
+目的地に到達できる場合は，最も所要時間の短いルートを選んだ時の所要時間を出力すること．
+答には，0.001を越える誤差があってはいけない．
+この条件を守る限り，小数点以下に何個の数字を出力してもよい．
+</p>
+
+<p>
+目的地に到達できない場合は，<tt>unreachable</tt>と出力すること．
+<tt>unreachable</tt>の文字はすべて小文字であることに注意．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Sample Input</h3>
+
+<div>
+<pre>
+2 0
+1 2
+5 4
+1 5
+1 2 1 1
+2 3 2 2
+3 4 2 2
+4 5 1 1
+6 6
+1 6
+1 2 2 1
+2 3 2 1
+3 6 2 1
+1 4 2 30
+4 5 3 30
+5 6 2 30
+6 7
+1 6
+1 2 1 30
+2 3 1 30
+3 1 1 30
+3 4 100 30
+4 5 1 30
+5 6 1 30
+6 4 1 30
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+
+<div>
+<pre>
+unreachable
+4.00000
+5.50000
+11.25664
+</pre>
+</div>
+<div align=right>(End of Problem D) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_E><h2>Problem E</h2>
+
+<!-- begin ja only -->
+<h3><U>カードゲーム</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+たくさんの青いカードと赤いカードがテーブルの上にある．
+各カードの表面には1より大きい整数がひとつ印刷されている．
+同じ整数値がいくつかのカードに印刷されていることがある．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+青いカードの数値と赤いカードの数値が1より大きい同じ整数値で割りきれるとき，
+その青いカードと赤いカードはペアにすることができる．
+1枚の青いカードとペアにできる複数の赤いカードがありうる．
+また，1枚の赤いカードとペアにできる複数の青いカードがありうる．
+青いカードと赤いカードを1枚ずつ選んでペアにしたら，
+その2枚のカードをテーブル上の全体のカードから取り除く．
+</p>
+<!-- end ja only -->
+
+
+<center>
+<img src="../../_assets/ce/ce430a5371dc978c78acb816df2d132d9899cf490f594886d4c2d5b082e59af0.png" width=300 ><br>
+<!-- begin ja only -->
+図 E-1: 青いカード4枚と赤いカード3枚
+<!-- end ja only -->
+</center>
+
+
+
+<!-- begin ja only -->
+<p>
+たとえば，図E-1には，青のカードが4枚，赤のカードが3枚ある．
+4枚の青のカードに 2, 6, 6, 15 が印刷され，
+3枚の赤のカードに 2, 3, 35 が印刷されている．
+ここで，青と赤のカードのペアを以下のようにして作ることができる．
+最初に，「青の2」と「赤の2」をペアにして取り除くことができる．
+次に，「青の6」のうちのひとつと「赤の3」をペアにして取り除くことができる．
+そして，「青の15」と「赤の35」をペアにして取り除くことができる．
+この場合，取り除いたペアは3組である．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+ペアの個数はペアを作るカードの選び方によって変化することに注意せよ．
+最初に「青の15」と「赤の3」というペアを作ってこれを取り除くこともできる．
+この場合，もうひと組しかペアを作れず，合わせて2組のペアしか取り除けない．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+あなたの仕事は，テーブル上のカードから最大何組のペアが取り除けるかを求めることである．
+</p>
+<!-- end ja only -->
+
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットからなる．
+データセットの総数は100以下である．
+各データセットは，次の形式をしている．
+</p>
+<!-- end ja only -->
+
+<p>
+<blockquote>
+<i>m</i> <i>n</i> <br>
+<i>b</i><sub>1</sub> ... <i>b</i><sub><i>k</i></sub>
+... <i>b</i><sub><i>m</i></sub> <br>
+<i>r</i><sub>1</sub> ... <i>r</i><sub><i>k</i></sub>
+... <i>r</i><sub><i>n</i></sub> <br>
+</blockquote>
+</p>
+
+
+
+<!-- begin ja only -->
+<p>
+<i>m</i> と <i>n</i> はそれぞれ青いカードと赤いカードの枚数を示す．
+1 &le; <i>m</i> &le; 500 および 1&le; <i>n</i> &le; 500 と仮定してよい．
+<i>b</i><sub><i>k</i></sub> (1 &le; <i>k</i> &le; <i>m</i>) および<i>r</i><sub><i>k</i></sub> (1 &le; <i>k</i> &le; <i>n</i>) は，
+それぞれ青と赤のカードに印刷された数であり，それらは2以上10000000 (=10<sup>7</sup>)未満の整数である．
+入力データの整数は1個のスペースまたは改行で区切られている．
+<i>b</i><sub><i>m</i></sub> と <i>r</i><sub><i>n</i></sub> の各々の直後は
+改行である．
+データセットには他に余計な文字は無い．
+</p>
+<!-- end ja only -->
+
+
+<!-- begin ja only -->
+<p>
+入力の終わりはスペースで区切られた2個のゼロからなる行である．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットに対し，ペアの組数の最大値を表す整数を1行に出力せよ．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+4 3
+2 6 6 15
+2 3 5
+2 3
+4 9
+8 16 32
+4 2
+4 9 11 13
+5 7
+5 5
+2 3 5 1001 1001
+7 11 13 30 30
+10 10
+2 3 5 7 9 11 13 15 17 29
+4 6 10 14 18 22 26 30 34 38
+20 20
+195 144 903 63 137 513 44 626 75 473
+876 421 568 519 755 840 374 368 570 872
+363 650 155 265 64 26 426 391 15 421
+373 984 564 54 823 477 565 866 879 638
+100 100
+195 144 903 63 137 513 44 626 75 473
+876 421 568 519 755 840 374 368 570 872
+363 650 155 265 64 26 426 391 15 421
+373 984 564 54 823 477 565 866 879 638
+117 755 835 683 52 369 302 424 513 870
+75 874 299 228 140 361 30 342 750 819
+761 123 804 325 952 405 578 517 49 457
+932 941 988 767 624 41 912 702 241 426
+351 92 300 648 318 216 785 347 556 535
+166 318 434 746 419 386 928 996 680 975
+231 390 916 220 933 319 37 846 797 54
+272 924 145 348 350 239 563 135 362 119
+446 305 213 879 51 631 43 755 405 499
+509 412 887 203 408 821 298 443 445 96
+274 715 796 417 839 147 654 402 280 17
+298 725 98 287 382 923 694 201 679 99
+699 188 288 364 389 694 185 464 138 406
+558 188 897 354 603 737 277 35 139 556
+826 213 59 922 499 217 846 193 416 525
+69 115 489 355 256 654 49 439 118 961
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+3
+1
+0
+4
+9
+18
+85
+</pre>
+</div>
+<div align=right>(End of Problem E) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+<a name=section_F><h2>Problem F</h2>
+<!-- begin ja only -->
+<h3><U>締まっていこう</U></h3>
+<!-- end ja only -->
+
+
+<div>   <!-- please enclose each h3 level section with div -->
+<!-- begin ja only -->
+<p>
+平らな板に2つの穴が開けられている．板の表側には何本もの針が刺してある．1本のひもが裏側から穴の1つを通して表側に出ており，板の表面を折れ線状に曲がりながら，もう1つの穴に達し，そこから裏側に抜けている．この時点では，ひもは針に触れていない．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+図F-1, F-2, F-3は穴，針およびひもの配置の例をそれぞれ示している．白い四角と円はそれぞれ穴と針を表している．ひもは実線で表された折れ線である．
+</p>
+<!-- end ja only -->
+
+<p>
+<center>
+<img src="../../_assets/9f/9f2d6b385ae4ec2229302f945e6403ebda361d801950a739a8adee11c501443f.png" width="400"><br/>
+<!-- begin ja only -->
+図F-1: 穴，針，ひもの配置例
+<!-- end ja only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/16/16b35a266d462e1e0d3f277c0567dfdeae02cc67df1ff9f12704e2863d2ec4c5.png" width="400"><br/>
+<!-- begin ja only -->
+図F-2: 穴，針，ひもの配置例
+<!-- end ja only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/e6/e65bd3dc13a76fb2ca5bb3753ad18c719425124fffbcfaec8032c630e7076e37.png" width="400"><br/>
+<!-- begin ja only -->
+図F-3: 穴，針，ひもの配置例
+<!-- end ja only -->
+</center>
+</p>
+
+<!-- begin ja only -->
+<p>
+いま，ひもの両端に同じ重さの石を取り付けたところ，ひもはゆっくりと変形して緩みのない状態になった．このとき，いくつかの針にひっかかり，最初とは異なる折れ線状になった．(ただし，1つの針にもひっかからないこともある．)
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+変形の際，ひもはそれ自身にひっかかることはないものとする．つまり，ひもの緩みがなくなったとき，ひもはいくつかの針の位置を頂点，2つの穴の位置を端点とするような折れ線を板の表面上に描く．例えば図F-1, F-2, F-3の配置からは，それぞれ図F-4, F-5, F-6の折れ線が得られる．この折れ線の全長を求めるプログラムを作成せよ．
+</p>
+<!-- end ja only -->
+
+<p>
+<center>
+<img src="../../_assets/2e/2e7bc31cd095973bc2bd210e3e213991b4842b822eda45f966676c94f0978d2f.png" width="400"><br/>
+<!-- begin ja only -->
+図F-4: 図F-1の配置からひもの緩みをなくした状態
+<!-- end ja only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/46/46f264b0251a014bad468648ccdb0e347349e94e78bb44d353cebb7df112723c.png" width="400"><br/>
+<!-- begin ja only -->
+図F-5: 図F-2の配置からひもの緩みをなくした状態
+<!-- end ja only -->
+</center>
+</p>
+
+<p>
+<center>
+<img src="../../_assets/b3/b30994e9301086147db0980be014b168daad57af6fdd8240ba2fb9f8d175eb36.png" width="400"><br/>
+<!-- begin ja only -->
+図F-6: 図F-3の配置からひもの緩みをなくした状態
+<!-- end ja only -->
+</center>
+</p>
+
+<!-- begin ja only -->
+<p>
+ただし，ひも，針，穴の直径は無視できるほど小さいものとする．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Input</h3>
+
+<div>
+<!-- begin ja only -->
+<p>
+入力は複数のデータセットから成り，最後に2つのゼロが空白で区切られた行が続く．1つのデータセットは以下の形式でひもの初期形状(穴および頂点の位置)と針の位置を与える．
+</p>
+<!-- end ja only -->
+
+<blockquote>
+<i>m n</i>			   <br>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <br>
+...                                <br>
+<i>x<sub>l</sub> y<sub>l</sub></i> <br>
+</blockquote>
+
+<!-- begin ja only -->
+<p>1行目は2つの整数 <i>m</i>, <i>n</i> (2 &le; <i>m</i> &le; 100, 0 &le; <i>n</i> &le; 100)で，ひもの初期形状を表す両端の穴を含む頂点数(<i>m</i>)と針の本数(<i>n</i>)とを表している．続く <i>l</i> = <i>m</i> + <i>n</i> 行の各行は2つの整数 <i>x<sub>i</sub></i> , <i>y<sub>i</sub></i> (0 &le; <i>x<sub>i</sub></i> &le; 1000, 0 &le; <i>y<sub>i</sub></i> &le; 1000) によって平面上の座標 <i>P<sub>i</sub></i> = (<i>x<sub>i</sub></i> , <i>y<sub>i</sub></i> ) を表している．
+<ul>
+  <li>  <i>P</i><sub>1</sub> から <i>P<sub>m</sub></i> まではひもの初期形状を表す．つまり，<i>P</i><sub>1</sub> と <i>P<sub>m</sub></i> にはひもが通っている穴があいており，ひもは <i>P<sub>i</sub></i> (<i>i</i> = 1, ..., <i>m</i>)を順に通る折れ線状になっている．
+  <li><i>P</i><sub><i>m</i>+1</sub> から <i>P</i><sub><i>m</i>+<i>n</i></sub> までは<i>n</i>本の針の位置を表している．
+</ul>
+</p>
+<!-- end ja only -->
+</p>
+
+
+
+<!-- begin ja only -->
+<p>
+ただし，2つの座標が同じ位置にあることはない．また，3つの座標が直線上に並ぶことはないとする．
+</p>
+<!-- end ja only -->
+
+</div>
+
+<h3>Output</h3>
+<div>
+<!-- begin ja only -->
+<p>
+各データセットについて，ひもの緩みがなくなったときの板の表面上に残されたひもの部分の長さが書かれた1行を出力せよ．1つの出力行は余計な文字を含んではならない．
+</p>
+<!-- end ja only -->
+
+<!-- begin ja only -->
+<p>
+出力される長さは 0.001 より大きな誤差を持ってはならない．
+</p>
+<!-- end ja only -->
+</div>
+
+<h3>Sample Input</h3>
+<div>
+<pre>
+6 16
+5 4
+11 988
+474 975
+459 16
+985 12
+984 982
+242 227
+140 266
+45 410
+92 570
+237 644
+370 567
+406 424
+336 290
+756 220
+634 251
+511 404
+575 554
+726 643
+868 571
+907 403
+845 283
+10 4
+261 196
+943 289
+859 925
+56 822
+112 383
+514 0
+1000 457
+514 1000
+0 485
+233 224
+710 242
+850 654
+485 915
+140 663
+26 5
+0 953
+180 0
+299 501
+37 301
+325 124
+162 507
+84 140
+913 409
+635 157
+645 555
+894 229
+598 223
+783 514
+765 137
+599 445
+695 126
+859 462
+599 312
+838 167
+708 563
+565 258
+945 283
+251 454
+125 111
+28 469
+1000 1000
+185 319
+717 296
+9 315
+372 249
+203 528
+15 15
+200 247
+859 597
+340 134
+967 247
+421 623
+1000 427
+751 1000
+102 737
+448 0
+978 510
+556 907
+0 582
+627 201
+697 963
+616 608
+345 819
+810 809
+437 706
+702 695
+448 474
+605 474
+329 355
+691 350
+816 231
+313 216
+864 360
+772 278
+756 747
+529 639
+513 525
+0 0
+</pre>
+</div>
+
+<h3>Output for the Sample Input</h3>
+<div>
+<pre>
+2257.0518296609
+3609.92159564177
+2195.83727086364
+3619.77160684813
+</pre>
+</div>
+
+<div align=right>(End of Problem F) <a href=#section_A>A</a>
+<a href=#section_B>B</a>
+<a href=#section_C>C</a>
+<a href=#section_D>D</a>
+<a href=#section_E>E</a>
+<a href=#section_F>F</a>
+</div>
+ </td>                     
+</tr>                      
+</table>                   
+
+</body>
+</html>
+
+
+
+

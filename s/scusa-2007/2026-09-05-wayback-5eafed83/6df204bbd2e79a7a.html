@@ -1,0 +1,69 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/2.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Roman</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<i><font color="#9A1900"># A large value to initialize last_val to, to remove silly special cases.</font></i>
+<font color="#009900">LARGE_NUMBER</font> <font color="#990000">=</font> <font color="#993399">31337</font>
+
+<i><font color="#9A1900"># A handy lookup table for the numerals.</font></i>
+roman<font color="#009900">_</font>numerals <font color="#990000">=</font> <font color="#990000">{</font>
+   <font color="#FF0000">"I"</font><font color="#990000">:</font> <font color="#993399">1</font><font color="#990000">,</font>
+   <font color="#FF0000">"V"</font><font color="#990000">:</font> <font color="#993399">5</font><font color="#990000">,</font>
+   <font color="#FF0000">"X"</font><font color="#990000">:</font> <font color="#993399">10</font><font color="#990000">,</font>
+   <font color="#FF0000">"L"</font><font color="#990000">:</font> <font color="#993399">50</font><font color="#990000">,</font>
+   <font color="#FF0000">"C"</font><font color="#990000">:</font> <font color="#993399">100</font><font color="#990000">,</font>
+   <font color="#FF0000">"D"</font><font color="#990000">:</font> <font color="#993399">500</font><font color="#990000">,</font>
+   <font color="#FF0000">"M"</font><font color="#990000">:</font> <font color="#993399">1000</font>
+<font color="#990000">}</font>
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Get the Roman numeral.</font></i>
+      roman<font color="#009900">_</font>number <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+
+      total<font color="#009900">_</font>val <font color="#990000">=</font> <font color="#993399">0</font>
+      last<font color="#009900">_</font>val <font color="#990000">=</font> <font color="#009900">LARGE_NUMBER</font>
+
+      <i><font color="#9A1900"># Loop through the characters, keeping track of the last one; this</font></i>
+      <i><font color="#9A1900"># is because we need to know if the last one needs to be subtracted</font></i>
+      <i><font color="#9A1900"># from this one, which is only the case if a smaller value is to the</font></i>
+      <i><font color="#9A1900"># left of a larger one.</font></i>
+      <b><font color="#0000FF">for</font></b> numeral <b><font color="#0000FF">in</font></b> roman<font color="#009900">_</font>number<font color="#990000">:</font>
+         value <font color="#990000">=</font> roman<font color="#009900">_</font>numerals<font color="#990000">[</font>numeral<font color="#990000">]</font>
+         <b><font color="#0000FF">if</font></b> last<font color="#009900">_</font>val <font color="#990000">&lt;</font> value<font color="#990000">:</font>
+            
+            <i><font color="#9A1900"># We do, indeed, have to treat the last character as a</font></i>
+            <i><font color="#9A1900"># subtraction.  We already added it, so we have to remove that</font></i>
+            <i><font color="#9A1900"># value once, and then again to do the actual subtraction.</font></i>
+            total<font color="#009900">_</font>val <font color="#990000">+=</font> value <font color="#990000">-</font> <font color="#993399">2</font> <font color="#990000">*</font> last<font color="#009900">_</font>val
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Just add it to the total.</font></i>
+            total<font color="#009900">_</font>val <font color="#990000">+=</font> value
+
+         <i><font color="#9A1900"># Remember the last value for the subtraction check in the next</font></i>
+         <i><font color="#9A1900"># iteration.</font></i>
+         last<font color="#009900">_</font>val <font color="#990000">=</font> value
+
+      <i><font color="#9A1900"># Lastly, print the value we calculated.</font></i>
+      <b><font color="#0000FF">print</font></b> total<font color="#009900">_</font>val
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/2.python.html">https://acm2007.scusa.lsu.edu/regional/2.python.html (2024-10-13 03:51)</a> (Wayback snapshot 2024-10-13 03:51; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013035125/https://acm2007.scusa.lsu.edu/regional/2.python.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/2.python.html">live</a></div>

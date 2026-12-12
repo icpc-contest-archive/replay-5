@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/93/prob_f.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1993 ACM Finals, Problem F - Puzzle</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/93/prob_f.html">http://karrels.org/Ed/ACM/93/prob_f.html (2023-10-02 11:58)</a> (Wayback snapshot 2023-10-02 11:58; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002115805/http://karrels.org/Ed/ACM/93/prob_f.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/93/prob_f.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="2f621a0d0e30914e.html">Problem G</a>
+ | <a href="3ba5bb77026e5bc8.html">1993 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002115805/http://reality.sgi.com/karrels_engr/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1993 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem F
+<br>
+Puzzle
+</h2>
+</center>
+
+A children's puzzle that was popular 30 years ago consisted of a
+5x5 frame which contained 24 small squares of equal size. A unique
+letter of the alphabet was printed on each small square. Since there
+were only 24 squares within the frame, the frame also contained an
+empty position which was the same size as a small square. A square
+could be moved into that empty position if it were immediately to the
+right, to the left, above, or below the empty position. The object of
+the puzzle was to slide squares into the empty position so that the
+frame displayed the letters in alphabetical order.
+<p>
+
+The illustration below represents a puzzle in its original
+configuration and in its configuration after the following sequence of
+6 moves:
+<p>
+
+<ol>
+<li>The square above the empty position moves.
+<li>The square to the right of the empty position moves.
+<li>The square to the right of the empty position moves.
+<li>The square below the empty position moves.
+<li>The square below the empty position moves.
+<li>The square to the left of the empty position moves.
+</ol>
+<p>
+
+<img align=top src="https://web.archive.org/web/20231002115805/http://karrels.org/Ed/ACM/93/puz_1.gif">
+<img align=top src="https://web.archive.org/web/20231002115805/http://karrels.org/Ed/ACM/93/puz_2.gif">
+<p>
+
+Write a program to display resulting frames given their initial configurations and sequences of moves.
+<p>
+
+<h3>Input</h3>
+Input for your program consists of several puzzles. Each is described
+by its initial configuration and the sequence of moves on the
+puzzle. The first 5 lines of each puzzle description are the starting
+configuration. Subsequent lines give the sequence of moves.
+<p>
+
+The first line of the frame display corresponds to the top line of
+squares in the puzzle. The other lines follow in order. The empty
+position in a frame is indicated by a blank. Each display line
+contains exactly 5 characters, beginning with the character on the
+leftmost square (or a blank if the leftmost square is actually the
+empty frame position). The display lines will correspond to a
+legitimate puzzle.
+<p>
+
+The sequence of moves is represented by a sequence of <em>A</em>s,
+<em>B</em>s, <em>R</em>s, and <em>L</em>s to denote which square moves into
+the empty position. <em>A</em> denotes that the square above the empty
+position moves; <em>B</em> denotes that the square below the empty
+position moves; <em>L</em> denotes that the square to the left of the
+empty position moves; <em>R</em> denotes that the square to the right
+of the empty position moves. It is possible that there is an illegal
+move, even when it is represented by one of the 4 move characters. If
+an illegal move occurs, the puzzle is considered to have no final
+configuration.  This sequence of moves may be spread over several
+lines, but it always ends in the digit 0. The end of data is denoted
+by the character Z.
+<p>
+
+<h3>Output</h3>
+Output for each puzzle begins with an appropriately labeled number
+(Puzzle #1, Puzzle #2, etc.). If the puzzle has no final
+configuration, then a message to that effect should follow. Otherwise
+that final configuration should be displayed.
+<p>
+
+Format each line for a final configuration so that there is a single
+blank character between two adjacent letters.  Treat the empty square
+the same as a letter. For example, if the blank is an interior
+position, then it will appear as a sequence of 3 blanks--one to
+separate it from the square to the left, one for the empty position
+itself, and one to separate it from the square to the right.
+<p>
+
+Separate output from different puzzle records by at least one blank
+line.
+<p>
+
+Sample input and the corresponding correct output are shown below. The
+first record corresponds to the puzzle illustrated on the other side
+of this page.
+<p>
+
+
+
+<h3>
+Sample Input
+</h3>
+<pre>
+TRGSJ
+XDOKI
+M VLN
+WPABE
+UQHCF
+ARRBBL0
+ABCDE
+FGHIJ
+KLMNO
+PQRS 
+TUVWX
+AAA
+LLLL0
+ABCDE
+FGHIJ
+KLMNO
+PQRS 
+TUVWX
+AAAAABBRRRLL0
+Z
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Puzzle #1: 
+   T R G S J
+   X O K L I
+   M D V B N
+   W P   A E
+   U Q H C F
+
+Puzzle #2:
+     A B C D
+   F G H I E
+   K L M N J
+   P Q R S O
+   T U V W X
+
+Puzzle #3:
+   This puzzle has no final configuration.
+
+</pre>
+<p>
+
+<h3><a href="https://web.archive.org/web/20231002115805/http://karrels.org/Ed/ACM/93/acm93f.java">Sample solution</a></h3>
+
+<hr>
+This page maintained by <a>Ed Karrels</a><br>
+<img src="https://web.archive.org/web/20231002115805/http://karrels.org/Ed/ACM/email.png"><br>
+Last updated February 12, 2010
+
+</body>
+</html>

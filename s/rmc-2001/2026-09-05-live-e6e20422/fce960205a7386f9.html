@@ -1,0 +1,165 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob1/prob1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<html>
+<title>
+PROB1: VACUUM INJECTION MODELING
+</title>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob1/prob1.html">https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob1/prob1.html</a> (live crawl 2026-09-05; website copy, 26 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/rmc-2001.html">rmc-2001</a> &middot; <a href="https://web.archive.org/web/*/https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob1/prob1.html">wayback</a> &middot; <a href="https://org.coloradomesa.edu/~wmacevoy/rmrc/2001/problems/prob1/prob1.html">live</a></div>
+
+<h4>PROB1: <font color=blue>VACUUM INJECTION MODELING</font></h4>
+
+<ul>
+<p>Determine the time for filling a vacuum injection mold with resin.
+</ul>
+
+<h4>INPUT: <font color=blue><tt>prob1.dat</tt></font></h4>
+
+<ul>
+<p>The input file contains a sequence of models for rectangular resin
+molds, approximated as a matrix of cells which are either solid or
+void.  Two cells serve the special purpose of the injection (source)
+point for the resin, and another is the drain (sink).
+
+<p>The number of rows and columns of cells in the mold is given before
+each mold in the input file, with row and column dimension of 0
+denoting the end of the input file.  Here are things you can count on
+for each mold:
+<ul>
+
+<p>Each mold is enclosed by solid (# symbols).
+
+<p>Each mold contains at least one void (blank), exactly
+one resin source (+) and exactly one resin sink (-).
+
+<p>All interior void cells are connected to the sink and source cells.
+That is, you may reach, through horizontal or vertical movements in void
+cells only, from any one void cell to either the source or sink.
+
+<p>No mold will consist of more than 100 horizonal or 100 vertical
+cells.
+</ul>
+
+<p>Here is an example input file representing two molds:
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>10 21<font color=red>[EOL]</font>
+<font color=red>     2:</font>#####################<font color=red>[EOL]</font>
+<font color=red>     3:</font>#+                 -#<font color=red>[EOL]</font>
+<font color=red>     4:</font># ##### ##### #######<font color=red>[EOL]</font>
+<font color=red>     5:</font>#    ##    ##       #<font color=red>[EOL]</font>
+<font color=red>     6:</font># ## ## ##### ## ## #<font color=red>[EOL]</font>
+<font color=red>     7:</font># ## ## ##### ## ## #<font color=red>[EOL]</font>
+<font color=red>     8:</font>#    ## ##### ## ## #<font color=red>[EOL]</font>
+<font color=red>     9:</font># ## ## ##### ## ## #<font color=red>[EOL]</font>
+<font color=red>    10:</font># ## ##    ## ## ## #<font color=red>[EOL]</font>
+<font color=red>    11:</font>#####################<font color=red>[EOL]</font>
+<font color=red>    12:</font>3 5<font color=red>[EOL]</font>
+<font color=red>    13:</font>#####<font color=red>[EOL]</font>
+<font color=red>    14:</font>#+ -#<font color=red>[EOL]</font>
+<font color=red>    15:</font>#####<font color=red>[EOL]</font>
+<font color=red>    16:</font>0 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+
+<p>Here, column 20 of line 3 is a <tt>-</tt> (minus or hyphen)
+symbol.  The <tt><font color=red>[EOL]</font></tt> denotes the system
+end-of-line marker, and <tt><font color=red>[EOF]</font></tt> denotes
+the end of the file.
+</ul>
+
+<h4>MODEL</h4>
+
+<ul>
+<p>The discrete model for resin flow is the following:
+<ul>
+<p>(1)&nbsp; On each discrete time step, enough resin is injected into the
+    source (+) to fill a single cell.
+
+<p>(2)&nbsp; At t=0, this completely fills the source cell with resin,
+and there is no overflow for the next time step.
+
+<p>(3)&nbsp; For t=1 and later, things are a little more complicated:
+
+<ul>
+<p>(3.1)&nbsp; The boundary cells are all the void cells which are adjacent
+      (either vertically or horizontally) to completely filled cells,
+      but which are not completely filled themselves.  The sink
+      (-) cell is always effectively empty.  If the sink cell is
+      adjacent to a full cell, then it will be a boundary cell.
+
+<p>(3.2)&nbsp; Each cell on the boundary is filled by an equal fraction of
+      the injected resin, plus any overflow from the previous
+      injection: if there are <tt>N</tt> cells on the boundary, and
+      <tt>A</tt> amount of overflow from the previous time step, then
+      each is filled with <tt>(1+A)/N</tt> fraction of resin (in addition to
+      whatever resin currently resided there)
+
+<p>(3.3)&nbsp; Any cell, except the resin sink (-), which is filled to more
+      than capacity by this step is instead filled exactly to
+      capacity.  Because of roundoff errors, consider "full" to be a
+      fill ratio of greater than 0.999999.  The overflow resin is
+      added to what will be injected on the next time step.
+</ul>
+<p>(4)&nbsp; After any time step, the sink cell (-) is empty, even though some
+    resin may have flowed into it.
+</ul>
+
+<p>Here is pseudo-code for advancing the resin configuration for one
+generic time step.  The <tt>overflow</tt> variable is considered to
+persist between steps, since it is the previously computed value
+(which should be initially zero) that is used to determine the amount
+of fill for this step.
+<ul><tt><pre>
+subroutine move_forward_in_time
+    determine number of boundary cells
+    fill=(1+overflow)/number_of_boundary_cells
+    overflow=0
+    loop through all (i,j) which label boundary cells:
+        fullness(i,j)=fullness(i,j) + fill
+        if (fullness(i,j) > 0.999999) then
+            overflow = overflow + (fullness(i,j)-1)
+            fullness(i,j)=1
+        end if
+    end loop
+    fullness(sink_i,sink_j)=0
+end subroutine
+</pre></tt></ul>
+<p><tt>Fullness(i,j)</tt> is the double precision floating point number
+representing the fill ratio (0 for empty, 1 for full) of the cell at
+row <tt>i</tt> and column <tt>j</tt>.
+</ul>
+
+<h4>NUMERICAL ACCURACY NOTES</h4>
+
+<ul>
+<p>Do all floating-point computations using (at least) double precision arithmetic.
+</ul>
+
+<h4>OUTPUT: <font color=blue><tt>prob1.out</tt></font></h4>
+
+<ul>
+<p>For each of the mold representations in the input file, your program
+should determine how long (discrete time units) the injection should
+occur before the mold completely fills every void.  These numbers
+should be printed on separate lines with no blanks.
+
+<p>The output file corresponding to the example input file should contain
+
+<ul><tt><pre>
+<font color=red>       column   111111111122222222223</font>
+<font color=red>       123456789012345678901234567890</font>
+<font color=red>line 1:</font>Program 1 by team 0<font color=red>[EOL]</font>
+<font color=red>     2:</font>79<font color=red>[EOL]</font>
+<font color=red>     3:</font>2<font color=red>[EOL]</font>
+<font color=red>     4:</font>End of program 1 by team 0<font color=red>[EOL]</font>
+<font color=red>      :</font><font color=red>[EOF]</font>
+</pre></tt></ul>
+</ul>
+
+</body>
+</html>

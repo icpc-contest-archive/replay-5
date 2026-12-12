@@ -1,0 +1,442 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/2.python.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><i><font color="#9A1900">#!/usr/bin/env python</font></i>
+
+<i><font color="#9A1900"># Defrag</font></i>
+<i><font color="#9A1900"># Phil Bordelon</font></i>
+
+<b><font color="#000080">import</font></b> os
+<b><font color="#000080">import</font></b> sys
+
+<font color="#009900">DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+<font color="#009900">ROUND_DEBUG</font> <font color="#990000">=</font> os<font color="#990000">.</font><b><font color="#000000">getenv</font></b><font color="#990000">(</font><font color="#FF0000">"ROUND_DEBUG"</font><font color="#990000">,</font> <font color="#009900">False</font><font color="#990000">)</font>
+
+<font color="#009900">MAX_DISK_SIZE</font> <font color="#990000">=</font> <font color="#993399">100000</font>
+
+<i><font color="#9A1900"># As usual, we use classes as structures.</font></i>
+<b><font color="#0000FF">class</font></b> <b><font color="#000000">Struct</font></b><font color="#990000">(</font>object<font color="#990000">):</font>
+   <b><font color="#0000FF">pass</font></b>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># getEmptyList takes a list representing a map of the blocks on disk</font></i>
+<i><font color="#9A1900"># and returns a list representing the ranges of empty blocks, for use</font></i>
+<i><font color="#9A1900"># with the defragmentation algorithms.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">getEmptyList</font></b><font color="#990000">(</font>disk<font color="#990000">):</font>
+   empty<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+   on<font color="#009900">_</font>empty <font color="#990000">=</font> <font color="#009900">False</font>
+   start <font color="#990000">=</font> <font color="#993399">0</font>
+   end <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>disk<font color="#990000">.</font>size<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># Is this block empty?</font></i>
+      <b><font color="#0000FF">if</font></b> disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty <font color="#990000">==</font> <font color="#009900">True</font><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Are we already tracking a list of empty blocks?</font></i>
+         <b><font color="#0000FF">if</font></b> on<font color="#009900">_</font>empty<font color="#990000">:</font>
+            end <font color="#990000">+=</font> <font color="#993399">1</font>
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         
+            <i><font color="#9A1900"># The first empty block of a new stretch.</font></i>
+            start <font color="#990000">=</font> i
+            end <font color="#990000">=</font> i
+            on<font color="#009900">_</font>empty <font color="#990000">=</font> <font color="#009900">True</font>
+
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Were we tracking a list of empty blocks?</font></i>
+         <b><font color="#0000FF">if</font></b> on<font color="#009900">_</font>empty<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Log it into the empty_list.</font></i>
+            empty<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>start<font color="#990000">,</font> end<font color="#990000">))</font>
+            on<font color="#009900">_</font>empty <font color="#990000">=</font> <font color="#009900">False</font>
+
+         <i><font color="#9A1900"># else pass; we don't care about blocks with files.</font></i>
+
+   <i><font color="#9A1900"># If the disk ends in empty blocks, we need to append that too.</font></i>
+   <b><font color="#0000FF">if</font></b> on<font color="#009900">_</font>empty<font color="#990000">:</font>
+      empty<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>start<font color="#990000">,</font> end<font color="#990000">))</font>
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Empty List: %s"</font> <font color="#990000">%</font> <font color="#990000">(</font><b><font color="#000000">repr</font></b><font color="#990000">(</font>empty<font color="#009900">_</font>list<font color="#990000">)))</font>
+
+   <b><font color="#0000FF">return</font></b> empty<font color="#009900">_</font>list
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># convertExtentRanges converts the text extent ranges into tuples</font></i>
+<i><font color="#9A1900"># and sorts them.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">convertExtentRanges</font></b><font color="#990000">(</font>extent<font color="#009900">_</font>ranges<font color="#990000">):</font>
+
+   extent<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> extent <b><font color="#0000FF">in</font></b> extent<font color="#009900">_</font>ranges<font color="#990000">:</font>
+      start<font color="#990000">,</font> finish <font color="#990000">=</font> <font color="#990000">[</font><b><font color="#000000">int</font></b><font color="#990000">(</font>x<font color="#990000">)</font> <font color="#990000">-</font> <font color="#993399">1</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> extent<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">(</font><font color="#FF0000">"-"</font><font color="#990000">)]</font>
+      extent<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">((</font>start<font color="#990000">,</font> finish<font color="#990000">))</font>
+
+   extent<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+   <b><font color="#0000FF">return</font></b> extent<font color="#009900">_</font>list
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># sizeFromExtents returns the size of a file by poking at its extents.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">sizeFromExtents</font></b><font color="#990000">(</font>extents<font color="#990000">):</font>
+
+   total<font color="#009900">_</font>size <font color="#990000">=</font> <font color="#993399">0</font>
+   <b><font color="#0000FF">for</font></b> extent <b><font color="#0000FF">in</font></b> extents<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># An extent from block 1 to 4 is 4 blocks, not 3.  BUT the metadata</font></i>
+      <i><font color="#9A1900"># block is one of those blocks, and we want the true size.</font></i>
+      total<font color="#009900">_</font>size <font color="#990000">+=</font> extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">-</font> extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font>
+
+   <b><font color="#0000FF">return</font></b> total<font color="#009900">_</font>size
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># markExtents marks extents, either clearing them or assigning them to a file.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">markExtents</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> extents<font color="#990000">,</font> diskfile<font color="#990000">,</font> bail<font color="#009900">IfMarked</font> <font color="#990000">=</font> <font color="#009900">False</font><font color="#990000">):</font>
+
+   <b><font color="#0000FF">for</font></b> extent <b><font color="#0000FF">in</font></b> extents<font color="#990000">:</font>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">],</font> extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">):</font>
+         <b><font color="#0000FF">if</font></b> diskfile<font color="#990000">:</font>
+            <b><font color="#0000FF">if</font></b> bail<font color="#009900">IfMarked</font> <b><font color="#0000FF">and</font></b> <b><font color="#0000FF">not</font></b> disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty<font color="#990000">:</font>
+               <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"ERROR: Attempting to assign block %d to %s, but %s already has it!"</font> <font color="#990000">%</font> <font color="#990000">(</font>i<font color="#990000">,</font> diskfile<font color="#990000">.</font>name<font color="#990000">,</font> disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>file<font color="#990000">.</font>name<font color="#990000">))</font>
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty <font color="#990000">=</font> <font color="#009900">False</font>
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>file <font color="#990000">=</font> diskfile
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>type <font color="#990000">=</font> diskfile<font color="#990000">.</font>type
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty <font color="#990000">=</font> <font color="#009900">True</font>
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>file <font color="#990000">=</font> <font color="#009900">None</font>
+            disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>type <font color="#990000">=</font> <font color="#009900">None</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># updateDiskMap goes through the list of files and tags all of the</font></i>
+<i><font color="#9A1900"># blocks with whether they are empty or full, along with a pointer</font></i>
+<i><font color="#9A1900"># to the file that resides on them.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">updateDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First, we clear the disk map.</font></i>
+   <b><font color="#000000">markExtents</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> <font color="#990000">[(</font><font color="#993399">0</font><font color="#990000">,</font> disk<font color="#990000">.</font>size <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)],</font> <font color="#009900">None</font><font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Now, loop through the files and mark the extents.</font></i>
+   <b><font color="#0000FF">for</font></b> diskfile <b><font color="#0000FF">in</font></b> disk<font color="#990000">.</font>file<font color="#009900">_</font>list<font color="#990000">:</font>
+      <b><font color="#000000">markExtents</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> diskfile<font color="#990000">.</font>extents<font color="#990000">,</font> diskfile<font color="#990000">,</font> <font color="#009900">True</font><font color="#990000">)</font>
+
+   <i><font color="#9A1900"># For safety's sake, return the map.</font></i>
+   <b><font color="#0000FF">return</font></b> disk<font color="#990000">.</font>map
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printDiskMap is a debug function to print a map of the disk.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">):</font>
+   
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>disk<font color="#990000">.</font>size<font color="#990000">):</font>
+      <b><font color="#0000FF">if</font></b> disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty<font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"%d: empty"</font> <font color="#990000">%</font> <font color="#990000">(</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+         thisfile <font color="#990000">=</font> disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>file
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"%d: %s/%s (%d)"</font> <font color="#990000">%</font> <font color="#990000">(</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> thisfile<font color="#990000">.</font>name<font color="#990000">,</font> thisfile<font color="#990000">.</font>type<font color="#990000">,</font> thisfile<font color="#990000">.</font>size<font color="#990000">))</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># updateEmptyList updates the disk's empty list, given a collection of extents</font></i>
+<i><font color="#9A1900"># that have become empty (potentially none), and a different collection of</font></i>
+<i><font color="#9A1900"># extents that are now occupied (potentially none).  These lists must be</font></i>
+<i><font color="#9A1900"># exclusive.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">updateEmptyList</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> empty<font color="#009900">_</font>extents<font color="#990000">,</font> filled<font color="#009900">_</font>extents<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># First, make a copy of the current empty list.</font></i>
+   new<font color="#009900">_</font>list <font color="#990000">=</font> disk<font color="#990000">.</font>empty<font color="#009900">_</font>list<font color="#990000">[:]</font>
+
+   <i><font color="#9A1900"># Do the easy part first: add the newly empty extents to the list and</font></i>
+   <i><font color="#9A1900"># re-sort.</font></i>
+   new<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">extend</font></b><font color="#990000">(</font>empty<font color="#009900">_</font>extents<font color="#990000">)</font>
+   new<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+   <i><font color="#9A1900"># Now we have to coalesce empty space.</font></i>
+   curr<font color="#009900">_</font>loc <font color="#990000">=</font> <font color="#993399">0</font>
+   done <font color="#990000">=</font> <font color="#009900">False</font>
+   <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+      <b><font color="#0000FF">if</font></b> curr<font color="#009900">_</font>loc <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>new<font color="#009900">_</font>list<font color="#990000">)</font> <font color="#990000">-</font> <font color="#993399">2</font><font color="#990000">:</font>
+         done <font color="#990000">=</font> <font color="#009900">True</font>
+
+      <i><font color="#9A1900"># We can only coalesce if there's another block after this one.</font></i>
+      <b><font color="#0000FF">elif</font></b> new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font> <font color="#990000">==</font> new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]:</font>
+            
+         <i><font color="#9A1900"># Coalesce!  Replace this entry and the next with a single new one.</font></i>
+         new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">(</font>new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">],</font> new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font><font color="#993399">1</font><font color="#990000">])</font>
+         <b><font color="#0000FF">del</font></b> new<font color="#009900">_</font>list<font color="#990000">[</font>curr<font color="#009900">_</font>loc <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">]</font>
+
+         <i><font color="#9A1900"># We don't want to go further down the list, as this entry may</font></i>
+         <i><font color="#9A1900"># coalesce again with the next one.</font></i>
+      <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># Increment curr_loc to make sure we end when we should.</font></i>
+         curr<font color="#009900">_</font>loc <font color="#990000">+=</font> <font color="#993399">1</font>
+
+   <i><font color="#9A1900"># Okay, we've coalesced free space.  Now we have to shrink free space</font></i>
+   <i><font color="#9A1900"># available based on the newly occupied bits.  We /used/ to take advantage</font></i>
+   <i><font color="#9A1900"># of the mistaken belief that filled extents are always at the beginning</font></i>
+   <i><font color="#9A1900"># or end of a chunk of free space.  However, after the coalescing we just</font></i>
+   <i><font color="#9A1900"># did, that's not actually the case!</font></i>
+   <b><font color="#0000FF">for</font></b> extent <b><font color="#0000FF">in</font></b> filled<font color="#009900">_</font>extents<font color="#990000">:</font>
+      list<font color="#009900">_</font>loc <font color="#990000">=</font> <font color="#993399">0</font>
+      done <font color="#990000">=</font> <font color="#009900">False</font>
+      <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+         <b><font color="#0000FF">if</font></b> list<font color="#009900">_</font>loc <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>new<font color="#009900">_</font>list<font color="#990000">):</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <b><font color="#0000FF">elif</font></b> <font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">==</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font> <b><font color="#0000FF">and</font></b>
+          extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">==</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]):</font>
+
+            <i><font color="#9A1900"># It occupies the entire free space.  Remove this entry from the list.</font></i>
+            <b><font color="#0000FF">del</font></b> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">]</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <b><font color="#0000FF">elif</font></b> extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">==</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]:</font>
+
+            <i><font color="#9A1900"># It fills part of the beginning of this free space block.  Update.</font></i>
+            new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">])</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <b><font color="#0000FF">elif</font></b> extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">==</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]:</font>
+
+            <i><font color="#9A1900"># It fills part of the end of this free space block.</font></i>
+            new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">]</font> <font color="#990000">=</font> <font color="#990000">(</font>new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">],</font> extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font>
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <b><font color="#0000FF">elif</font></b> <font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">&gt;</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font> <b><font color="#0000FF">and</font></b> 
+          extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">&lt;</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]):</font>
+
+            <i><font color="#9A1900"># Ugh.  The filled bits are in the middle of a free space block.</font></i>
+            new<font color="#009900">_</font>before<font color="#009900">_</font>block <font color="#990000">=</font> <font color="#990000">(</font>new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">],</font> extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font>
+            new<font color="#009900">_</font>after<font color="#009900">_</font>block <font color="#990000">=</font> <font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">])</font>
+            <b><font color="#0000FF">del</font></b> new<font color="#009900">_</font>list<font color="#990000">[</font>list<font color="#009900">_</font>loc<font color="#990000">]</font>
+            new<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>new<font color="#009900">_</font>before<font color="#009900">_</font>block<font color="#990000">)</font>
+            new<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>new<font color="#009900">_</font>after<font color="#009900">_</font>block<font color="#990000">)</font>
+
+            <i><font color="#9A1900"># We resort too.</font></i>
+            new<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+
+            done <font color="#990000">=</font> <font color="#009900">True</font>
+
+         <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+            <i><font color="#9A1900"># No match.  Continue down the list.</font></i>
+            list<font color="#009900">_</font>loc <font color="#990000">+=</font> <font color="#993399">1</font>
+
+   <i><font color="#9A1900"># After all of those shenanigans, return the updated list.</font></i>
+   <b><font color="#0000FF">return</font></b> new<font color="#009900">_</font>list
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># moveFile handles the grotty business of actually moving a file on the disk.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">moveFile</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> move<font color="#009900">_</font>file<font color="#990000">,</font> empty<font color="#009900">_</font>range<font color="#990000">,</font> dir<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># We're going to put it at the beginning or end of the range depending on</font></i>
+   <i><font color="#9A1900"># the direction we're running.</font></i>
+   first<font color="#009900">_</font>empty<font color="#990000">,</font> last<font color="#009900">_</font>empty <font color="#990000">=</font> empty<font color="#009900">_</font>range
+
+   <b><font color="#0000FF">if</font></b> dir <font color="#990000">==</font> <font color="#FF0000">"front"</font><font color="#990000">:</font>
+
+      <i><font color="#9A1900"># This is the easy one.  The file will now occupy the first blocks in</font></i>
+      <i><font color="#9A1900"># this range.</font></i>
+      new<font color="#009900">_</font>extents <font color="#990000">=</font> <font color="#990000">[(</font>first<font color="#009900">_</font>empty<font color="#990000">,</font> first<font color="#009900">_</font>empty <font color="#990000">+</font> move<font color="#009900">_</font>file<font color="#990000">.</font>size<font color="#990000">)]</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+   
+      <i><font color="#9A1900"># Slightly more complicated; it needs to be in the last blocks of the</font></i>
+      <i><font color="#9A1900"># range.  Things are nice and easy thanks to the obligatory metadata</font></i>
+      <i><font color="#9A1900"># block!</font></i>
+      new<font color="#009900">_</font>extents <font color="#990000">=</font> <font color="#990000">[(</font>last<font color="#009900">_</font>empty <font color="#990000">-</font> move<font color="#009900">_</font>file<font color="#990000">.</font>size<font color="#990000">,</font> last<font color="#009900">_</font>empty<font color="#990000">)]</font>
+
+   <i><font color="#9A1900"># Clear out the old extents ...</font></i>
+   <b><font color="#000000">markExtents</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> move<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">,</font> <font color="#009900">None</font><font color="#990000">)</font>
+
+   <i><font color="#9A1900"># And mark the new ones.</font></i>
+   <b><font color="#000000">markExtents</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> new<font color="#009900">_</font>extents<font color="#990000">,</font> move<font color="#009900">_</font>file<font color="#990000">)</font>
+
+   <i><font color="#9A1900"># We also need to update the empty list.</font></i>
+   disk<font color="#990000">.</font>empty<font color="#009900">_</font>list <font color="#990000">=</font> <b><font color="#000000">updateEmptyList</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> move<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">,</font> new<font color="#009900">_</font>extents<font color="#990000">)</font>
+   
+   <i><font color="#9A1900"># Lastly, assign the file the new extents "on-disk."</font></i>
+   move<font color="#009900">_</font>file<font color="#990000">.</font>extents <font color="#990000">=</font> new<font color="#009900">_</font>extents
+
+   <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"%s moved to %s."</font> <font color="#990000">%</font> <font color="#990000">(</font>move<font color="#009900">_</font>file<font color="#990000">.</font>name<font color="#990000">,</font> <b><font color="#000000">repr</font></b><font color="#990000">(</font>move<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">)))</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># getSortedFileList does as the name implies.  It can get it in forward or</font></i>
+<i><font color="#9A1900"># reverse order, as you please.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">getSortedFileList</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> reverse <font color="#990000">=</font> <font color="#009900">False</font><font color="#990000">):</font>
+
+   <b><font color="#0000FF">if</font></b> <b><font color="#0000FF">not</font></b> reverse<font color="#990000">:</font>
+      file<font color="#009900">_</font>tuples <font color="#990000">=</font> <font color="#990000">[(</font>x<font color="#990000">.</font>extents<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">][</font><font color="#993399">0</font><font color="#990000">],</font> x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> disk<font color="#990000">.</font>file<font color="#009900">_</font>list<font color="#990000">]</font>
+      file<font color="#009900">_</font>tuples<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      file<font color="#009900">_</font>tuples <font color="#990000">=</font> <font color="#990000">[(</font>x<font color="#990000">.</font>extents<font color="#990000">[-</font><font color="#993399">1</font><font color="#990000">][</font><font color="#993399">1</font><font color="#990000">],</font> x<font color="#990000">)</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> disk<font color="#990000">.</font>file<font color="#009900">_</font>list<font color="#990000">]</font>
+      file<font color="#009900">_</font>tuples<font color="#990000">.</font><b><font color="#000000">sort</font></b><font color="#990000">()</font>
+      file<font color="#009900">_</font>tuples<font color="#990000">.</font><b><font color="#000000">reverse</font></b><font color="#990000">()</font>
+
+   <b><font color="#0000FF">return</font></b> <font color="#990000">[</font>x<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <b><font color="#0000FF">for</font></b> x <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>tuples<font color="#990000">]</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># handlePass handles either pass, depending on what direction it's told to run</font></i>
+<i><font color="#9A1900"># in.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">handlePass</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> dir<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Get a list of either last blocks in files or first blocks in files,</font></i>
+   <i><font color="#9A1900"># sort them and loop.</font></i>
+   <b><font color="#0000FF">if</font></b> dir <font color="#990000">==</font> <font color="#FF0000">"back"</font><font color="#990000">:</font>
+      file<font color="#009900">_</font>list <font color="#990000">=</font> <b><font color="#000000">getSortedFileList</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+   <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+      file<font color="#009900">_</font>list <font color="#990000">=</font> <b><font color="#000000">getSortedFileList</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> reverse <font color="#990000">=</font> <font color="#009900">True</font><font color="#990000">)</font>
+
+   <i><font color="#9A1900"># Loop through those blocks, one at a time.  Each file will only show</font></i>
+   <i><font color="#9A1900"># up once.</font></i>
+   <b><font color="#0000FF">for</font></b> this<font color="#009900">_</font>file <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>list<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># We only care if the file is mobile.</font></i>
+      <b><font color="#0000FF">if</font></b> this<font color="#009900">_</font>file<font color="#990000">.</font>type <font color="#990000">==</font> <font color="#FF0000">"M"</font><font color="#990000">:</font>
+
+         <i><font color="#9A1900"># A potential file to defrag!  Get the list of free blocks.</font></i>
+         empty<font color="#009900">_</font>list <font color="#990000">=</font> disk<font color="#990000">.</font>empty<font color="#009900">_</font>list<font color="#990000">[:]</font>
+
+         <i><font color="#9A1900"># If this is to the back, we need to reverse the empty list,</font></i>
+         <i><font color="#9A1900"># as we want the ones furthest back first.</font></i>
+         <b><font color="#0000FF">if</font></b> dir <font color="#990000">==</font> <font color="#FF0000">"back"</font><font color="#990000">:</font>
+            empty<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">reverse</font></b><font color="#990000">()</font>
+
+         <i><font color="#9A1900"># Loop through all of the potential empty locations.</font></i>
+         done <font color="#990000">=</font> <font color="#009900">False</font>
+         i <font color="#990000">=</font> <font color="#993399">0</font>
+         <b><font color="#0000FF">while</font></b> <b><font color="#0000FF">not</font></b> done<font color="#990000">:</font>
+
+            <i><font color="#9A1900"># Get the size of the space.  It's actually one more than</font></i>
+            <i><font color="#9A1900"># this, but we need that one for the metadata ... nice how</font></i>
+            <i><font color="#9A1900"># that works out.</font></i>
+            space<font color="#009900">_</font>size <font color="#990000">=</font> empty<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">-</font> empty<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">]</font>
+            <b><font color="#0000FF">if</font></b> space<font color="#009900">_</font>size <font color="#990000">&gt;=</font> this<font color="#009900">_</font>file<font color="#990000">.</font>size<font color="#990000">:</font>
+
+               <i><font color="#9A1900"># Move the file.</font></i>
+               <b><font color="#000000">moveFile</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> this<font color="#009900">_</font>file<font color="#990000">,</font> empty<font color="#009900">_</font>list<font color="#990000">[</font>i<font color="#990000">],</font> dir<font color="#990000">)</font>
+
+
+               done <font color="#990000">=</font> <font color="#009900">True</font>
+
+            <b><font color="#0000FF">else</font></b><font color="#990000">:</font>
+               i <font color="#990000">+=</font> <font color="#993399">1</font>
+               <b><font color="#0000FF">if</font></b> i <font color="#990000">&gt;=</font> <b><font color="#000000">len</font></b><font color="#990000">(</font>empty<font color="#009900">_</font>list<font color="#990000">):</font>
+
+                  <i><font color="#9A1900"># Didn't find a spot; the file can't move :|</font></i>
+                  done <font color="#990000">=</font> <font color="#009900">True</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># run is the big one.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">run</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> passes<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># For each pass ...</font></i>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>passes<font color="#990000">):</font>
+
+      <i><font color="#9A1900"># To the back!</font></i>
+      <b><font color="#000000">handlePass</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> <font color="#FF0000">"back"</font><font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Pass %d: To the Back"</font> <font color="#990000">%</font> <font color="#990000">(</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+         <b><font color="#000000">printDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">ROUND_DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">printDisk</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># To the front!</font></i>
+      <b><font color="#000000">handlePass</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> <font color="#FF0000">"front"</font><font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"Pass %d: To the Front"</font> <font color="#990000">%</font> <font color="#990000">(</font>i <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+         <b><font color="#000000">printDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">ROUND_DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">printDisk</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+<i><font color="#9A1900">####</font></i>
+<i><font color="#9A1900"># printDisk prints out the disk contents as the problem asks.</font></i>
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">printDisk</font></b><font color="#990000">(</font>disk<font color="#990000">):</font>
+
+   <i><font color="#9A1900"># Get the list of files to print in sorted order.</font></i>
+   file<font color="#009900">_</font>list <font color="#990000">=</font> <b><font color="#000000">getSortedFileList</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+   <b><font color="#0000FF">for</font></b> this<font color="#009900">_</font>file <b><font color="#0000FF">in</font></b> file<font color="#009900">_</font>list<font color="#990000">:</font>
+
+      <i><font color="#9A1900"># Time to print!</font></i>
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">=</font> <font color="#FF0000">""</font>
+      to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">"%s %s %d"</font> <font color="#990000">%</font> <font color="#990000">(</font>this<font color="#009900">_</font>file<font color="#990000">.</font>name<font color="#990000">,</font> this<font color="#009900">_</font>file<font color="#990000">.</font>type<font color="#990000">,</font>
+       <b><font color="#000000">len</font></b><font color="#990000">(</font>this<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">))</font>
+      extent<font color="#009900">_</font>stringlist <font color="#990000">=</font> <font color="#990000">[]</font>
+      <b><font color="#0000FF">for</font></b> extent <b><font color="#0000FF">in</font></b> this<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">:</font>
+         to<font color="#009900">_</font><b><font color="#0000FF">print</font></b> <font color="#990000">+=</font> <font color="#FF0000">" %d-%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>extent<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> extent<font color="#990000">[</font><font color="#993399">1</font><font color="#990000">]</font> <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">)</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font>to<font color="#009900">_</font><b><font color="#0000FF">print</font></b><font color="#990000">)</font>
+
+<b><font color="#0000FF">def</font></b> <b><font color="#000000">main</font></b><font color="#990000">():</font>
+
+   dataset<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+   disk <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+   <i><font color="#9A1900"># Prebuild a maximum-size disk map for speed reasons.</font></i>
+   disk<font color="#990000">.</font>map <font color="#990000">=</font> <font color="#990000">[]</font>
+   <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font><font color="#009900">MAX_DISK_SIZE</font><font color="#990000">):</font>
+      disk<font color="#990000">.</font>map<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font><b><font color="#000000">Struct</font></b><font color="#990000">())</font>
+      disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty <font color="#990000">=</font> <font color="#009900">True</font>
+
+   <b><font color="#0000FF">for</font></b> dataset<font color="#009900">_</font>loop <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>dataset<font color="#009900">_</font>count<font color="#990000">):</font>
+
+      <b><font color="#0000FF">print</font></b><font color="#990000">(</font><font color="#FF0000">"DATA SET #%d"</font> <font color="#990000">%</font> <font color="#990000">(</font>dataset<font color="#009900">_</font>loop <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">))</font>
+      
+      <i><font color="#9A1900"># Read how many blocks there are.</font></i>
+      disk<font color="#990000">.</font>size <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Fill up the disk map with empty blocks.</font></i>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>disk<font color="#990000">.</font>size<font color="#990000">):</font>
+         disk<font color="#990000">.</font>map<font color="#990000">[</font>i<font color="#990000">].</font>empty <font color="#990000">=</font> <font color="#009900">True</font>
+
+      <i><font color="#9A1900"># Get the count of files.</font></i>
+      disk<font color="#990000">.</font>file<font color="#009900">_</font>count <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      disk<font color="#990000">.</font>file<font color="#009900">_</font>list <font color="#990000">=</font> <font color="#990000">[]</font>
+
+      <i><font color="#9A1900"># Read in the files.</font></i>
+      <b><font color="#0000FF">for</font></b> i <b><font color="#0000FF">in</font></b> <b><font color="#000000">range</font></b><font color="#990000">(</font>disk<font color="#990000">.</font>file<font color="#009900">_</font>count<font color="#990000">):</font>
+         new<font color="#009900">_</font>file <font color="#990000">=</font> <b><font color="#000000">Struct</font></b><font color="#990000">()</font>
+
+         <i><font color="#9A1900"># Get all of the interesting bits out of the line.</font></i>
+         line <font color="#990000">=</font> sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">().</font><b><font color="#000000">strip</font></b><font color="#990000">()</font>
+         line<font color="#009900">_</font>list <font color="#990000">=</font> line<font color="#990000">.</font><b><font color="#000000">split</font></b><font color="#990000">(</font><font color="#FF0000">" "</font><font color="#990000">)</font>
+         new<font color="#009900">_</font>file<font color="#990000">.</font>name<font color="#990000">,</font> new<font color="#009900">_</font>file<font color="#990000">.</font>type <font color="#990000">=</font> line<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">0</font><font color="#990000">:</font><font color="#993399">2</font><font color="#990000">]</font>
+         extent<font color="#009900">_</font>ranges <font color="#990000">=</font> line<font color="#009900">_</font>list<font color="#990000">[</font><font color="#993399">3</font><font color="#990000">:]</font>
+         new<font color="#009900">_</font>file<font color="#990000">.</font>extents <font color="#990000">=</font> <b><font color="#000000">convertExtentRanges</font></b><font color="#990000">(</font>extent<font color="#009900">_</font>ranges<font color="#990000">)</font>
+         new<font color="#009900">_</font>file<font color="#990000">.</font>size <font color="#990000">=</font> <b><font color="#000000">sizeFromExtents</font></b><font color="#990000">(</font>new<font color="#009900">_</font>file<font color="#990000">.</font>extents<font color="#990000">)</font>
+
+         <i><font color="#9A1900"># Append this file to the file list.</font></i>
+         disk<font color="#990000">.</font>file<font color="#009900">_</font>list<font color="#990000">.</font><b><font color="#000000">append</font></b><font color="#990000">(</font>new<font color="#009900">_</font>file<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Now that we've read the files in, update the disk map.</font></i>
+      disk<font color="#990000">.</font>map <font color="#990000">=</font> <b><font color="#000000">updateDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Build the starting empty list.</font></i>
+      disk<font color="#990000">.</font>empty<font color="#009900">_</font>list <font color="#990000">=</font> <b><font color="#000000">getEmptyList</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <b><font color="#0000FF">if</font></b> <font color="#009900">DEBUG</font><font color="#990000">:</font>
+         <b><font color="#000000">printDiskMap</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Read the number of passes to run.</font></i>
+      passes <font color="#990000">=</font> <b><font color="#000000">int</font></b><font color="#990000">(</font>sys<font color="#990000">.</font>stdin<font color="#990000">.</font><b><font color="#000000">readline</font></b><font color="#990000">())</font>
+
+      <i><font color="#9A1900"># Run!</font></i>
+      <b><font color="#000000">run</font></b><font color="#990000">(</font>disk<font color="#990000">,</font> passes<font color="#990000">)</font>
+
+      <i><font color="#9A1900"># Finally, print out the results.</font></i>
+      <b><font color="#000000">printDisk</font></b><font color="#990000">(</font>disk<font color="#990000">)</font>
+
+<b><font color="#0000FF">if</font></b> <font color="#FF0000">"__main__"</font> <font color="#990000">==</font> <font color="#009900">__</font>name<font color="#009900">__</font><font color="#990000">:</font>
+   <b><font color="#000000">main</font></b><font color="#990000">()</font> 
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/2.python.html">https://acm2008.scusa.lsu.edu/results/problems/2.python.html (2024-06-20 12:44)</a> (Wayback snapshot 2024-06-20 12:44; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620124451/https://acm2008.scusa.lsu.edu/results/problems/2.python.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/2.python.html">live</a></div>

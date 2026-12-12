@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/8.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>SCUSA</title>
+<link rel="stylesheet" type="text/css" media="screen, projection" href="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/main-style.css">
+
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/8.php">https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/8.php (2025-02-08 12:58)</a> (Wayback snapshot 2025-02-08 12:58; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/8.php">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/8.php">live</a></div>
+
+
+<div class="container">
+<div class="header">
+<a href="https://web.archive.org/web/20250208125846/http://acm.cct.lsu.edu/"><img class="left" src="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/scusa.gif" width=95 height=76 border=0 alt="South Central Regional"></a>
+<a href="https://web.archive.org/web/20250208125846/http://icpc.baylor.edu/icpc/"><img class="right" src="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/acm-contest-logo.gif" width=115 height=70 border=0 alt="ACM Balloon Logo" ></a>
+<a href="https://web.archive.org/web/20250208125846/http://acm.cct.lsu.edu/"><img src="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/aaa.gif" width=351 height=28 border=0 alt="ICPC Masthead"></a>
+<br>
+</div>
+
+
+
+<div class=""><center>
+<h4>1996 ACM North Central Programming Contest<br>
+    November 9, 1996</h4>
+
+     <p>
+      <h3>REVISED 20081016 at 6:28 pm</h3>
+       </p>
+
+
+<h2>Optimal Array Multiplication Sequence </h2>
+</center>
+
+Given two arrays <em>A</em> and <em>B</em>, we can determine the array
+<em>C</em> = <em>A</em> <em>B</em> using the standard definition of matrix
+multiplication: <p>
+<center><img src="https://web.archive.org/web/20250208125846/https://acm2008.scusa.lsu.edu/localdoc/friday-scripting/prob_d.gif" alt="C(i,j) = SUM(A(i,k) x B(k,j))"></center><p>
+
+The number of columns in the <em>A</em> array must be the same as the
+number of rows in the <em>B</em> array. Notationally, let's say that
+<em>rows(A)</em> and <em>columns(A)</em> are the number of rows and
+columns, respectively, in the <em>A</em> array. The number of individual
+multiplications required to compute the entire <em>C</em> array (which
+will have the same number of rows as <em>A</em> and the same number of
+columns as <em>B</em>) is then <em>rows(A)</em> <em>columns(B)</em>
+<em>columns(A)</em>. For example, if <em>A</em> is a 10 &#215; 20 array,
+and <em>B</em> is a 20 &#215; 15 array, it will take 10 &#215; 15 &#215;
+20, or 3000 multiplications to compute the <em>C</em> array. </p>
+
+To perform multiplication of more than two arrays we have a choice of
+how to proceed. For example, if <em>X</em>, <em>Y</em>, and <em>Z</em> are
+arrays, then to compute <em>X</em> <em>Y</em> <em>Z</em> we could either
+compute (<em>X</em> <em>Y</em>) <em>Z</em> or <em>X</em> (<em>Y</em>
+<em>Z</em>). Suppose X is a 5 &#215; 10 array, Y is a 10 &#215; 20
+array, and Z is a 20 &#215; 35 array. Let's look at the number of
+multiplications required to compute the product using the two
+different sequences: <p>
+
+<table><tr>
+<td><center><strong>(<em>X</em> &#215; <em>Y</em>) &#215;
+<em>Z</em></strong></center><hr width=40%>
+<ul>
+<li>5 &#215; 20 &#215; 10 = 1000 multiplications to determine the
+product (X &#215; Y), a 5 &#215; 20 array.
+<li>Then 5 &#215; 35 &#215; 20 = 3500 multiplications to determine the
+final result.
+<li>Total multiplications:  4500.
+</ul>
+<td><center><strong><em>X</em> &#215; (<em>Y</em> &#215;
+<em>Z</em>)</strong></center><hr width=40%>
+<ul>
+<li>10 &#215; 35 &#215; 20 = 7000 multiplications to determine the
+product (Y &#215; Z), a 10 &#215; 35 array.
+<li>Then 5 &#215; 35 &#215; 10 = 1750 multiplications to determine the
+final result.
+<li>Total multiplications:  8750.
+</ul>
+</table>
+
+Clearly we'll be able to compute (<em>X</em> &#215; <em>Y</em>) &#215;
+<em>Z</em> using fewer individual multiplications. <p>
+
+Given the size of each array in a sequence of arrays to be multiplied,
+you are to determine an optimal computational sequence. Optimality,
+for this problem, is relative to the number of individual
+multiplcations required. <p>
+
+<h3>Input</h3>
+For each array in the multiple sequences of arrays to be multiplied
+you will be given only the dimensions of the array. Each sequence will
+consist of an integer <em>N</em> which indicates the number of arrays to
+be multiplied, and then <em>N</em> pairs of integers, each pair giving
+the number of rows and columns in an array; the order in which the
+dimensions are given is the same as the order in which the arrays are
+to be multiplied. A value of zero for <em>N</em> indicates the end of
+the input. <em>N</em> will be no larger than 10. <p>
+
+
+<h3>Output</h3>
+
+Assume the arrays are named A1, A2, ... A<em>N</em>. Your output for
+each input case is to be a line containing a parenthesized expression
+clearly indicating the order in which the arrays are to be
+multiplied. Prefix the output for each case with the case number (they
+are sequentially numbered, starting with 1). Your output should
+strongly resemble that shown in the samples shown below. If, by
+chance, there are multiple correct sequences, any of these will be
+accepted as a valid answer. <p>
+
+
+<h3>Sample Input</h3>
+<pre>
+3
+    1 5
+    5 20
+    20 1
+
+3
+    5 10
+    10 20
+    20 35
+
+6
+    30 35
+    35 15
+    15 5
+    5 10
+    10 20
+    20 25
+
+0
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+Case 1: (A1 x (A2 x A3))
+Case 2: ((A1 x A2) x A3)
+Case 3: ((A1 x (A2 x A3)) x ((A4 x A5) x A6))
+</pre>
+
+</div>
+<div class="footer">The statements and opinions included in these pages are those of the  only. Any statements and opinions included in these pages are not those of Louisiana State University or the LSU Board of Supervisors.
+<br>&copy; 
+1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 </div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 plus SQ/ICADD Tables//EN" "html.dtd"
+>
+<HTML><HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/html.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<TITLE>Problem 5</TITLE></HEAD>
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/html.htm">http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/html.htm (2009-07-13 22:44)</a> (Wayback snapshot 2009-07-13 22:44; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1995.html">ncna-1995</a> &middot; <a href="https://web.archive.org/web/20090713224439/http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/html.htm">wayback</a> &middot; <a href="http://www.acm.inf.ethz.ch/ProblemSetArchive/B_US_NorthCen/1995/95probs/html.htm">live</a></div>
+<H1>Problem 5 - HTML Syntax Checking - Filename <TT>HTML</TT></H1>
+ This problem requires you to write a program to syntactically validate
+some simple text written  using HTML, the HyperText Markup Language in
+which all documents available on the World  Wide Web are written. We'll
+not consider the semantics, or meaning, of these documents, and will 
+only consider simplified syntactical rules.  In these documents you'll
+find ordinary text (with arbitrary line lengths) interspersed with
+markup  tags.  The markup tags we consider will always occur in pairs. 
+An example will illustrate this  point:<PRE>  	This is some ordinary text. &lt;ATAG>  Here's some additional
+ 	text. &lt;BOLD>  This will be boldface. &lt;/BOLD>  Still more 
+	&lt;/ATAG>  </PRE>There are two pair of markup tags in the example. The
+meaning of ATAG and BOLD is  unimportant to us in this problem, but
+typically a markup tag requests particular treatment of the  text to
+which it applies.  The markup tags are easily identified because they
+always appear in angle  brackets (that is, a less than symbol and a
+greater than symbol).  The tags we'll consider will  always be written
+as a sequence of no more than 10 upper-case alphabetic characters.  The
+end of  the document region affected by the tag is indicated by a tag
+with the same name preceded by a  forward slash, '/'  As illustrated,
+the tagged regions may encompass more than one line of text.   Also as
+shown in the example, the HTML tags must nest properly, just like
+BEGIN...END pairs in  Pascal, or '{' and '}' in C/C++.  <H3>Input</H3>
+The input will consist of a number of test cases.  Each will begin with
+a separate line containing an  integer specifying the number of lines of
+text in the test case, NL.  NL will never exceed 32767.   The end of
+input is marked by a value of zero (0) for NL.  <P></P>Following the
+line specifying NL in each test case there will be NL lines of text
+which are to be  checked for syntactic conformance.  Remember that there
+is no maximum line length limit.  <H3>Output</H3> For each test case,
+output the test case number (they are numbered sequentially starting
+with 1).   If the text is in conformance with the rules specified above,
+then output the word "OK".  If the  text is erroneous, then output one
+of the following messages for the first error only: <PRE> 	line #: bad character in tag name
+	line #: too many/few characters in tag name 
+	line #: expected &lt;/xxxxxxxxxx> 
+	line #: no matching begin tag.  </PRE>The '#' in these messages is to
+be replaced by the line number of the test case when the offending  tag
+was detected.  Examples of when these messages are displayed are found
+in the example input  and expected output immediately following. 
+<P></P>If an error is detected, after producing the appropriate error
+message your program must skip any  remaining lines in the erroneous
+test case to reach the beginning of the next test case.   <H3>Example
+Input </H3><PRE>6 
+This is some ordinary text. 
+&lt;BEGIN> This is included in the BEGIN tag &lt;/BEGIN>  
+        &lt;START>    Here's some stuff 
+and so is this 
+ 
+     more stuff. &lt;/START> 
+2 
+   This has a null tag &lt;> 
+   And an extra line after the error 
+5 
+   This has some good stuff &lt;OKAY> and some bad stuff later on. 
+   &lt;GOOD> All is still okay, but later on we'll have an error. 
+   &lt;/GOOD> We're still in the pink! &lt;THISISTOOLONG> 
+   This line will be skipped.  
+   As will this one. 
+1 
+   This is an interesting error: &lt;ERROR 
+2 
+   This one is okay                               &lt;IN> &lt;/IN> 
+1
+   Mismatch &lt;START> &lt;/STOP> 
+1 
+    Missing start symbol:   &lt;OK>&lt;/OK>&lt;/NOTOK>   more garbage... 
+0  </PRE><H3>Expected Output</H3><PRE> Test Case 1 
+OK  
+Test Case 2 
+line 1: too many/few characters in tag name. 
+ 
+Test Case 3 
+line 3: too many/few characters in tag name. 
+ 
+Test Case 4 
+line 1: bad character in tag name. 
+ 
+Test Case 5 
+OK 
+ 
+Test Case 6 
+line 1: expected &lt;/START> 
+ 
+Test Case 7 
+line 1: no matching begin tag.
+</PRE></BODY></HTML>
+

@@ -1,0 +1,89 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob1.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #1: &quot;Triangular Vertices&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob1.html">http://mcpc.cs.rockhurst.edu/potw/prob1.html (2006-09-12 04:42)</a> (Wayback snapshot 2006-09-12 04:42; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044238/http://mcpc.cs.rockhurst.edu/potw/prob1.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob1.html">live</a></div>
+
+<H1>Programming Problem #1<BR>
+&quot;Triangular Vertices&quot;</H1>
+
+Consider the infinite grid of equilateral triangles defined by the
+vertices and edges shown below: <P>
+
+<BLOCKQUOTE>
+<PRE>
+                  01
+               02    03
+            04    05    06
+         07    08    09    10
+      11    12    13    14    15
+   16    17    18    19    20    21
+22    23    24    35    26    27    28        
+</PRE>
+</BLOCKQUOTE>
+
+Note that a set of vertices of this grid may form a geometric shape.
+For example, the sets {1,2,3} and {7,9,18} are the vertices of equilateral
+triangles, the sets {11,13,26,24} and {2,7,9,18} are the vertices of
+rhombi (a rhombus is an equilateral parallelogram), and the sets {4,5,9,13,12,7}
+and {8,10,17,21,32,34} are the vertices of equilateral hexagons. <P>
+
+The input consists of one or more lines, each of which contains from
+one to six distinct integers separated by spaces.  Each integer
+represents a point on the grid, and will be in the interval
+[1,32767].  For each line of input, determine if the points are the
+vertices of an equilateral triangle, rhombus or equilateral hexagon,
+whose sides coincide with adjacent grid edges.  (For example, {3,4,9}
+is not an acceptable figure.)  Then output the set of points, followed
+by the appropriate message, exactly as shown in the example below
+(including spacing, punctuation and spelling).  Note that sets of one,
+two or five points could not form an acceptable figure, a set of three
+points could only form an equilateral triangle, a set of four points could
+only form a rhombus, and a set of six points could only form an
+equilateral hexagon. <P>
+
+Input must be read from the file &quot;<CODE>prob1.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob1.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+1 2 3
+11 13 29 31
+26 11 13 24
+4 5 9 13 7 12
+1 2 3 4 5
+47
+11 13 23 25
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+{1,2,3} forms an equilateral triangle
+{11,13,29,31} does not form an acceptable figure
+{26,11,13,24} forms a rhombus
+{4,5,9,13,7,12} forms an equilateral hexagon
+{1,2,3,4,5} does not form an acceptable figure
+{47} does not form an acceptable figure
+{11,13,23,25} does not form an acceptable figure
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1991 ACM Finals.<P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

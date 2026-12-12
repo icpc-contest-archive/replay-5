@@ -1,0 +1,97 @@
+/* CSS Document */
+BODY {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px; SCROLLBAR-FACE-COLOR: #FAF6E8; 
+	COLOR: #422100; FONT-WEIGHT: normal; FONT-SIZE: 3pt;  FONT-STYLE: normal; FONT-FAMILY: Verdana, Arial, Helvetica;  TEXT-ALIGN: justify;
+}
+/*-----------------------------*/
+P
+{
+     COLOR: #002D59; FONT-WEIGHT: normal; FONT-SIZE: 9pt; FONT-STYLE: normal; FONT-FAMILY: Verdana, Arial, Helvetica; TEXT-ALIGN: justify;
+}
+/*-----------------------------*/
+.header
+{
+	COLOR: #660000;	FONT-SIZE: 16pt; FONT-FAMILY: 'Arial', 'Geneva', 'sans-serif'; 
+	FONT-STYLE: bold; TEXT-ALIGN: left;
+}
+/*-----------------------------*/
+.topline
+{
+	BORDER-TOP: #FFF4DD 1px solid;
+	FONT: verdana,sans-serif; COLOR: #012D6D; TEXT-ALIGN: right; BORDER-BOTTOM: #C9A87D 1px solid;
+}
+.bottomline
+{
+	BORDER-BOTTOM: #FFF4DD 1px solid;
+}
+/*-----------------------------*/
+.menu1 {
+	FONT: verdana,sans-serif; COLOR: #B82E03; TEXT-ALIGN: left; BACKGROUND: #fff; font-size: 8pt; 
+}
+TD.menu1 {
+	BORDER-bottom: #FFF4DD 1px solid; BACKGROUND: #fff; TEXT-ALIGN: left; padding-left: 1px;
+}
+.menu1 A:link {
+	BACKGROUND: #fff; COLOR: #B82E03; TEXT-DECORATION: none;
+}
+.menu1 A:visited {
+	COLOR: #B82E03; TEXT-DECORATION: none;
+}
+.menu1 A:active {
+	BACKGROUND: #fff; COLOR: #B82E03; TEXT-DECORATION: none
+}
+.menu1 A:hover {
+	COLOR: #9A4E0A; TEXT-DECORATION: underline; DISPLAY: block; 
+}
+/*-----------------------------*/
+.menu2 {
+	FONT: verdana,sans-serif; COLOR: #706A0A; TEXT-ALIGN: left; font-size: 8pt; 
+}
+TD.menu2 {
+	BORDER-bottom: #FFF4DD 1px solid; TEXT-ALIGN: left; padding-left: 10px;
+}
+.menu2 A:link {
+	COLOR: #706A0A; TEXT-DECORATION: none;
+}
+.menu2 A:visited {
+	COLOR: #B82E03; TEXT-DECORATION: none
+}
+.menu2 A:active {
+	COLOR: #B82E03; TEXT-DECORATION: none
+}
+.menu2 A:hover {
+	COLOR: #9A4E0A; TEXT-DECORATION: underline; DISPLAY: block; 
+}
+/*-----------------------------*/
+.footer
+{
+	COLOR: #FEF4DA;	FONT-SIZE: 8pt; FONT-FAMILY: 'Verdana', 'Geneva', 'Arial', 'sans-serif'; 
+	FONT-STYLE: normal;	TEXT-ALIGN: center; background: #B3B0BA;
+}
+.cpyright
+{
+	COLOR: #B48523;	FONT-SIZE: 7pt; FONT-FAMILY: 'Verdana', 'Geneva', 'Arial', 'sans-serif'; 
+	FONT-STYLE: normal;	TEXT-ALIGN: center;
+}
+.allborder
+{
+	BORDER-RIGHT: #002F5E 1px solid; BORDER-LEFT: #ffffff 1px solid;
+}
+.leftright
+{
+	BORDER-RIGHT: #FFE6D9 1px solid; BORDER-LEFT: #FFE6D9 1px solid;
+}
+.allborder1
+{
+	BORDER-RIGHT: #002F5E 1px solid; 
+}
+.allborder2
+{
+	BORDER-LEFT: #002F5E 1px solid; 
+}
+.leftnright
+{
+	border-right: #F9F2ED 1px solid; border-left: #F9F2ED 1px solid;
+}
+
+/*-----------------------------*/

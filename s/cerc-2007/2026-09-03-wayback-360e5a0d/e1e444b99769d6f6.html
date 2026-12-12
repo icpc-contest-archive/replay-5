@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/train/d/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/train/d/">http://contest.felk.cvut.cz/07cerc/solved/train/d/ (2007-11-18 04:12)</a> (Wayback snapshot 2007-11-18 04:12; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118041247/http://contest.felk.cvut.cz/07cerc/solved/train/d/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/train/d/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118041247/http://contest.felk.cvut.cz:80/07cerc/solved/train/d/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:196"><span class="ft1">Central Europe Regional Contest 2007 - Practice Session</span></div>
+<div style="position:absolute;top:137;left:321"><span class="ft2">Hamming Distance</span></div>
+<div style="position:absolute;top:183;left:208"><span class="ft0">distance.c | distance.C | distance.java | distance.p</span></div>
+<div style="position:absolute;top:222;left:100"><span class="ft0">Have you ever heard of the Hamming distance. It is the number of positions for which the</span></div>
+<div style="position:absolute;top:241;left:100"><span class="ft0">corresponding digits differ. Your task is to write a program that computes this distance for two</span></div>
+<div style="position:absolute;top:260;left:100"><span class="ft0">binary strings.</span></div>
+<div style="position:absolute;top:303;left:100"><span class="ft4">Input Specification</span></div>
+<div style="position:absolute;top:341;left:100"><span class="ft0">The input contains several test cases. Each test case consists of two lines. Each line contains</span></div>
+<div style="position:absolute;top:360;left:100"><span class="ft0">one binary number. Any two numbers given in one test case have the same length, which is at</span></div>
+<div style="position:absolute;top:379;left:100"><span class="ft0">most 100 binary digits. The last test case is followed by a line containing the uppercase letter</span></div>
+<div style="position:absolute;top:398;left:100"><span class="ft0">&quot;X&quot;.</span></div>
+<div style="position:absolute;top:446;left:100"><span class="ft4">Output Specification</span></div>
+<div style="position:absolute;top:484;left:100"><span class="ft0">Your program must output a single line for each test case. The line should contain the statement</span></div>
+<div style="position:absolute;top:502;left:100"><span class="ft0">&quot;Hamming distance is X.&quot;, where X is the number of positions where the two numbers have</span></div>
+<div style="position:absolute;top:521;left:100"><span class="ft0">different digits.</span></div>
+<div style="position:absolute;top:569;left:100"><span class="ft4">Sample Input</span></div>
+<div style="position:absolute;top:607;left:100"><span class="ft0">0</span></div>
+<div style="position:absolute;top:626;left:100"><span class="ft0">1</span></div>
+<div style="position:absolute;top:645;left:100"><span class="ft0">000</span></div>
+<div style="position:absolute;top:663;left:100"><span class="ft0">000</span></div>
+<div style="position:absolute;top:682;left:100"><span class="ft0">1111111100000000</span></div>
+<div style="position:absolute;top:701;left:100"><span class="ft0">0000000011111111</span></div>
+<div style="position:absolute;top:720;left:100"><span class="ft0">101</span></div>
+<div style="position:absolute;top:739;left:100"><span class="ft0">000</span></div>
+<div style="position:absolute;top:757;left:100"><span class="ft0">X</span></div>
+<div style="position:absolute;top:822;left:100"><span class="ft4">Output for Sample Input</span></div>
+<div style="position:absolute;top:860;left:100"><span class="ft0">Hamming distance is 1.</span></div>
+<div style="position:absolute;top:879;left:100"><span class="ft0">Hamming distance is 0.</span></div>
+<div style="position:absolute;top:898;left:100"><span class="ft0">Hamming distance is 16.</span></div>
+<div style="position:absolute;top:916;left:100"><span class="ft0">Hamming distance is 2.</span></div>
+</body>
+</html>

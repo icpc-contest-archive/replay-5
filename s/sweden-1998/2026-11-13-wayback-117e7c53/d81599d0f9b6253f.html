@@ -1,0 +1,45 @@
+<HTML>
+<HEAD>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/simul.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Problem E - Simuleringsproblematik</TITLE>
+<META NAME="Template" CONTENT="\\Dante\Programs\off97\Office\html.dot">
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/simul.html">https://fileadmin.cs.lth.se/contest/c98/simul.html (2019-12-08 16:03)</a> (Wayback snapshot 2019-12-08 16:03; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/simul.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/simul.html">live</a></div>
+
+
+<FONT SIZE=2><P>&nbsp;</P>
+<P>&nbsp;</P>
+</FONT><FONT SIZE=5><P ALIGN="CENTER">Problem E</P>
+</FONT><FONT SIZE=4><P ALIGN="CENTER">Simuleringsproblematik</P>
+</FONT><P ALIGN="CENTER">K&auml;llkod: <FONT FACE="Courier New" SIZE=2>simul.c</FONT>, <FONT FACE="Courier New" SIZE=2>simul.pas</FONT>, <FONT FACE="Courier New" SIZE=2>simul.p</FONT>, <FONT FACE="Courier New" SIZE=2>simul.cc</FONT> eller <FONT FACE="Courier New" SIZE=2>simul.cpp</P>
+</FONT><P>Professor Quintus forskar inom organismtillv&auml;xt. Han har uppt&auml;ckt en helt ny typ av organismer, vars fortplantningsegenskaper &auml;r helt unika. F&ouml;r det f&ouml;rsta har organismerna en vikt, som kan beskrivas med ett heltal <I>w </I>(1 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>w <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> W</I>). F&ouml;r det andra fortplantar sig organismerna med helt j&auml;mna mellanrum. F&ouml;r&ouml;kningen g&aring;r till p&aring; f&ouml;ljande s&auml;tt: </P>
+
+<UL>
+<LI>Om antalet organismer vid ett tidssteg &auml;r lika med ett speciellt tal <I>M</I>, som beror p&aring; den burk som organismerna bor i, d&ouml;r de <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/lceil.gif" ALIGN=BASELINE> <I>M </I>/ 2<IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/rceil.gif" ALIGN=BASELINE> st&ouml;rsta organismerna och ingen f&ouml;r&ouml;kning sker.</LI>
+<LI>Om antalet inte &auml;r lika med <I>M</I>, allts&aring; mindre, f&ouml;r&ouml;kar sig de tv&aring; st&ouml;rsta organismerna, vars vikter vi kallar <I>v</I><SUB>1</SUB> och <I>v</I><SUB>2</SUB>, och skapar tre avkommor. Dessa avkommors vikter f&ouml;rh&aring;ller sig som<BR>
+<BR>
+&#9;<I>w</I><SUB>1</SUB> <FONT FACE="Symbol">º</FONT> <I>v</I><SUB>1</SUB>v<SUB>2</SUB>+1&#9;&#9;(modulo <I>W</I>)<BR>
+&#9;<I>w</I><SUB>2</SUB> <FONT FACE="Symbol">º</FONT> 2(<I>v</I><SUB>1</SUB><I>v</I><SUB>2</SUB>+1) &#9;(modulo <I>W</I>)<BR>
+&#9;<I>w</I><SUB>3</SUB> <FONT FACE="Symbol">º</FONT> 3(<I>v</I><SUB>1</SUB><I>v</I><SUB>2</SUB>+1) &#9;(modulo <I>W</I>)<BR>
+<BR>
+Dessa tre vikter uppfyller givetvis (1 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>w</I>1,<I>w</I>2,<I>w</I>3<I> <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> W</I>), det vill s&auml;ga de nya vikterna kan aldrig bli 0. F&ouml;r&auml;ldrarna "f&ouml;rsvinner", s&aring; det kommer allts&aring; en ny organism till burken.</LI></UL>
+
+<P>Professor Quintus vill dock ha ett program som hj&auml;lper honom att ber&auml;kna massan av alla organismer med i en burk som rymmer <I>M</I> organismer (4 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>M</I> <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> 30000) efter <I>T</I> (0 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>T</I> <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> 100000) tidssteg. Organismernas enskilda maxvikt &auml;r <I>W</I> (1 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>W</I> <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> 30000). Fr&aring;n b&ouml;rjan finns det <I>i</I> organismer i burken (2 <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>i</I> <IMG SRC="https://web.archive.org/web/20191208160354/https://fileadmin.cs.lth.se/contest/c98/leq.gif" ALIGN=BASELINE> <I>M</I>) vars vikter &auml;r <I>w</I><SUB>1</SUB>,<I>w</I><SUB>2</SUB>,...,<I>w</I><SUB>i</SUB>.</P>
+<P>Indata b&ouml;rjar med en rad som anger antalet simuleringar <I>N</I>. Sedan f&ouml;ljer <I>N</I> rader som inneh&aring;ller v&auml;rdena <I>T, M</I>, <I>W, i, w</I><SUB>1</SUB>, <I>w</I><SUB>2</SUB>, ..., <I>w</I><SUB>i</SUB>, i den ordningen, separerade med blanksteg. Utdata skall f&ouml;lja notationen i exemplet.</P>
+<P>Exempel p&aring; indata:</P>
+<FONT FACE="Courier New"><P>2<BR>
+1 10 10 2 2 3<BR>
+5 4 4 4 1 2 3 4</P>
+</FONT><P>Utdata p&aring; exempelindatat:</P>
+<FONT FACE="Courier New"><P>K&ouml;rning #1, massa: 12<BR>
+K&ouml;rning #2, massa: 8</P>
+<P>&nbsp;</P>
+<FONT FACE="Courier New"></FONT></BODY>
+</HTML>

@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/93/prob_e.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1993 ACM Finals, Problem E - MIDI Preprocessing</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/93/prob_e.html">http://karrels.org/Ed/ACM/93/prob_e.html (2023-10-02 10:55)</a> (Wayback snapshot 2023-10-02 10:55; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002105541/http://karrels.org/Ed/ACM/93/prob_e.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/93/prob_e.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="248222da1d578445.html">Problem F</a>
+ | <a href="3ba5bb77026e5bc8.html">1993 ACM finals problem set</a>
+ | <a href="https://web.archive.org/web/20231002105541/http://karrels.org/Ed/ACM/">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002105541/http://karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1993 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem E
+<br>
+MIDI Preprocessing
+</h2>
+</center>
+MIDI (Musical Instrument Digital Interface) is a standard for
+communication involving computers and synthesized music
+instruments. Part of the standard defines commands, which when
+transmitted to a synthesizer, begin and end the sounding of a
+particular note. In this problem we will consider processing simple
+MIDI "programs". In the following example, three simultaneous
+notes (a chord, with note numbers 60, 70 and 80) are played for 10
+time units immediately followed by a single note (number 62) for 2
+time units.
+<p>
+
+<pre>
+	0 ON 60
+	0 ON 70
+	0 ON 80
+	10 OFF 60
+	10 OFF 80
+	10 OFF 70
+	10 ON 62
+	12 OFF 62
+</pre>
+
+Much existing music cannot be directly translated to this program
+form. Sometimes a note is already "on" when the written music
+indicates that it is to be sounded again. For example:
+<p>
+
+<pre>
+        0 ON 60
+        10 ON 60
+        12 OFF 60
+        20 OFF 60
+</pre>
+
+A synthesizer will interpret this program to sound note 60 for 12 time
+units, not 20 as indicated. We will not hear the separate sounding of
+the note at time 10, since turning on a note that is already sounding
+will be ignored. By analogy, consider turning a light on and off. If
+it's on, turning it on again is ineffective. Likewise, the first time
+that a light is turned off, it is off!
+
+When a note already on is to be sounded again, the program can be
+"fixed" by inserting an OFF command for that note 1 time unit
+before the second ON command. Since there are already at least two OFF
+commands in such circumstances, only the last of these should be
+retained; the other should be eliminated from the program. The
+"fixed" program will cause the synthesizer to behave as if the
+same note had been played twice in rapid succession.
+<p>
+
+Another problem exists in programs that turn a note on and off at the
+same time. Depending on the ordering of the events in the program,
+either the note will be prematurely ended (if the OFF command appears
+after the ON), or the second sounding of the note will not be
+heard. For example:
+<p>
+
+<pre>
+        0 ON 60         0 ON 60
+        10 ON 60        10 OFF 60
+        10 OFF 60       10 ON 60
+        20 OFF 60       20 OFF 60
+</pre>
+
+In the example on the left, the note will be turned off at time
+10. The example on the right doesn't leave the note off long enough to
+allow a human listener to detect the "punctuation" in the sound. In
+both cases the correction is the same: move the OFF command so it is
+executed by the synthesizer 1 time unit before the corresponding ON
+command.
+<p>
+
+If an OFF command inserted 1 time unit before an ON as a result of the
+"fix" occurs at exactly the same time as the preceding ON, the second
+ON and the OFF that occurs at the same time should be eliminated.
+<p>
+
+Write a program that will accept an arbitrary number of MIDI programs
+and "fix" them as described above.
+<p>
+
+<p>
+
+<h3>Input</h3>
+Each program contains an arbitrary number of lines. Each line
+contains, in order, the time that the command is sent to the
+synthesizer (a non-negative integer), a command (either ON or OFF),
+and a note (an integer in the range 1 to 127). These items are
+separated by one or more blanks. Each program except the last is
+terminated with a line containing only the integer -1. The last
+program is terminated by a line containing only the integer -2.
+<p>
+
+<h3>Output</h3>
+The output is to be a "fixed" MIDI program in the same format as the
+input.
+<p>
+
+<em>
+Assumptions
+<ol> <li>The ON and OFF commands will always be in upper case letters.
+<li>The times associated with programs are in non-decreasing order.
+<li>All notes are initially OFF.  <li>If different notes are to be
+turned on or off simultaneously, the order in which the corresponding
+commands appear is unimportant.
+<li>Each ON command will have a matching OFF command following it in
+the program.
+</ol>
+</em>
+
+<h3>
+Sample Input
+</h3>
+<pre>
+0 ON 60
+10 ON 60
+12 OFF 60
+20 OFF 60
+-1
+0 ON 60
+5 ON 70
+10 ON 60
+10 OFF 60
+15 OFF 70
+15 ON 70
+20 OFF 60
+20 OFF 70
+-1
+0 ON 60
+1 OFF 60
+1 ON 60
+10 OFF 60
+-2
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+0 ON 60
+9 OFF 60
+10 ON 60
+20 OFF 60
+-1
+0 ON 60
+5 ON 70
+9 OFF 60
+10 ON 60
+14 OFF 70
+15 ON 70
+20 OFF 60
+20 OFF 70
+-1
+0 ON 60
+10 OFF 60
+-2
+</pre>
+<p>
+
+<hr>
+This page maintained by <a>Ed Karrels</a><br>
+<img src="https://web.archive.org/web/20231002105541/http://karrels.org/Ed/ACM/email.png"><br>
+Last updated February 12, 2010
+
+</body>
+</html>

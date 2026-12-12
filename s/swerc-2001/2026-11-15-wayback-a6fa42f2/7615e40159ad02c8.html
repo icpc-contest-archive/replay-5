@@ -1,0 +1,180 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/B.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2001: Problem B</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/B.html">http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/B.html (2002-06-28 00:09)</a> (Wayback snapshot 2002-06-28 00:09; website copy, 38 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2001.html">swerc-2001</a> &middot; <a href="https://web.archive.org/web/20020628000948/http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/B.html">wayback</a> &middot; <a href="http://icpc.baylor.edu/past/icpc2002/Regionals/SWERC01/B.html">live</a></div>
+
+
+<font color="#0000FF">
+<h1 align="center">Problem&nbsp;B: Multiple Morse Matches</h1>
+</font>
+
+<P align="justify">
+Before the digital age, the most common ``binary''
+code for radio communication was the <I>Morse code</I>.
+In Morse code, symbols are encoded
+as sequences of short and long pulses (called <I>dots</I> 
+and <I>dashes</I>, respectively).
+The following table reproduces the Morse code for the
+alphabet, where dots and dashes are represented by ASCII&nbsp;characters
+``<TT>.</TT>'' and ``<TT>-</TT>'':
+
+<P>
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR><TD ALIGN="LEFT">A</TD>
+<TD ALIGN="LEFT"><code>.-</code></TD>
+<TD ALIGN="LEFT">B</TD>
+<TD ALIGN="LEFT"><code>-...</code></TD>
+<TD ALIGN="LEFT">C</TD>
+<TD ALIGN="LEFT"><code>-.-.</code></TD>
+<TD ALIGN="LEFT">D</TD>
+<TD ALIGN="LEFT"><code>-..</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">E</TD>
+<TD ALIGN="LEFT"><code>.</code></TD>
+<TD ALIGN="LEFT">F</TD>
+<TD ALIGN="LEFT"><code>..-.</code></TD>
+<TD ALIGN="LEFT">G</TD>
+<TD ALIGN="LEFT"><code>--.</code></TD>
+<TD ALIGN="LEFT">H</TD>
+<TD ALIGN="LEFT"><code>....</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">I</TD>
+<TD ALIGN="LEFT"><code>..</code></TD>
+<TD ALIGN="LEFT">J</TD>
+<TD ALIGN="LEFT"><code>.---</code></TD>
+<TD ALIGN="LEFT">K</TD>
+<TD ALIGN="LEFT"><code>-.-</code></TD>
+<TD ALIGN="LEFT">L</TD>
+<TD ALIGN="LEFT"><code>.-..</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">M</TD>
+<TD ALIGN="LEFT"><code>--</code></TD>
+<TD ALIGN="LEFT">N</TD>
+<TD ALIGN="LEFT"><code>-.</code></TD>
+<TD ALIGN="LEFT">O</TD>
+<TD ALIGN="LEFT"><code>---</code></TD>
+<TD ALIGN="LEFT">P</TD>
+<TD ALIGN="LEFT"><code>.--.</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">Q</TD>
+<TD ALIGN="LEFT"><code>--.-</code></TD>
+<TD ALIGN="LEFT">R</TD>
+<TD ALIGN="LEFT"><code>.-.</code></TD>
+<TD ALIGN="LEFT">S</TD>
+<TD ALIGN="LEFT"><code>...</code></TD>
+<TD ALIGN="LEFT">T</TD>
+<TD ALIGN="LEFT"><code>-</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">U</TD>
+<TD ALIGN="LEFT"><code>..-</code></TD>
+<TD ALIGN="LEFT">V</TD>
+<TD ALIGN="LEFT"><code>...-</code></TD>
+<TD ALIGN="LEFT">W</TD>
+<TD ALIGN="LEFT"><code>.--</code></TD>
+<TD ALIGN="LEFT">X</TD>
+<TD ALIGN="LEFT"><code>-..-</code></TD>
+</TR>
+<TR><TD ALIGN="LEFT">Y</TD>
+<TD ALIGN="LEFT"><code>-.--</code></TD>
+<TD ALIGN="LEFT">Z</TD>
+<TD ALIGN="LEFT"><code>--..</code></TD>
+<TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT">&nbsp;</TD>
+</TR>
+</TABLE>
+</DIV>
+
+<P align="justify">
+Notice that in the absence of pauses between letters there might be
+multiple interpretations of a Morse sequence. For example,
+the sequence ``<TT>-.-..-</TT>'' can be decoded both as
+``CAT'' or ``NXT'' (among others). A human Morse
+operator would use other context information (such as
+a language dictionary) to decide the appropriate decoding.
+
+<font color="#0000FF"><H2>Problem</H2></font>
+
+<P align="justify">
+Write a program that reads a Morse code string and 
+a list of words (a <I>dictionary</I>)
+and attempts to parse the Morse code into
+a phrase using words that occur in the dictionary.
+The program's output should be the number of distinct phrases
+that can be obtained. 
+
+<P align="justify">
+Notice that we are interested in <I>full matches</I>, i.e. the complete
+Morse string must be matched to words in the dictionary.
+
+<font color="#0000FF"><H2>Input specification</H2></font>
+
+<P align="justify">
+The input starts with the Morse code string,
+made up of characters ``<TT>.</TT>'' and ``<TT>-</TT>'', with 
+no spaces between them, and terminated by the end-of-line character.
+
+<P align="justify">
+The next line consists of the number <IMG
+ WIDTH="20" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f9/f9989f7ada4aedd044e8d0cf9e01ea62e212457170aa64ba99afd79121de7dff.gif"
+ ALT="$N$"> of words in
+the dictionary, and is followed by
+<IMG
+ WIDTH="20" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="../../_assets/f9/f9989f7ada4aedd044e8d0cf9e01ea62e212457170aa64ba99afd79121de7dff.gif"
+ ALT="$N$"> dictionary words, one in each line.
+Each word consists of upper-case 
+characters from ``A''  to ``Z'' only.
+
+<P align="justify">
+The number of words in the dictionary is less than or equal to 10000 and
+the Morse code string is at most 1000 characters long.
+
+<font color="#0000FF"><H2>Output specification</H2></font>
+
+<P align="justify">
+The output should be a single integer number representing the count
+of distinct phrases into which the Morse code can be parsed.
+You may assume that this number is at most <IMG
+ WIDTH="59" HEIGHT="37" ALIGN="MIDDLE" BORDER="0"
+ SRC="../../_assets/75/75380486edad3cc296b0904cc6fd9ce22e8382585be2198fc5c599444c7f9458.gif"
+ ALT="$2 \times 10^9$">.
+
+<font color="#0000FF"><H2>Sample input</H2></font>
+
+<PRE>
+.---.--.-.-.-.---...-.---.
+6
+AT
+TACK
+TICK
+ATTACK
+DAWN
+DUSK
+</PRE>
+
+<font color="#0000FF"><H2>Sample output</H2></font>
+
+<PRE>
+2
+</PRE>
+
+<P>
+<HR>
+<ADDRESS>
+ACM Programming Contest -- SWERC'2001 -- University of Porto, Portugal
+</ADDRESS>
+</BODY>
+</HTML>

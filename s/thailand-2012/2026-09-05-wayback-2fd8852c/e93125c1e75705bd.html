@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+              
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+  <meta name="keywords" content="ภาควิชาวิศวกรรมคอมพิวเตอร์, วิศวกรรมคอมพิวเตอร์, คณะวิศวกรรมศาสตร์, มหาวิทยาลัยสงขลานครินทร์, วิทยาเขตหาดใหญ่, มอ., Computer Systems Engineering, Information Networking Engineering, Information Engineering, Computer System Control Engineering, วิศวกรรมสารสนเทศ, วิศวกรรมการออกแบบระบบคอมพิวเตอร์,วิศวกรรมการออกแบบระบบคอมพิวเตอร์, วิศวกรรมเครือข่ายคอมพิวเตอร์, วิศวกรรมระบบควบคุมด้วยคอมพิวเตอร์และหุ่นยนต์, Computer Engineering, Prince of Songkla University, HatYai Campus, Thailand, coe, Coe, HatYai, Computer, Engineering, PSU, Prince of Songkla University, ACM-ICPC, ACM, ICPC, ACM-ICPC Asia HatYai Regional Programming Contest 2012, ACM-ICPC Asia Regional Programming Contest 2012, ACM-ICPC Thailand Southern Area Programming Contest 2012, ACM ICPC THAILAND National Programming Contest 2012, http://www.coe.psu.ac.th" />
+  <meta name="rights" content="Department of Computer Engineering, Faculty of Engineering, Prince of Songkla University, Hat-Yai, Songkhla, Thailand" />
+  <meta name="author" content="Super User" />
+  <meta property="og:title" content="Transportation" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html" />
+  <meta property="og:site_name" content="The 2012 ACM-ICPC Asia Hatyai Regional Contest (2012)" />
+  <meta name="description" content="Prince of Songkla University (PSU) is pround to host the 2012 ACM-ICPC Asia Hatyai Regional Programming Contest. The contest will be held on 15-16 November 2012 at Hatyai campus of PSU. The participation of about 70 teams is expected to this contest. The venue of the event will be PSU International Convention Center.
+Schedule ...
+Registration period: September-October 2012
+Contest dates: 15-16 November 2012
+Team Registration
+Coaches are invited to register their team(s) at icpc.bayloer.edu
+Asia Regionals &gt; Asia Hatyai 2012 &gt; Hatyai Foreign
+30 slots are open to foreign teams. Each university can send 1 or 2 teams (up to 3 teams, if possible).
+30 slots are available for domestic teams. Each Thai university (or faculty) can send 1 or 2 teams. Additional teams may be accepted if 
+4,500 baht for each domestic team and 150 USD for each foreign team." />
+  <meta name="generator" content="Joomla! - Open Source Content Management" />
+  <title>The 2012 ACM-ICPC Asia Hatyai Regional Contest (2012) - Transportation</title>
+  <link href="../../_assets/24/24168e09893e89aee7daa843fad42b5719bee447b3a2c588b933397822c9637b.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/Asia/2012/component/search/?Itemid=524&amp;format=opensearch" rel="search" title="Search The 2012 ACM-ICPC Asia Hatyai Regional Contest (2012)" type="application/opensearchdescription+xml" />
+  <link rel="stylesheet" href="../../_assets/71/7111b54d8ae2df20bc27c958172d00969f8f007fbff78c95bffcfc8b8ebe4422.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/33/336eb5d509e770e1f86c1dc5b6ee60479df5fe326e0f12ddd4e031f3e55f4392.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/10/1004bb1e6d31dc084ad1c445ef17311137df3e0b4ff5071b265f0b9e7de1e267.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/84/840ea9ec4b56a7131e6a5116ba20f86a1e9dde718c413b8e094db7aa5ab31c33.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/36/36ca1a420ac38760d5577f71f2771215cf22ea644994e8bb24bbc56010d36b31.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/1c/1cbf1e307a26f6aa0b8b7c8dd744a10213c5641152264e60cf91aa36062d9c38.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/c0/c055889957c5b91ecc57e02c2d8730d3af2ba4ffe296fa2488def9e05d104b40.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/a1/a11e44912bdad602e8dfd1c6b764f903e343be0ca10382266320a3293f75074b.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/03/03c50c687720ede8d5cb8d29740a5cc42e5f53c5793d01c8c1138d77bf11dad3.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/72/72a17c41b30c0cce71fb17f4e3d558b93d2452e884f43d5de3759cd6bcbebbfc.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/e0/e04e1d700f70dbde09df8678937df3aa31d6d08c43e328f4451b6c4abc3647a9.css" type="text/css" />
+  <link rel="stylesheet" href="../../_assets/bc/bce164b0288efef2ff240ca9ffac0363a3f0f3e51f5a5ea13423c72e592c4b6c.css" type="text/css" />
+  <style type="text/css">
+.gkcol { width: 200px; }#gkBanner1, #gkBanner2 { width: 100%; }#gkContent { width: 100%; }#gkComponentWrap { width: 100%; }#gkPageTop, #gkBanners, #gkPage, #gkMainMenu, #gkHeader, #gkBottom2, body > footer { width: 980px!important; }
+body,
+footer,
+.gkMenu > ul div.childcontent small,
+h2.gkTypo,
+.gkIsWrapper-gk_appsprotech .gkIsText h2 a { font-family: Arial, Helvetica, sans-serif; }
+.gkMenu > ul div.childcontent header,
+h1#gkLogo.text a span,
+.box h3.header,
+.box_menu h3.header,
+.box_text h3.header,
+h1.gkTypo,
+ul.gkTabs li,
+.pane-sliders .panel h3,
+h1,h2,h3,h4,h5, p.numblocks span, 
+article time,
+legend,
+h2.tabTitle,
+button, .button, input[type="submit"], input[type="button"], .pagenav-prev a, .pagenav-next a,
+.result-title,
+.pagination li,
+.gkMenu > ul > li,
+#gkBreadcrumb .breadcrumbs,
+#system-message dd ul,th, section.newsfeed > ol > li a    { font-family: 'Yanone Kaffeesatz', Arial, sans-serif; }
+.blank { font-family: BebasNeue, Arial, sans-serif; }
+
+  </style>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="../../_assets/60/60446d730db9161807eca5078e24e56d2c85eb86afc7c5aeb97f03a8fe7d93cf.css" type="text/css" media="screen" />
+
+    <link href="https://web.archive.org/web/20130619031413/http://fonts.googleapis.com/css?family=Yanone+Kaffeesatz:400,700" rel="stylesheet" type="text/css" /><link href="../../_assets/31/318de604bf4e4b1bf1183fd44763585756d2084a65c236fb03c37182e08f82ce.css" rel="stylesheet" type="text/css" />
+<!--[if IE 9]><link rel="stylesheet" href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/Asia/2012/templates/gk_appsprotech/css/ie/ie9.css" type="text/css" /><![endif]-->
+<!--[if IE 8]><link rel="stylesheet" href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/Asia/2012/templates/gk_appsprotech/css/ie/ie8.css" type="text/css" /><![endif]-->
+<!--[if lte IE 7]><link rel="stylesheet" href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/Asia/2012/templates/gk_appsprotech/css/ie/ie7.css" type="text/css" /><![endif]-->
+<!--[if (gte IE 6)&(lte IE 8)]>
+
+
+<![endif]-->    <link href="../../_assets/ab/ab9a98fb7e9402c0f7ca877684aa8a7c10116af0da312188405a668a58dbeaf1.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html">http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html (2013-06-19 03:14)</a> (Wayback snapshot 2013-06-19 03:14; website copy, 38 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/thailand-2012.html">thailand-2012</a> &middot; <a href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html">wayback</a> &middot; <a href="http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html">live</a></div>
+	
+			
+        <div id="gkBg">
+	<!--[if IE 8]><div><div><![endif]-->
+	    <section id="gkPageTop">                    	
+    			    	<div id="gkTopNav">
+	    			    		
+<ul class="menu">
+<li class="item-498"><a href="b994a8a746b8c7cc.html" >Home</a></li><li class="item-527"><a href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th/contest-problem/" target="_blank" >Contest Problems</a></li><li class="item-507"><a href="e7d779265d8f092b.html" >Contest Environment</a></li><li class="item-508"><a href="a0a8c6723d4c18a1.html" >Hat-Yai Map</a></li><li class="item-524 current active"><a href="e93125c1e75705bd.html" >Transportation</a></li><li class="item-509"><a href="ca04b2f9b31729b4.html" >Accommodation</a></li><li class="item-510"><a href="e773a2bea1b25df4.html" >Contact Us</a></li></ul>
+
+	    			    		
+	    			    	</div>
+	    			    	
+		    
+          <a href="b994a8a746b8c7cc.html" id="gkLogo">
+        <img src="../../_assets/89/896c040306090002663ad70ddb5d15cedea546b2db07e47d4660c7fe073d2c08.png" alt="The 2012 ACM-ICPC Asia Hatyai Regional Contest (2012)" />
+     </a>
+     	    </section>
+    
+	    <section id="gkMainMenu" class="hasSearch">
+	    	<nav id="gkExtraMenu" class="gkMenu">
+<ul class="gkmenu level0"><li  class="first"><a href="b994a8a746b8c7cc.html"  class=" first" id="menu101" title="Home">Home</a></li><li ><a href="f1b561ab9bf587a2.html"  id="menu503" title="Registration &amp; Fees">Registration &amp; Fees</a></li><li ><a href="704af884534040e5.html"  id="menu504" title="Contest Rules">Contest Rules</a></li><li ><a href="0b38f4e87cfb7fae.html"  id="menu505" title="Prize">Prize</a></li><li ><a href="68f95c102371fd33.html"  id="menu525" title="Schedule">Schedule</a></li><li  class="last"><a href="81222232b4ce1ce5.html" target="_blank"  class=" last" id="menu526" title="Score Board">Score Board</a></li></ul>
+</nav>	    	
+	    		    	
+	    		    	<div id="gkSearch">
+	    		<form action="e93125c1e75705bd.html" method="post">
+	<div class="search">
+		<input name="searchword" id="mod-search-searchword" maxlength="20"  class="inputbox" type="text" size="29" value="Search..."  onblur="if (this.value=='') this.value='Search...';" onfocus="if (this.value=='Search...') this.value='';" />	<input type="hidden" name="task" value="search" />
+	<input type="hidden" name="option" value="com_search" />
+	<input type="hidden" name="Itemid" value="9999" />
+	</div>
+</form>
+
+	    	</div>
+	    		    </section>
+    
+	    	    <section id="gkHeader">
+	    	
+
+<div class="custom"  >
+	<center>
+<p style="text-align: center;"><strong style="font-size: 11.818181991577148px; font-family: Arial, Helvetica, sans-serif;"><div style="width: 768px; height: 576px; " class="videoFrame "><iframe width="100%" height="100%" src="https://web.archive.org/web/20130619031413/http://www.youtube.com/embed/yv9x0s2v71I?wmode=transparent&amp;rel=0" frameborder="0" allowfullscreen="" style="width: 768px; height: 576px;  display: block; width: 768px; background: #000;"></iframe></div></strong></p>
+</center></div>
+
+	    </section>
+	        
+	    	    <section id="gkBanners">
+	    		
+	    	<div id="gkBanner1">
+	    		
+
+<div class="custom"  >
+	<h1 class="gkTypo">2012 ACM-ICPC ASIA HATYAI REGIONAL CONTEST</h1>
+<h2 class="gkTypo">15-16 November 2012 at Prince of Songkla University (HatYai Campus).</h2></div>
+
+	    	</div>
+	    		    	
+	    		    </section>
+	        
+		<section id="gkPage"> 
+	    		    	
+	    	<section class="gkColumns">
+		
+	<section id="gkContent">
+		
+		
+				
+		<section id="gkContentMainbody">
+						
+			
+			<section id="gkComponentWrap">	
+					
+				
+								<section id="gkBreadcrumb">
+										
+<div class="breadcrumbs">
+<ul><li><a href="b994a8a746b8c7cc.html" class="pathway">Home</a></li> <li class="pathway separator"> &raquo; </li> <li class="pathway">Transportation</li></ul></div>
+										
+											
+<div id="gkTools">
+	<a href="#" id="gkToolsInc">A+</a>
+	<a href="#" id="gkToolsReset">A</a>
+	<a href="#" id="gkToolsDec">A-</a>
+</div>									</section>
+								
+				<section id="gkMainbody">
+											
+<article class="item-page">
+			
+		<time pubdate="Monday, 17 September 2012 00:41">
+		17		<span>Sep</span>
+	</time>
+		
+		
+	<header>
+				
+				<h1>
+							<a href="e93125c1e75705bd.html">
+					Transportation				</a>
+					</h1>
+				
+				<ul>
+			
+						
+			
+			
+						
+			
+			
+						
+			
+			
+						
+			
+						
+			
+						<li class="hits">
+				Hits: 1211			</li>
+						
+			
+			
+											<li class="print-icon">
+				<a href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/transportation.html?tmpl=component&amp;print=1&amp;layout=default&amp;page=" title="Print" onclick="window.open(this.href,'win2','status=no,toolbar=no,scrollbars=yes,titlebar=no,menubar=no,resizable=yes,width=640,height=480,directories=no,location=no'); return false;" rel="nofollow"><img src="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/media/system/images/printButton.png" alt="Print"  /></a>				</li>
+					
+								<li class="email-icon">
+				<a href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/component/mailto/?tmpl=component&amp;template=gk_appsprotech&amp;link=cf4a5724ceed047cf63ae7ea79484a5654414a3a" title="Email" onclick="window.open(this.href,'win2','width=400,height=350,menubar=yes,resizable=yes'); return false;"><img src="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/media/system/images/emailButton.png" alt="Email"  /></a>				</li>
+					
+					
+						
+		</ul>
+			</header>
+
+
+
+
+
+
+<h2>Transportation Schedule</h2>
+<h3>November 15-16, 2012</h3>
+<table width="400">
+<thead>
+<tr><th style="text-align: center;" width="20px">Time</th><th style="text-align: center;" width="200px">Activity</th><th style="text-align: center;" width="100px">Location</th><th style="text-align: center;" width="200px">Passenger</th><th style="text-align: center;" width="20px">Bus#</th></tr>
+</thead>
+<tbody>
+<tr style="color: #993300;">
+<td align="right" height="24">7:15 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">Hi Season Hotel</td>
+<td>Ho Chi Minh City University of Science (8)</td>
+<td align="center">1</td>
+</tr>
+<tr style="color: #990066;">
+<td align="right" height="24">7:15 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">Novotel Centara</td>
+<td>National University of Singapore (12)<br />National Taiwan University (4)<br /> National Central University (4)</td>
+<td align="center">2</td>
+</tr>
+<tr style="color: #990066;">
+<td align="right" height="24">7:15 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">The Regency Hotel</td>
+<td>Mahidol University (5)<br />FPT University (10)<br />Shanghai University (6)<br /> International Islamic University Malaysia (6)</td>
+<td align="center">2</td>
+</tr>
+<tr style="color: #009933;">
+<td align="right" height="24">7:20 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">Tune Hotel</td>
+<td>Chulalongkorn University (28)<br />Mahidol University (3)<br />Universiti Kebangsaan Malaysia (8)</td>
+<td align="center">3</td>
+</tr>
+<tr style="color: #993300;">
+<td align="right" height="24">7:30 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">Asian Hotel</td>
+<td>Nanyang Technological University (17)<br />Can Tho University (4)<br />The Chinese University of Hong Kong (9)<br />Shanghai Jiao Tong University (9)<br /> Universiti Teknologi Petronas (4)</td>
+<td align="center">1</td>
+</tr>
+<tr style="color: #009933;">
+<td align="right" height="24">7:30 AM</td>
+<td>Pick up participants from HOTEL to PSU ICC*</td>
+<td align="center">Diamond Plaza</td>
+<td>Tianjin University (5)</td>
+<td align="center">3</td>
+</tr>
+</tbody>
+</table>
+<p>* Indicated Time is the reasonable approximated time(the actual bus arrival time may slightly differ depending on the road traffic).<br /> * PSU ICC = The 60th Anniversary of His Majesty the King’s Accession to the Throne International Convention Center.</p>
+<h2>Transportation </h2>
+<p>Hatyai (or Hat Yai or Had Yai) is a major city of Southern Thailand, situated about 935 km from Bangkok. It is a part of Songkhla province.</p>
+<h2>Transportation to the Contest Venue</h2>
+<p>We will provide buses for the participants between hotels and the contest venue. Teams that need this transportation, please give information to the organiser in order to set up the effective bus schedule.</p>
+<p>During November 1-10, please send the following information to Mr. Panyayot (
+ This email address is being protected from spambots. You need JavaScript enabled to view it.
+ , 
+ This email address is being protected from spambots. You need JavaScript enabled to view it.
+ ).</p>
+<div class="bubble-3">
+<h2 class="tabTitle">Subject: <span>Transportation ACM-ICPC Asia Hatyai 2012</span></h2>
+<p>Message</p>
+<p style="padding-left: 30px;">University:____________</p>
+<p style="padding-left: 30px;">Country: _______________</p>
+<p style="padding-left: 30px;">Number of teams: ________</p>
+<p style="padding-left: 30px;">Number of participants: __________</p>
+<p style="padding-left: 30px;">Hotel: ________________</p>
+<p style="padding-left: 30px;">Check-in date: __________</p>
+<p style="padding-left: 30px;">Check-out date: _____________</p>
+<p style="padding-left: 30px;">Contact person: _____________ (email _____ )</p>
+</div>
+<p>If you do not provide us the required information, we may not guarantee the bus for you teams.</p>
+<p><span class="gkHighlight4">The bus schedule will be announced on this page around November 12, 2012.</span></p>
+<h2>How to go to Hatyai? </h2>
+<h3><strong>1. By plane </strong></h3>
+<p><strong>- Airport </strong></p>
+<p>Hat Yai International Airport (HDY) </p>
+<p>Taxi rides to Hat Yai city can be found at the airport entrance for which the drivers will ask around 250 baht, you also can use the airport limo service which costs around 320 baht. A minivan service into the city costs 80 baht/person. </p>
+<p>A blue colored local bus called songthaew (รถสองแถว) runs into town for 30 baht/person and can be found at the far end of the parking lot. </p>
+<p>Car rental is available on arrival from Avis. </p>
+<p><strong>- Flights </strong></p>
+<p>There are daily flights to/from Suvarnabhumi Airport(BKK), on Thai Airways. Hat Yai is also connected daily to Don Mueang Airport(DMK), Bangkok's former international airport, on AirAsia, Nok Air, and Orient Thai. There are shuttle buses operating between Suvarnabhumi airport and Don Mueang airport. </p>
+<p>Tiger Airways operates daily flights to Singapore, and Air Asia to Kuala Lumpur and Chiang Mai. </p>
+<h3><strong>2. By train </strong></h3>
+<p>Hat Yai is on the southern line connecting Bangkok to Butterworth and Kuala Lumpur in Malaysia. </p>
+<ul class="gkBullet3">
+<li>To/from Bangkok: Five trains daily to and from Bangkok. </li>
+<li>To/from Malaysia:  trains leave Butterworth and arrive in Hat Yai. The train then continues to Bangkok. </li>
+</ul>
+<h3><strong>3. By bus </strong></h3>
+<p><strong>To/from Bangkok:</strong> Air-con buses by The Transport Co. Ltd (บริษัท ขนส่ง จำกัด (บขส.), bor-kor-sor) run between Bangkok southern bus terminal (สายใต้, sai-tai) and Hatyai bus terminal daily. The distance is ~954km and normally takes 12 hours. </p>
+<ul class="gkBullet3">
+<li>24 seats VIP bus (พิเศษ, phiset) costs around 1080 baht.  </li>
+<li>32 seats Class 1 B bus (ม1พ) costs around 830 baht. </li>
+<li>47 seats Class 2 bus (ม2) costs around 550 baht. </li>
+</ul>
+<p><strong>To/from Malaysia: </strong></p>
+<ul class="gkBullet3">
+<li>Kuala Lumpur : There are several Malaysian bus companies that go to KL. Cost of ticket varies depending on company and time of departure. </li>
+</ul>
+<p><strong>To/from Singapore:  </strong></p>
+<ul class="gkBullet3">
+<li>From Singapore, you can also drive a bus, a van or a car to Hatyai via Malaysia. The distance is about 889 km. </li>
+</ul>
+<h3><strong>Get around</strong> </h3>
+<p><strong>- Taxi </strong></p>
+<p>Taxi (Tuk-tuks and mototaxi) are abundant in Hat-Yai. They are available from any hotel. A ride within the city costs 20-60 baht/person. Ask the person at reception to write down the Thai address for you and show it to the driver. Rides to places outside the town are negotiable.   </p>
+<p><strong>- Rent a Moto </strong></p>
+<p>The Cathay guest house rents motorbikes starting at 200/day for semi-automatics. Malay and English spoken. </p>
+<p><strong>- Rent a Car </strong></p>
+<p>Rent a car is available at the airport at Avis. </p>
+<p> </p>
+<p><strong>Reference:</strong>  <a href="https://web.archive.org/web/20130619031413/http://wikitravel.org/en/Hat_Yai" target="_blank">http://wikitravel.org/en/Hat_Yai</a></p>
+<p>height=</p> 
+
+<ul class="content-links">
+	</ul>
+
+
+				<ul class="pagenav">
+					<li class="pagenav-prev">
+						<a href="0b38f4e87cfb7fae.html" rel="prev">&lt; Prev</a>
+					</li>
+					<li class="pagenav-next">
+						<a href="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/joomla-pages-iii/single-article.html" rel="next">Next &gt;</a>
+					</li>
+				</ul>
+	
+	
+	
+		<div id="gkSocialAPI">
+			<fb:like href="e93125c1e75705bd.html"  send="true" layout="standard" show_faces="true" width="500" action="https://web.archive.org/web/20130619031413/http://acm-icpc.coe.psu.ac.th:80/Asia/2012/like" font="arial" colorscheme="light"></fb:like>
+		    <g:plusone  size="medium" callback="http://acm-icpc.coe.psu.ac.th/Asia/2012/transportation.html"></g:plusone>
+		    <a href="https://web.archive.org/web/20130619031413/http://twitter.com/share" class="twitter-share-button" data-text="Transportation" data-url=""  data-count="none" data-lang="en">Tweet</a>
+		 </div>
+	 
+	 
+</article>
+									</section>
+				
+							</section>
+				
+				
+		</section>
+		
+				
+		
+
+	</section>
+	
+	</section>	    	
+	    	
+	    </section>
+	<!--[if IE 8]></div></div><![endif]-->
+	</div>
+	 
+		
+    
+<footer>
+		<div id="gkSocial">
+		
+
+<div class="custom"  >
+	<p><a class="gkTwitter" href="#">Twitter</a> <a class="gkFacebook" href="https://web.archive.org/web/20130619031413/http://www.facebook.com/ACMICPC.PSU" target="_blank">Facebook</a> <a class="gkRSS" href="#">RSS</a></p></div>
+
+	</div>
+		
+	
+		<nav>
+		
+	</nav>
+			
+		<p>Department of Computer Engineering, Faculty of Engineering, Prince of Songkla University.</p>
+	</footer>
+
+
+<div id="gkStyleArea">
+    <a href="#" id="gkColor1">Orange</a>
+    <a href="#" id="gkColor2">Pink</a>
+    <a href="#" id="gkColor3">Blue</a>
+</div>
+ 
+    	
+    
+    <div id="gkPopupOverlay"></div>
+   	
+
+<div id="fb-root"></div>
+
+
+
+
+
+
+
+	
+</body>
+</html>

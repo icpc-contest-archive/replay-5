@@ -1,0 +1,71 @@
+td {
+	font-size: 13px;
+	color: #000000;
+	text-decoration: none;
+}
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}input {
+	border: 1px solid #666699;
+}
+a:link {
+	color: #666699;
+	text-decoration: none;
+}
+a:visited {
+	color: #666699;
+	text-decoration: none;
+}
+a:hover {
+	color: #FF9900;
+	text-decoration: none;
+}
+a:active {
+	color: #339900;
+	text-decoration: none;
+}
+button {
+	background-color: #666699;
+	color: #FFFFFF;
+	text-decoration: none;
+}
+.submit {
+	color: #FFFFFF;
+	text-decoration: none;
+	background-color: #666699;
+}
+.login {
+	font-size: 12px;
+	color: #666699;
+	height: 14px;
+	text-decoration: none;
+}
+.error {
+	color: #FF0000;
+}
+.red{
+	color: #CC0000;
+}
+textarea {
+	border: 1px solid #666699;
+}
+.radio {
+	border: 0px;
+}
+.blue {
+	color: #0066CC;
+	text-decoration: none;
+}
+.orange {
+	color: #FF9900;
+}
+.black {
+	color: #333333;
+	text-decoration: none;
+}
+.bluehight {
+	color: #0000FF;
+}

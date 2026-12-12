@@ -1,0 +1,180 @@
+/*!!!!!!!!!!! QuickMenu Core CSS [Do Not Modify!] !!!!!!!!!!!!!*/
+.qmmc .qmdivider{display:block;font-size:1px;border-width:0px;border-style:solid;position:relative;z-index:1;}.qmmc .qmdividery{float:left;width:0px;}.qmmc .qmtitle{display:block;cursor:default;white-space:nowrap;position:relative;z-index:1;}.qmclear {font-size:1px;height:0px;width:0px;clear:left;line-height:0px;display:block;float:none !important;}.qmmc {position:relative;zoom:1;z-index:10;}.qmmc a, .qmmc li {float:left;display:block;white-space:nowrap;position:relative;z-index:1;}.qmmc div a, .qmmc ul a, .qmmc ul li {float:none;}.qmsh div a {float:left;}.qmmc div{visibility:hidden;position:absolute;}.qmmc .qmcbox{cursor:default;display:block;position:relative;z-index:1;}.qmmc .qmcbox a{display:inline;}.qmmc .qmcbox div{float:none;position:static;visibility:inherit;left:auto;}.qmmc li {z-index:auto;}.qmmc ul {left:-10000px;position:absolute;z-index:10;}.qmmc, .qmmc ul {list-style:none;padding:0px;margin:0px;}.qmmc li a {float:none}.qmmc li:hover>ul{left:auto;}#qm0 ul {top:100%;}#qm0 ul li:hover>ul{top:0px;left:100%;}
+
+
+/*!!!!!!!!!!! QuickMenu Styles !!!!!!!!!!!*/
+
+
+	/* QuickMenu 0 */
+
+	/*"""""""" (MAIN) Container""""""""*/	
+	#qm0	
+	{	
+		width:auto;
+		background-color:transparent;
+		margin-left:8px;
+	}
+
+
+	/*"""""""" (MAIN) Items""""""""*/	
+	#qm0 a	
+	{	
+
+		
+		font-family: sans-serif;
+		font: 12px Arial, Tahoma, Sans-serif;
+		color: #EEE;
+		line-height: 34px;
+		margin: 0px;
+		cursor: pointer;
+		white-space: nowrap;
+		height:32px;
+		text-decoration:none;
+		padding-left:7px;
+		padding-right:7px;
+		margin-top:2px;
+	}
+
+
+	/*"""""""" (MAIN) Hover State""""""""*/	
+	#qm0 a:hover	
+	{ 
+	background-color:#898989;
+	text-decoration:none;
+	color:#FFF;
+	}
+
+
+	/*"""""""" (MAIN) Hover State - (duplicated for pure CSS)""""""""*/	
+	#qm0 li:hover>a	
+	{	
+		/*background-image:url('https://web.archive.org/web/20130929125046im_/http://www.unl.edu.ar/aacr2012/images/menuback.gif');*/
+		background-position:top;
+		text-decoration:none;
+	}
+
+
+	/*"""""""" (MAIN) Active State""""""""*/	
+	body #qm0 .qmactive, body #qm0 .qmactive:hover	
+	{ 
+	background-color:#898989;
+	text-decoration:none;
+	}
+
+
+	/*"""""""" (SUB) Container""""""""*/	
+	#qm0 div, #qm0 ul	
+	{	
+		padding:5px;
+		margin:-1px 0px 0px 0px;
+		background-color:#424242;
+		border-width:0px;
+		border-style:solid;
+		border-color:#000000;
+	}
+
+
+	/*"""""""" (SUB) Items""""""""*/	
+	#qm0 div a, #qm0 ul a	
+	{	
+		line-height:20px;
+		height:20px;
+		padding:2px 20px 2px 5px;
+		background-color:transparent;
+		border-width:0px;
+		border-style:solid;
+		border-color:#424242;
+		font-size:10px;
+		font-family:Verdana, Arial, Helvetica, sans-serif;
+		width:200px;
+	}
+
+
+	/*"""""""" (SUB) Hover State""""""""*/	
+	#qm0 div a:hover	
+	{	
+	
+		border-width:0px;
+		border-style:solid;
+		border-color:red;
+		text-decoration:none;
+		background-image:none;
+		background-color:#000000;
+		width:200px;
+	}
+
+
+	/*"""""""" (SUB) Hover State - (duplicated for pure CSS)""""""""*/	
+	#qm0 ul li:hover>a	
+	{	
+		text-decoration:underline;
+	}
+
+
+	/*"""""""" (SUB) Active State""""""""*/	
+	body #qm0 div .qmactive, body #qm0 div .qmactive:hover	
+	{	
+		background-color:#FFFFFF;
+	}
+
+
+	/*"""""""" Individual Titles""""""""*/	
+	#qm0 .qmtitle	
+	{	
+		cursor:default;
+		padding:3px 0px 3px 4px;
+		color:#444444;
+		font-family:arial;
+		font-size:11px;
+		font-weight:bold;
+	}
+
+
+	/*"""""""" Individual Horizontal Dividers""""""""*/	
+	#qm0 .qmdividerx	
+	{	
+		border-top-width:1px;
+		margin:4px 0px 4px 0px;
+		border-color:#BFBFBF;
+	}
+
+
+	/*"""""""" Individual Vertical Dividers""""""""*/	
+	#qm0 .qmdividery	
+	{	
+		border-left-width:1px;
+		height:15px;
+		margin:4px 2px 0px 2px;
+		border-color:#AAAAAA;
+	}
+
+
+	/*"""""""" Custom Rule""""""""*/	
+	ul#qm0 ul li:hover > a.qmparent	
+	{	
+		background-image:url(https://web.archive.org/web/20130929125046im_/http://www.unl.edu.ar/aacr2012/css/qmimages/cssalt1_arrow_right_hover.gif);
+	}
+
+
+	/*"""""""" Custom Rule""""""""*/	
+	ul#qm0 ul .qmparent	
+	{	
+		background-image:url(https://web.archive.org/web/20130929125046im_/http://www.unl.edu.ar/aacr2012/css/qmimages/cssalt1_arrow_right.gif);
+	}
+
+
+	/*"""""""" Custom Rule""""""""*/	
+	ul#qm0 li:hover > a.qmparent	
+	{	
+		background-image:url(https://web.archive.org/web/20130929125046im_/http://www.unl.edu.ar/aacr2012/css/qmimages/cssalt1_arrow_down_hover.gif);
+		text-decoration:underline;
+	}
+
+
+	/*"""""""" Custom Rule""""""""*/	
+	ul#qm0 .qmparent	
+	{	
+		background-image:url(https://web.archive.org/web/20130929125046im_/http://www.unl.edu.ar/aacr2012/css/qmimages/cssalt1_arrow_down.gif);
+		background-repeat:no-repeat;
+		background-position:97% 50%;
+	}

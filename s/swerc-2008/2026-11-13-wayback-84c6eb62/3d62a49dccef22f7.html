@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.informatik.uni-erlangen.de/swerc2008/system.php">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="author" content="ICPC team" />
+	<meta name="description" content="swerc 2008" />
+
+	<title>SWERC 2008 - system</title>
+
+	<style type="text/css" title="currentStyle" media="screen">
+		@import "current.css";
+	</style>
+	<!-- explicit set style for opera fullscreen -->
+	<style type="text/css" title="currentStyle" media="projection">
+		@import "current.css";
+	</style>
+
+
+</head>
+
+<body id="swerc">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.informatik.uni-erlangen.de/swerc2008/system.php">http://icpc.informatik.uni-erlangen.de/swerc2008/system.php (2019-03-12 15:02)</a> (Wayback snapshot 2019-03-12 15:02; website copy, 12 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2008.html">swerc-2008</a> &middot; <a href="https://web.archive.org/web/20190312150212/http://icpc.informatik.uni-erlangen.de/swerc2008/system.php">wayback</a> &middot; <a href="http://icpc.informatik.uni-erlangen.de/swerc2008/system.php">live</a></div>
+
+
+<div id="logo">
+<img src="../../_assets/06/0643ae6ac7065544ebf0b88da7fac3200c69aa58c1e217dd1dd60358454ddc98.png" alt="icpc" width="150px" />
+</div>
+<div id="container">
+	<div id="pageHeader">
+		<h1><span>South Western European Regional Contest</span></h1>
+		<h2><span>November 21-23, 2008</span></h2>
+	</div>
+
+	<div id="summary">
+		<p><span>Hosted by Friedrich-Alexander-University Erlangen-Nuremberg</span></p>
+	</div>
+
+	<div id="content">
+
+<div>
+	<h2 style="text-align:center"><span>System Information</span></h2>
+
+	<h3><span>Computer Environment</span></h3>
+
+	<p><span>
+		At the contest, all the teams will have a similar working environment.
+	</span></p>
+
+	<p><span>
+		Hardware:
+		The keyboards will have <a
+		href="https://web.archive.org/web/20190312150212/http://en.wikipedia.org/wiki/Keyboard_layout#Germany_and_Austria_.28but_not_Switzerland.29">German
+		layout</a>, but teams may bring their own USB-keyboard. If you will do so,
+		please inform the technical director about your keyboard layout and model. You
+		have to turn in keyboards in the registration on Friday. Please mark your
+		keyboard with your team name and institution.
+	</span></p>
+
+	<p><span>
+		Software: Debian based Linux Distribution with usual goodies.
+		The default window manager is XFCE. Here is a list of available Software:
+	</span></p>
+		<ul>
+		<li>
+		Browsers: Firefox, Opera
+		</li>
+		<li>
+		IDEs: Anjuta, Eclipse, KDevelop
+		</li>
+		<li>
+		Editors: Ed, Emacs, GEdit, JEdit, Joe, KWrite, Kate, Nano, Vim, gVim, xEmacs
+		</li>
+		<li>
+		Compilers: gcc/g++, Java (same versions as on the evaluation system)
+		</li>
+		<li>
+		Debuggers: gdb
+		</li>
+		</ul>
+	<p><span>
+		If you need any other software, do not hesitate and contact the <a href="mailto:tech@swerc.eu">technical
+		director</a> early enough.
+	</span></p>
+
+	<p><span>
+		The computers will have restricted internet access, so you can connect to our
+		servers in order to submit problems or view documentation.
+	</span></p>
+
+	<p><span>
+		For each language, we provide an alias, as show in the following table:
+	</span></p>
+
+	<table>
+		<tr>
+		<th>
+		Language
+		</th>
+		<th>
+		Compiler
+		</th>
+		<th>
+		Command
+		</th>
+		<th>
+		Alias
+		</th>
+		</tr>
+
+		<tr>
+		<td>
+		C
+		</td>
+		<td>
+		gcc (4.1.2)
+		</td>
+		<td class="lang">
+		gcc -Wall -Werror -O2 -g -static -lm $SOURCE
+		</td>
+		<td>
+		mygcc
+		</td>
+		</tr>
+
+		<tr>
+		<td>
+		C++
+		</td>
+		<td>
+		g++ (4.1.2)
+		</td>
+		<td class="lang">
+		g++ -Wall -Werror -O2 -g -static $SOURCE
+		</td>
+		<td>
+		myg++
+		</td>
+		</tr>
+
+		<tr>
+		<td>
+		Java
+		</td>
+		<td>
+		jdk (1.6.0_10)
+		</td>
+		<td class="lang">
+		javac $SOURCE
+		</td>
+		<td>
+		myjavac
+		</td>
+		</tr>
+	</table>
+
+	<p><span>
+		In addition to the compilation aliases, we provide an execution alias for Java
+		(myjava), that executes:
+		<span class="lang">java -Xss8m -Xrs -Xmx64m $CLASSNAME</span>
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Automatic Judging: DomJudge</span></h3>
+	<p><span>
+		For judging, we are using an adopted version of <a
+		href="https://web.archive.org/web/20190312150212/http://domjudge.sourceforge.net/">DomJudge</a>. The manual is available
+		<a href="https://web.archive.org/web/20190312150212/http://icpc.informatik.uni-erlangen.de/swerc2008/documentation">here</a>.
+	</span></p>
+
+	<p><span>
+		Once you have made a submission, the result of the automatic judge should
+		appear within short time. This result is initially marked as in pending
+		state to indicate that it has to be confirmed by a judge person. Once
+		confirmed, the submission result is marked final.
+	</span></p>
+
+	<p><span>
+		In about 99% of the cases the automatic judge makes a correct evaluation.  But
+		problems may arise unexpectedly, such as a system resource failure, a mistake
+		in a test case, etc. You should not worry too much because the system is highly
+		flexible in allowing the judges to re-evaluate submissions without a team being
+		penalized for it, and thus undoing whatever went wrong first.
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Printing</span></h3>
+	<p><span>
+		To print a copy of one of your programs, load it first into DomJudge and then
+		press the button Print. Please do not leave your place to collect the printout
+		from the printer; someone will bring it to you. You are only allowed to print
+		your programs not the problem descriptions.
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Asking Questions</span></h3>
+	<p><span>
+		In case you need to ask a question to the jury during the contest, please
+		select in DomJudge the problem to which the question is related and then press
+		Ask. Once you have submitted the question, every team will have access to it as
+		well as the answer given by the judges. Some questions may not be answered
+		directly, because they have been already answered or because the judges feel it
+		cannot be answered without giving away relevant information.
+	</span></p>
+
+	<p><span>
+		Please be considerate to other teams and avoid questions that simply can not be
+		answered (e.g. what is the output of judge's solution for the following input
+		...). 
+	</span></p>
+</div>
+
+<div class="spacer">
+</div>
+
+<div>
+	<h3><span>Documentation</span></h3>
+	<p><span>
+		During the contest, teams will have access to the documentation of DomJudge,
+		the STL, and JDK. Additionally, linux man pages are installed.
+	</span></p>
+</div>
+
+	</div>	<div class="spacer">	</div>	<div id="footer">		<p><span>			last update: 2008-11-17 10:32:51 (CET)		</span></p>	</div></div><div id="menu">
+	<div id="menu_navigation">
+		<h3><span style="color:white">navigation</span></h3>
+		<ul>
+<li><a href="93ec713f4e12b843.html">home</a></li>
+<li><a href="0c5c338a99885090.html">results</a></li>
+<li><a href="1853fe46917795a4.html">photos</a></li>
+<li><a href="4366c0071615a569.html">rules</a></li>
+<li><a href="f3cab0c405ae603a.html">schedule</a></li>
+<li><a href="9cd7f736009802c7.html">registration</a></li>
+<li id="currentnav"><a href="3d62a49dccef22f7.html">system</a></li>
+<li><a href="51958d09c2ef02c7.html">location</a></li>
+<li><a href="238bcdd2a6b0aef8.html">organization</a></li>
+		</ul>
+	</div>
+
+	<div id="menu_address">
+		<h3><span>contact</span></h3>
+		<p><span>
+			ICPC Team <br />
+			<a href="mailto:orga@swerc.eu">orga@swerc.eu</a> <br />
+			+49 9131 85-28865 <br />
+		</span></p>
+	</div>
+
+	<div id="randompic">
+		<h3><span>past SWERC impressions</span></h3>
+<img id="someimage" src="https://web.archive.org/web/20190312150212/http://icpc.informatik.uni-erlangen.de/swerc2008/images/pic083.jpg" alt="" width="178" />	</div>
+
+
+	<div id="menu_links">
+		<h3><span>Links</span></h3>
+		<ul>
+<li><a href="https://web.archive.org/web/20190312150212/http://icpc.baylor.edu/">ACM ICPC</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://www2.informatik.uni-erlangen.de/ICPC/">ICPC@FAU</a></li>
+
+		<li>
+		<div class="spacer">
+		</div>
+		</li>
+
+<li><a href="https://web.archive.org/web/20190312150212/http://2008.nwerc.eu/">NWERC</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://contest.felk.cvut.cz/07cerc/index.html">CERC</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://neerc.ifmo.ru/information/index.html">NEERC</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://acm.ro/">SEERC</a></li>
+
+		<li>
+		<div class="spacer">
+		</div>
+		</li>
+
+<li><a href="https://web.archive.org/web/20190312150212/http://ctp.di.fct.unl.pt/SWERC2007/">SWERC'07</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://swerc2006.googlepages.com">SWERC'06</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://www.polytechnique.edu/icpc2005/2005/">SWERC'05</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://www.polytechnique.edu/icpc2005/2004/">SWERC'04</a></li>
+<li><a href="https://web.archive.org/web/20190312150212/http://www.polytechnique.edu/icpc2005/2003/">SWERC'03</a></li>
+		</ul>
+	</div>
+
+	<div>
+		<h3><span>hosted by</span></h3>
+		<a href="https://web.archive.org/web/20190312150212/http://www.uni-erlangen.org">
+		<img src="../../_assets/ab/ab65fb6620fa8545239024d3af61db0d16edb0b6663a8875c4fa53d45c800588.gif" alt="FAU" />
+		</a>
+	</div>
+</div>
+
+</body>
+</html>

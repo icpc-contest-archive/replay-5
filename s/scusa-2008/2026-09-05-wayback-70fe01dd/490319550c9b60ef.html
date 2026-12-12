@@ -1,0 +1,321 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/1.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string.h&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* List of ASCII characters representing chess pieces for side 0 and side 1 */</font></i>
+<b><font color="#0000FF">const</font></b> string PIECE<font color="#990000">[</font><font color="#993399">2</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#FF0000">"kqbrn"</font><font color="#990000">,</font> <font color="#FF0000">"KQBRN"</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Enumerated type indexing either side's PIECE[0] or PIECE[1] string */</font></i>
+<b><font color="#0000FF">enum</font></b> <font color="#FF0000">{</font> KING<font color="#990000">,</font> QUEEN<font color="#990000">,</font> BISHOP<font color="#990000">,</font> ROOK<font color="#990000">,</font> KNIGHT <font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Structure encoding possible movement types for each piece */</font></i>
+<b><font color="#0000FF">typedef</font></b> <b><font color="#0000FF">struct</font></b> <font color="#FF0000">{</font>
+    <font color="#009900">bool</font> free<font color="#990000">;</font>     <i><font color="#9A1900">/* True for rook/bishop/queen which move multiple spaces */</font></i>
+    <font color="#009900">int</font> count<font color="#990000">;</font>     <i><font color="#9A1900">/* Number of valid entries in the following dir[] array */</font></i>
+    <font color="#009900">int</font> dir<font color="#990000">[</font><font color="#993399">8</font><font color="#990000">][</font><font color="#993399">2</font><font color="#990000">];</font> <i><font color="#9A1900">/* Array of (row, col) allowed movement directions */</font></i>
+<font color="#FF0000">}</font> movement_t<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Movement definitions for each piece. These are in the same order as the</font></i>
+<i><font color="#9A1900"> * PIECE strings, so they can be indexed by the enumerated type. By using a</font></i>
+<i><font color="#9A1900"> * data structure like this, the movement definitions can be shared by both</font></i>
+<i><font color="#9A1900"> * the ischecked() and ismate() functions.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">const</font></b> movement_t MOVEMENT<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font>
+  <i><font color="#9A1900">/* KING */</font></i>
+  <font color="#FF0000">{</font> <b><font color="#0000FF">false</font></b><font color="#990000">,</font> <font color="#993399">8</font><font color="#990000">,</font> <font color="#FF0000">{</font> <font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font><font color="#990000">,</font>
+  
+  <i><font color="#9A1900">/* QUEEN */</font></i>
+  <font color="#FF0000">{</font> <b><font color="#0000FF">true</font></b><font color="#990000">,</font> <font color="#993399">8</font><font color="#990000">,</font>  <font color="#FF0000">{</font> <font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font><font color="#990000">,</font>
+
+  <i><font color="#9A1900">/* BISHOP */</font></i>
+  <font color="#FF0000">{</font> <b><font color="#0000FF">true</font></b><font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">,</font>  <font color="#FF0000">{</font> <font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font><font color="#990000">,</font>
+
+  <i><font color="#9A1900">/* ROOK */</font></i>
+  <font color="#FF0000">{</font> <b><font color="#0000FF">true</font></b><font color="#990000">,</font> <font color="#993399">4</font><font color="#990000">,</font>  <font color="#FF0000">{</font> <font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">0</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">0</font><font color="#FF0000">}</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font><font color="#990000">,</font>
+
+  <i><font color="#9A1900">/* KNIGHT */</font></i>
+  <font color="#FF0000">{</font> <b><font color="#0000FF">false</font></b><font color="#990000">,</font> <font color="#993399">8</font><font color="#990000">,</font> <font color="#FF0000">{</font> <font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">2</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">2</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">2</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">2</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">2</font><font color="#990000">,-</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">2</font><font color="#990000">,</font><font color="#993399">1</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,-</font><font color="#993399">2</font><font color="#FF0000">}</font><font color="#990000">,</font><font color="#FF0000">{</font><font color="#993399">1</font><font color="#990000">,</font><font color="#993399">2</font><font color="#FF0000">}</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+<font color="#FF0000">}</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Array holding the chess board layout for the current data set */</font></i>
+<font color="#009900">char</font> board<font color="#990000">[</font><font color="#993399">8</font><font color="#990000">][</font><font color="#993399">8</font><font color="#990000">];</font>
+
+<i><font color="#9A1900">/* Either 0 or 1 depending on which side gets analyzed for current data set */</font></i>
+<font color="#009900">int</font> side<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Row and column containing the king piece to be analyzed in this data set */</font></i>
+<font color="#009900">int</font> kingrow <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font> kingcol <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Return true if coordinate pair (row, col) is within chess board area */</font></i>
+<b><font color="#0000FF">inline</font></b> <font color="#009900">bool</font> <b><font color="#000000">isinside</font></b><font color="#990000">(</font><font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> col<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <b><font color="#0000FF">return</font></b> row <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> row <font color="#990000">&lt;</font> <font color="#993399">8</font> <font color="#990000">&amp;&amp;</font> col <font color="#990000">&gt;=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> col <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<b><font color="#000080">#ifdef</font></b> STEP
+<i><font color="#9A1900">/* DEBUG ONLY: Print chess board to stderr along with row and column headings */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">dump</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+  cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" 01234567"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+  
+  <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>  
+      cerr <font color="#990000">&lt;&lt;</font> row<font color="#990000">;</font>
+      
+      <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+          cerr <font color="#990000">&lt;&lt;</font> board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+      <font color="#FF0000">}</font>
+      
+      cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+  <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Detect if this side's current king is in check by searching all the possible</font></i>
+<i><font color="#9A1900"> * locations around the king for pieces that could possibly threaten the king.</font></i>
+<i><font color="#9A1900"> * Starting with the king's current position (kingrow, kingcol) seach all the</font></i>
+<i><font color="#9A1900"> * positions around him from which an enemy piece could threaten based on the</font></i>
+<i><font color="#9A1900"> * movement directions defined in the MOVEMENT array. If an enemy piece is</font></i>
+<i><font color="#9A1900"> * found which can threaten the king in the specified movement direction, then</font></i>
+<i><font color="#9A1900"> * return true since the king is checked. If any other piece (from either side)</font></i>
+<i><font color="#9A1900"> * is found along the specified movement direction found, then return false</font></i>
+<i><font color="#9A1900"> * since this other piece will block any enemy pieces on the other side from</font></i>
+<i><font color="#9A1900"> * possibly threatening the king. Likewise return false if no pieces are found</font></i>
+<i><font color="#9A1900"> * along any of the directions that the king could be threatened from.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">ischecked</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">bool</font> checked <font color="#990000">=</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+
+<b><font color="#000080">#ifdef</font></b> STEP
+    <b><font color="#000000">dump</font></b><font color="#990000">();</font>
+<b><font color="#000080">#endif</font></b>
+
+    <i><font color="#9A1900">/* Check for each enemy piece that could threaten the king */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> piece <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> piece <font color="#990000">&lt;</font> <font color="#993399">5</font><font color="#990000">;</font> piece<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">const</font></b> <font color="#009900">char</font> ascii <font color="#990000">=</font> PIECE<font color="#990000">[!</font>side<font color="#990000">][</font>piece<font color="#990000">];</font>
+        <b><font color="#0000FF">const</font></b> movement_t <font color="#990000">&amp;</font>move <font color="#990000">=</font> MOVEMENT<font color="#990000">[</font>piece<font color="#990000">];</font>
+
+        <i><font color="#9A1900">/* Search in each direction from which this piece could threaten */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> dir <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> dir <font color="#990000">&lt;</font> move<font color="#990000">.</font>count<font color="#990000">;</font> dir<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> row <font color="#990000">=</font> kingrow<font color="#990000">,</font> col <font color="#990000">=</font> kingcol<font color="#990000">;</font>
+
+            <b><font color="#0000FF">do</font></b> <font color="#FF0000">{</font>
+                <i><font color="#9A1900">/* Advance search location by current direction */</font></i>
+                row <font color="#990000">+=</font> move<font color="#990000">.</font>dir<font color="#990000">[</font>dir<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">];</font>
+                col <font color="#990000">+=</font> move<font color="#990000">.</font>dir<font color="#990000">[</font>dir<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">];</font>
+
+                <i><font color="#9A1900">/* Abort this direction if location is past board edge */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(!</font><b><font color="#000000">isinside</font></b><font color="#990000">(</font>row<font color="#990000">,</font> col<font color="#990000">))</font> <font color="#FF0000">{</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+
+                <i><font color="#9A1900">/* Detect if the threatening piece was found */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">==</font> ascii<font color="#990000">)</font> <font color="#FF0000">{</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+                    cerr <font color="#990000">&lt;&lt;</font> ascii <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" @ "</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> <font color="#FF0000">","</font> <font color="#990000">&lt;&lt;</font> col <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+                    checked <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+
+                <i><font color="#9A1900">/* Other pieces block further threats from this direction */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">!=</font> <font color="#FF0000">'.'</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">             * A rook, bishop, or queen can move multiple spaces in the same</font></i>
+<i><font color="#9A1900">             * direction so keep searching until either the edge of the board</font></i>
+<i><font color="#9A1900">             * is reached, the threatening piece was found, or some other piece</font></i>
+<i><font color="#9A1900">             * was found that blocks any further threats from that direction.</font></i>
+<i><font color="#9A1900">             */</font></i>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">while</font></b><font color="#990000">(</font>move<font color="#990000">.</font>free<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> checked<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<font color="#009900">bool</font> <b><font color="#000000">ismate</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">bool</font> mate <font color="#990000">=</font> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Search the board for a piece to try moving */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> piece <font color="#990000">=</font> PIECE<font color="#990000">[</font>side<font color="#990000">].</font><b><font color="#000000">find</font></b><font color="#990000">(</font>board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]);</font>
+            
+            <i><font color="#9A1900">/* If our side's piece has been found try moving it around */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>piece <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">const</font></b> <font color="#009900">char</font> ascii <font color="#990000">=</font> PIECE<font color="#990000">[</font>side<font color="#990000">][</font>piece<font color="#990000">];</font>
+                <b><font color="#0000FF">const</font></b> movement_t <font color="#990000">&amp;</font>move <font color="#990000">=</font> MOVEMENT<font color="#990000">[</font>piece<font color="#990000">];</font>
+
+                <i><font color="#9A1900">/* Try moving in all directions allowed by this piece */</font></i>
+                <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> dir <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> dir <font color="#990000">&lt;</font> move<font color="#990000">.</font>count<font color="#990000">;</font> dir<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                    <font color="#009900">int</font> newrow <font color="#990000">=</font> row<font color="#990000">,</font> newcol <font color="#990000">=</font> col<font color="#990000">;</font>
+                    <font color="#009900">char</font> oldpiece<font color="#990000">;</font>
+
+                    <b><font color="#0000FF">do</font></b> <font color="#FF0000">{</font>
+                        <i><font color="#9A1900">/* Advance search location by current direction */</font></i>
+                        newrow <font color="#990000">+=</font> move<font color="#990000">.</font>dir<font color="#990000">[</font>dir<font color="#990000">][</font><font color="#993399">0</font><font color="#990000">];</font>
+                        newcol <font color="#990000">+=</font> move<font color="#990000">.</font>dir<font color="#990000">[</font>dir<font color="#990000">][</font><font color="#993399">1</font><font color="#990000">];</font>
+
+                        <i><font color="#9A1900">/* Abort this direction if location past board edge */</font></i>
+                        <b><font color="#0000FF">if</font></b><font color="#990000">(!</font><b><font color="#000000">isinside</font></b><font color="#990000">(</font>newrow<font color="#990000">,</font> newcol<font color="#990000">))</font> <font color="#FF0000">{</font>
+                            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                        <font color="#FF0000">}</font>
+
+                        <i><font color="#9A1900">/* Other friendly pieces block further movement */</font></i>
+                        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>PIECE<font color="#990000">[</font>side<font color="#990000">].</font><b><font color="#000000">find</font></b><font color="#990000">(</font>board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">])</font> <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                        <font color="#FF0000">}</font>
+                        
+                        <i><font color="#9A1900">/* Enemy kings block movement; they can't be captured */</font></i>
+                        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">]</font> <font color="#990000">==</font> PIECE<font color="#990000">[!</font>side<font color="#990000">][</font>KING<font color="#990000">])</font> <font color="#FF0000">{</font>
+                            <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+                        <font color="#FF0000">}</font>
+
+                        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                         * Move piece to new location; if an enemy piece already</font></i>
+<i><font color="#9A1900">                         * occupies the new location, it will be captured (i.e.</font></i>
+<i><font color="#9A1900">                         * removed from the board) so a temporary copy of the</font></i>
+<i><font color="#9A1900">                         * captured enemy piece is saved in "oldpiece".</font></i>
+<i><font color="#9A1900">                         */</font></i>
+                        oldpiece <font color="#990000">=</font> board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">];</font>
+                        board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">]</font> <font color="#990000">=</font> ascii<font color="#990000">;</font>
+                        board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> <font color="#FF0000">'.'</font><font color="#990000">;</font>
+                        
+                        <i><font color="#9A1900">/* If the king was moved, update his coordinates */</font></i>
+                        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>piece <font color="#990000">==</font> KING<font color="#990000">)</font> <font color="#FF0000">{</font>
+                            kingrow <font color="#990000">=</font> newrow<font color="#990000">;</font>
+                            kingcol <font color="#990000">=</font> newcol<font color="#990000">;</font>
+                        <font color="#FF0000">}</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+                        cerr <font color="#990000">&lt;&lt;</font> endl <font color="#990000">&lt;&lt;</font> ascii <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" @ "</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> <font color="#FF0000">","</font> <font color="#990000">&lt;&lt;</font> col<font color="#990000">;</font>
+                        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" --&gt; "</font> <font color="#990000">&lt;&lt;</font> newrow <font color="#990000">&lt;&lt;</font> <font color="#FF0000">","</font> <font color="#990000">&lt;&lt;</font> newcol <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+                        <i><font color="#9A1900">/* Determine if the king is in check after this move */</font></i>
+                        mate <font color="#990000">&amp;=</font> <b><font color="#000000">ischecked</font></b><font color="#990000">();</font>
+
+                        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                         * Restore the piece to its previous location and</font></i>
+<i><font color="#9A1900">                         * restore any enemy piece that was captured by this</font></i>
+<i><font color="#9A1900">                         * piece.</font></i>
+<i><font color="#9A1900">                         */</font></i>
+                        board<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">]</font> <font color="#990000">=</font> oldpiece<font color="#990000">;</font>
+                        board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> ascii<font color="#990000">;</font>
+
+                        <i><font color="#9A1900">/* If the king was moved, restore his coordinates */</font></i>
+                        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>piece <font color="#990000">==</font> KING<font color="#990000">)</font> <font color="#FF0000">{</font>
+                            kingrow <font color="#990000">=</font> row<font color="#990000">;</font>
+                            kingcol <font color="#990000">=</font> col<font color="#990000">;</font>
+                        <font color="#FF0000">}</font>
+
+                    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">                     * A rook, bishop, or queen can move multiple spaces in the</font></i>
+<i><font color="#9A1900">                     * same direction until either the edge of the board is</font></i>
+<i><font color="#9A1900">                     * reached or an enemy piece was captured (i.e. oldpiece is</font></i>
+<i><font color="#9A1900">                     * not an empty '.' square).</font></i>
+<i><font color="#9A1900">                     */</font></i>
+                    <font color="#FF0000">}</font> <b><font color="#0000FF">while</font></b><font color="#990000">(</font>move<font color="#990000">.</font>free <font color="#990000">&amp;&amp;</font> oldpiece <font color="#990000">==</font> <font color="#FF0000">'.'</font><font color="#990000">);</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> mate<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">bool</font> check <font color="#990000">=</font> <b><font color="#0000FF">false</font></b><font color="#990000">,</font> mate <font color="#990000">=</font> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+            
+        <i><font color="#9A1900">/* Read in which side (white or black) to analyze */</font></i>
+        <font color="#009900">char</font> c<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'w'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'B'</font><font color="#990000">);</font>
+        side <font color="#990000">=</font> <font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'w'</font><font color="#990000">)</font> <font color="#990000">?</font> <font color="#993399">0</font> <font color="#990000">:</font> <font color="#993399">1</font><font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Reset the king's cooridante position for each data set */</font></i>
+        kingrow <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+        kingcol <font color="#990000">=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">;</font>
+        
+        <i><font color="#9A1900">/* Read in the chess board layout */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> <font color="#990000">&amp;</font>c <font color="#990000">=</font> board<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>            
+                cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+                
+                <i><font color="#9A1900">/* Check for location of the king for the side we're analyzing */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>c <font color="#990000">==</font> PIECE<font color="#990000">[</font>side<font color="#990000">][</font>KING<font color="#990000">])</font> <font color="#FF0000">{</font>
+                
+                    <i><font color="#9A1900">/* SANITY CHECK: Make sure only one king was found */</font></i>
+                    <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>kingrow <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> kingcol <font color="#990000">==</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">);</font>
+                    
+                    kingrow <font color="#990000">=</font> row<font color="#990000">;</font>
+                    kingcol <font color="#990000">=</font> col<font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* SANITY CHECK: Make sure that a king was found */</font></i>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>kingrow <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> kingcol <font color="#990000">!=</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">);</font>
+
+        <i><font color="#9A1900">/* Detect a check and checkmate condition */</font></i>
+        check <font color="#990000">=</font> <b><font color="#000000">ischecked</font></b><font color="#990000">();</font>
+        mate <font color="#990000">=</font> <b><font color="#000000">ismate</font></b><font color="#990000">();</font>
+
+        <i><font color="#9A1900">/* Print the result */</font></i>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>side <font color="#990000">?</font> <font color="#FF0000">"BLACK"</font> <font color="#990000">:</font> <font color="#FF0000">"WHITE"</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" IS "</font><font color="#990000">;</font>
+        cout <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>mate <font color="#990000">?</font> <font color="#FF0000">"CHECKMATED"</font> <font color="#990000">:</font> <font color="#990000">(</font>check <font color="#990000">?</font> <font color="#FF0000">"CHECKED"</font> <font color="#990000">:</font> <font color="#FF0000">"SAFE"</font><font color="#990000">))</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>side <font color="#990000">?</font> <font color="#FF0000">"BLACK"</font> <font color="#990000">:</font> <font color="#FF0000">"WHITE"</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" IS "</font><font color="#990000">;</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font>mate <font color="#990000">?</font> <font color="#FF0000">"CHECKMATED"</font> <font color="#990000">:</font> <font color="#990000">(</font>check <font color="#990000">?</font> <font color="#FF0000">"CHECKED"</font> <font color="#990000">:</font> <font color="#FF0000">"SAFE"</font><font color="#990000">))</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/1.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/1.cpp.html (2024-06-20 12:18)</a> (Wayback snapshot 2024-06-20 12:18; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620121853/https://acm2008.scusa.lsu.edu/results/problems/1.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/1.cpp.html">live</a></div>

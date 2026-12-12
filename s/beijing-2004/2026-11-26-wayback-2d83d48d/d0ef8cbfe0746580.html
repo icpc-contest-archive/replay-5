@@ -1,0 +1,69 @@
+<html><head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2051">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>2051 -- Argus</title>
+<STYLE type=text/css>A {TEXT-DECORATION: none} A:hover {COLOR: red; TEXT-DECORATION: underline }</STYLE>
+</head>
+<body leftmargin=5 link=blue alink=blue vlink=blue>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2051">http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2051 (2004-12-15 19:01)</a> (Wayback snapshot 2004-12-15 19:01; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2004.html">beijing-2004</a> &middot; <a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2051">wayback</a> &middot; <a href="http://acm.pku.edu.cn/JudgeOnline/showproblem?problem_id=2051">live</a></div>
+
+<a name=top></a>
+<table width=980 border=1 bordercolor=#FFFFFF style="border-collapse: collapse"><TR><TD align=middle colSpan=5><img border=0 src="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/images/logo.jpg" width=980 height=97></TD></TR><TR vAlign=top align=center bgcolor=#6589D1><TH width=196>Online Judge</TH><TH  width=196>Problem Set</TH><TH width=196>Authors</TH><TH width=197>Online Contests</TH><TH width=197>User</TH></TR><TR vAlign=top align=center bgcolor=#F1F1FD><TD><A href="a86268e9499328e6.html">Web Board</A><br><A href="8d086bf25ca6e9eb.html">Home Page</A><br><A href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/faq.htm" target=_blank>F.A.Qs</A><br>Announcement</TD><TD><form method=get action="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/gotoproblem"><A href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/problemlist">Problems</A><br><A href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/submitpage">Submit Problem</A><br><A href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/status">Status (Online)</A><br><font color=blue>Prob.ID:</font><input type=text name=pid size=6><input type=Submit value=Go name=pb1></form></TD><TD><form method=GET action="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/searchuser"><a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/registerpage">Register</a><br><a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/modifyuserpage">Update your info</a><br><a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/userlist">Authors ranklist</a><br><input type=text name=user_id size=10><input type=Submit value=Search name=B1></form></TD>
+<TD>
+<font color=#1a5cc8>Current Contest</font><br>
+<a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/pastcontests">Past Contests</a><br>
+<a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/contests"><font color=red>Scheduled Contests</font></a>
+<br><a href="63fca7779f8a3c48.html" target=_blank><font color=red>Award Contest</font></a>
+</td><TD>
+<iframe scrolling=no align=middle border=0 frameborder=0 width=197 height=90 src="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/login"></iframe>
+</td></TR></TABLE>
+<table border=0 width=100% background="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/images/table_back.jpg"><tr><td>
+<p align="center"><font color=blue size=5>Argus</font></p>
+<p align="center">Time Limit:1000MS&nbsp; Memory Limit:30000K<br>
+Total Submit:606 Accepted:226
+</p>
+<p align="left"><b><font color="#333399" size="5">Description</font>
+</b>
+<p><font face="Times New Roman" size="3">
+A data stream is a real-time, continuous, ordered sequence of items. Some examples include sensor data, Internet traffic, financial tickers, on-line auctions, and transaction logs such as Web usage logs and telephone call records. Likewise, queries over streams run continuously over a period of time and incrementally return new results as new data arrives. For example, a temperature detection system of a factory warehouse may run queries like the following.<br><blockquote>Query-1: "Every five minutes, retrieve the maximum temperature over the past five minutes."<br>Query-2: "Return the average temperature measured on each floor over the past 10 minutes."</blockquote><br>We have developed a Data Stream Management System called Argus, which processes the queries over the data streams. Users can register queries to the Argus. Argus will keep the queries running over the changing data and return the results to the corresponding user with the desired frequency.<br><br>For the Argus, we use the following instruction to register a query:<br><blockquote>Register Q_num Period</blockquote><br>Q_num (0 < Q_num <= 3000) is query ID-number, and Period (0 < Period <= 3000) is the interval between two consecutive returns of the result. After Period seconds of register, the result will be returned for the first time, and after that, the result will be returned every Period seconds.<br><br>Here we have several different queries registered in Argus at once. It is confirmed that all the queries have different Q_num. Your task is to tell the first K queries to return the results. If two or more queries are to return the results at the same time, they will return the results one by one in the ascending order of Q_num.<br></font></p>
+<p align="left"><b><font color="#333399" size="5">Input</font>
+</b>
+<p><font face="Times New Roman" size="3">
+The first part of the input are the register instructions to Argus, one instruction per line. You can assume the number of the instructions will not exceed 1000, and all these instructions are executed at the same time. This part is ended with a line of "#".<br><br>The second part is your task. This part contains only one line, which is one positive integer K (<= 10000).<br></font></p>
+<p align="left"><b><font color="#333399" size="5">Output</font>
+</b>
+<p><font face="Times New Roman" size="3">
+You should output the Q_num of the first K queries to return the results, one number per line.</font></p>
+<p align="left"><b><font color="#333399" size="5">Sample Input</font>
+</b>
+<p><font face="Times New Roman" size="3"><pre>
+Register 2004 200
+Register 2005 300
+#
+5
+</pre></font></p>
+<p align="left"><b><font color="#333399" size="5">Sample Output</font>
+</b>
+<p><font face="Times New Roman" size="3"><pre>
+2004
+2005
+2004
+2004
+2005
+</pre></font></p>
+<p align="left"><b><font color="#333399" size="5">Source</font>
+</b>
+<p><font face="Times New Roman" size="3">
+Beijing 2004</font></p>
+</td></tr></table>
+<font color="#333399" size="3"><p align="center">
+[<a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/submitpage?problem_id=2051">Submit</a>]&nbsp;&nbsp;
+ [<a href="javascript:history.go(-1)">Go Back</a>]&nbsp;&nbsp; [<a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/problemstatus?problem_id=2051">Status</a>]&nbsp;&nbsp; 
+[<a href="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/bbs?problem_id=2051">Discuss</a>]
+</font></p>
+<p><img height=29 src="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/images/home.jpg" width=40 border=0><font  size=3><a href="8d086bf25ca6e9eb.html">Home Page</a> </font>&nbsp;&nbsp;<img height=29 src="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/images/goback.jpg" width=40 border=0><font  size=3><a href=javascript:history.go(-1)>Go Back</a>&nbsp;&nbsp;<img height=29 width=40 border=0 src="https://web.archive.org/web/20041215190116/http://acm.pku.edu.cn/JudgeOnline/images/top.jpg"><a href=#top>To top</a></font><br><hr><p align=center><font  size=3>All Copyright Reserved 2003<br>Any problem, Please <a href=mailto:hawking@pku.edu.cn>Contact Administrator</a></font></p></body></html>

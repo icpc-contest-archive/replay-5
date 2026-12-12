@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://marco-za.blogspot.com/2008/08/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<link href="https://www.blogger.com/static/v1/widgets/4165133002-widget_css_bundle.css" rel='stylesheet' type='text/css'/>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
+<meta content='blogger' name='generator'/>
+<link href="http://marco-za.blogspot.com/favicon.ico" rel='icon' type='image/x-icon'/>
+<link href="8bcec761201519bf.html" rel='canonical'/>
+<link rel="alternate" type="application/atom+xml" title="Marco&#39;s Blog - Atom" href="http://marco-za.blogspot.com/feeds/posts/default" />
+<link rel="alternate" type="application/rss+xml" title="Marco&#39;s Blog - RSS" href="http://marco-za.blogspot.com/feeds/posts/default?alt=rss" />
+<link rel="service.post" type="application/atom+xml" title="Marco&#39;s Blog - Atom" href="https://www.blogger.com/feeds/3952876501331659855/posts/default" />
+<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
+<meta content='http://marco-za.blogspot.com/2008/08/' property='og:url'/>
+<meta content='Marco&#39;s Blog' property='og:title'/>
+<meta content='Programming contest experiences, odds and ends of Google happenings and other random things blogged by Marco Gallotta' property='og:description'/>
+<title>Marco's Blog: August 2008</title>
+<style id='page-skin-1' type='text/css'><!--
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Minima
+Designer: Douglas Bowman
+URL:      www.stopdesign.com
+Date:     26 Feb 2004
+Updated by: Blogger Team
+----------------------------------------------- */
+/* Variable definitions
+====================
+<Variable name="bgcolor" description="Page Background Color"
+type="color" default="#fff">
+<Variable name="textcolor" description="Text Color"
+type="color" default="#333">
+<Variable name="linkcolor" description="Link Color"
+type="color" default="#58a">
+<Variable name="pagetitlecolor" description="Blog Title Color"
+type="color" default="#666">
+<Variable name="descriptioncolor" description="Blog Description Color"
+type="color" default="#999">
+<Variable name="titlecolor" description="Post Title Color"
+type="color" default="#c60">
+<Variable name="bordercolor" description="Border Color"
+type="color" default="#ccc">
+<Variable name="sidebarcolor" description="Sidebar Title Color"
+type="color" default="#999">
+<Variable name="sidebartextcolor" description="Sidebar Text Color"
+type="color" default="#666">
+<Variable name="visitedlinkcolor" description="Visited Link Color"
+type="color" default="#999">
+<Variable name="bodyfont" description="Text Font"
+type="font" default="normal normal 100% Georgia, Serif">
+<Variable name="headerfont" description="Sidebar Title Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS',Trebuchet,Arial,Verdana,Sans-serif">
+<Variable name="pagetitlefont" description="Blog Title Font"
+type="font"
+default="normal normal 200% Georgia, Serif">
+<Variable name="descriptionfont" description="Blog Description Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif">
+<Variable name="postfooterfont" description="Post Footer Font"
+type="font"
+default="normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif">
+*/
+/* Use this with templates/template-twocol.html */
+body {
+background:#ffffff;
+margin:0;
+color:#333333;
+font:x-small Georgia Serif;
+font-size/* */:/**/small;
+font-size: /**/small;
+text-align: center;
+}
+a:link {
+color:#5588aa;
+text-decoration:none;
+}
+a:visited {
+color:#999999;
+text-decoration:none;
+}
+a:hover {
+color:#cc6600;
+text-decoration:underline;
+}
+a img {
+border-width:0;
+}
+/* Header
+-----------------------------------------------
+*/
+#header-wrapper {
+width:660px;
+margin:0 auto 10px;
+border:1px solid #cccccc;
+}
+#header-inner {
+background-position: center;
+margin-left: auto;
+margin-right: auto;
+}
+#header {
+margin: 5px;
+border: 1px solid #cccccc;
+text-align: center;
+color:#666666;
+}
+#header h1 {
+margin:5px 5px 0;
+padding:15px 20px .25em;
+line-height:1.2em;
+text-transform:uppercase;
+letter-spacing:.2em;
+font: normal normal 200% Georgia, Serif;
+}
+#header a {
+color:#666666;
+text-decoration:none;
+}
+#header a:hover {
+color:#666666;
+}
+#header .description {
+margin:0 5px 5px;
+padding:0 20px 15px;
+max-width:700px;
+text-transform:uppercase;
+letter-spacing:.2em;
+line-height: 1.4em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+color: #999999;
+}
+#header img {
+margin-left: auto;
+margin-right: auto;
+}
+/* Outer-Wrapper
+----------------------------------------------- */
+#outer-wrapper {
+width: 660px;
+margin:0 auto;
+padding:10px;
+text-align:left;
+font: normal normal 100% Georgia, Serif;
+}
+#main-wrapper {
+width: 410px;
+float: left;
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;     /* fix for long non-text content breaking IE sidebar float */
+}
+#sidebar-wrapper {
+width: 220px;
+float: right;
+word-wrap: break-word; /* fix for long text breaking sidebar float in IE */
+overflow: hidden;      /* fix for long non-text content breaking IE sidebar float */
+}
+/* Headings
+----------------------------------------------- */
+h2 {
+margin:1.5em 0 .75em;
+font:normal normal 78% 'Trebuchet MS',Trebuchet,Arial,Verdana,Sans-serif;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.2em;
+color:#999999;
+}
+/* Posts
+-----------------------------------------------
+*/
+h2.date-header {
+margin:1.5em 0 .5em;
+}
+.post {
+margin:.5em 0 1.5em;
+border-bottom:1px dotted #cccccc;
+padding-bottom:1.5em;
+}
+.post h3 {
+margin:.25em 0 0;
+padding:0 0 4px;
+font-size:140%;
+font-weight:normal;
+line-height:1.4em;
+color:#cc6600;
+}
+.post h3 a, .post h3 a:visited, .post h3 strong {
+display:block;
+text-decoration:none;
+color:#cc6600;
+font-weight:normal;
+}
+.post h3 strong, .post h3 a:hover {
+color:#333333;
+}
+.post p {
+margin:0 0 .75em;
+line-height:1.6em;
+}
+.post-footer {
+margin: .75em 0;
+color:#999999;
+text-transform:uppercase;
+letter-spacing:.1em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+line-height: 1.4em;
+}
+.comment-link {
+margin-left:.6em;
+}
+.post img {
+padding:4px;
+border:1px solid #cccccc;
+}
+.post blockquote {
+margin:1em 20px;
+}
+.post blockquote p {
+margin:.75em 0;
+}
+/* Comments
+----------------------------------------------- */
+#comments h4 {
+margin:1em 0;
+font-weight: bold;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.2em;
+color: #999999;
+}
+#comments-block {
+margin:1em 0 1.5em;
+line-height:1.6em;
+}
+#comments-block .comment-author {
+margin:.5em 0;
+}
+#comments-block .comment-body {
+margin:.25em 0 0;
+}
+#comments-block .comment-footer {
+margin:-.25em 0 2em;
+line-height: 1.4em;
+text-transform:uppercase;
+letter-spacing:.1em;
+}
+#comments-block .comment-body p {
+margin:0 0 .75em;
+}
+.deleted-comment {
+font-style:italic;
+color:gray;
+}
+#blog-pager-newer-link {
+float: left;
+}
+#blog-pager-older-link {
+float: right;
+}
+#blog-pager {
+text-align: center;
+}
+.feed-links {
+clear: both;
+line-height: 2.5em;
+}
+/* Sidebar Content
+----------------------------------------------- */
+.sidebar {
+color: #666666;
+line-height: 1.5em;
+}
+.sidebar ul {
+list-style:none;
+margin:0 0 0;
+padding:0 0 0;
+}
+.sidebar li {
+margin:0;
+padding:0 0 .25em 15px;
+text-indent:-15px;
+line-height:1.5em;
+}
+.sidebar .widget, .main .widget {
+border-bottom:1px dotted #cccccc;
+margin:0 0 1.5em;
+padding:0 0 1.5em;
+}
+.main .Blog {
+border-bottom-width: 0;
+}
+/* Profile
+----------------------------------------------- */
+.profile-img {
+float: left;
+margin: 0 5px 5px 0;
+padding: 4px;
+border: 1px solid #cccccc;
+}
+.profile-data {
+margin:0;
+text-transform:uppercase;
+letter-spacing:.1em;
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+color: #999999;
+font-weight: bold;
+line-height: 1.6em;
+}
+.profile-datablock {
+margin:.5em 0 .5em;
+}
+.profile-textblock {
+margin: 0.5em 0;
+line-height: 1.6em;
+}
+.profile-link {
+font: normal normal 78% 'Trebuchet MS', Trebuchet, Arial, Verdana, Sans-serif;
+text-transform: uppercase;
+letter-spacing: .1em;
+}
+/* Footer
+----------------------------------------------- */
+#footer {
+width:660px;
+clear:both;
+margin:0 auto;
+padding-top:15px;
+line-height: 1.6em;
+text-transform:uppercase;
+letter-spacing:.1em;
+text-align: center;
+}
+/** Page structure tweaks for layout editor wireframe */
+body#layout #header {
+margin-left: 0px;
+margin-right: 0px;
+}
+/* Label Cloud Styles
+----------------------------------------------- */
+#labelCloud {text-align:center;font-family:arial,sans-serif;}
+#labelCloud .label-cloud li{display:inline;background-image:none !important;padding:0 5px;margin:0;vertical-align:baseline !important;border:0 !important;}
+#labelCloud ul{list-style-type:none;margin:0 auto;padding:0;}
+#labelCloud a img{border:0;display:inline;margin:0 0 0 3px;padding:0}
+#labelCloud a{text-decoration:none}
+#labelCloud a:hover{text-decoration:underline}
+#labelCloud li a{}
+#labelCloud .label-cloud {}
+#labelCloud .label-count {padding-left:0.2em;font-size:9px;color:#000}
+#labelCloud .label-cloud li:before{content:"" !important}
+
+--></style>
+
+
+<link href="https://www.blogger.com/dyn-css/authorization.css?targetBlogID=3952876501331659855&amp;zx=cc473807-8f7b-4dc2-bb82-b7a93b6dd0df" media='none' onload='if(media!=&#39;all&#39;)media=&#39;all&#39;' rel='stylesheet'/><noscript><link href="https://www.blogger.com/dyn-css/authorization.css?targetBlogID=3952876501331659855&amp;zx=cc473807-8f7b-4dc2-bb82-b7a93b6dd0df" rel='stylesheet'/></noscript>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<!-- data-ad-client=ca-pub-8952215054710350 -->
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://marco-za.blogspot.com/2008/08/">http://marco-za.blogspot.com/2008/08/</a> (live crawl 2026-09-07; website copy, 136 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/south-africa-2008.html">south-africa-2008</a> &middot; <a href="https://web.archive.org/web/*/http://marco-za.blogspot.com/2008/08/">wayback</a> &middot; <a href="http://marco-za.blogspot.com/2008/08/">live</a></div>
+
+<div class='navbar section' id='navbar'><div class='widget Navbar' data-version='1' id='Navbar1'>
+<div id="navbar-iframe-container"></div>
+
+
+</div></div>
+<div id='outer-wrapper'><div id='wrap2'>
+<!-- skip links for text browsers -->
+<span id='skiplinks' style='display:none;'>
+<a href='#main'>skip to main </a> |
+      <a href='#sidebar'>skip to sidebar</a>
+</span>
+<div id='header-wrapper'>
+<div class='header section' id='header'><div class='widget Header' data-version='1' id='Header1'>
+<div id='header-inner'>
+<div class='titlewrapper'>
+<h1 class='title'>
+<a href="http://marco-za.blogspot.com/">
+Marco's Blog
+</a>
+</h1>
+</div>
+<div class='descriptionwrapper'>
+<p class='description'><span>Programming contest experiences, odds and ends of Google happenings and other random things blogged by Marco Gallotta</span></p>
+</div>
+</div>
+</div></div>
+</div>
+<div id='content-wrapper'>
+<div id='crosscol-wrapper' style='text-align:center'>
+<div class='crosscol section' id='crosscol'><div class='widget AdSense' data-version='1' id='AdSense1'>
+<div class='widget-content'>
+
+
+<div class='clear'></div>
+</div>
+</div></div>
+</div>
+<div id='main-wrapper'>
+<div class='main section' id='main'><div class='widget Blog' data-version='1' id='Blog1'>
+<div class='blog-posts hfeed'>
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Thursday, August 28, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='5531904399701315124'></a>
+<h3 class='post-title entry-title'>
+<a href="9056a3e4b6c3e64d.html">IOI Day 5: Contest, Conference and VIP Dinner</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>As you will have seen from my previous posts the second round of competition took place on Wednesday. Well, actually it is all over now and I am back home in South Africa. Things just got too hectic and sleep became a higher priority than blogging. I'll be going back and blogging about what happened for the last few days.<br /><br />Day 5 started with the second and final round of competition, which from seeing the problems the night before I considered easier than those from the first round. Our guys went into this round still standing a fair chance given the low scores from round one. I was not to see them until it was all over though as us team leaders were in quarantine.<br /><br />The day started with an early breakfast. I had my presentation to give at the IOI Conference and I wasn't going to be late. I was scheduled for 10:30, the second slot. I arrived early to get my presentation onto the laptop they were using, however, after much waiting no laptop arrived. They wouldn't let us use the main PC that was there as it was connected to the network so we had to wait for a laptop to come, which took a while. During this time I was told that the first speaker was busy in a meeting and so I was to go first. As if the nerves couldn't get any worse they finally brought the laptop and the first person to copy his slides was having difficulties, but luckily I was able to step in and resolve them.<br /><br />Finally my presentation was underway. The paper I presented, titled "Challenges Running a Computer Olympiad in South Africa" is available <a href="http://www.mii.lt/olympiads_in_informatics/htm/INFOL026.htm">here</a> and my slides <a href="http://people.cs.uct.ac.za/%7Emgallott/resources/ioi2008_presentation.pdf">here</a>. It went well and timing was spot-on 20 minutes. The questions that followed were most interesting, although I must admit I have forgotten most of them. Wolfgang was interested in the decline in numbers for the second round upon introducing the new first round format. A couple people were interested in what we did with promising results from the first round if the student had no access to a computer.<br /><br />After the presentation, however, is when the real fun started. Several people approached me to discuss some of the points I had made. There were those just stunned at the difficulties we face back home and our novel approaches at tackling them. The Dutch who know us so well were even themselves surprised at how difficult our task was! One of the unsurprising interests was our experience with Python which a few others were testing out. There was even some interest in our efforts to get juniors involved.<br /><br />Once the presentation was done I was far more relaxed, although we still had the contestants hacking away at the problems. I enjoyed the rest of the presentations and there were some great ones given, although there were also those that went bad, mainly by non-native English speakers -- got to give them a hand for trying though. One that especially caught my interest was Ben's paper on alternative training methods. After all the presentations it was announced that the 3rd IOI Conference will be held during the next IOI in Bulgaria. I later caught up with Valentina who runs the conference and she told me they're planning on setting the topic on how countries have progressed over the years.<br /><br />When we got back to the rooms lunch was not yet ready for us, but I had a couple more discussions about my paper leading me to almost forget entirely about lunch! The contestants seemed to be taking longer to come back this time, but I eventually found our guys just after lunch. The general atmosphere wasn't that great and everyone was keeping to themselves which meant we had to wait for the results to come out. Before they could be released they had already found the computers and started Counter Strike, which proved contagious as several others joined.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPNDUeAeqkfmGQijT_9qRakg2Ir6QeGsUeEG5EVSubKmFBATbGEBGjHJtCQXvOFU_XZmXWVwHTV3qR595c4dlNyuoVD8nhbl9ManGHKJl5GzUBeuoWRuogw2VUHISZGYHvPobc3_zYwM3O/s1600-h/P1040425.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5238569337414424642" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPNDUeAeqkfmGQijT_9qRakg2Ir6QeGsUeEG5EVSubKmFBATbGEBGjHJtCQXvOFU_XZmXWVwHTV3qR595c4dlNyuoVD8nhbl9ManGHKJl5GzUBeuoWRuogw2VUHISZGYHvPobc3_zYwM3O/s320/P1040425.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />When the results finally arrived (they were slow to place them in the pigeon holes again!) I rushed to collect them. Unfortunately the team weren't as anxious to see them as I was, understandable after seeing them. Mark, who had done well on day one did poorly this round while Saadiq was the one to clinch our one hope of success with a full score on linear gardens.  All-in-all the problems proved a serious challenge to our team and they weren't expecting such a toughie. Hopefully the two that can return will learn from this experience.<br /><br />Saadiq ended up with an ear infection and our team leader took him to get medical treatment. Apparently they brought an ambulance sirens blurting yet never even checked his ears! Fortunately his father is a doctor so since returning he's gone for a proper check-up. The Counter Strike returned and continued for many hours. At its peak I counted 12 on the provided computers and many more on laptops. This made getting a computer for Internet usage very difficult.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAwX1bKD3hyphenhyphenoETTWyJ_Mh0jrrosSBZ_IhrrjpvExmpHzVXEwUJK8tFXAdnptdZ-buEUtW6nlA-frKQjHT2wpyiJsu6xnL7596q-M3qVBgknuD_Caea3HOrwFJoyMdrphCupqIX3YpFBpEp/s1600-h/P1040434.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5238569047475098562" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAwX1bKD3hyphenhyphenoETTWyJ_Mh0jrrosSBZ_IhrrjpvExmpHzVXEwUJK8tFXAdnptdZ-buEUtW6nlA-frKQjHT2wpyiJsu6xnL7596q-M3qVBgknuD_Caea3HOrwFJoyMdrphCupqIX3YpFBpEp/s320/P1040434.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />After a long discussion with some of the guys I'd met earlier in the week, we had our VIP Dinner to go to. It's not often people like us get to go to such an event. The team leaders and deputy leaders were given special invitations the night before and most people dressed in suits, however, with the weather we didn't come prepared for this so I went in the smartest I had, a shirt. I tried dragging Mohamed Taha of the HSC along. He was resistant as he was extremely tired, but I managed to convince him. Unfortunately the buses were packed, but he found a ride with Osama of the ISC. On the road to the dinner I had a discussion with the Macedonian leader who was inspired by my presentation and we exchanged experiences and both gained new ideas from one another.<br /><br />When we arrived we were greeted by a most wonderful venue full of people dressed in suits, as you can see below. They even laid out the "red" carpet for us. The drinks they served were absolutely stunning, I loved the strawberry and guava! Soon after arriving the main guests arrived. There was the Minister of IT and Communications and the Minister of Education. For the locals it was a great honour to be able to host people of such stature. Just before leaving for the dinner I also heard that many ambassadors were attending the dinner. It turns out all the country's ambassadors had been invited, but unfortunately our's did not show up (it seems roughly half did!).<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkFq_AOU66_xZj-Zgmoao9tGAIMi6Y1uRxNhDC6Mn8t460GRU9n8V5HwyCualzPvkLtGfQKDdGvo-ltc397sfkgMCVLQ5BVACnGXNItLoMlxza_VQcyODPjM4_LqqQ_fg6ZAR0mG_88FP4/s1600-h/P1040437.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5239279911201869602" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkFq_AOU66_xZj-Zgmoao9tGAIMi6Y1uRxNhDC6Mn8t460GRU9n8V5HwyCualzPvkLtGfQKDdGvo-ltc397sfkgMCVLQ5BVACnGXNItLoMlxza_VQcyODPjM4_LqqQ_fg6ZAR0mG_88FP4/s320/P1040437.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />I wandered around outside a bit with the Macedonian leader before finding Taha and chatting more with him.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi8aQINFZRsD2Ccco-jNW8TDl6lrAOJ7jh3hbBjWUKO-ctKp3XB30HuI4TypM7Exyu0D5otLEcf9SZpRrdm1dB9Q6tcZDTqGwhnknKajziD5jcClPrQ_Zsr1EkqUdEpqgFLCeUO7THbXtQ/s1600-h/P1040442.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5239279922692581362" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi8aQINFZRsD2Ccco-jNW8TDl6lrAOJ7jh3hbBjWUKO-ctKp3XB30HuI4TypM7Exyu0D5otLEcf9SZpRrdm1dB9Q6tcZDTqGwhnknKajziD5jcClPrQ_Zsr1EkqUdEpqgFLCeUO7THbXtQ/s320/P1040442.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Finally when they were ready for us to take our seats we discovered we had been preassigned seats by country. Unfortunately that meant we had to split up and I ended up at a table with Singapore and Serbia. The Serbian ambassador and his wife were also at our table and somehow the two of them ended up sitting between Peter and I, so the Serbian team never really spoke with their ambassador. I had a great time talking with him about his experiences in Cairo, especially as a foreigner who'd lived there for 2.5 years. Strangely he prefers living in Egypt to Serbia, something I wasn't expecting.<br /><br />The dinner started with several speeches, quite possibly more than any other event. Frankly I've heard enough propaganda from such speeches that I mostly ignored what was being said. The meal that followed was easily the best we had had that week. One good thing about having the ambassador next to me is that he warned me what not to eat, especially the lettuce. During the dinner we had what could end up being quite an historic moment for us in that Nigeria confirmed that they would be hosting the first African Olympiad in Informatics in Max/June 2009. They were that quick in contacting their government and organising the funds!<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjigNKo94kKGySOngetEVixPsLcIkpjHp_VT47lDvMc4K7z-yKS9dUGdj2SdroCH-mrNWd7ABAs2TzrCK7Gg7NT_nnm1uSS26v7PlpVBqxSzt70htoywzjlkNnFrz3Vtr4CUIW4jwyXXfmi/s1600-h/P1040445.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5239279925533213858" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjigNKo94kKGySOngetEVixPsLcIkpjHp_VT47lDvMc4K7z-yKS9dUGdj2SdroCH-mrNWd7ABAs2TzrCK7Gg7NT_nnm1uSS26v7PlpVBqxSzt70htoywzjlkNnFrz3Vtr4CUIW4jwyXXfmi/s320/P1040445.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Once the desert was over we were, as usual, quickly scurried out of the venue. I found it very annoying when they did this, but I suppose it's their culture so it's normal to them. When we got back the guys were <span style="font-style: italic;">still</span> at CS. In fact they ended up pulling right through till breakfast and then skipped the tour the next day in favour of sleep! I had some fun with Ricardo from Spain, Mile from Macedonia and for some time one of the contestants from Azerbaijan (apparently they do absolutely no training for the IOI!). Mile was trying to get us to enter the BOI which they're hosting in October, but it's too far for us and costs too high.<br /><br />After having enough with the indoors we took a walk outside, something I hadn't done all week so I saw a couple new places. Just before our walk we were asked by one of the guides if we wanted McDonald's. Given that we were in <span style="font-style: italic;">Egypt</span> and that it was one in the morning, we kindly rejected the offer. When we returned from our walk we noticed he had started getting quite the list of orders together. I will never forget him on the phone in the cheesy accent ordering a "Chicken Friday hello hello". Apparently Chicken Friday really is the name of a burger, while "hello" or however you spell it is "nice" in Arabic. Well he ended up taking a lot longer than any of us could have expected. He finally put the order through at three in the morning, which by that time he had convinced us to order a Mc Arabic. Just look at the order he has on his lap:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK2apjlnhYwqXXO1O_M6EdMD1ENyIZY898e7G_tOMk9kDzM5WlxX_mZpgB-Rc0KNzbKQcKdESXx54RS2uDG63Pwxq3Lt7fzyRLoiuR7fIRviCZKn1lrjr3G64mHio4p71SwY_4UzZmx9n6/s1600-h/P1040454.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5239327000375865938" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK2apjlnhYwqXXO1O_M6EdMD1ENyIZY898e7G_tOMk9kDzM5WlxX_mZpgB-Rc0KNzbKQcKdESXx54RS2uDG63Pwxq3Lt7fzyRLoiuR7fIRviCZKn1lrjr3G64mHio4p71SwY_4UzZmx9n6/s320/P1040454.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />When he told me the order was going to take two hours to deliver I took it as a cue to go sleep. With such a large order there was bound to be someone who would take my burger, which I had actually planned on sharing with Ricardo anyway. The next morning I found out the order arrived at 04:30 and came to 1,500 Egyptian Pounds ($300)!<br /><br />The next day was the final GA meeting followed by Dream Park World for the contestants and the Egyptian Museum for the team leaders, ending off with the awards ceremony.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="9056a3e4b6c3e64d.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-28T00:29:00+02:00'>12:29&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="9056a3e4b6c3e64d.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=5531904399701315124&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/ioi-day-5-contest-conference-and-vip.html&amp;title=IOI%20Day%205:%20Contest,%20Conference%20and%20VIP%20Dinner" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Wednesday, August 20, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='6464473247100035309'></a>
+<h3 class='post-title entry-title'>
+<a href="d68cf23d00040ae6.html">IOI 2008 Solutions</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p><span style="font-weight: bold;">UPDATE: </span>PDF's of the solutions available here: <a href="http://people.ksp.sk/%7Emisof/ioi08/">http://people.ksp.sk/~misof/ioi08/</a><br /><br />Here are photos of the official solutions for the IOI tasks of 2008. Anyone care to OCR them? :-P<br /><br /><span style="font-weight: bold;">Printing</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhed6XTZbkoaeBq_oXNTeOoevOLNjfS9YOgEgST_aupKpVDiMSw3aGUTWNeVTQrFo6PxU1drWXf3m8XriaTIWLJoWSfhU83ksyaq81N_j11yaDszrx7pWiWe29JHBMqiD9olI4SMGtO1YO3/s1600-h/P1040388.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236610946563516994" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhed6XTZbkoaeBq_oXNTeOoevOLNjfS9YOgEgST_aupKpVDiMSw3aGUTWNeVTQrFo6PxU1drWXf3m8XriaTIWLJoWSfhU83ksyaq81N_j11yaDszrx7pWiWe29JHBMqiD9olI4SMGtO1YO3/s320/P1040388.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><span style="font-weight: bold;">Islands</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxlgtWDJfco7tVS6lc02UG2IjUrmfMRV0K7VjMEb2BEznSQWg2Dpyy3dK-lU_yX7l-veqoFT2s57R4sSdJWoSrORrdS6i7Q79yra2KAmtE2zwA3UxLxSOj1uUBisDCikfaJHQLTKMTBjq8/s1600-h/P1040390.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236610952862324066" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxlgtWDJfco7tVS6lc02UG2IjUrmfMRV0K7VjMEb2BEznSQWg2Dpyy3dK-lU_yX7l-veqoFT2s57R4sSdJWoSrORrdS6i7Q79yra2KAmtE2zwA3UxLxSOj1uUBisDCikfaJHQLTKMTBjq8/s320/P1040390.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHx-o6hZGKxOfjBgK0TcEU6dot5o9J42ZRqdVi5SZWuAxIaA8cTI8SREMwAgFL-oHSPMRsLSqqDYIoVe_HNNat4Sjq-ItW5x6OlmdOE6e8qZUe_PWd4kNu68dq9WoAgvEuJcMQUoYMih8M/s1600-h/P1040391.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236611872663622818" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHx-o6hZGKxOfjBgK0TcEU6dot5o9J42ZRqdVi5SZWuAxIaA8cTI8SREMwAgFL-oHSPMRsLSqqDYIoVe_HNNat4Sjq-ItW5x6OlmdOE6e8qZUe_PWd4kNu68dq9WoAgvEuJcMQUoYMih8M/s320/P1040391.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><span style="font-weight: bold;">Fish</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqyZywtzWDFTE9t5OsOdXJqswyyTmhEmB_iwZBN_0iSGySmmgNkOjOY-dhyoGNdDHK4lzNR1d_N0UluGQSfo6UiPmcQ_fHyTbxDLU8CBHj7VhJ4BuhyphenhyphenyD7mD7VKQu58AlFYTX2HUGhraan/s1600-h/P1040386.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236610931761482466" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqyZywtzWDFTE9t5OsOdXJqswyyTmhEmB_iwZBN_0iSGySmmgNkOjOY-dhyoGNdDHK4lzNR1d_N0UluGQSfo6UiPmcQ_fHyTbxDLU8CBHj7VhJ4BuhyphenhyphenyD7mD7VKQu58AlFYTX2HUGhraan/s320/P1040386.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOdUUH1trPw1n73QxOx1dEbvNtduq4fL9q58SgQ9z3KJ3MPgtMWoVgXn81Enkt4Guy_ik1ZZ7ehffGgQvMfkmILTx7WbpdtcW-zdNUJk5P4XNmjAWFDS7ilvJxeurk1LoatRFIduyM0CGH/s1600-h/P1040387.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236610940517113506" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOdUUH1trPw1n73QxOx1dEbvNtduq4fL9q58SgQ9z3KJ3MPgtMWoVgXn81Enkt4Guy_ik1ZZ7ehffGgQvMfkmILTx7WbpdtcW-zdNUJk5P4XNmjAWFDS7ilvJxeurk1LoatRFIduyM0CGH/s320/P1040387.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><span style="font-weight: bold;">Linear Garden</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6iwPq5of-TKDrhnqth0ki22jMVoGNy6XD-iEejA-ZsBpMhUhN19eZRomUEV3oGG7cFkHoHceFhflFsuwmOijq3LTBQIY8_n4tzWVKKCqQyFpaYd2-WV4llhIdD3piqb5LnWhbk2HOmYtm/s1600-h/P1040427.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236612640290389490" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6iwPq5of-TKDrhnqth0ki22jMVoGNy6XD-iEejA-ZsBpMhUhN19eZRomUEV3oGG7cFkHoHceFhflFsuwmOijq3LTBQIY8_n4tzWVKKCqQyFpaYd2-WV4llhIdD3piqb5LnWhbk2HOmYtm/s320/P1040427.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj2bzoLF1JzvWDp4ttqJrLxXkagUedSXUD-AUtnU7PpRxBIdypE8tY4rSIrApE_cxH_wSpGuQIulp-6Ek-gVDnTO7ivhYv7Hm4EHO8-DNBitHZVuvKHyXf5U3Qfp_aNReShyp4lFKA72-rU/s1600-h/P1040428.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236612642505578114" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj2bzoLF1JzvWDp4ttqJrLxXkagUedSXUD-AUtnU7PpRxBIdypE8tY4rSIrApE_cxH_wSpGuQIulp-6Ek-gVDnTO7ivhYv7Hm4EHO8-DNBitHZVuvKHyXf5U3Qfp_aNReShyp4lFKA72-rU/s320/P1040428.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><span style="font-weight: bold;">Teleporters</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjawlrw9SgM86vLhJ8MUXe3rGKj_YKuh-NMoDj6jfEhHncYnwkBbVvqp_zyPjBpsqcW0dNF8o1dRtts0AhJN0oKtKUy-ix-0vXsacmrjUnKxfXeQpz2h5Tw2lN0Eurq1LhlU3zvKWS8Uzd8/s1600-h/P1040429.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236612648422000466" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjawlrw9SgM86vLhJ8MUXe3rGKj_YKuh-NMoDj6jfEhHncYnwkBbVvqp_zyPjBpsqcW0dNF8o1dRtts0AhJN0oKtKUy-ix-0vXsacmrjUnKxfXeQpz2h5Tw2lN0Eurq1LhlU3zvKWS8Uzd8/s320/P1040429.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><span style="font-weight: bold;">Pyramid Base</span><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuLahAVM_TTGqE5PJvN2kaqUrmbzZDR6-NTQEUELoI3HdFq9a9tKJlos77NWrJc2jViYIk9AeKAH2Rp5EvtCh0j1lthWhGRav1r1oVo5pEpTEDAYcCW_j4ujsCLQgPcAMy55nreZoAEt3U/s1600-h/P1040430.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236613423842900530" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuLahAVM_TTGqE5PJvN2kaqUrmbzZDR6-NTQEUELoI3HdFq9a9tKJlos77NWrJc2jViYIk9AeKAH2Rp5EvtCh0j1lthWhGRav1r1oVo5pEpTEDAYcCW_j4ujsCLQgPcAMy55nreZoAEt3U/s320/P1040430.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7yPQrpD2Im0LnTIy6Fob0UbMVP2Cz2JFzpnoTxeBYs7ta4XMCx81kJrk9zpqqYfn-TIZq5Cb3pDxCfpHRONJSbZgfMoIkS0ecpwKakBd6V3CfYC2XvmGqKdswKGy6FlrLRbIXMeKfyq6j/s1600-h/P1040431.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236614032887680322" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7yPQrpD2Im0LnTIy6Fob0UbMVP2Cz2JFzpnoTxeBYs7ta4XMCx81kJrk9zpqqYfn-TIZq5Cb3pDxCfpHRONJSbZgfMoIkS0ecpwKakBd6V3CfYC2XvmGqKdswKGy6FlrLRbIXMeKfyq6j/s320/P1040431.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtaObnuJk6tLmCswuiQCgGmyK_VJOtY8kbhYpPa052WoQnj3jBwGLWBjJzJf5k_j1o7lSkELtWuacmAG72gXAqKA0mhbFa1QdbPRIYNVbAlkl7EKiKAm_E-W792UiSn3UPySwfaTMKLx4l/s1600-h/P1040432.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236613469321770898" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtaObnuJk6tLmCswuiQCgGmyK_VJOtY8kbhYpPa052WoQnj3jBwGLWBjJzJf5k_j1o7lSkELtWuacmAG72gXAqKA0mhbFa1QdbPRIYNVbAlkl7EKiKAm_E-W792UiSn3UPySwfaTMKLx4l/s320/P1040432.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a></p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="d68cf23d00040ae6.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-20T16:39:00+02:00'>4:39&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="d68cf23d00040ae6.html#comment-form" onclick=''>4
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=6464473247100035309&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/ioi-2008-solutions.html&amp;title=IOI%202008%20Solutions" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='7081454410846463918'></a>
+<h3 class='post-title entry-title'>
+<a href="42986dda261ee9c9.html">Results Out</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>The second round of competition is over and the results are slowly being revealed. Our results are 156, 111 and two <= 100. SnarkNews is slowly putting together a list of results from those willing to give them their results:<br /><br /><a href="http://snarknews.info/index.cgi?data=newstape&amp;menu=ioi08&amp;head=index&amp;class=ioi08">http://snarknews.info/index.cgi?data="http://marco-za.blogspot.com/2008/08/newstape&amp;menu=ioi08&amp;head=index&amp;class=ioi08&lt;/a"><br /><br />Another more complete list of results:<br /><br /><a href="http://forums.topcoder.com/?module=Thread&amp;threadID=613160&amp;start=210&amp;mc=220#1015095">http://forums.topcoder.com/?module=Thread&amp;threadID=613160&amp;start=210&amp;mc=220#1015095</a></p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="42986dda261ee9c9.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-20T15:18:00+02:00'>3:18&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="42986dda261ee9c9.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=7081454410846463918&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/results-out.html&amp;title=Results%20Out" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='3394817016961082265'></a>
+<h3 class='post-title entry-title'>
+<a href="8a57f78416cc02c8.html">IOI Day 4: Pyramids and Task Selection</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>This morning there was another GA meeting to discuss any problems with the first day of competition. I asked Taha, one of the leading members of the HSC, and he told me there were no appeals so not much would happen at the meeting. Given this and me being really exhausted I chose an extra hour of sleep in favour of attending the meeting, while our team leader attended just in case anything important arose.<br /><br />I had some interesting words with Taha last night. He said that there was only a single 100% submission for fish, the hardest task, and that the marks were very low in general. He proposed and set islands, the medium problem, and it was very interesting hearing the procedures he had to go through to get the task and most importantly the test data really polished. It's disappointing that all the organisation around him and the contest itself, i.e. the outings and such, have been plagued by so many problems.<br /><br />After breakfast this morning (the same...again!) we went to the pyramids of Giza. You hear so much about the history behind the pyramids, possibly more than any other man-made structure that it's amazing to simply think that we were actually going to see them. Last night, as mentioned in my previous post, we saw a glimpse of some pyramids. I had no idea at the time, but these happened to be the ones we were to go up close to today.<br /><br />When the bus drove past the pyramids we were able for the first time to put into perspective just how amazing a feat it was for man to have built such structures so many years ago. Each block was nearly the height of an average person. It's just amazing getting the opportunity to see them so close I don't think I'll ever get over it.<br /><br />When we got out the bus for the first time to get an overall view of the three pyramids we were immediately scavenged by locals trying to make a quick buck out of people. They would put one of those material things on your head and get a picture taken of you with them after which they'd ask for money. This happened to me once (pic below), but I never had any money on me so I couldn't pay and he didn't seem to frustrated. After this, however, Robert and Mark got caught out with the local taking the picture with Rob's camera. It looked for a moment that he wasn't going to return the camera until he received money, but then one of our guides came to the rescue!<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEF5AF7TY51r9Y2-T2P_444bwdpQbKlRXMez-75JbuXrCX1k7l07ZvPAJ-hNK5tNgr_tKJlbZR7xupOKLC7h4FoaK8dB7ZkBng5eMG_Ln0_vNHpSB8KBNDxMUbJhmcGn8ang-wxot8QS2r/s1600-h/P1040401.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236557397548596802" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEF5AF7TY51r9Y2-T2P_444bwdpQbKlRXMez-75JbuXrCX1k7l07ZvPAJ-hNK5tNgr_tKJlbZR7xupOKLC7h4FoaK8dB7ZkBng5eMG_Ln0_vNHpSB8KBNDxMUbJhmcGn8ang-wxot8QS2r/s320/P1040401.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjaujPQwGnaKQF9-k_vVBMcqF-8_PlZgo13gU7QS1iAUINV_jIOt1z_mX9bEv8ORyT6gw4KGyoW3jJUuKJtwDeIaznrI8Y0WvjgDFWfXD16uXsg_Y2w5ooFeVhg0rlWHn-aPkmAJU1oMuQ/s1600-h/P1040402.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236557401154720754" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjaujPQwGnaKQF9-k_vVBMcqF-8_PlZgo13gU7QS1iAUINV_jIOt1z_mX9bEv8ORyT6gw4KGyoW3jJUuKJtwDeIaznrI8Y0WvjgDFWfXD16uXsg_Y2w5ooFeVhg0rlWHn-aPkmAJU1oMuQ/s320/P1040402.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJt84w5JsHkUP3zn0f0k-RD5kqdN6R_mjBwsNiiwNljOjOceRAVA1lJepkgqrU3MjGtqxH9selSxZc88WGmXm09bJYCsKcKp2CoIOUq3T4tEB265ySKQ7pORwnhwnu0tWYYZpLWEI1Ygbr/s1600-h/P1040410.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236557407603691986" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJt84w5JsHkUP3zn0f0k-RD5kqdN6R_mjBwsNiiwNljOjOceRAVA1lJepkgqrU3MjGtqxH9selSxZc88WGmXm09bJYCsKcKp2CoIOUq3T4tEB265ySKQ7pORwnhwnu0tWYYZpLWEI1Ygbr/s320/P1040410.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><br />After taking enough pictures we were called back to the bus which took us right down to the pyramids. Here we had a rather interesting encounter with a local and his camel. This guy approached him with his camel and almost forced him to hop on, while Schalk-Willem continuously said "No money, no money!" and he replied "You student, free for you." After a few words flew back and forth he hopped on the camel. I rushed in front of the camel to get the following picture:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPpJY_jjdYWPzgvkS1oCpGewlJfrbscs61XZtqOGBLaIB13xvjRsYZViaLUF1GF7DXlBOG237jJc7FoXJKgBHgmzorMz0YPRmEyqSKXnc6PNeGIwrPEcN45-L1WPLGjr8gLLNnxsaGNrNl/s1600-h/P1040411.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236557818149924146" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPpJY_jjdYWPzgvkS1oCpGewlJfrbscs61XZtqOGBLaIB13xvjRsYZViaLUF1GF7DXlBOG237jJc7FoXJKgBHgmzorMz0YPRmEyqSKXnc6PNeGIwrPEcN45-L1WPLGjr8gLLNnxsaGNrNl/s320/P1040411.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />He then insisted that I got on the camel together with Schalk-Willem, which after a bit of hesitation I did. He gave us a nice camel ride and even gave me the whip to speed him up. Then he took our cameras and took what turned out to be very nice photos:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirkQIdB_jSLLw4cxXZ7FttVkDt2GbQJx-Rmh83KBVymGMonuphLDN9DnDIJujV1Zz8DjHrU-1u_c-7qZgfhGfRpc5J3EwG2UVvxShvJrJqw0xo90TtyMPcMRnL5HyXWp6VkqoXxvLEUtuD/s1600-h/P1040412.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236581511999096370" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirkQIdB_jSLLw4cxXZ7FttVkDt2GbQJx-Rmh83KBVymGMonuphLDN9DnDIJujV1Zz8DjHrU-1u_c-7qZgfhGfRpc5J3EwG2UVvxShvJrJqw0xo90TtyMPcMRnL5HyXWp6VkqoXxvLEUtuD/s320/P1040412.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihPlMvC4mviIAfTVypoNsY9vXPTRZomlfpjlqNukSN1NZax6Xojdqrvgkj4E_Ucs2qxCNh2gY3PFmWYz6Ww3cVHWOIpI1P7aYYz1Ejn-VlPMMuWfEfslULg2b22rPgYf3VerSGO2U722l3/s1600-h/P1040413.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236581739589162482" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihPlMvC4mviIAfTVypoNsY9vXPTRZomlfpjlqNukSN1NZax6Xojdqrvgkj4E_Ucs2qxCNh2gY3PFmWYz6Ww3cVHWOIpI1P7aYYz1Ejn-VlPMMuWfEfslULg2b22rPgYf3VerSGO2U722l3/s320/P1040413.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />During the ride he asked us if we had US dollars or Euros. I said South African money only, believing I had brought my wallet with me. He got a bit confused and upset, but sounded eventually like he would accept it. Shortly after he let me get off so that Schalk-Willem could ride the camel alone without him holding the lead. When he asked for money I quickly felt in my pocket and realised I had left my wallet in our room (since I had no local money anyway) and he wasn't happy to hear this. During the ride our team leader, Peter, took a couple pictures of us and so he knew we weren't alone. So I went to go ask Peter, but saw our guide and decided to ask him instead.<br /><br />Our guide had local money and we agreed that 10 Egyptian Pounds ($2) was a fair price. Unfortunately the camel man didn't agree with our definition of fair. He had a lengthy, heated argument with our guide in Arabic which drew quite a crowd. I later found out he wanted 40 pounds for each of us, i.e. 80 pounds ($16) and that our guide said he could do nothing to us and was threatening not to pay a thing. He eventually handed over the money (10 pounds) and we walked away in hysterical laughter anxiously trying to find out what he had said.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwrwiPJHAh_D-1L9ezj_O1DxIrmP_yCxDfIFVdF2uVQwNXde6KCAmc71S_m4D_68m_6TvrQ_kL9MyvvCg74YwGb5Q7vboV0qUDQQ5YVyaZmPgZxbkNhOiLGEjXcGqIrHSv8f8dTE97ZDKB/s1600-h/DSC06053.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236585516723785218" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwrwiPJHAh_D-1L9ezj_O1DxIrmP_yCxDfIFVdF2uVQwNXde6KCAmc71S_m4D_68m_6TvrQ_kL9MyvvCg74YwGb5Q7vboV0qUDQQ5YVyaZmPgZxbkNhOiLGEjXcGqIrHSv8f8dTE97ZDKB/s320/DSC06053.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />After that was all over we went to stand on the edge of one of the pyramids. The blocks were so large that we could only climb up one level. It was an awesome feeling to be able to stand on the pyramids and touch them. Unfortunately we were told not to go inside the pyramids, which we later found out some of the teams had done. I had heard the day before that they only allow a limited number of people in a day, but this was obviously not very accurate.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimfCTMwr5aVpr3YwG2V6QPb6TyGGpN2F808SY6rFq5K9AQhjXCLCte2qjxJJ6pYh_RqKcIdED7Qp_LfroiePbQlcCYzPVqtpP4w0lhpJ0-POtwqYMwESkZeTY71YCB0aB0kfE8zn2nwmHA/s1600-h/DSC06072.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236586613836210898" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimfCTMwr5aVpr3YwG2V6QPb6TyGGpN2F808SY6rFq5K9AQhjXCLCte2qjxJJ6pYh_RqKcIdED7Qp_LfroiePbQlcCYzPVqtpP4w0lhpJ0-POtwqYMwESkZeTY71YCB0aB0kfE8zn2nwmHA/s320/DSC06072.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg10-2QwCNwqNe-OpU87F1tIgP8jRsWhABCoYDQc4C0sDV5JI7UJdaoCSQy9Y08WUm5agszaOALzPEvlr988BO3CyuFIPSlSgZsxcFIVqmEGe55VxIVMx_P9GAZ2NPKGr8Yu5cy5YiVK-TT/s1600-h/DSC06080.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236586618032601250" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg10-2QwCNwqNe-OpU87F1tIgP8jRsWhABCoYDQc4C0sDV5JI7UJdaoCSQy9Y08WUm5agszaOALzPEvlr988BO3CyuFIPSlSgZsxcFIVqmEGe55VxIVMx_P9GAZ2NPKGr8Yu5cy5YiVK-TT/s320/DSC06080.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEtl-F_f3-3p502S5Gwl4Srk8busUOVrbGtoBQPZ8xYGa7OX_7jPMcC9VEApC6NbjpvRI5EcMJNIXk9Pof-Aqa0Q6xnUSGBaBo32hhol_fezWQr_6LwOqukQ5kDGRaWX_6ICBw_CA6uaPK/s1600-h/DSC06083.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236586630107810626" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEtl-F_f3-3p502S5Gwl4Srk8busUOVrbGtoBQPZ8xYGa7OX_7jPMcC9VEApC6NbjpvRI5EcMJNIXk9Pof-Aqa0Q6xnUSGBaBo32hhol_fezWQr_6LwOqukQ5kDGRaWX_6ICBw_CA6uaPK/s320/DSC06083.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />After nearly reaching the Great Pyramid of Giza (the only standing of the Seven Wonders of the Ancient World) we were called back to the bus. The last stopover was the Sphinx. I just couldn't believe that we were actually seeing all this for real, it was that amazing. It was right there in front of us. There was a bit of a crowd to get above the Sphinx to get a good view. In this area we were constantly bumping into locals trying to sell things, but we never bought anything.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJILwBUTtOOTJAfrTJXyKB5umnr7_XZWm5M59aSYNyikHOvwXTiPx3fVXooVjis67d52OAn5re61vyLKzgFV9l2O2cBEdhRC1oEsk7nA0o1uoatV7XKSfwFwdVx17X6ptg7vsh4NjPrirh/s1600-h/DSC06127.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236588169147902866" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJILwBUTtOOTJAfrTJXyKB5umnr7_XZWm5M59aSYNyikHOvwXTiPx3fVXooVjis67d52OAn5re61vyLKzgFV9l2O2cBEdhRC1oEsk7nA0o1uoatV7XKSfwFwdVx17X6ptg7vsh4NjPrirh/s320/DSC06127.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEicCCDJYluzN2wNtz_rujuCbnZWnfpbpC60fY-U7_BJ1_oil28J7IFX5bgDPypLXwfxyw9NSPMoQ3WJaPJQqmfh8Lpdv1HyiD59ic5qWM4ntjqvQoojyGpdnFb0EGdlpYXQSTQCWhyl1eW2/s1600-h/DSC06115.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236588173372488578" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEicCCDJYluzN2wNtz_rujuCbnZWnfpbpC60fY-U7_BJ1_oil28J7IFX5bgDPypLXwfxyw9NSPMoQ3WJaPJQqmfh8Lpdv1HyiD59ic5qWM4ntjqvQoojyGpdnFb0EGdlpYXQSTQCWhyl1eW2/s320/DSC06115.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Once that was all over we headed back to Mubarak City. I was zonked out the whole way back. When we arrived we quickly had lunch which ended with some of the contestants constructing a pyramid of cans. After lunch we had a few hours for activities, but I had my presentation to finish off so I only booked for the paintball at 17:00.<br /><br />Just before the paintball our team had got hooked onto Counter Strike which also attracted some other contestants. Lets see if this starts a new trend in IOI like we've had in our SACO for a few years now. We were told earlier that the paintball would be 40 on 40, but this was definitely not happening once we saw the field. It ended up being 5 on 5 matches, but they took forever to split us into teams and get things going that by 18:00 they were still busy with the second game. While it looked exciting, us leaders had an important GA meeting to attend to scrutinise the second set of tasks for tomorrow.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglAUUIeS_gd3Nlqe7IGHBKenENoCiQUHr4Lfcg37iyRq1VTzQmcmWSW1iccoiNrh9WRkGD1iVIAeYjhFXiLy1Vbk_7M9CpnF8UAGkz2o_p-y6uYA4gOjuKQ5MQk6LNnDcGv_MkrJK8tNaV/s1600-h/P1040415.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236582597504304626" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglAUUIeS_gd3Nlqe7IGHBKenENoCiQUHr4Lfcg37iyRq1VTzQmcmWSW1iccoiNrh9WRkGD1iVIAeYjhFXiLy1Vbk_7M9CpnF8UAGkz2o_p-y6uYA4gOjuKQ5MQk6LNnDcGv_MkrJK8tNaV/s320/P1040415.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4R6EAHRBq9e8cMfB1OERqTOhRHYpBtSWyKlYz0FX0a0l5QyZpURa4ZbuX_1n0yf1X0KxvIdsiET2P14H4DBs55s8azo3P5Yhi4-mz4bj2X19yumSeE3U6fD4XqwZtj7gguak20w2j1QFQ/s1600-h/P1040417.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236582601039414578" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4R6EAHRBq9e8cMfB1OERqTOhRHYpBtSWyKlYz0FX0a0l5QyZpURa4ZbuX_1n0yf1X0KxvIdsiET2P14H4DBs55s8azo3P5Yhi4-mz4bj2X19yumSeE3U6fD4XqwZtj7gguak20w2j1QFQ/s320/P1040417.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The meeting began with some other matters such as the IOI Workshop that took place in May this year and the possibility of a new IOI logo for the return to Bulgaria (hosts of the first IOI) next year. The tasks were then distributed for us to check. The problem set for tomorrow is a really great set, even better than yesterday's. Unfortunately they were once again all batch tasks with no data or interactive problems. This was one of three major objections, the others were that the last problem was similar to a previous task and that the story behind the first one was similar to a previous task. All major objections were rejected while all sixteen minor objections were accepted.<br /><br />Thankfully food had arrived before we were done with the meeting and so dinner went quickly. We then had a meeting with the leaders from Nigeria and Ghana to discuss introducing an IOI-like competition for the African continent. For now it looks like it will be hosted in Nigeria and about eight countries will be invited. It's nice to see other African countries taking such initiative and we're gladly supporting them. I also discussed the ACM ICPC-like competition I've been planning with them and they're really eager to get more West African universities to enter.<br /><br />Last night I mentioned to Taha that I would probably be going to the Egyptian museum instead of Dream Park World on Thursday. He put forward the suggestion that we have the option of going to the museum all paid for and such instead of the park and they announced they were doing this at the GA meeting. I was very impressed that he managed to get this changed! Later on though they told us the contestants had to go to the park and only us leaders had the choice, but we're going anyway.<br /><br />At about 22:00 we were given permission to leave. There was a little mis-communication with those guarding the exit, but we eventually got out. The security was also much tighter as we were walked to our rooms and not allowed to wander inside the building.<br /><br />So tomorrow is the second and final day of competition. I'm very eager and stressed right now to find out how the guys are going to manage with the problems. The first one is easy, the second needs some thought and the last one is easy to get some marks but I'm still not sure yet how to score full marks, although I have ideas. I am also presenting our paper on "Challenges Running a Computer Olympiad in South Africa" tomorrow morning at 10:30. In the evening us team leaders have a VIP dinner with the H.E. Minister of Communications and IT after some well-earned free time.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="8a57f78416cc02c8.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-20T13:13:00+02:00'>1:13&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="8a57f78416cc02c8.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=3394817016961082265&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/ioi-day-4-pyramids-and-task-selection.html&amp;title=IOI%20Day%204:%20Pyramids%20and%20Task%20Selection" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Tuesday, August 19, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='6026888224964306525'></a>
+<h3 class='post-title entry-title'>
+<a href="0f8bed781c7e4d20.html">IOI Contest Day 1</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>Today was the start of the real competition at the IOI with the first of two five hour rounds with three problems each. From the GA meeting last night us team leaders saw the problems and recognised the last two as challenging, however, we still underestimated them as the scores have turned out lower than usual.<br /><br />While the contestants wrote the competition the team leaders attended the 2nd IOI Conference, where some interesting papers were presented. Unfortunately I've been so zonked out that I had to skip the second half in favour of sleep.<br /><br />As usual it was very stressful waiting for the contestants not knowing how they were coping. At least with the ACM ICPC we get to view the scores during the contest, whereas here we get absolutely no feedback. This was made worse when the spew of contestants came back from the contest arena into lunch and they kept on coming, and coming and we never saw our team...Peter eventually decided to look around for them and found them. The first signs weren't very good, but after hearing what the other teams had to say we felt a bit better.<br /><br />One thing in past IOI's that has varied drastically is the time for results to be released. This year it was looking reasonable as they quickly got the results printed, but then they took their sweet time to release them and put them in the pigeon holes. They insisted that we could not collect them until they had placed everyone's results in the pigeon holes, which was a painful process to watch. Just before they eventually finished I was told they had enabled analysis mode so many teams saw their results on the contest computers. We stuck it out a couple more minutes and I was one of the first to collect the paper results.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnai9ETqfbhNz-Oj7ub_OPRG_1zsGcKixn63zwj9aW1CwLKbpJHRMPGGqPiwXfVNxueXwmeskETYV2MJYv4ShFsAHmcSvjfO1Vu5VIsOGYdLxi5HCTiXFd4jSW411l4m0IdQDiajxUvwkd/s1600-h/P1040348.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235980753828208930" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnai9ETqfbhNz-Oj7ub_OPRG_1zsGcKixn63zwj9aW1CwLKbpJHRMPGGqPiwXfVNxueXwmeskETYV2MJYv4ShFsAHmcSvjfO1Vu5VIsOGYdLxi5HCTiXFd4jSW411l4m0IdQDiajxUvwkd/s320/P1040348.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The results were almost as expected from what the guys had thought of their submissions, minus a couple silly bugs. Our top score was 100, which given the <a href="http://snarknews.info/index.cgi?data=newstape&amp;menu=ioi08&amp;head=index&amp;class=ioi08">partial unofficial results</a> doesn't look so bad compared to what it might have in a previous IOI. A good score seems to be 140 -- 100 for printing and 40 for islands, although 100 is good enough to make a return in the next round of competition.<br /><br />After the results were released we went back to the contest arena for analysis mode. We tried saving our solutions and the official test data to flash disk, but the judges for some reason didn't like that idea and were insistant that we stop immediately. I hope we weren't the only ones stopped as we weren't even allowed to print solutions. Anyway, we looked through the results and discovered a couple silly bugs such as the use of ints instead of long long in a single place for islands.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP8Qu7gjFWorY9Yj3G792at9ol0OUWwfbO1gxR-0KaEOnv6z5XQumtVEwu46AXEMjlsss6XEYeIkdo0GR4dHImmQRfY-ST4g2EB1aAkt9tE73RidWoI8je9moPi879o77cVpy6qQ9b7TNL/s1600-h/P1040351.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235991632073722290" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP8Qu7gjFWorY9Yj3G792at9ol0OUWwfbO1gxR-0KaEOnv6z5XQumtVEwu46AXEMjlsss6XEYeIkdo0GR4dHImmQRfY-ST4g2EB1aAkt9tE73RidWoI8je9moPi879o77cVpy6qQ9b7TNL/s320/P1040351.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Once we were satisfied with things we went to catch the bus for the Nile cruise, which was supposed to leave it 17:00. Want to guess what happened? Why yes of course, we sat in the bus for about 2 hours before leaving with absolutely no reason given at all! When we finally did get going we were stuck in pretty heavy traffic, which is unusual for us at this time of day. It was about a 90 minute bus ride to the ship and we caught our first glimpse of pyramids along the way. I was so surprised to see them as I wasn't expecting them that when I did see them I shouted "Woah, pyramids!!" and my entire team abrubtly woke up!<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbUNfTtPd9Fxf0LfuqW-T4aa3CP8EG5aT4NsOZCf_1oUaYd1SAXLpmnSvfJSEhdbJ9nger5sAXcDmgpiShbRoUh3Yr0A4BI94BW1O0rvzOZMpwrT8Mf1WNUIThcaNflXRSDtsSfDSsCObQ/s1600-h/P1040357.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235992807172888770" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbUNfTtPd9Fxf0LfuqW-T4aa3CP8EG5aT4NsOZCf_1oUaYd1SAXLpmnSvfJSEhdbJ9nger5sAXcDmgpiShbRoUh3Yr0A4BI94BW1O0rvzOZMpwrT8Mf1WNUIThcaNflXRSDtsSfDSsCObQ/s320/P1040357.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />And I just have to include this wonderful photo:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVDflrYNF6swC1nlHwX18Znnsd3doURciflsl4a_SurV6NAuN6ulza_jiApeG7xYAhChGKH04LsLm_qIhgqHrHKYZqx7lyNz4sRXUeVpQxm1PoCg-RMAuSw707bKdu6qfOASBwcz9fSpEz/s1600-h/P1040360.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235993593301486642" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVDflrYNF6swC1nlHwX18Znnsd3doURciflsl4a_SurV6NAuN6ulza_jiApeG7xYAhChGKH04LsLm_qIhgqHrHKYZqx7lyNz4sRXUeVpQxm1PoCg-RMAuSw707bKdu6qfOASBwcz9fSpEz/s320/P1040360.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />After waiting so patiently in the bus and taking the long bus ride, our patience was to be tested even further as we waited about another 45 minutes for the ship to arrive and be prepared for us. When we eventually got on we were offered a buffet dinner and we ran to be one of the first in the queue. It was pretty good food and a nice filler given the previously smallish meals we've been served. The dessert was especially delicious!<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv-si2A02h3sMipopQQFP0Am4JW_ZiUAsUAoPaAn5b8Kk8kNK1lRrMCTPv3Rh6McLU08Jte20gRCE98N9plBpKohbQnwkc7mTGaAAwqLavL8GF0FPVHvieqHFyMRVV0UnaFYejca3k0c0d/s1600-h/P1040367.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235994413989666994" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv-si2A02h3sMipopQQFP0Am4JW_ZiUAsUAoPaAn5b8Kk8kNK1lRrMCTPv3Rh6McLU08Jte20gRCE98N9plBpKohbQnwkc7mTGaAAwqLavL8GF0FPVHvieqHFyMRVV0UnaFYejca3k0c0d/s320/P1040367.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The dinner was accompanied by some humorous dancing:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbqEse0grhLIWx2SDBBjMZr6rVycBnfSLxCojftRpIexEkZTDU0UdKyO2V7iBjg85r-OjR8YSXtYnSWq5WUP-zzLh9xw0LNv6B7aLmffe13_xLRYNgXabZBtXO-VJ2bcRcWXkb81V77S62/s1600-h/P1040368.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236001133223229650" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbqEse0grhLIWx2SDBBjMZr6rVycBnfSLxCojftRpIexEkZTDU0UdKyO2V7iBjg85r-OjR8YSXtYnSWq5WUP-zzLh9xw0LNv6B7aLmffe13_xLRYNgXabZBtXO-VJ2bcRcWXkb81V77S62/s320/P1040368.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFd-64H57ZV9KLu8fllOH7zMATmyReF_8ync6C03azKzL0uRBG4_T_9kfyRZYrY3R25EGKUi5rAyqAAgRp0twfu-pXt7daXEUldDnTqzXMxnWnZatlFynziR79CXlpkpk-xGVNL5y7ftwN/s1600-h/P1040369.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236001149052199282" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFd-64H57ZV9KLu8fllOH7zMATmyReF_8ync6C03azKzL0uRBG4_T_9kfyRZYrY3R25EGKUi5rAyqAAgRp0twfu-pXt7daXEUldDnTqzXMxnWnZatlFynziR79CXlpkpk-xGVNL5y7ftwN/s320/P1040369.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEz5kTD441kJQ8aNQa39iC7yamRrjwnq65B1ezOMMgj8jGOwFAL7LXyOC9TeUjZBieRcTOtJL130xTE7lLgAI_F7D9ZZ7DcOkSkUTp8eSF-qllwgB45LBezFQ6zHblu8nl_4oV6VpxdDWG/s1600-h/P1040380.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236002202128659826" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEz5kTD441kJQ8aNQa39iC7yamRrjwnq65B1ezOMMgj8jGOwFAL7LXyOC9TeUjZBieRcTOtJL130xTE7lLgAI_F7D9ZZ7DcOkSkUTp8eSF-qllwgB45LBezFQ6zHblu8nl_4oV6VpxdDWG/s320/P1040380.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgP9BXqY7-LWsd825rA8VPTjo-GdLPD5_4GFIOMGKCA84ryzgWgehdcKZQLdG5MiTu5GSMUUR2lx3A7S_WHz8wqWXNzcFDbHEPSU41VxDVEpuP-Al8oNlFT22IvRubYNMFJFcV5hHpuw2e/s1600-h/P1040383.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236002266065037970" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgP9BXqY7-LWsd825rA8VPTjo-GdLPD5_4GFIOMGKCA84ryzgWgehdcKZQLdG5MiTu5GSMUUR2lx3A7S_WHz8wqWXNzcFDbHEPSU41VxDVEpuP-Al8oNlFT22IvRubYNMFJFcV5hHpuw2e/s320/P1040383.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The bus trip back included lots of sleeping:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkNaI-B9PEbvd7XhzFSSjt5w8Q-vV1ASTCCSWUCfuGYVP7nclacFIkG_-rHU4yLt2yKc3DhNZDXPl9VQobDBEo2-yWLKxUyCLTEypa2yMTTQTmXMqFkfYNVtMwejHZPUABtlJ92firpDp2/s1600-h/P1040385.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5236003433629600722" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkNaI-B9PEbvd7XhzFSSjt5w8Q-vV1ASTCCSWUCfuGYVP7nclacFIkG_-rHU4yLt2yKc3DhNZDXPl9VQobDBEo2-yWLKxUyCLTEypa2yMTTQTmXMqFkfYNVtMwejHZPUABtlJ92firpDp2/s320/P1040385.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Tomorrow we have a trip to the pyramids of Giza in the morning followed by activities and the GA meeting for the second day of tasks.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="0f8bed781c7e4d20.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-19T01:34:00+02:00'>1:34&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="0f8bed781c7e4d20.html#comment-form" onclick=''>0
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=6026888224964306525&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/ioi-contest-day-1.html&amp;title=IOI%20Contest%20Day%201" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+          </div></div>
+        
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Sunday, August 17, 2008</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template'>
+<a name='6477308464202040791'></a>
+<h3 class='post-title entry-title'>
+<a href="3b3e9bd2e1d8f93a.html">IOI Day 2: Opening Ceremony, Practice Session and Task Selection</a>
+</h3>
+<div class='post-header-line-1'></div>
+<div class='post-body entry-content'>
+<p>Dear oh dear, the Egyptians really take African time way too seriously. The organisation to get into the venue for the opening ceremony this morning wasn't the greatest, but they definitely made up for it with the performances. The speeches were cut to a minimum, although we've been told they're holding them back for the closing ceremony where we'll have the president's son and expected future president give a speech amongst other top people in Egypt.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8lloSdKXc41hxYiYbbKg-q3l9DVPXJOBVIESAW7WMOQ2fwULzPgD8rUNZKC1frOmODI5jD1l8u91j3OvtUmadgRuVE3qBzfHCBdzIBA4QlMnfV6o4n1WFcuaQfyrYaqDPo7AWVBSkD5zW/s1600-h/P1040302.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235748679968822642" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8lloSdKXc41hxYiYbbKg-q3l9DVPXJOBVIESAW7WMOQ2fwULzPgD8rUNZKC1frOmODI5jD1l8u91j3OvtUmadgRuVE3qBzfHCBdzIBA4QlMnfV6o4n1WFcuaQfyrYaqDPo7AWVBSkD5zW/s320/P1040302.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHKCWoidLvq1fhYWR2yw-bkHmHDKbCECvNLdIXYSJunlphNFgOoFTzyRjfxEzdiY1QvrShtHIKRu4gbBMr6aOGXK-qc6oPqCzkvEi07ZQaNRmh9eFlCQijYNqGKPI5nhtPTYLUYA8ofeWX/s1600-h/P1040310.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235748687393325058" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHKCWoidLvq1fhYWR2yw-bkHmHDKbCECvNLdIXYSJunlphNFgOoFTzyRjfxEzdiY1QvrShtHIKRu4gbBMr6aOGXK-qc6oPqCzkvEi07ZQaNRmh9eFlCQijYNqGKPI5nhtPTYLUYA8ofeWX/s320/P1040310.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The speeches were followed by some Egyptian dancing, which was quite fascinating to watch especially with the dresses. We then had the world's most famous marimba player give a solo, which was pretty damn awesome! The crowd really cheered her on very nicely and it made the opening ceremony a memorable one.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqCKvJKF0ScS_DMdSyq07dqyr7Zg-WqMwQ-_0sG3WxYn3_AcoG0pVY6JcGdDy47jvnO2N5aiXIw1Vd_m7x_nrFST8l2GCGFqEllbyFf8A481nfNqKuBX3Qe6jIY4aMv_s5UiTIpR9iL2jc/s1600-h/P1040314.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235748690696759282" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqCKvJKF0ScS_DMdSyq07dqyr7Zg-WqMwQ-_0sG3WxYn3_AcoG0pVY6JcGdDy47jvnO2N5aiXIw1Vd_m7x_nrFST8l2GCGFqEllbyFf8A481nfNqKuBX3Qe6jIY4aMv_s5UiTIpR9iL2jc/s320/P1040314.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTX8cfS1gmDWsGChwk-xhZUG6LgKssqznAq3BqmQmSjux5vka81gYv3T0TU7kFniq0rnIFMNCPcyuUdrB61hTNqvTHekWxjeZHVjpGL1vbesXJN8zbW4W3sHsXJVKejIjHUlcXNS7qMzcT/s1600-h/P1040317.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235748695724334402" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTX8cfS1gmDWsGChwk-xhZUG6LgKssqznAq3BqmQmSjux5vka81gYv3T0TU7kFniq0rnIFMNCPcyuUdrB61hTNqvTHekWxjeZHVjpGL1vbesXJN8zbW4W3sHsXJVKejIjHUlcXNS7qMzcT/s320/P1040317.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />Due to the delays they had to shift the practice session after lunch, which was made an hour early. Lunch was once again the big meal of the day (something I have yet to get used to). After lunch we hung around a bit more waiting to head over to the contest room for the practice contest.<br /><br />The practice contest is always an interesting time as its the first time we get to see the contest environment. The handin and evaluation system has gone back to being a new system specifically developed for this event, something which I had hoped had died given the recent years. As expected with any new system there were problems and one major one was the networking issues they had. I'm not sure if related to the networking problems, but our team would get different feedback for different submissions of the same code! This was highly frustrating given that you couldn't trust the errors it spewed at you. There were a few other problems which I hope they'll sort out before the competition tomorrow.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbRzHWBXhJSFkx1MqDABxwDBPd5fMjfFOJjC8qz3tPbvc3KQ0D0q5VJoTE2lx4SLOlKKTYiW-62SlA-1osLA1cGfQZiv6Jl-AmQ_h1yPjG5XwjSfBQmOZQqRVYxOFZ7gCMjCa_cSmWwpDn/s1600-h/P1040326.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235749331966850562" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbRzHWBXhJSFkx1MqDABxwDBPd5fMjfFOJjC8qz3tPbvc3KQ0D0q5VJoTE2lx4SLOlKKTYiW-62SlA-1osLA1cGfQZiv6Jl-AmQ_h1yPjG5XwjSfBQmOZQqRVYxOFZ7gCMjCa_cSmWwpDn/s320/P1040326.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />I'm not sure where they bought them from, but look at what they're still using these:<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3O73ycTSRHepN_BtIkZzR8Kx3b9HTI7t5ba8-tyr52VAAovmYss1E4gqA6v9Km1iZsy5B2v_c8nlQL0SqhU1zopcbMrtVqTNaGrw728JhyjAevXj3Fg4OMf5WTnvK5-iTLvd7xJ5x2XKM/s1600-h/P1040332.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235749335155313426" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3O73ycTSRHepN_BtIkZzR8Kx3b9HTI7t5ba8-tyr52VAAovmYss1E4gqA6v9Km1iZsy5B2v_c8nlQL0SqhU1zopcbMrtVqTNaGrw728JhyjAevXj3Fg4OMf5WTnvK5-iTLvd7xJ5x2XKM/s320/P1040332.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />The contest arena was separated into 13 rooms with about 8 teams per room, which is different to what I'm used to seeing in the past. We had the Spanish and Swedish team next to us and I had some interesting discussions with their leaders (two of whom I had previously met). The Swedish guys are hosting the ACM ICPC World Finals next year and I've been talking to them a bit about that. They claim that they're going to be putting on a real whopper of a World Finals, already have booked out three of their grande hotels! They're preparing to host the first World Finals with live commentary for spectators, streaming it over the Internet. Because of this they are also pushing to get automated judging, something which the judges are constantly resisting. Lets hope they can successfully outdo Shanghai, which would be really impressive.<br /><br />After the practice session we had to rush over to our first GA meeting, leaving the contestants behind. The GA meetings can be rather amusing as they're highly democratic with voting on every minor point. They go as far as voting on the agenda of the meetings. This year started off no different to last year, with a couple issues raised. One was that the version of FPC used was unstable and the request was that they change the compiler flags from -O2 to -O1. However, as you can imagine this would cause countless problems in the uncertainty as they had tested the solutions using the exisitng -O2 flag.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqlBKmELp-GWF7JzUNe03NnxkOADvtrfG1IxIZmdx3n0_pdYCjZ4-Tdb245dCe7_3myfMf9dsVXE0JmX3ITCd6O54pen-eTvneMTAUhmB7vD4FCsztW0PF_JiTSnBLiAIX2WZCSn6X9Lh1/s1600-h/P1040336.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235749340197559154" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqlBKmELp-GWF7JzUNe03NnxkOADvtrfG1IxIZmdx3n0_pdYCjZ4-Tdb245dCe7_3myfMf9dsVXE0JmX3ITCd6O54pen-eTvneMTAUhmB7vD4FCsztW0PF_JiTSnBLiAIX2WZCSn6X9Lh1/s320/P1040336.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />After seeing the contestants for one last time we went to the second GA meeting where we were given the tasks for the first day of competition. Our job was to scrutinise the tasks and then translate them into our national languages. This is always a fun time as we get to discuss in detail with other team leaders the solutions to the tasks.<br /><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK_H6GvWOg6KU9MHFvkgOWjpyXFysGDWbsdGFmQZmksHYKpDT7ZzRY2OqrsCPKVCHHmI-Mr2Pt-tqpDosBwo30ZlTHhyphenhyphenSdlgHzN79wQWZBZiO6WHWZcZo6W34aj5UjsuGVHpZVvkxd_sfU/s1600-h/P1040338.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235749677359401570" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK_H6GvWOg6KU9MHFvkgOWjpyXFysGDWbsdGFmQZmksHYKpDT7ZzRY2OqrsCPKVCHHmI-Mr2Pt-tqpDosBwo30ZlTHhyphenhyphenSdlgHzN79wQWZBZiO6WHWZcZo6W34aj5UjsuGVHpZVvkxd_sfU/s320/P1040338.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br /><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3NTk4Kbx793CLzEJ2LwU49fNn2XhsN83kKMbd6hanC4p3j01XqgaPltG2TCMqIDMac1pnIIkyRRWsq4p0FARwJ6P-BDQ1HQIQ2Oi9tOGJMeukvGYeAlmvEmGV0RhyOeEgO2nOrLvuBMUn/s1600-h/P1040341.JPG" onblur="try {parent.deselectBloggerImageGracefully();} catch(e) {}"><img alt="" border="0" id="BLOGGER_PHOTO_ID_5235749687052034850" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3NTk4Kbx793CLzEJ2LwU49fNn2XhsN83kKMbd6hanC4p3j01XqgaPltG2TCMqIDMac1pnIIkyRRWsq4p0FARwJ6P-BDQ1HQIQ2Oi9tOGJMeukvGYeAlmvEmGV0RhyOeEgO2nOrLvuBMUn/s320/P1040341.JPG" style="margin: 0px auto 10px; display: block; text-align: center; cursor: pointer;" /></a><br />[This post was only published well into the start of the competition. The timestamp is the time of writing, not publishing.]<br /><br />The first problem is really easy with only a small trick you have to notice, so I hope most of our team doesn't overlook this small trick and solves it successfully. The second problem is a tricky graph problem with lots of smaller parts that need to all work in linear time, which I haven't quite worked at a full solution to as I'm way too sleepy right now. The third problem is a really interesting task that stumped even the original author who submitted the problem with a quadratic solution in mind, but the scientific committee discovered an NlogN solution of which all I've heard is really icky. I'm sure I'll hear the solution soonish though. All-in-all a very nice problem set in my opinion.<br /><br />So back to the task scrutinising. We had a couple minor issues with the task descriptions, but as we never considered them problematic enough for our team we never reported them. There was a total of ten minor and one major objection. The major objection was from the Croatian team that they had a similar problem to Islands in their national contest last year. The scientific committee said they were aware of this task and considered it significantly different enough to keep the task and everyone took their word for it without further question. Besides one minor objection, which I cannot remember, the others were all accepted. Then their was one guy who blurted out something minor about the Islands task that he wanted to be considered a major issue. Fortunately the voting process stepped in quickly which democratically calmed him down.<br /><br />Once the tasks were accepted we moved onto translation. One advantage of coming from an English speaking country, however, is that we get to mingle with the other English speaking countries instead! It took a good while for them to bring in dinner and it arrived cold, as we have become so used to. I could have easily downed two of those meals, but many people had to wait for the second and even third batch to arrive so I never did.<br /><br />Peter and I ended up spending most of the time, and yes it was a long time, chatting with the Brits and Troy. We kept wandering just when they'd let us leave, a major point of discussion in all years as we have to wait for the contestants to return from their activities and get back to their rooms so as not to meet with the leaders who have seen the tasks. We also have to wait for the tasks to be finalised, which thankfully has hasn't been a bottleneck so far this year.<br /><br />After we got sick of debating on the Egyptian definition of "soon" I went to go have a talk with the Ghana and Nigerian leaders. We discussed some of the issues that they've been having in running their national contest to select their teams for the IOI. They sound very enthusiastic about getting involved and are even set on entering some teams into our ACM ICPC regional contest for Southern Africa with the eventual aim to break away and form their own West African regional. They're very eager and think they can get at least 6 countries from West Africa to participate and they definitely have a strong backing from the government. I talked to the about the African contest for university students I've been running and they were very excited to hear more about it.<br /><br />Eventually at about 23:30 we were told we could leave, which was half an hour sooner than our original estimates so one point to the organisers! We all ran straight for our rooms after getting the word so the day was over.<br /><br />Tomorrow is the first day of competition from 09:00-14:00 with an <a href="http://www.ioi2008.org/index.php?option=com_content&amp;task=view&amp;id=91&amp;Itemid=74">online contest</a> scheduled to start at 17:00 (14:00 GMT) while us leaders attend day one of the IOI Conference. This is followed by a trip down the Nile river.</p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<p class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn'>Unknown</span>
+</span>
+<span class='post-timestamp'>
+at
+<a class='timestamp-link' href="3b3e9bd2e1d8f93a.html" rel='bookmark' title='permanent link'><abbr class='published' title='2008-08-17T23:55:00+02:00'>11:55&#8239;PM</abbr></a>
+</span>
+<span class='post-comment-link'>
+<a class='comment-link' href="3b3e9bd2e1d8f93a.html#comment-form" onclick=''>2
+comments</a>
+</span>
+<span class='post-backlinks post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-1099920076'>
+<a href="https://www.blogger.com/post-edit.g?blogID=3952876501331659855&amp;postID=6477308464202040791&amp;from=pencil" title='Edit Post'>
+<img alt='' class='icon-action' height='18' src="https://resources.blogblog.com/img/icon18_edit_allbkg.gif" width='18'/>
+</a>
+</span>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href="http://marco-za.blogspot.com/search/label/ioi" rel='tag'>ioi</a>,
+<a href="http://marco-za.blogspot.com/search/label/travel" rel='tag'>travel</a>
+</span>
+</p>
+<p class='post-footer-line post-footer-line-3'></p>
+<div><a href="http://www.addthis.com/bookmark.php?pub=marcog&amp;url=http://marco-za.blogspot.com/2008/08/ioi-day-2-opening-ceremony-practice.html&amp;title=IOI%20Day%202:%20Opening%20Ceremony,%20Practice%20Session%20and%20Task%20Selection" target='_blank' title='Bookmark using any bookmark manager!'><img alt='AddThis Social Bookmark Button' height='16' src="http://s9.addthis.com/button1-bm.gif" style='border: 0px; padding: 0px' width='125'/></a></div>
+</div>
+</div>
+</div>
+
+        </div></div>
+      
+</div>
+<div class='blog-pager' id='blog-pager'>
+<span id='blog-pager-newer-link'>
+<a class='blog-pager-newer-link' href="http://marco-za.blogspot.com/search?updated-max=2008-12-11T00:27:00%2B02:00&amp;max-results=7&amp;reverse-paginate=true" id='Blog1_blog-pager-newer-link' title='Newer Posts'>Newer Posts</a>
+</span>
+<span id='blog-pager-older-link'>
+<a class='blog-pager-older-link' href="http://marco-za.blogspot.com/search?updated-max=2008-08-17T23:55:00%2B02:00&amp;max-results=7" id='Blog1_blog-pager-older-link' title='Older Posts'>Older Posts</a>
+</span>
+<a class='home-link' href="http://marco-za.blogspot.com/">Home</a>
+</div>
+<div class='clear'></div>
+<div class='blog-feeds'>
+<div class='feed-links'>
+Subscribe to:
+<a class='feed-link' href="http://marco-za.blogspot.com/feeds/posts/default" target='_blank' type='application/atom+xml'>Posts (Atom)</a>
+</div>
+</div>
+</div></div>
+</div>
+<div id='sidebar-wrapper'>
+<div class='sidebar section' id='sidebar'><div class='widget Subscribe' data-version='1' id='Subscribe1'>
+<div style='white-space:nowrap'>
+<h2 class='title'>Subscribe To</h2>
+<div class='widget-content'>
+<div class='subscribe-wrapper subscribe-type-POST'>
+<div class='subscribe expanded subscribe-type-POST' id='SW_READER_LIST_Subscribe1POST' style='display:none;'>
+<div class='top'>
+<span class='inner' onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+Posts
+</span>
+<div class='feed-reader-links'>
+<a class='feed-reader-link' href="https://www.netvibes.com/subscribe.php?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fposts%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-netvibes.png"/>
+</a>
+<a class='feed-reader-link' href="https://add.my.yahoo.com/content?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fposts%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-yahoo.png"/>
+</a>
+<a class='feed-reader-link' href="http://marco-za.blogspot.com/feeds/posts/default" target='_blank'>
+<img align='absmiddle' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+                  Atom
+                </a>
+</div>
+</div>
+<div class='bottom'></div>
+</div>
+<div class='subscribe' id='SW_READER_LIST_CLOSED_Subscribe1POST' onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<div class='top'>
+<span class='inner'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<span onclick='return(_SW_toggleReaderList(event, "Subscribe1POST"));'>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+Posts
+</span>
+</span>
+</div>
+<div class='bottom'></div>
+</div>
+</div>
+<div class='subscribe-wrapper subscribe-type-COMMENT'>
+<div class='subscribe expanded subscribe-type-COMMENT' id='SW_READER_LIST_Subscribe1COMMENT' style='display:none;'>
+<div class='top'>
+<span class='inner' onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+All Comments
+</span>
+<div class='feed-reader-links'>
+<a class='feed-reader-link' href="https://www.netvibes.com/subscribe.php?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fcomments%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-netvibes.png"/>
+</a>
+<a class='feed-reader-link' href="https://add.my.yahoo.com/content?url=http%3A%2F%2Fmarco-za.blogspot.com%2Ffeeds%2Fcomments%2Fdefault" target='_blank'>
+<img src="https://resources.blogblog.com/img/widgets/subscribe-yahoo.png"/>
+</a>
+<a class='feed-reader-link' href="http://marco-za.blogspot.com/feeds/comments/default" target='_blank'>
+<img align='absmiddle' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+                  Atom
+                </a>
+</div>
+</div>
+<div class='bottom'></div>
+</div>
+<div class='subscribe' id='SW_READER_LIST_CLOSED_Subscribe1COMMENT' onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<div class='top'>
+<span class='inner'>
+<img class='subscribe-dropdown-arrow' src="https://resources.blogblog.com/img/widgets/arrow_dropdown.gif"/>
+<span onclick='return(_SW_toggleReaderList(event, "Subscribe1COMMENT"));'>
+<img align='absmiddle' alt='' border='0' class='feed-icon' src="https://resources.blogblog.com/img/icon_feed12.png"/>
+All Comments
+</span>
+</span>
+</div>
+<div class='bottom'></div>
+</div>
+</div>
+<div style='clear:both'></div>
+</div>
+</div>
+<div class='clear'></div>
+</div><div class='widget Profile' data-version='1' id='Profile1'>
+<h2>Contributors</h2>
+<div class='widget-content'>
+<ul>
+<li><a class='profile-name-link g-profile' href="https://www.blogger.com/profile/16754096242097302012" style='background-image: url(http://www.blogger.com/img/logo-16.png);'>Unknown</a></li>
+<li><a class='profile-name-link g-profile' href="https://www.blogger.com/profile/09634973425351931784" style='background-image: url(http://www.blogger.com/img/logo-16.png);'>Unknown</a></li>
+</ul>
+<div class='clear'></div>
+</div>
+</div><div class='widget Label' data-version='1' id='Label1'>
+<h2>Label Cloud</h2>
+<div class='widget-content'>
+<div id='labelCloud'></div>
+
+<noscript>
+<ul>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/2010">2010</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/aipc">aipc</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/alg_circle">alg_circle</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/bugs">bugs</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/codejam">codejam</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/cuil">cuil</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/electronics">electronics</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/f1">f1</a>
+
+        (4)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/fp">fp</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ga">ga</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/gaming">gaming</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/google">google</a>
+
+        (24)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/gsa">gsa</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/honours">honours</a>
+
+        (9)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/hpc">hpc</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icfp">icfp</a>
+
+        (11)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icpc">icpc</a>
+
+        (19)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/icts">icts</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ioi">ioi</a>
+
+        (21)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/iphone">iphone</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/ipsc">ipsc</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/itchallenge">itchallenge</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/lcc">lcc</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/linux">linux</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/masters">masters</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/microsoft">microsoft</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/nvidia">nvidia</a>
+
+        (7)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/party">party</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/phd">phd</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/python">python</a>
+
+        (2)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rant">rant</a>
+
+        (9)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/riddle">riddle</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/robocup">robocup</a>
+
+        (12)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rondebosch">rondebosch</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/rugby">rugby</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/saco">saco</a>
+
+        (16)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/segmentation">segmentation</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/theory">theory</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/traffic">traffic</a>
+
+        (1)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/training">training</a>
+
+        (3)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/travel">travel</a>
+
+        (40)
+      </li>
+<li>
+<a href="http://marco-za.blogspot.com/search/label/varsity">varsity</a>
+
+        (20)
+      </li>
+</ul>
+</noscript>
+<div class='clear'></div>
+</div>
+</div><div class='widget BlogArchive' data-version='1' id='BlogArchive1'>
+<h2>Blog Archive</h2>
+<div class='widget-content'>
+<div id='ArchiveList'>
+<div id='BlogArchive1_ArchiveList'>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2013/">
+2013
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2013/07/">
+July
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/">
+2012
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/09/">
+September
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2012/04/">
+April
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2010/">
+2010
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2010/05/">
+May
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/">
+2009
+</a>
+<span class='post-count' dir='ltr'>(3)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/08/">
+August
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2009/02/">
+February
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="351ba76c95c95dc5.html">
+2008
+</a>
+<span class='post-count' dir='ltr'>(60)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="92f27da5613f5515.html">
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="d5e379230b79a200.html">
+November
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="e34ccd61d613280b.html">
+October
+</a>
+<span class='post-count' dir='ltr'>(4)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="829d9c979dc7f588.html">
+September
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="8bcec761201519bf.html">
+August
+</a>
+<span class='post-count' dir='ltr'>(11)</span>
+<ul class='posts'>
+<li><a href="9056a3e4b6c3e64d.html">IOI Day 5: Contest, Conference and VIP Dinner</a></li>
+<li><a href="d68cf23d00040ae6.html">IOI 2008 Solutions</a></li>
+<li><a href="42986dda261ee9c9.html">Results Out</a></li>
+<li><a href="8a57f78416cc02c8.html">IOI Day 4: Pyramids and Task Selection</a></li>
+<li><a href="0f8bed781c7e4d20.html">IOI Contest Day 1</a></li>
+<li><a href="3b3e9bd2e1d8f93a.html">IOI Day 2: Opening Ceremony, Practice Session and ...</a></li>
+<li><a href="ac63c40be45aef5a.html">Waiting...</a></li>
+<li><a href="d4f8a8c12aa204f9.html">Arrival in Cairo, Egypt</a></li>
+<li><a href="3920886c9eb7651a.html">Final IOI Preparations</a></li>
+<li><a href="0418492d110f3468.html">Chinglish</a></li>
+<li><a href="90928bf79d622394.html">Cuil Fails to Impress</a></li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="822e95f9318f6059.html">
+July
+</a>
+<span class='post-count' dir='ltr'>(8)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="78c1b845fda42378.html">
+June
+</a>
+<span class='post-count' dir='ltr'>(5)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="4203e7275155ba8c.html">
+May
+</a>
+<span class='post-count' dir='ltr'>(6)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="98a6f5846b568e22.html">
+April
+</a>
+<span class='post-count' dir='ltr'>(12)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="bb60c8ec2d0e45bb.html">
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="b5290f79537079ef.html">
+February
+</a>
+<span class='post-count' dir='ltr'>(7)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="84141dce66c3f92e.html">
+January
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/">
+2007
+</a>
+<span class='post-count' dir='ltr'>(93)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/12/">
+December
+</a>
+<span class='post-count' dir='ltr'>(4)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/11/">
+November
+</a>
+<span class='post-count' dir='ltr'>(14)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/10/">
+October
+</a>
+<span class='post-count' dir='ltr'>(12)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/09/">
+September
+</a>
+<span class='post-count' dir='ltr'>(17)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/08/">
+August
+</a>
+<span class='post-count' dir='ltr'>(15)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/07/">
+July
+</a>
+<span class='post-count' dir='ltr'>(16)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href="http://marco-za.blogspot.com/2007/06/">
+June
+</a>
+<span class='post-count' dir='ltr'>(15)</span>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class='clear'></div>
+</div>
+</div><div class='widget BlogList' data-version='1' id='BlogList1'>
+<h2 class='title'>Friendly Blogs</h2>
+<div class='widget-content'>
+<div class='blog-list-container' id='BlogList1_container'>
+<ul id='BlogList1_blogs'>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vEPZu6UmdOZm1cDOw3V8wjfLTjtucxW0CgcCjBsyM8a0bDJ59Y8IxwwN23U265OC_2wtuN-08b8xqCHplZjSvxA1gg1WYgwcBxVRIC=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://blog.brucemerry.org.za/" target='_blank'>
+Entropy always increases</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://blog.brucemerry.org.za/2025/01/icpc-world-finals-2024-solutions.html" target='_blank'>
+ICPC World Finals 2024 solutions
+</a>
+</span>
+<div class='item-time'>
+1 year ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_v7oF9s99igb9C4lbpzE_u0DcBhCntgS10gZ4-3ZdhoRaqfVoWZ5agkO3kjRYv6yi1WPcrDNesZl3TjVAWEaf67L0HcXIQhGoZI1NBLOg=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://idiots-mind.blogspot.com/" target='_blank'>
+The idiot's mind</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://idiots-mind.blogspot.com/2017/06/kakadu-musical.html" target='_blank'>
+Kakadu - The Musical
+</a>
+</span>
+<div class='item-time'>
+9 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_uRDVrt5JtLdy1sW-X3JZLf3mj0ciFRlhY_4H7XV4N61botOUAGcEGlXOvmQ-eJ5l86Ftt0E-Mp7nRrSaolTWTMYzpShcX3KB7xOUzIczHv=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://chrispparker.blogspot.com/" target='_blank'>
+Christopher's Blog</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://chrispparker.blogspot.com/2016/03/bergabung-bersama-mejaqq-situs-agen.html" target='_blank'>
+Bergabung Bersama Mejaqq Situs Agen Judi Poker Dominoqq Bandarq Online 
+Terpercaya
+</a>
+</span>
+<div class='item-time'>
+10 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_taw26OQ3UudIOGzhdAs5THXFKgLkejx_kMNpWVm8qBUF13-qAKNu4AyQ8mSeXvQi_myWwrgQoN7xZDyLbV8v7y0PmzXoMFLQ1izMHZhxzCV3E9rS0=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://butterflies-dance.blogspot.com/" target='_blank'>
+Butterflies Dance</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://butterflies-dance.blogspot.com/2013/09/adventures-in-sewing-bunting.html" target='_blank'>
+Adventures in Sewing: Bunting
+</a>
+</span>
+<div class='item-time'>
+13 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: block;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vjC6TCbjZpy7Rsd5Z9L50_QWi0F1Y_786RscCYVlCMGa2Hg6XIFRd2WkOQ8XhPowlvqwGTZsWWcqoRRKpoqnixdN4kBp87fnK6yBKO2yFH=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://paolopileggi.blogspot.com/" target='_blank'>
+oloap's glob</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://paolopileggi.blogspot.com/2012/08/paolopileggi.html" target='_blank'>
+paolopileggi
+</a>
+</span>
+<div class='item-time'>
+14 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_uzXCKI7nXSCnKVhYegq3sINRzybQCGdQtpJrZj89-DR3J9f4NADP1zsaxvzvNuwxWVkpNhpcYJMI1CegCHv0e7gi0P0kyXrg=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://tumbleweed.org.za" target='_blank'>
+Tumbleweed Rants - Stefano's World</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://tumbleweed.org.za/2011/09/05/ubuntu-global-jam-oneiric" target='_blank'>
+Ubuntu Global Jam Oneiric
+</a>
+</span>
+<div class='item-time'>
+15 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_ug_KqRnRb2p7jpWh8Fht6jz6Wir9wbKU1wIkqf8k3_axkwHENeYiO-AquM8DvBHh93TIv3TOasoXxZULPK-eXllX8OA3bVzBw=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://squing.blogspot.com/" target='_blank'>
+The Most Fuun You Can Have</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<a href="http://squing.blogspot.com/2008/11/beautiful-folding.html" target='_blank'>
+Beautiful folding
+</a>
+</span>
+<div class='item-time'>
+17 years ago
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_v4N1ae82R_7MleWV5PGuW4aWuMFagccimdCPLa7s4YivpUO4PChj3DTAQ8oxuR3x8-cIUNRVkhxXGca7afMf4_oWGe5DnMnQK7e5Y=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://tumble.timokeller.net/rss" target='_blank'>
+Timothy Keller</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_tKtMn4GmzAavCGPUlEs07Mf1avTL5vYJLysxOCPCV6HB25NkBicRKHFmQCBJTWh38dm20AqfUWNIX7z6WI8Xh12vrDghpiuWey5Q=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://feeds.feedburner.com/grahamweekly" target='_blank'>
+Graham Poulter's News</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_sjTJ9EMXc3VxB6Dwv98GaX2xLyrdXJ5RO4kp-FE5Jt6diaBYbYfO1YC2hSRVJCiaLyI6INd8pL0haszzGlKFaJ2XP6y3ZjfTyeSCtVk1d5=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://weblog.timothy.stranex.com/feeds/posts/default" target='_blank'>
+Machines of Gods</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vkaVMb74YxRQTYKodGFlvn0JepHODmMjv6-eRnO494iiKYL-rP4tiNhPHRLxQUK51kRK6vNlt1kqzp_0H4vX5chBLs391F_D58q8eWDg4TxPArmcsNoSo=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://voices-in-carls-head.blogspot.com/feeds/posts/default" target='_blank'>
+i hear voices</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_u4RfDMlIyyHs1C1lJCSMB2JguqLHTfFqWV5Gm_ViRr2lS4MsqcoKTUv9fexNvivSWgI7-UKJBt-m0vCVh4aBl4ZI1a4gckQzwP2rG7KbeQfQ=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://blog.frith.co.za/?feed=rss2" target='_blank'>
+Adrian's Thoughts</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_u6ah1U5ZbDHA1pEdFadVwD-dX_chVZRdxy25tKbdnOIiORLSiYuVPvvYHWs5P3ZHIPAd4X31xyK9jY2TXsVRTQ4S-T9BsTTdMyP5vQ3g=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://seanpackham.blogspot.com/feeds/posts/default" target='_blank'>
+Sean and his thoughts...</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+<li style='display: none;'>
+<div class='blog-icon'>
+<img data-lateloadsrc='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vU-68bAyttSYdnH5A1eLNgg6hiaj8ajjyp_zr-uW-1QFRX_52pi2HEvLHMsVeuvkgezQKm4QaJxoS64NHHDBYzlBDx2acOmMI=s16-w16-h16' height='16' width='16'/>
+</div>
+<div class='blog-content'>
+<div class='blog-title'>
+<a href="http://www.timokeller.net/feed/" target='_blank'>
+Tim Keller</a>
+</div>
+<div class='item-content'>
+<span class='item-title'>
+<!--Can't find substitution for tag [item.itemTitle]-->
+</span>
+<div class='item-time'>
+<!--Can't find substitution for tag [item.timePeriodSinceLastUpdate]-->
+</div>
+</div>
+</div>
+<div style='clear: both;'></div>
+</li>
+</ul>
+<div class='show-option'>
+<span id='BlogList1_show-n' style='display: none;'>
+<a href='javascript:void(0)' onclick='return false;'>
+Show 5
+</a>
+</span>
+<span id='BlogList1_show-all' style='margin-left: 5px;'>
+<a href='javascript:void(0)' onclick='return false;'>
+Show All
+</a>
+</span>
+</div>
+<div class='clear'></div>
+</div>
+</div>
+</div><div class='widget AdSense' data-version='1' id='AdSense2'>
+<div class='widget-content'>
+
+
+<div class='clear'></div>
+</div>
+</div></div>
+</div>
+<!-- spacer for skins that want sidebar and main to be the same height-->
+<div class='clear'>&#160;</div>
+</div>
+<!-- end content-wrapper -->
+<div id='footer-wrapper'>
+<div class='footer no-items section' id='footer'></div>
+</div>
+</div></div>
+<!-- end outer-wrapper -->
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+/* Anchors */
+A:link.globals {
+	font-family: arial;
+	font-size: 9pt;
+	COLOR: #ffffff;
+	text-decoration: none
+}
+A:visited.globals {
+	COLOR: #cccccc;
+	font-family: arial;
+	font-size: 9pt;
+	text-decoration: none
+}
+A:hover.globals {
+	COLOR: #ffffff; 
+	font-family: arial;
+	font-size: 9pt;
+	TEXT-DECORATION: underline 
+
+}
+a:link.top{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+a:hover.top{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+a:visited.top{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #ffffff; 
+text-decoration: none
+}
+
+
+td.text {
+	font-family: arial;
+	font-size: 12pt;
+	COLOR: #333366; 
+}
+
+a:link.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+a:hover.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+a:visited.side_links{
+font-family: arial;
+font-size: 11pt;
+font-weight: Bold;
+COLOR: #085196; 
+text-decoration: none
+}
+
+
+
+.desinger    { font-size: 9pt; color: #FFFFFF }

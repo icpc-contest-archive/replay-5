@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.verypdf.com/ -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://contest.felk.cvut.cz/07cerc/solved/train/e/">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>pg_0001</title>
+
+<style>
+<!-- 
+select {font-size:12px;}
+A:link {text-decoration: none; color: blue}
+A:visited {text-decoration: none; color: purple}
+A:active {text-decoration: red}
+A:hover {text-decoration: underline; color:red}
+-->
+</style>
+
+<style type="text/css">
+<!--
+.ft0{font-style:normal;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft1{font-style:normal;font-weight:bold;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft2{font-style:normal;font-weight:bold;font-size:19px;font-family:Times New Roman;color:#000000;}
+.ft3{font-style:italic;font-weight:normal;font-size:15px;font-family:Times New Roman;color:#000000;}
+.ft4{font-style:normal;font-weight:bold;font-size:16px;font-family:Times New Roman;color:#000000;}
+-->
+</style>
+</head>
+<body vlink="#FFFFFF" link="#FFFFFF" bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://contest.felk.cvut.cz/07cerc/solved/train/e/">http://contest.felk.cvut.cz/07cerc/solved/train/e/ (2007-11-18 04:32)</a> (Wayback snapshot 2007-11-18 04:32; website copy, 59 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/cerc-2007.html">cerc-2007</a> &middot; <a href="https://web.archive.org/web/20071118043213/http://contest.felk.cvut.cz/07cerc/solved/train/e/">wayback</a> &middot; <a href="http://contest.felk.cvut.cz/07cerc/solved/train/e/">live</a></div>
+
+
+
+<div style="position:absolute;top:0;left:0"><img width="850" height="1100" src="https://web.archive.org/web/20071118043213/http://contest.felk.cvut.cz:80/07cerc/solved/train/e/pg_0001.jpg" ALT=""></div>
+<div style="position:absolute;top:0;left:296"><span class="ft0">Czech Technical University in Prague</span></div>
+<div style="position:absolute;top:21;left:318"><span class="ft0">ACM ICPC sponsored by IBM</span></div>
+<div style="position:absolute;top:55;left:196"><span class="ft1">Central Europe Regional Contest 2007 - Practice Session</span></div>
+<div style="position:absolute;top:137;left:310"><span class="ft2">Desperate Electrician</span></div>
+<div style="position:absolute;top:183;left:161"><span class="ft0">electrician.c | electrician.C | electrician.java | electrician.p</span></div>
+<div style="position:absolute;top:216;left:100"><span class="ft0">The Czech Technical University educates not only computer engineers, but also electricians, who</span></div>
+<div style="position:absolute;top:235;left:100"><span class="ft0">may sometimes face challenging problems.</span></div>
+<div style="position:absolute;top:262;left:100"><span class="ft0">One electrician has been sent to a very high building to install new electrical wiring. Before</span></div>
+<div style="position:absolute;top:281;left:100"><span class="ft0">starting his work, he needed to determine the state of the old wires. There were W wire endings</span></div>
+<div style="position:absolute;top:300;left:100"><span class="ft0">on the ground floor and another W endings on the 42nd floor. The electrician knew for sure</span></div>
+<div style="position:absolute;top:318;left:100"><span class="ft0">that each of the lower ends was connected to exactly one of the upper ends. However, there</span></div>
+<div style="position:absolute;top:337;left:100"><span class="ft0">were no signs or marks, so he had no information about which of the wires is which.</span></div>
+<div style="position:absolute;top:364;left:100"><span class="ft0">The main trouble is that elevators are not working yet (because they are still not connected to</span></div>
+<div style="position:absolute;top:383;left:100"><span class="ft0">the electricity). Therefore, we absolutely need to minimize the number of trips up and down.</span></div>
+<div style="position:absolute;top:410;left:100"><span class="ft0">The electrician has connectors able to connect an arbitrary number of wire endings together</span></div>
+<div style="position:absolute;top:429;left:100"><span class="ft0">(on the same floor, of course). Then he can walk to the other end and measure which wires are</span></div>
+<div style="position:absolute;top:448;left:100"><span class="ft0">connected. For example, if the electrician connects two wires only, it is easy to detect this pair</span></div>
+<div style="position:absolute;top:467;left:100"><span class="ft0">at the other end. Unfortunately, it is impossible to distinguish between those 2 connected wires.</span></div>
+<div style="position:absolute;top:494;left:100"><span class="ft0">Your task is to write a program that determines the best way to mark all of the wires. It is</span></div>
+<div style="position:absolute;top:513;left:100"><span class="ft0">allowed to connect any number of wires together and to have any number of connected groups</span></div>
+<div style="position:absolute;top:531;left:100"><span class="ft0">(there are always enough connectors) simultaneously. The electrician may perform any number</span></div>
+<div style="position:absolute;top:550;left:100"><span class="ft0">of measurements on each floor. At the end, the following conditions must be met:</span></div>
+<div style="position:absolute;top:577;left:118"><span class="ft0">1. Electrician is back on the ground floor.</span></div>
+<div style="position:absolute;top:598;left:118"><span class="ft0">2. All lower ends of the wires are marked with distinct numbers 1 to W .</span></div>
+<div style="position:absolute;top:619;left:118"><span class="ft0">3. All upper ends are marked with distinct numbers 1 to W.</span></div>
+<div style="position:absolute;top:640;left:118"><span class="ft0">4. Each wire has the same number on both ends.</span></div>
+<div style="position:absolute;top:690;left:100"><span class="ft4">Input Specification</span></div>
+<div style="position:absolute;top:728;left:100"><span class="ft0">The input consists of several test cases. Each test case is given as a single line with one integer</span></div>
+<div style="position:absolute;top:747;left:100"><span class="ft3">W ,the number of wires, 1&lt;= W &lt;= 200. The input is terminated by a line containing zero.</span></div>
+<div style="position:absolute;top:791;left:100"><span class="ft4">Output Specification</span></div>
+<div style="position:absolute;top:829;left:100"><span class="ft0">For each test case, your program should output a single line with the sentence &quot;Electrician</span></div>
+<div style="position:absolute;top:847;left:100"><span class="ft0">needs X trips.&quot;, where X is the minimal possible number of times he has to climb up to the</span></div>
+<div style="position:absolute;top:866;left:100"><span class="ft0">42nd floor and descend back down.</span></div>
+<div style="position:absolute;top:893;left:100"><span class="ft0">If it is not possible to mark the wires at all, output the sentence &quot;Bad luck!&quot;instead.</span></div>
+<div style="position:absolute;top:945;left:100"><span class="ft4">Sample Input</span></div>
+<div style="position:absolute;top:974;left:100"><span class="ft0">2</span></div>
+<div style="position:absolute;top:993;left:100"><span class="ft0">3</span></div>
+<div style="position:absolute;top:1012;left:100"><span class="ft0">0</span></div>
+<div style="position:absolute;top:945;left:309"><span class="ft4"> Output for Sample Input</span></div>
+<div style="position:absolute;top:974;left:309"><span class="ft0">Bad luck!</span></div>
+<div style="position:absolute;top:993;left:309"><span class="ft0">Electrician needs 1 trips.</span></div>
+</body>
+</html>

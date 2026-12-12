@@ -1,0 +1,59 @@
+body 
+{
+    background-color: lightcyan; /* �طʿ��� lightcyan ������ */
+    font-size: 12pt /* �ǥե���ȥե���ȥ������� 12pt */
+}
+
+/****** ��󥯤˴ؤ��륹���������� ******/
+a /* a �����ǤΥǥե���� */
+{
+	color: blue;
+	text-decoration: none;  /* ����������ʤ� */
+}
+
+a:hover /* a ����ʸ����˥ޥ����ݥ��󥿤��碌���� */
+{
+	color: red; /* �ֿ��ˤ��� */
+	text-decoration: underline; /* ��������� */
+}
+
+/****** ����¾ ******/
+span.date /* ���դ���ꤹ���� */
+{
+	font-size: 12pt;
+	font-style: italic;
+}
+
+address /* Copyright ��᡼�륢�ɥ쥹��񤯾�� */
+{
+	text-align: center;
+}
+
+div.back
+{
+	text-align: right;
+}
+
+/***** ��˥塼�Ѥ����� *****/
+table.menu
+{
+	font-size: 9pt
+}
+
+tr.menu_focused
+{
+	background-color: #ffffaa;
+	font-weight: bold;
+	font-size: 10pt
+}
+
+
+/***** ����ƥ�ĤΥ����ȥ�С� *****/
+td.title
+{
+	font-size: 14pt;
+	background-color: blue; 
+	color : white; 
+	font-weight: bold;
+	font-family: Helvetica
+}

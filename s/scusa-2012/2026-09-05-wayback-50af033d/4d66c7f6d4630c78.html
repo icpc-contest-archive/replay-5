@@ -1,0 +1,941 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2012.scusa.lsu.edu/perl/index-modules-C.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <title>Core modules (C) - perldoc.perl.org</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Language" content="en-gb">
+  <link href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/static/css-20100830.css" rel="stylesheet" rev="stylesheet" type="text/css" media="screen">
+  <link href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/static/exploreperl.css" rel="stylesheet" rev="stylesheet" type="text/css">
+</head>
+
+<body onLoad="perldoc.startup();" onPageShow="if (event.persisted) perldoc.startup();">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2012.scusa.lsu.edu/perl/index-modules-C.html">http://ld2012.scusa.lsu.edu/perl/index-modules-C.html (2024-07-22 14:37)</a> (Wayback snapshot 2024-07-22 14:37; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2012.html">scusa-2012</a> &middot; <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-C.html">wayback</a> &middot; <a href="http://ld2012.scusa.lsu.edu/perl/index-modules-C.html">live</a></div>
+
+    <div id="page">
+      
+      <div id="header">
+	<div id="homepage_link">
+	  <a href="fc096dcf8827cadd.html"></a>
+	</div>
+	<div id="strapline">
+	  Perl Programming Documentation
+	</div>
+	<div id="download_link" class="download">
+	  <a href="https://web.archive.org/web/20240722143751/http://www.perl.org/get.html">Download Perl</a>
+	</div>
+	<div id="explore_link" class="download">
+	  <a id="explore_anchor" href="#">Explore</a>
+	</div>
+      </div>
+      
+      <div id="body">
+        <div id="left_column">
+          <div class="side_group">
+            
+	    <div class="side_panel doc_panel">
+              <p>Manual</p>
+              <ul>
+                <li><a href="a25b76fc0a57a912.html">Overview</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-tutorials.html">Tutorials</a>
+                <li><a href="a423becaedf4b264.html">FAQs</a>
+                <li><a href="a00c996037b86e13.html">History / Changes</a>
+                <li><a href="f8828bf5ecaf4000.html">License</a>
+              </ul>
+            </div>
+            <div class="side_panel doc_panel">
+              <p>Reference</p>
+              <ul>
+                <li><a href="265d21461a8053a8.html">Language</a>
+                <li><a href="a08ea3edf8d03baa.html">Functions</a>
+                <li><a href="176cc2c6633f82cb.html">Operators</a>
+                <li><a href="f6a094d2dae6c576.html">Special Variables</a>
+                <li><a href="41796c36a80c573d.html">Pragmas</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-utilities.html">Utilities</a>
+                <li><a href="11bf81982f14d9dc.html">Internals</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-platforms.html">Platform Specific</a>
+              </ul>
+            </div>
+            <div class="side_panel doc_panel">
+              <p>Modules</p>
+              <ul>
+		<li>
+		
+                
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		
+                  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		
+                  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		    
+		  
+		
+                  
+		
+                  
+		
+                  
+		    
+		  
+		
+                  
+		
+                  
+		
+		
+                    <a href="f1d8c58476fc7f38.html">A</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="a77704cb142b5397.html">B</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="4d66c7f6d4630c78.html">C</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-D.html">D</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-E.html">E</a>
+                    
+                      
+                        <li>
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-F.html">F</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-G.html">G</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-H.html">H</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-I.html">I</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-L.html">L</a>
+                    
+                      
+                        <li>
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-M.html">M</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-N.html">N</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-O.html">O</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-P.html">P</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-S.html">S</a>
+                    
+                      
+                        <li>
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-T.html">T</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-U.html">U</a>
+                    
+                      
+                        &bull;
+                      
+                    
+                
+                    <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-X.html">X</a>
+                    
+                
+              </ul>
+            </div>
+            
+	      <div class="side_panel doc_panel">
+		<p>Tools</p>
+		<ul>
+		  <li><a href="23f1db32c60e03d5.html">Preferences</a>
+		</ul>
+	      </div>
+            
+          </div>
+        </div>
+        <div id="centre_column">
+          <div id="content_header">
+            <div id="title_bar">
+              <div id="page_name">
+                <h1>Core modules (C)</h1>
+              </div>
+              <div id="perl_version">
+                Perl 5 version 10.1 documentation
+              </div>
+              <div class="page_links" id="page_links_top">
+                <a href="#" onClick="toolbar.goToTop();return false;">Go to top</a>
+		
+              </div>
+	      <div class="page_links" id="page_links_bottom">
+		
+                <a href="#" id="recent_pages_toggle">Show recent pages</a>		
+	      </div>
+	      <div id="search_form">
+		<form action="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/search.html" method="GET" id="search">
+		  <input type="text" name="q" id="search_box" alt="Search">
+		</form>
+	      </div>
+            </div>
+            <div id="breadcrumbs">
+                
+    <a href="fc096dcf8827cadd.html">Home</a> &gt;
+    
+      
+    
+    Core modules (C)
+  
+
+            </div>
+          </div>
+          <div id="content_body">
+	    <!--[if lt IE 7]>
+ <div class="noscript">
+   <p>
+     <strong>It looks like you're using Internet Explorer 6. This is a very old
+     browser which does not offer full support for modern websites.</strong>
+   </p>
+   <p>
+     Unfortunately this means that this website will not work on
+     your computer.
+   </p>
+   <p>
+     Don't miss out though! To view the site (and get a better experience from
+     many other websites), simply upgrade to
+     <a href="https://web.archive.org/web/20240722143751/http://www.microsoft.com/windows/Internet-explorer/default.aspx">Internet
+Explorer 8</a>
+     or download an alternative browser such as
+     <a href="https://web.archive.org/web/20240722143751/http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a>,
+     <a href="https://web.archive.org/web/20240722143751/http://www.apple.com/safari/download/">Safari</a>, or
+     <a href="https://web.archive.org/web/20240722143751/http://www.google.co.uk/chrome">Google Chrome</a>.
+   </p>
+   <p>
+     All of these browsers are free. If you're using a PC at work, you may
+     need to contact your IT administrator.
+   </p>
+ </div>
+<![endif]-->
+	    <noscript>
+	      <div class="noscript">
+	      <p>
+                <strong>Please note: Many features of this site require JavaScript. You appear to have JavaScript disabled,
+	        or are running a non-JavaScript capable web browser.</strong>
+	      </p>
+	      <p>
+		To get the best experience, please enable JavaScript or download a modern web browser such as <a href="https://web.archive.org/web/20240722143751/http://www.microsoft.com/windows/Internet-explorer/default.aspx">Internet Explorer 8</a>, <a href="https://web.archive.org/web/20240722143751/http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a>, <a href="https://web.archive.org/web/20240722143751/http://www.apple.com/safari/download/">Safari</a>, or <a href="https://web.archive.org/web/20240722143751/http://www.google.co.uk/chrome">Google Chrome</a>.
+              </p>
+	      </div>
+	    </noscript>
+
+	    <div id="recent_pages" class="hud_container">
+	      <div id="recent_pages_header" class="hud_header">
+		<div id="recent_pages_close" class="hud_close"><a href="#" onClick="recentPages.hide();return false;"></a></div>
+		<div id="recent_pages_title" class="hud_title"><span class="hud_span_top">Recently read</span></div>
+		<div id="recent_pages_topright" class="hud_topright"></div>
+	      </div>
+	      <div id="recent_pages_content" class="hud_content">
+	      </div>
+	      <div id="recent_pages_footer" class="hud_footer">
+		<div id="recent_pages_bottomleft" class="hud_bottomleft"></div>
+		<div id="recent_pages_bottom" class="hud_bottom"><span class="hud_span_bottom"></span></div>
+		<div id="recent_pages_resize" class="hud_resize"></div>
+	      </div>
+	    </div>
+  
+	    <div id="from_search"></div>
+            <h1>Core modules (C)</h1>
+<div class="mod_az_list">
+  
+    
+      <a href="f1d8c58476fc7f38.html">A</a>
+    
+    
+      |
+    
+  
+    
+      <a href="a77704cb142b5397.html">B</a>
+    
+    
+      |
+    
+  
+    
+      <a href="4d66c7f6d4630c78.html">C</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-D.html">D</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-E.html">E</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-F.html">F</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-G.html">G</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-H.html">H</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-I.html">I</a>
+    
+    
+      |
+    
+  
+    
+      J
+    
+    
+      |
+    
+  
+    
+      K
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-L.html">L</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-M.html">M</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-N.html">N</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-O.html">O</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-P.html">P</a>
+    
+    
+      |
+    
+  
+    
+      Q
+    
+    
+      |
+    
+  
+    
+      R
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-S.html">S</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-T.html">T</a>
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-U.html">U</a>
+    
+    
+      |
+    
+  
+    
+      V
+    
+    
+      |
+    
+  
+    
+      W
+    
+    
+      |
+    
+  
+    
+      <a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-modules-X.html">X</a>
+    
+    
+      |
+    
+  
+    
+      Y
+    
+    
+      |
+    
+  
+    
+      Z
+    
+    
+  
+</div>
+<ul>
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Carp.html">Carp</a>
+    
+      - warn of errors (from perspective of caller)
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Carp/Heavy.html">Carp::Heavy</a>
+    
+      - heavy machinery, no user serviceable parts inside
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI.html">CGI</a>
+    
+      - Handle Common Gateway Interface requests and responses
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Apache.html">CGI::Apache</a>
+    
+      - Backward compatibility module for CGI.pm
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Carp.html">CGI::Carp</a>
+    
+      - CGI routines for writing to the HTTPD (or other) error log
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Cookie.html">CGI::Cookie</a>
+    
+      - Interface to Netscape Cookies
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Fast.html">CGI::Fast</a>
+    
+      - CGI Interface for Fast CGI
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Pretty.html">CGI::Pretty</a>
+    
+      - module to produce nicely formatted HTML code
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Push.html">CGI::Push</a>
+    
+      - Simple Interface to Server Push
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Switch.html">CGI::Switch</a>
+    
+      - Backward compatibility module for defunct CGI::Switch
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CGI/Util.html">CGI::Util</a>
+    
+      - Internal utilities used by CGI module
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Class/ISA.html">Class::ISA</a>
+    
+      - report the search path for a class's ISA tree
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Class/Struct.html">Class::Struct</a>
+    
+      - declare struct-like datatypes as Perl classes
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Compress/Raw/Bzip2.html">Compress::Raw::Bzip2</a>
+    
+      - Low-Level Interface to bzip2 compression library
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Compress/Raw/Zlib.html">Compress::Raw::Zlib</a>
+    
+      - Low-Level Interface to zlib compression library
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Compress/Zlib.html">Compress::Zlib</a>
+    
+      - Interface to zlib compression library
+    
+  
+    <li><a href="fed23dfb7dbc7d6a.html">Config</a>
+    
+      - access Perl configuration information
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Config/Extensions.html">Config::Extensions</a>
+    
+      - hash lookup of which core extensions were built.
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN.html">CPAN</a>
+    
+      - query, download and build perl modules from CPAN sites
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Debug.html">CPAN::Debug</a>
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Distroprefs.html">CPAN::Distroprefs</a>
+    
+      - read and match distroprefs
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/FirstTime.html">CPAN::FirstTime</a>
+    
+      - Utility for CPAN::Config file Initialization
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/HandleConfig.html">CPAN::HandleConfig</a>
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Kwalify.html">CPAN::Kwalify</a>
+    
+      - Interface between CPAN.pm and Kwalify.pm
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Nox.html">CPAN::Nox</a>
+    
+      - Wrapper around CPAN.pm without using any XS module
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Queue.html">CPAN::Queue</a>
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Tarzip.html">CPAN::Tarzip</a>
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPAN/Version.html">CPAN::Version</a>
+    
+      - utility functions to compare CPAN versions
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS.html">CPANPLUS</a>
+    
+      - API & CLI access to the CPAN mirrors
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Backend.html">CPANPLUS::Backend</a>
+    
+      - CPANPLUS::Backend
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Backend/RV.html">CPANPLUS::Backend::RV</a>
+    
+      - CPANPLUS::Backend::RV
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Config.html">CPANPLUS::Config</a>
+    
+      - CPANPLUS::Config
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Configure.html">CPANPLUS::Configure</a>
+    
+      - CPANPLUS::Configure
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist.html">CPANPLUS::Dist</a>
+    
+      - CPANPLUS::Dist
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/Autobundle.html">CPANPLUS::Dist::Autobundle</a>
+    
+      - CPANPLUS::Dist::Autobundle
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/Base.html">CPANPLUS::Dist::Base</a>
+    
+      - Base class for custom distribution classes
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/Build.html">CPANPLUS::Dist::Build</a>
+    
+      - CPANPLUS plugin to install packages that use Build.PL
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/Build/Constants.html">CPANPLUS::Dist::Build::Constants</a>
+    
+      - Constants for CPANPLUS::Dist::Build
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/MM.html">CPANPLUS::Dist::MM</a>
+    
+      - CPANPLUS::Dist::MM
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Dist/Sample.html">CPANPLUS::Dist::Sample</a>
+    
+      - Sample code to create your own Dist::* plugin
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Error.html">CPANPLUS::Error</a>
+    
+      - CPANPLUS::Error
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals.html">CPANPLUS::Internals</a>
+    
+      - CPANPLUS::Internals
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Extract.html">CPANPLUS::Internals::Extract</a>
+    
+      - CPANPLUS::Internals::Extract
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Fetch.html">CPANPLUS::Internals::Fetch</a>
+    
+      - CPANPLUS::Internals::Fetch
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Report.html">CPANPLUS::Internals::Report</a>
+    
+      - CPANPLUS::Internals::Report
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Search.html">CPANPLUS::Internals::Search</a>
+    
+      - CPANPLUS::Internals::Search
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Source.html">CPANPLUS::Internals::Source</a>
+    
+      - CPANPLUS::Internals::Source
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Source/Memory.html">CPANPLUS::Internals::Source::Memory</a>
+    
+      - In memory implementation
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Source/SQLite.html">CPANPLUS::Internals::Source::SQLite</a>
+    
+      - SQLite implementation
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Internals/Utils.html">CPANPLUS::Internals::Utils</a>
+    
+      - CPANPLUS::Internals::Utils
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Module.html">CPANPLUS::Module</a>
+    
+      - CPANPLUS::Module
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Module/Author.html">CPANPLUS::Module::Author</a>
+    
+      - CPANPLUS::Module::Author
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Module/Author/Fake.html">CPANPLUS::Module::Author::Fake</a>
+    
+      - CPANPLUS::Module::Author::Fake
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Module/Checksums.html">CPANPLUS::Module::Checksums</a>
+    
+      - CPANPLUS::Module::Checksums
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Module/Fake.html">CPANPLUS::Module::Fake</a>
+    
+      - CPANPLUS::Module::Fake
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Selfupdate.html">CPANPLUS::Selfupdate</a>
+    
+      - CPANPLUS::Selfupdate
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell.html">CPANPLUS::Shell</a>
+    
+      - CPANPLUS::Shell
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell/Classic.html">CPANPLUS::Shell::Classic</a>
+    
+      - CPAN.pm emulation for CPANPLUS
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell/Default.html">CPANPLUS::Shell::Default</a>
+    
+      - CPANPLUS::Shell::Default
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell/Default/Plugins/CustomSource.html">CPANPLUS::Shell::Default::Plugins::CustomSource</a>
+    
+      - CPANPLUS::Shell::Default::Plugins::CustomSource 
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell/Default/Plugins/Remote.html">CPANPLUS::Shell::Default::Plugins::Remote</a>
+    
+      - CPANPLUS::Shell::Default::Plugins::Remote
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/CPANPLUS/Shell/Default/Plugins/Source.html">CPANPLUS::Shell::Default::Plugins::Source</a>
+    
+      - CPANPLUS::Shell::Default::Plugins::Source 
+    
+  
+    <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/Cwd.html">Cwd</a>
+    
+      - get pathname of current working directory
+    
+  
+</ul>
+
+	    &nbsp;
+          </div>
+          <div id="content_footer">
+          </div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      
+    <div id="footer">
+      <div id="footer_content">
+        <div id="footer_strapline">
+          perldoc.perl.org - Official documentation for the Perl programming language
+        </div>
+        <div id="footer_links">
+          <div id="address">
+            <p class="name">Contact details</p>
+            <p class="address">
+	      Site maintained by <a href="https://web.archive.org/web/20240722143751/http://perl.jonallen.info">Jon Allen (JJ)</a><br>
+	      See the <a href="https://web.archive.org/web/20240722143751/http://perl.jonallen.info/projects/perldoc">project page</a> for more details
+	    </p>
+            <p class="contact">
+              Documentation maintained by the <a href="https://web.archive.org/web/20240722143751/http://lists.cpan.org/showlist.cgi?name=perl5-porters">Perl 5 Porters</a>
+            </p>
+          </div>
+          <ul class="f1">
+            <li>Manual
+              <ul class="f2">
+                <li><a href="a25b76fc0a57a912.html">Overview</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-tutorials.html">Tutorials</a>
+                <li><a href="a423becaedf4b264.html">FAQs</a>
+                <li><a href="a00c996037b86e13.html">Changes</a>
+              </ul>
+            <li>Reference
+              <ul class="f2">
+                <li><a href="265d21461a8053a8.html">Language</a>
+                <li><a href="a08ea3edf8d03baa.html">Functions</a>
+                <li><a href="176cc2c6633f82cb.html">Operators</a>
+                <li><a href="f6a094d2dae6c576.html">Variables</a>
+              </ul>
+            <li>Modules
+              <ul class="f2">
+                <li><a href="f1d8c58476fc7f38.html">Modules</a>
+                <li><a href="41796c36a80c573d.html">Pragmas</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-utilities.html">Utilities</a>
+              </ul>
+            <li>Misc
+              <ul class="f2">
+                <li><a href="f8828bf5ecaf4000.html">License</a>
+                <li><a href="11bf81982f14d9dc.html">Internals</a>
+                <li><a href="https://web.archive.org/web/20240722143751/http://ld2012.scusa.lsu.edu/perl/index-platforms.html">Platforms</a>
+              </ul>          </ul>
+          <div class="clear"></div>
+        </div>
+      </div>
+      <div id="footer_end">
+      </div>
+    </div>
+      
+    </div>
+      
+      
+
+    
+  </body>
+</html>

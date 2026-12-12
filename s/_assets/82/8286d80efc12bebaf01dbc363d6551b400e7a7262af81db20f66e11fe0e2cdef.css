@@ -1,0 +1,88 @@
+/*ע�����û��͸����û���Ϣ�ı���*/
+#content #userinfoform{
+	width:43%;
+	margin:auto;
+}
+.uinfotext{
+	font-size:13px;
+	width:180px;
+}
+/*���Ͷ���Ϣ�ı���*/
+#content #sendmsgform{
+	width:425px;
+	margin:auto;
+}
+#content #sendmsgform p{
+	text-align:center;
+	margin:3px auto;
+}
+/*�û���½�ı���*/
+#content #userloginform{
+	font-family:"Times New Roman", Times, serif;
+	width:176px;
+	margin:0 auto;
+}
+#content #userloginform p{
+	font-size:15px;
+	text-align:left;
+	margin:8px auto;
+	color:black;
+}
+#content #userloginform #userpass,#username{
+	height:15px;
+	width:80px;
+}
+#content #userloginform #userpass{
+	margin-left:11px;
+}
+#content #userloginform #username{
+	margin-left:20px;
+}
+
+/*��Ŀ�ύ�ı���*/
+#content #submitform{
+	width:85%;
+	margin:auto;
+}
+#content #submitform #sm_proid{
+	width:70px;
+	margin:auto 40px auto 10px;
+}
+#content #submitform #sm_lang{
+	width:180px;
+	margin:auto 10px;
+}
+#content #submitform p{
+	text-align:center;
+	font-weight:normal;
+	margin:5px auto;
+}
+#content #submitform #sm_code{
+	margin:8px;
+	width:500px;
+	height:380px;
+}
+/*����ֻ���� status.php*/
+#content #statussearchform{
+	font-family:"Times New Roman", Times, serif;
+	margin:5px auto;
+	text-align:center;
+}
+#content #statussearchform input{
+	width:50px;
+	margin:auto 5px;
+}
+#content #statussearchform #user{
+	width:80px;
+}
+
+/*�Ƚ������û��ı������� userstatus.php �� usercmp.php��*/
+#content #usercmpform{
+	width:60%;
+	display:inline;
+}
+#content #usercmpform input{
+{
+	width:80px;
+	margin:0 5px;
+}

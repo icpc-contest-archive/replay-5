@@ -1,0 +1,95 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2007.scusa.lsu.edu/regional/2.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;sstream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;map&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;utility&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Lookup table mapping Roman numerals digits to numeric values */</font></i>
+map<font color="#990000">&lt;</font><font color="#009900">char</font><font color="#990000">,</font> <font color="#009900">int</font><font color="#990000">&gt;</font> table<font color="#990000">;</font>
+
+<i><font color="#9A1900">/* Convert string representing or Roman number to decimal value */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">roman2decimal</font></b><font color="#990000">(</font>string <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>roman<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> last_digit <font color="#990000">=</font> <font color="#993399">1000</font><font color="#990000">;</font>
+    <font color="#009900">int</font> sum <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> roman<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+    
+        <i><font color="#9A1900">/* SANITY CHECK: Check that only valid Roman numerals are used */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>table<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>roman<font color="#990000">[</font>i<font color="#990000">])</font> <font color="#990000">==</font> table<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Invalid Roman numeral in string: "</font> <font color="#990000">&lt;&lt;</font> roman <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#0000FF">throw</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Lookup the numeric value of this Roman numeral */</font></i>    
+        <font color="#009900">int</font> this_digit <font color="#990000">=</font> table<font color="#990000">[</font>roman<font color="#990000">[</font>i<font color="#990000">]];</font>
+        
+        <i><font color="#9A1900">/* Check if subtractive rule should have been used on last_digit */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>this_digit <font color="#990000">&gt;</font> last_digit<font color="#990000">)</font> <font color="#FF0000">{</font>
+            sum <font color="#990000">-=</font> <font color="#993399">2</font> <font color="#990000">*</font> last_digit<font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+       
+        sum <font color="#990000">+=</font> this_digit<font color="#990000">;</font>
+        last_digit <font color="#990000">=</font> this_digit<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <b><font color="#0000FF">return</font></b> sum<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> roman_num<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many Roman numbers to convert */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> roman_num<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Convert all Roman numbers from input to their decimal equivalent */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> roman_num<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        string roman<font color="#990000">;</font>
+        cin <font color="#990000">&gt;&gt;</font> roman<font color="#990000">;</font>
+        cout <font color="#990000">&lt;&lt;</font> <b><font color="#000000">roman2decimal</font></b><font color="#990000">(</font>roman<font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Initialize lookup table for roman2decimal() */</font></i>
+    table<font color="#990000">[</font><font color="#FF0000">'M'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">1000</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'D'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">500</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'C'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">100</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'L'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">50</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'X'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">10</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'V'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">5</font><font color="#990000">;</font>
+    table<font color="#990000">[</font><font color="#FF0000">'I'</font><font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">1</font><font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Throw exceptions on failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+    
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2007.scusa.lsu.edu/regional/2.cpp.html">https://acm2007.scusa.lsu.edu/regional/2.cpp.html (2024-10-13 04:14)</a> (Wayback snapshot 2024-10-13 04:14; website copy, 103 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2007.html">scusa-2007</a> &middot; <a href="https://web.archive.org/web/20241013041446/https://acm2007.scusa.lsu.edu/regional/2.cpp.html">wayback</a> &middot; <a href="https://acm2007.scusa.lsu.edu/regional/2.cpp.html">live</a></div>

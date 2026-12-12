@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/92/prob_c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1992 ACM Finals, Problem C - Radio Direction Finder</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/92/prob_c.html">http://karrels.org/Ed/ACM/92/prob_c.html (2023-10-02 11:35)</a> (Wayback snapshot 2023-10-02 11:35; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231002113553/http://karrels.org/Ed/ACM/92/prob_c.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/92/prob_c.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="9b8a297707a649d7.html">Problem D</a>
+ | <a href="a05c807c8712c077.html">1992 ACM finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231002113553/http://www.karrels.org/Ed/">my home page</a>]
+<hr>
+
+<center>
+<em>
+<h2>1992 ACM Scholastic Programming Contest Finals</h2>
+<h4>sponsored by AT&T EasyLink Services</h4>
+</em>
+<p>
+
+<h2>
+Problem C
+<br>
+Radio Direction Finder
+</h2>
+</center>
+
+A boat with a directional antenna can determine its present position
+with the help of readings from local beacons.  Each beacon is located
+at a known position and emits a unique signal. When a boat detects a
+signal, it rotates its antenna until the signal is at maximal
+strength. This gives a relative bearing to the position of the
+beacon. Given a previous beacon reading (the time, the relative
+bearing, and the position of the beacon), a new beacon reading is
+usually sufficient to determine the boat's present position. You are
+to write a program to determine, when possible, boat positions from
+pairs of beacon readings.
+<p>
+
+For this problem, the positions of beacons and boats are relative to a
+rectangular coordinate system. The positive x-axis points east; the
+positive y-axis points north. The course is the direction of travel of
+the boat and is measured in degrees clockwise from north. That is,
+north is 0&#176;, east is 90&#176;, south is 180&#176;, and west is
+270&#176;. The relative bearing of a beacon is given in degrees
+clockwise relative to the course of the boat. A boat's antenna cannot
+indicate on which side the beacon is located. A relative bearing of 90
+means that the beacon is toward 90&#176; or 270&#176;.<br>
+
+<img alt="<diagram>" src="https://web.archive.org/web/20231002113553/http://karrels.org/Ed/ACM/92/radio.gif"><br>
+The boat's course is 75&#176;.  The beacon has a relative bearing of
+45&#176; from the boat's course.
+
+
+<h3>Input</h3>
+
+The first line of input is an integer specifying the number of beacons
+(at most 30). Following that is a line for each beacon. Each of those
+lines begins with the beacon's name (a string of 20 or fewer
+alphabetic characters), the x-coordinate of its position, and the
+y-coordinate of its position. These fields are single-space separated.
+<p>
+
+Coming after the lines of beacon information is an integer specifying
+a number of boat scenarios to follow. A boat scenario consists of
+three lines, one for velocity and two for beacon readings.
+<p> 
+
+<pre><strong>Data on input line         Meaning of data</strong>
+course speed	           the boat's course, the speed at which
+                           it is traveling
+time#1 name#1 angle#1      time of first beacon reading, name of
+                           first beacon, relative bearing of first beacon
+time#2 name#2 angle#2      time of second reading, name of second
+                           beacon, relative bearing of second beacon
+</pre>
+
+All times are given in minutes since midnight measured over a single
+24-hour period. The speed is the distance (in units matching those on
+the rectangular coordinate system) over time. The second line of a
+scenario gives the first beacon reading as the time of the reading (an
+integer), the name of the beacon, and the angle of the reading as
+measured from the boat's course. These 3 fields have single space
+separators. The third line gives the second beacon reading. The time
+for that reading will always be at least as large as the time for the
+first reading.
+
+
+<h3>Output</h3>
+
+For each scenario, your program should print the scenario number
+(Scenario 1, Scenario 2, etc.) and a message indicating the position
+(rounded to 2 decimal places) of the boat as of the time of the second
+beacon reading. If it is impossible to determine the position of the
+boat, the message should say "Position cannot be determined." Sample
+input and corresponding correct output are shown below.
+
+
+
+<h3>
+Sample Input
+</h3>
+<pre>
+4
+First 2.0 4.0
+Second 6.0 2.0
+Third 6.0 7.0
+Fourth 10.0 5.0
+2
+0.0 1.0
+1 First 270.0
+2 Fourth 90.0
+116.5651 2.2361
+4 Third 126.8699
+5 First 319.3987
+</pre>
+
+<h3>Sample Output</h3>
+<pre>
+Scenario 1: Position cannot be determined
+Scenario 2: Position is (6.00, 5.00)
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated September 20, 1999
+
+</body>
+</html>

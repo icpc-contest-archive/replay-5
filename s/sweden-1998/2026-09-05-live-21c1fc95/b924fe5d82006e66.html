@@ -1,0 +1,62 @@
+
+<html>
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c98/ekvation.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>
+  Problem B, Ekvation
+</title>
+</head>
+<body bgcolor="#ffffff">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c98/ekvation.html">https://fileadmin.cs.lth.se/contest/c98/ekvation.html</a> (live crawl 2026-09-05; website copy, 9 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1998.html">sweden-1998</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c98/ekvation.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c98/ekvation.html">live</a></div>
+
+  <center>
+    <font size=+4>
+      Problem B<br>
+    </font>
+    <font size=+2>
+      Ekvation<br>
+    </font>
+    <tt>
+      Källkod: ekvation.c, ekvation.pas, ekvation.p, ekvation.cc eller  ekvation.cpp<br>
+    </tt>
+  </center>
+  &nbsp;&nbsp;&nbsp;Forskaren Sune har kommit på världens idé. Han har uppfunnit en algoritm för att i en dynamisk 
+  polygeometrisk omgivning finna en punkt på ett n-dimensionellt plan beståendes enbart av cirkulära trianglar med 
+  vardera 4 hörn. Eftersom Sune är helt ensam inom sitt forskningsområde har han lite problem när det gäller själva 
+  analysen av sin algoritm. Efter mycket analyserande har Sune kommit fram till en ekvation som enligt honom mycket 
+  väl beskriver tidsåtgången i algoritmen. Er uppgift blir att hjälpa Sune med att skriva ett program så att han för 
+  ett givet <i>n</i> får fram det resulterande <i>C(n)</i>.<br>
+  <br>
+  Ekvationen som beskriver tidsåtgången <i>C(n)</i> ser ut så här:<br>
+  <br>
+    <center>
+      <img src="../../_assets/5b/5bd122c3fc853250658a2cde2d70eb6d427065fbc924df645eb25bdb1a734d62.gif" width=251 height=67 border=0 alt="C(n)=n+1+sum(j=1,n,c(j-1)+c(n-j))"><br>
+    </center>
+  </br>
+  Sune är mycket stolt över att han själv har lyckats komma fram till att då <i>n = 0</i> är tidsåtgången också 0. 
+  De <i>n</i> som Sune är intresserad av ligger i intervallet <i>0&lt;=n&lt;=100</i>.<br>
+  <br>
+  <b>Exempel på indata:</b><br>
+  <br>
+  <tt>2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>Antalet n som Sune vill ha lösningen av C(n) på</i><br>
+  <tt>5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </tt><i>Första n            </i><br>
+  <tt>11&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>Andra n             </i><br>
+  <br>
+  <b>Exempel på Utdata:</b><br>
+  <br>
+  <tt>17&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>Lösningen till C(5) </i><br>
+  <tt>50&nbsp;&nbsp;&nbsp;&nbsp;      </tt><i>Lösningen till C(11)</i><br>
+  <br>
+  <b>Notera:</b> Eftersom <i>C(n)</i> är flyttal så gör en korrekt avrundning av flyttalet för utmatningen.<br>
+  <HR>
+  <em>
+     The translation was made by <a href="http://www.sm.luth.se/~andreas">Andreas Nilsson</a> on Mon Sep  28 07:30:00 MET DST 1997<BR>
+  </em>
+  <hr>
+</body>
+</html>

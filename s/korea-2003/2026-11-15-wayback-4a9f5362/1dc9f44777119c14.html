@@ -1,0 +1,398 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://cs.kaist.ac.kr/~acmicpc/hotel.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 10">
+<meta name=Originator content="Microsoft Word 10">
+<link rel=File-List href="https://web.archive.org/web/20040611100936/http://cs.kaist.ac.kr/~acmicpc/hotel.files/filelist.xml">
+<title>Hotel Accommodations</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>하루</o:Author>
+  <o:LastAuthor>하루</o:LastAuthor>
+  <o:Revision>10</o:Revision>
+  <o:TotalTime>24</o:TotalTime>
+  <o:Created>2003-10-28T07:53:00Z</o:Created>
+  <o:LastSaved>2003-10-28T08:17:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>104</o:Words>
+  <o:Characters>596</o:Characters>
+  <o:Company>TC LAB</o:Company>
+  <o:Lines>4</o:Lines>
+  <o:Paragraphs>1</o:Paragraphs>
+  <o:CharactersWithSpaces>699</o:CharactersWithSpaces>
+  <o:Version>10.2625</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:Zoom>75</w:Zoom>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>2</w:DisplayVerticalDrawingGridEvery>
+  <w:Compatibility>
+   <w:SpaceForUL/>
+   <w:BalanceSingleByteDoubleByteWidth/>
+   <w:DoNotLeaveBackslashAlone/>
+   <w:ULTrailSpace/>
+   <w:DoNotExpandShiftReturn/>
+   <w:AdjustLineHeightInTable/>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:UseFELayout/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 268435456 0 0 -2147483648 0;}
+@font-face
+	{font-family:바탕;
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-alt:Batang;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:굴림;
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-alt:Gulim;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@굴림";
+	panose-1:2 11 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:modern;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+@font-face
+	{font-family:"\@바탕";
+	panose-1:2 3 6 0 0 1 1 1 1 1;
+	mso-font-charset:129;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-1342176593 1775729915 48 0 524447 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:바탕;
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-font-kerning:1.0pt;}
+a:link, span.MsoHyperlink
+	{color:#660099;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+ /* Page Definitions */
+ @page
+	{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:99.25pt 3.0cm 3.0cm 3.0cm;
+	mso-header-margin:42.55pt;
+	mso-footer-margin:49.6pt;
+	mso-paper-source:0;
+	layout-grid:18.0pt;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:303897976;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-1910976628 67698689 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F06C;
+	mso-level-tab-stop:20.0pt;
+	mso-level-number-position:left;
+	margin-left:20.0pt;
+	text-indent:-20.0pt;
+	font-family:Wingdings;}
+@list l1
+	{mso-list-id:1695502178;
+	mso-list-template-ids:855156746;}
+@list l1:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:36.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Symbol;}
+@list l1:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:72.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:"Courier New";
+	mso-bidi-font-family:"Times New Roman";}
+ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"표준 표";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+table.MsoTableGrid
+	{mso-style-name:"표 구분선";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	mso-pagination:none;
+	text-autospace:none;
+	word-break:break-hangul;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+</style>
+<![endif]-->
+</head>
+
+<body lang=KO link="#660099" vlink=purple style='tab-interval:40.0pt'>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://cs.kaist.ac.kr/~acmicpc/hotel.html">http://cs.kaist.ac.kr/~acmicpc/hotel.html (2004-06-11 10:09)</a> (Wayback snapshot 2004-06-11 10:09; website copy, 22 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/korea-2003.html">korea-2003</a> &middot; <a href="https://web.archive.org/web/20040611100936/http://cs.kaist.ac.kr/~acmicpc/hotel.html">wayback</a> &middot; <a href="http://cs.kaist.ac.kr/~acmicpc/hotel.html">live</a></div>
+
+
+<div class=Section1 style='layout-grid:18.0pt'>
+
+<p class=MsoNormal align=center style='text-align:center;mso-pagination:widow-orphan;
+text-autospace:ideograph-numeric ideograph-other;word-break:keep-all'><b
+style='mso-bidi-font-weight:normal'><u><span lang=EN-US style='font-size:16.0pt;
+font-family:굴림;mso-bidi-font-family:굴림;color:#444499;mso-font-kerning:0pt'>Hotel
+Accommodations</span></u></b>
+<p>
+<span lang=EN-US style='font-size:16.0pt;
+font-family:굴림;mso-bidi-font-family:굴림;color:#444499;mso-font-kerning:0pt'><o:p></o:p></span></p>
+
+<table class=MsoTableGrid border=0 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;mso-yfti-tbllook:480;mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0'>
+  <td width=671 valign=top style='width:503.55pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <ul type=disc>
+   <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;mso-margin-bottom-alt:
+       auto;text-align:left;mso-pagination:widow-orphan;mso-list:l1 level1 lfo1;
+       tab-stops:list 36.0pt;text-autospace:ideograph-numeric ideograph-other;
+       word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+       font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'><a
+       href="https://web.archive.org/web/20040611100936/http://www.hotelboom.com" target="_BLANK">붐호텔</a>(Hotel Boom) <o:p></o:p></span></li>
+   <ul type=circle>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Bed Room
+        for 2 persons 50,000 won <o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Special
+        Room 70,000 won <o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>1 more
+        person 10,000 won more<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Tel.
+        02)2662-1566 <o:p></o:p></span></li>
+   </ul>
+  </ul>
+  <p class=MsoNormal><span lang=EN-US><o:p>&nbsp;</o:p></span></p>
+  </td>
+  <td width=671 valign=top style='width:503.55pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <ul type=disc>
+   <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;mso-margin-bottom-alt:
+       auto;text-align:left;mso-pagination:widow-orphan;mso-list:l1 level1 lfo1;
+       tab-stops:list 36.0pt;text-autospace:ideograph-numeric ideograph-other;
+       word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+       font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'><a
+       href="https://web.archive.org/web/20040611100936/http://www.mayfield.co.kr/intro.htm">메이필드호텔</a>(Hotel Mayfield)<o:p></o:p></span></li>
+   <ul type=circle>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Special
+        Room 188,760 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>For
+        foreign team 171,600 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>1 more
+        person 36,300 won more<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Tel. 02)6090-9000
+        <o:p></o:p></span></li>
+   </ul>
+  </ul>
+  <p class=MsoNormal><span lang=EN-US><o:p>&nbsp;</o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes'>
+  <td width=671 valign=top style='width:503.55pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <ul type=disc>
+   <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;mso-margin-bottom-alt:
+       auto;text-align:left;mso-pagination:widow-orphan;mso-list:l1 level1 lfo1;
+       tab-stops:list 36.0pt;text-autospace:ideograph-numeric ideograph-other;
+       word-break:keep-all'><span class=SpellE><span style='font-size:12.0pt;
+       font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>티파니호텔</span></span><span
+       lang=EN-US style='font-size:12.0pt;font-family:굴림;mso-bidi-font-family:
+       굴림;mso-font-kerning:0pt'>(Hotel Tiffany)<o:p></o:p></span></li>
+   <ul type=circle>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Bed Room
+        for 2 persons 60,000 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Special
+        Room 70,000 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>1 more
+        person 10,000 won more<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Tel.
+        02)2662-6118 <o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Fax.
+        02)2662-9192<o:p></o:p></span></li>
+   </ul>
+  </ul>
+  </td>
+  <td width=671 valign=top style='width:503.55pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <ul type=disc>
+   <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;mso-margin-bottom-alt:
+       auto;text-align:left;mso-pagination:widow-orphan;mso-list:l1 level1 lfo1;
+       tab-stops:list 36.0pt;text-autospace:ideograph-numeric ideograph-other;
+       word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+       font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'><a
+       href="https://web.archive.org/web/20040611100936/http://www.hotelskorea.or.kr/kor/info/info_main.php3?mode=view&amp;id=59">리젠트호텔</a>(Hotel
+       Regent)<o:p></o:p></span></li>
+   <ul type=circle>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Double
+        120,000 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Twin
+        130,000 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Triple
+        150,000 won<o:p></o:p></span></li>
+    <li class=MsoNormal style='color:#555599;mso-margin-top-alt:auto;
+        mso-margin-bottom-alt:auto;text-align:left;mso-pagination:widow-orphan;
+        mso-list:l1 level2 lfo1;tab-stops:list 72.0pt;text-autospace:ideograph-numeric ideograph-other;
+        word-break:keep-all'><span lang=EN-US style='font-size:12.0pt;
+        font-family:굴림;mso-bidi-font-family:굴림;mso-font-kerning:0pt'>Tel. 02)2605-2525<o:p></o:p></span></li>
+   </ul>
+  </ul>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US><o:p>&nbsp;</o:p></span></p>
+
+</div>
+<ul>
+<li>Map<p>
+<img src="https://web.archive.org/web/20040611100936/http://cs.kaist.ac.kr/~acmicpc/Images/boom.gif">
+</ul>
+</body>
+
+</html>

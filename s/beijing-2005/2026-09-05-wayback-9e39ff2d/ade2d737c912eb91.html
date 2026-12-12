@@ -1,0 +1,359 @@
+<html>
+
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.pku.edu.cn/JudgeOnline/faq.htm">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Q</title>
+<style>
+<!--
+ p.MsoNormal
+	{mso-style-parent:"";
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	font-size:10.5pt;
+	font-family:"Times New Roman";
+	margin-left:0cm; margin-right:0cm; margin-top:0cm}
+.answer	{
+	font-size: 16px;
+	color: #000000;
+	background-color: #FFCCFF;
+	font-family: "宋体";
+}
+-->
+</style>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.pku.edu.cn/JudgeOnline/faq.htm">http://acm.pku.edu.cn/JudgeOnline/faq.htm (2005-12-14 10:01)</a> (Wayback snapshot 2005-12-14 10:01; website copy, 53 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/beijing-2005.html">beijing-2005</a> &middot; <a href="https://web.archive.org/web/20051214100115/http://acm.pku.edu.cn/JudgeOnline/faq.htm">wayback</a> &middot; <a href="http://acm.pku.edu.cn/JudgeOnline/faq.htm">live</a></div>
+
+
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span lang="EN-US" style="font-size: 12.0pt">: What does my program 
+input from and output to?</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span lang="EN-US" style="font-size: 12.0pt">:   
+Your program shall always input from stdin (Standard Input) and   
+output to stdout (Standard Output). For example, you use scanf in C or cin   
+in C++ to read from stdin, and printf in C or cout in C++ to write to   
+stdout.</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt">User programs  
+are not allowed to open and read from/write to files. You will probably get a ‘<span style="color: green">Runtime  
+Error</span>’ or ‘<span style="color: green">Wrong Answer</span>’ if you try  
+to do so. </span></p> 
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><font size="5" color="#FF0000">Input/output of GCC/G++ seems   
+to be much    
+slower than that of C++(VC), so if a problem has huge input data, C++ is recommended    
+if you get <span style="color: green">Time Limit Exceeded</span>. And scanf is faster than cin.</font></p>   
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt">Here is a   
+sample solution too problem 1000 using C++/G++:</span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">#include &lt;iostream&gt;</font></span></p> 
+<p class="MsoNormal">
+<span style="font-size: 12.0pt; color: #20B000"><font face="Courier New">using  
+namespace std;</font></span></p> 
+<p class="MsoNormal">
+<font face="Courier New">
+<font size="3" color="#20B000">int</font><span lang="EN-US" style="font-size: 12.0pt; color: #20B000">&nbsp;main()</span></font></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">{</font></span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; int 
+a, b;</font></span></p> 
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; cin &gt;&gt; a &gt;&gt; b;</font></span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; cout &lt;&lt; 
+a + b &lt;&lt;   
+endl;</font></span></p>
+<p class="MsoNormal">
+<span lang="en-us"><font size="3" color="#20B000" face="Courier New">&nbsp;&nbsp;&nbsp; return 0;</font></span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">}</font></span></p>
+<p class="MsoNormal">
+　</p>
+<p class="MsoNormal"><font size="5" color="#FF0000">If you use </font>
+<font size="5" color="#0000FF">long long</font><font size="5" color="#FF0000"> 
+in your gcc/g++ program, make sure you use %I64d instead of %lld when read or 
+write </font><font size="5" color="#0000FF">long long</font><font size="5" color="#FF0000"> 
+value.&nbsp; (Maybe it's a bug of mingw gcc.)</font></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><font color="#FF0000" size="5">Please note that the   
+return type of main() must be <i> int</i> when you use G++/GCC, or else you may get 
+</font><font size="5" color="green">Compile Error</font><font color="#FF0000" size="5">.</font></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt">Here is a  
+sample solution to problem 1000 using C/GCC:</span></p> 
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">#include &lt;stdio.h&gt;</font></span></p> 
+<p class="MsoNormal"><font face="Courier New"><span style="font-size: 12.0pt; color: #20B000">int </span>  
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000">main()</span></font></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">{</font></span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; int 
+a, b;</font></span></p> 
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; scanf(&quot;%d   
+%d&quot;, &amp;a, &amp;b);</font></span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp;&nbsp; printf(&quot;%d\n&quot;, 
+a + b);</font></span></p> 
+<p class="MsoNormal">
+<span lang="en-us"><font size="3" color="#20B000" face="Courier New">&nbsp;&nbsp;&nbsp; return 0;</font></span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">}</font></span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt">&nbsp;</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt">Here is a   
+sample solution to problem 1000 using PASCAL:</span></p>  
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">program 
+p1000(Input, Output);</font> </span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">var</font> </span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp; 
+a, b:Integer;</font> 
+</span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">begin</font> </span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp; 
+Readln(a, b);</font> 
+</span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">&nbsp;&nbsp; 
+Writeln(a + b);</font> 
+</span></p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt; color: #20B000"><font face="Courier New">end.</font></span></p>
+<p class="MsoNormal">
+　</p>
+<p class="MsoNormal">
+<span lang="EN-US" style="font-size: 12.0pt">Here is a   
+sample solution to problem 1000 using  </span><span style="font-size: 12.0pt">  
+JAVA</span><span lang="EN-US" style="font-size: 12.0pt">:</span></p>
+<p class="MsoNormal">
+<font color="#FF0000" size="5">Now the Java compiler is jdk 1.5, below is a program for 
+problem 1000</font></p>
+<p class="MsoNormal">
+<font color="#20B000" size="3" face="Courier New">import java.io.*;<br>  
+import java.util.*;<br>  
+public class Main<br>  
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;public static   
+void main(String args[]) throws Exception<br>  
+&nbsp;&nbsp;&nbsp;&nbsp;{<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
+Scanner cin=new Scanner(System.in);<br>  
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;   
+int a = cin.nextInt(), b = cin.nextInt();<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; System.out.println(a + b);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br> 
+}</font></p>
+<p class="MsoNormal">
+　</p>
+<p class="MsoNormal">
+　</p>
+<p class="MsoNormal">
+<font color="#FF0000">Old program for jdk 1.4</font></p>  
+<p class="MsoNormal">
+　</p>
+<p class="MsoNormal"><font color="#20B000" face="Courier New">import java.io.*;<br>  
+import java.util.*;<br>  
+<br>
+public class Main<br>  
+{<br>
+&nbsp;&nbsp;&nbsp; public static void main (String args[]) throws Exception<br>  
+&nbsp;&nbsp;&nbsp; {<br>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BufferedReader stdin = <br>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; new   
+BufferedReader(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
+new InputStreamReader(System.in));<br>  
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; String line = stdin.readLine();<br>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; StringTokenizer st = new   
+StringTokenizer(line);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int a = Integer.parseInt(st.nextToken());<br>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int b = Integer.parseInt(st.nextToken());<br>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; System.out.println(a + b);<br> 
+&nbsp;&nbsp;&nbsp; }<br>  
+}</font></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span lang="EN-US" style="font-size: 12.0pt">:  </span>
+<span style="font-size: 12.0pt">How to submit Java programs</span><span lang="EN-US" style="font-size: 12.0pt">?</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span lang="EN-US" style="font-size: 12.0pt">: Java programs submitted must be in a single source code (not .class) file.&nbsp;   
+They must also read from standard input and write to standard output, as in the other lang</span><span style="font-size: 12.0pt">uages</span><span lang="EN-US" style="font-size: 12.0pt">.   
+All programs must begin in a static method named main in a class named Main.&nbsp;However,   
+you can implement and instance as many classes as needed. <br>  
+　</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span lang="EN-US" style="font-size: 12.0pt">: </span><font size="3">Can  
+I use shortcut keys when submitting?</font></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span lang="EN-US" style="font-size: 12.0pt">: </span>
+<span style="font-size: 12.0pt">Here are the shortcut keys defined in the submit  
+page</span></p>
+<p class="MsoNormal"><font size="3"><font color="#FF00FF"><b>ALT+s</b> </font>&nbsp;&nbsp;   
+:Submit button</font></p>  
+<p class="MsoNormal"><font size="3"><font color="#FF00FF"><b>ALT+u&nbsp; </b>  
+</font>&nbsp; :User ID field , if you haven't logged in.</font></p> 
+<p class="MsoNormal"><font size="3"><b><font color="#FF00FF">ALT+l </font>&nbsp;</b>&nbsp;  
+:Language Option</font></p> 
+<p class="MsoNormal"><font size="3"><b><font color="#FF00FF">ALT+p </font>&nbsp;</b>&nbsp;  
+:Problem ID field</font></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span lang="EN-US" style="font-size: 12.0pt">: What are the meanings of  
+the judge's replies?</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span lang="EN-US" style="font-size: 12.0pt">:  
+Here is a list of the judge's replies and their meanings:</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Waiting</span><span lang="EN-US" style="font-size: 12.0pt">: The judge is so  
+busy that it can't judge your submission at the moment. Usually you just need to  
+wait a minute and your submission will be judged.</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Accepted</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(AC)</span>: Congratulations! Your program  
+is correct!</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Presentation Error (PE)</span><span lang="EN-US" style="font-size: 12.0pt">: Your  
+output format is not exactly the same as the judge's output, although your  
+answer to the problem is correct. Check your output for spaces, blank lines, etc.  
+against the problem output specification.</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Wrong Answer</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(WA)</span>: Expected output not reached for the input. The input and output 
+data that we use to test  
+the programs are not public (it is recommendable to get accustomed to a true  
+contest dynamic ;-).</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Runtime Error</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(RE)</span>: Your program  
+failed during the execution (illegal file access, stack overflow, pointer  
+reference out of range, floating point exception, division by zero...).</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Time Limit Exceeded</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(TLE)</span>: Your  
+program tried to run for too much time.</span></p> 
+<blockquote>
+	<p class="MsoNormal"><span lang="en-us"><font size="3">Now each problem have  
+	two time limits--TOTAL TIME LIMIT and CASE TIME LIMIT. When our judge runs  
+	your program, it redirects your program's standard input to the input files, then  
+	you can just read from standard input. One problem may have several  
+	input files. When your program finishes one input file and produce  
+	correct output,&nbsp; the judge then restarts your program to deal with  
+	next input file. Each input file's format is exactly as the problem's input  
+	specification. The CASE TIME LIMIT is the maximum time your program is allowed  
+	to use for a single input file, and the TOTAL TIME LIMIT is the maximum time for your 
+    program to handle all input files. If your program exceed any of these two 
+    limits, you will receive Time Limit Exceeded..</font></span></p>
+	<p class="MsoNormal"><span lang="en-us"><font size="3">As most problems only  
+	have one or two input files (one or two corresponding output files of 
+    course), then its CASE TIME LIMIT is trivially set be the same as the TOTAL TIME LIMIT  
+	and the phrase &quot;CASE TIME LIMIT&quot; will not show up in the problem 
+    description.</font></span></p>
+	<p class="MsoNormal"><span lang="en-us"><font size="3">So when you get Time 
+    Limit Exceeded and find the time your program used is much less than the TOTAL TIME 
+    LIMIT, your program must exceeded the CASE TIME LIMIT.</font></span></p> 
+</blockquote>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Memory Limit Exceeded</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(MLE)</span>: Your  
+program tried to use more memory than the judge default settings. </span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Output Limit Exceeded</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(OLE)</span>: Your  
+program tried to output too much. This usually occurs when your program goes into  
+an infinite loop. Currently the output limit is twice the standard output file’s size.</span></p> 
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+Compile Error</span><span lang="EN-US" style="font-size: 12.0pt"><span style="color: blue"> 
+(CE)</span>: The compiler  
+could not compile your program. Warning messages are not considered errors. Click 
+on the link at the judge's reply to see the actual error messages.</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: blue">
+No such problem</span><span lang="EN-US" style="font-size: 12.0pt">: Either you  
+have submitted with a nonexistent problem id or the problem is currently 
+unavailable (probably reserved for coming contests).</span></p>
+<p class="MsoNormal"><span style="font-size: 12.0pt" lang="EN-US"><span style="color: blue">System Error:</span> 
+System can't run your program. Such as your program require too many memory 
+(much more beyond the physical memory).</span></p>
+<p class="MsoNormal"><span lang="en-us"><font size="3" color="#0000FF">Validate 
+Error: </font><font size="3">The special judge to this problem maybe has some 
+bug. If you got this error, please contact administrator. (Of course, this also 
+mean your output probably is wrong).</font></span></p>
+<p class="MsoNormal">　</p>
+
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: How should I determine 
+the end of input?</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+In most cases there is some information in the input that explicitly indicates 
+the end of input, for example, number of test cases or a single line with a zero 
+following that last test case. But in some cases you have to determine the end 
+of file (EOF) for the end of input. In such cases, you may test for the return 
+value of scanf (which indicates how many values have been successfully read in) 
+or things like !cin. Refer to the hints for problem 1001 for a working example.</span></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: My program gets WA/TLE/RE 
+with G++/GCC, but it's AC with C/C++ (or vice versa)!</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+It's probable that some tiny bugs hide in your AC code but due to compiler 
+factors they doesn't take visible effect. It's recommended that you revise your 
+code to fix the bugs. Another possible cause is the differences in default 
+settings of code generation of compilers. For example, the stack size of 
+programs compiler by VC is larger than that of those compiled by GCC/G++. Then a 
+program relying on extremely deep recursion may possibly fail with GCC/G++. If 
+you strongly believe (with sufficient evidence) it's caused by bugs of the 
+compiler, please let us know.</span></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: My program gets TLE with 
+C/C++ but AC with GCC/G++, or versus! I'm sure there can't be any bugs in it.</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+When different compilers compile the same code, they will use different 
+optimization to the binary code, so it's no doubt their binary code will have 
+different efficiency. We 
+recommend you get AC with a more efficient code for both compilers. If you strongly believe the 
+time limit (whether total time limit or case time limit) for a problem is much 
+too tight, please also let us know.</span></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: The time limit is 1000MS. 
+But some guys' programs ran for several seconds to get AC!</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+Please be mercy with those who use Java. As is known to all Java programs run 
+much slower than those written in C/C++. Therefore the time limits for Java 
+programs are longer. But TLE is still possible for unacceptably slow programs. 
+If such programs are not Java programs, please let us know.</span></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: My program exceeds the 
+time limit by just 15MS. How can I improve it?</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+In most cases your program actually requires much more time than the time limit. 
+The judge kills the process instantiating your program once it finds the time 
+limits is exceeded. Usually this occurs at 15MS later than the time limit. If 
+you believe your program really runs for only a little bit longer than the time 
+limit, please submit it a few more times. Possibly error in timing may earn you 
+an AC. And again, AC with efficient code is recommended.</span></p>
+<p class="MsoNormal">　</p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: green">
+Q</span><span style="font-size: 12.0pt" lang="EN-US">: I have more questions.</span></p>
+<p class="MsoNormal"><span lang="EN-US" style="font-size: 12.0pt; color: red">A</span><span style="font-size: 12.0pt" lang="EN-US">: 
+Please make full use of our web board. Post your questions in a nice way. The 
+administrators and other users will try to help you.</span></p>
+
+</body>
+
+</html>
+

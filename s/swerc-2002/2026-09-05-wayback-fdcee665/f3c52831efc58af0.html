@@ -1,0 +1,146 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://swerc.up.pt/2002/Data/E.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>SWERC'2002: Problem E</TITLE>
+</HEAD>
+
+<BODY bgcolor="white">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://swerc.up.pt/2002/Data/E.html">http://swerc.up.pt/2002/Data/E.html (2007-07-09 12:22)</a> (Wayback snapshot 2007-07-09 12:22; website copy, 78 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/swerc-2002.html">swerc-2002</a> &middot; <a href="https://web.archive.org/web/20070709122250/http://swerc.up.pt/2002/Data/E.html">wayback</a> &middot; <a href="http://swerc.up.pt/2002/Data/E.html">live</a></div>
+
+
+<font color="#0000FF">
+<H1>Problem E</H1>
+
+<H1 align="center">Family</H1>
+</font>
+
+<P align="justify">
+We want to find out how much related are the members of a family of
+monsters. Each monster has the same number of genes but the genes themselves
+may differ from monster to monster. It would be nice to know how many genes
+any two given monsters have in common. This is impossible, however, since
+the number of genes is very large. Still, we do know the family tree (well,
+not actually a tree, but you cannot really blame them, these are monsters,
+right?) and we do know how the genes are inherited so we can estimate the
+number of common genes quite well.
+
+<P align="justify">
+The inheritance rule is very simple: if a monster 
+C is a child of monsters A and B then each gene of C is identical to
+the corresponding gene of either A or B, each with probability 
+<it>50%</it>. Every gene of every monster
+is inherited independently.
+
+<P align="justify">
+Let us define the degree of relationship of monsters 
+X and Y as the expected number of common genes. For example consider a
+family consisting of two completely unrelated (i.e.&nbsp;having no
+common genes) monsters A and B and their two children C
+and D. How much are C and D related?
+
+Well, each of C's genes comes either from A or from B, both with
+probability <it>50%</it>. The same is true for D. Thus, the
+probability of a given gene of C being the same as the corresponding
+gene of D is <it>50%</it>.  Therefore the degree of relationship of C
+and D (the expected number of common genes) is equal to <it>50%</it>
+of all the genes. Note that the answer would be different if A and B
+were related. For if A and B had common genes, these would be
+necessarily inherited by both C and D.
+
+<P align="justify">
+Your task is to write a program that, given a family graph and a list
+of pairs of monsters, computes the degree of relationship for each of
+these pairs. 
+
+<FONT color="#0000FF"><H2>Problem</H2></FONT>
+
+Write a program that:
+
+<UL>
+<LI>reads the description of a family and a list of pairs of its
+members from the standard input,
+</LI>
+<LI>computes the degree of relationship (in percentages) for each pair
+on the list, 
+</LI>
+<LI>writes the result to the standard output.
+</LI>
+</UL>
+
+<FONT color="#0000FF"><H2>Input</H2></FONT>
+
+<P align="justify">
+The first line of the input contains two integers 
+<it>n</it> and <it>k</it> separated by a single space. Integer 
+<it>n</it> (<it>2 &le; n &le; 300</it>) is the number of members in a
+family.  Family members are numbered arbitrarily from 1 to
+<it>n</n>. Integer <it>k</it> (<it>0 &le; k &le; n-2</it>)
+is the number of monsters that do have parents (all
+the other monsters were created by gods and are completely unrelated
+to each other). 
+
+<P align="justify">
+Each of the next <it>k</it> lines contains three different integers 
+<it>a, b, c</it> separated by single spaces. The triple 
+<it>a, b, c</it> means that the monster <it>a</it>
+is a child of monsters <it>b</it> and <it>c</it>. 
+
+<P align="justify">
+The next input line contains an integer 
+<it>m</it> (<it>1 &le; m &le; n<sup>2</sup></it>) -- the
+number of pairs of monsters on the list. Each of the next 
+<it>m</it> lines contains
+two integers separated by a single space -- these are the numbers of two
+monsters.
+
+<P align="justify">
+You may assume that no monster is its own ancestor. You should not make any
+additional assumptions on the input data. In particular, you should not
+assume that there exists any valid sex assignment.
+
+<FONT color="#0000FF"><H2>Output</H2></FONT>
+
+<P align="justify">
+The output consists of <it>m</it> lines. The <it>i</it>-th line
+corresponds to the <it>i</it>-th pair on the list and should contain
+single number followed by the percentage sign. The number should be
+the exact degree of relationship (in percentages) of the monsters in
+the <it>i</it>-th pair. Unsignificant zeroes are not allowed in
+the output (please note however that there must be at least one digit
+before the period sign so for example the leading zero in number 
+<it>0.1</it> is significant and you cannot print it as
+<it>.1</it>). Confront the example output 
+for the details of the output format.
+
+<FONT color="#0000FF"><H2>Sample Input</H2></FONT>
+
+<PRE>
+7 4
+4 1 2
+5 2 3
+6 4 5
+7 5 6
+4
+1 2
+2 6
+7 5
+3 3
+</PRE>
+
+<FONT color="#0000FF"><H2>Sample Output</H2></FONT>
+
+<PRE>
+0%
+50%
+81.25%
+100%
+</PRE>
+<BR><HR>
+<it>ICPC/ACM Programming Contest - SWERC'2002 - University of Porto, Portugal</it>
+</BODY>
+</HTML>

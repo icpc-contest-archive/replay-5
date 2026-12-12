@@ -1,0 +1,148 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fileadmin.cs.lth.se/contest/c99/problems/playball.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Problem E, Play Ball!!! </TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://fileadmin.cs.lth.se/contest/c99/problems/playball.html">https://fileadmin.cs.lth.se/contest/c99/problems/playball.html</a> (live crawl 2026-09-05; website copy, 10 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/sweden-1999.html">sweden-1999</a> &middot; <a href="https://web.archive.org/web/*/https://fileadmin.cs.lth.se/contest/c99/problems/playball.html">wayback</a> &middot; <a href="https://fileadmin.cs.lth.se/contest/c99/problems/playball.html">live</a></div>
+
+<CENTER>
+<FONT SIZE="+2">
+Problem E
+<P>
+Play Ball
+</FONT>
+<P><I>Source code: playball.*</I>
+</CENTER>
+<P>
+<img SRC="../../_assets/07/0790c024258832d4d1896276e6ec2a7c85e903f36fba270bddc72ab98f002297.gif" HSPACE=5 VSPACE=5 BORDER=0 height=123 width=145 align=LEFT>
+While on a trip to the US, you decide to stop by Atlanta and get to
+the baseball stadium where the Braves are playing a decisive baseball game
+against the NY Mets.
+<p>According to the players' position on the field,
+they may catch the balls that are hit by the batters, if they can get there
+on time before the ball touches the ground. The ball's position follows
+the following simple mathematical equations:
+<br><p>&nbsp;
+<table BORDER WIDTH="100%" >
+<tr>
+<td><img SRC="../../_assets/09/091175444802061ad934096ac60de002d80962669838f007afc91f33cd422abb.jpg" height=255 width=364></td>
+
+<td>&nbsp; <b><i><u>For the ball:</u></i>
+<p>&nbsp; z = at<sup>2</sup>+bt + c
+<br>
+<font size=-1>&nbsp;&nbsp;&nbsp;-&nbsp; z is the height of the ball above the ground.</font>
+<br>
+&nbsp; x = dt+e
+<br>
+<font size=-1>&nbsp;&nbsp;&nbsp;-&nbsp; x is the position along the x-axis.</font>
+<br>
+&nbsp; y = ft+g
+<br>
+<font size=-1>&nbsp;&nbsp;&nbsp;-&nbsp; y is the position along the y-axis.
+<p>
+&nbsp;&nbsp;&nbsp;-&nbsp; a,b,..,g are constants given for each ball hit.<br>
+&nbsp;&nbsp;&nbsp;-&nbsp; t is the time elapsed since the ball was hit.</font></b>
+
+</td>
+</tr>
+</table>
+
+<p>Each player has an individual starting position (x<sub>o</sub>, y<sub>o</sub>) he always returns to before a new ball is hit. The players, each starting to run as soon as
+the ball is hit towards the correct position where the ball will eventually
+touch the ground, all theoretically have a chance
+to catch the ball. So you must verify all of them since the distance they
+can run is dependant on their individual speed. Well,
+after all, we assume that these players always run as fast as possible
+given the good paychecks they are given, so the variation of their position
+is always the same throughout the match, e.g. they run at the same speed.
+
+<p><b><i>Important notes:</i></b>
+<ul>
+<li>
+A ball that ends up touching the ground elsewhere
+than in both positive side of the ground axis (x and y) is said to be "foul"
+and can not be caught. These cases are trivial but must be taken care of.
+</li>
+<li>
+The time the ball takes to travel (t) is the smallest
+integer that satisfies the equation of the height of the ball, i.e. t is the first positive integer for which z becomes zero or negative. This integer is the time when the ball is considered to hit the ground.</li>
+<li>
+A ball "not caught" before it touches the ground
+is said to be "safe".</li>
+<li>
+The maximum number of players is less than 20
+players, but could be any number below that limit.</li>
+</ul>
+<b><i>The Input:</i></b>
+<p>The format of the input is the following (where all parameters are integer values):
+<p>
+PLAYERS=#&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// number of players/lines to read
+<br>x y v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// x,y - startup position of the player; v - the speed of the player
+<br>
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// for each player
+<br>BALLS=#&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// Number of balls that are hit
+<br>a b c d e f g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// Parameters according to the ball equations
+<br>
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+// for each ball
+<p><font size=-1><b>A sample input:</b></font>
+<pre>
+PLAYERS=9
+0 0 3
+16 16 2
+30 0 4
+36 24 4
+0 30 3
+24 36 5
+24 75 7
+75 24 6
+60 60 7
+BALLS=12
+-1 3 1 21 3 14 5
+-1 1 1 11 3 2 5
+-3 4 0 8 5 11 2
+-1 2 1 -4 1 6 7
+-1 1 0 9 3 14 5
+-2 4 1 32 3 12 5
+-1 1 1 11 1 19 5
+-4 5 0 18 5 20 5
+-1 2 1 24 5 6 7
+-1 1 0 9 3 4 1
+-2 2 1 2 5 22 5
+-1 6 1 10 5 13 5
+</pre>
+<p><b><i>The output:</i></b>
+<p>The output should consist of one line per ball following the format:<br>
+"Ball i was ??? at (xkor,ykor)", where i is the ball number, ??? is one of caught, safe, or foul, and (xkor,ykor) is the coordinates where the ball hit the ground. Look at the example below!
+<p><font size=-1><b>The corresponding output to the sample input above:</b></font>
+<pre>
+Ball 1 was caught at (87,61)
+Ball 2 was safe at (25,9)
+Ball 3 was safe at (21,24)
+Ball 4 was foul at (-11,25)
+Ball 5 was safe at (12,19)
+Ball 6 was safe at (99,41)
+Ball 7 was caught at (23,43)
+Ball 8 was safe at (41,45)
+Ball 9 was caught at (77,25)
+Ball 10 was safe at (12,5)
+Ball 11 was safe at (9,49)
+Ball 12 was caught at (75,96)
+
+</pre>
+</BODY>
+</HTML>
+
+
+

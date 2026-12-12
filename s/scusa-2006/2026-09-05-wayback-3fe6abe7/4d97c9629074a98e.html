@@ -1,0 +1,44 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2006.scusa.lsu.edu/problems/1.c.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<pre>
+<tt>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdlib.h&gt;</font>
+<b><font color=#000080>#include</font></b> <font color=#FF0000>&lt;stdio.h&gt;</font>
+
+<font color=#009900>int</font> <b><font color=#000000>main</font></b> <font color=#990000>(</font><font color=#009900>void</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+
+    <font color=#009900>int</font> datasets<font color=#990000>,</font> i<font color=#990000>;</font>
+
+    <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>stdin<font color=#990000>,</font><font color=#FF0000>"%d\n"</font><font color=#990000>,</font><font color=#990000>&amp;</font>datasets<font color=#990000>)</font><font color=#990000>;</font>
+
+    <b><font color=#0000FF>for</font></b> <font color=#990000>(</font>i<font color=#990000>=</font><font color=#993399>0</font><font color=#990000>;</font> i<font color=#990000>&lt;</font>datasets<font color=#990000>;</font> i<font color=#990000>+</font><font color=#990000>+</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+        <font color=#009900>int</font> number<font color=#990000>,</font> sentinel<font color=#990000>,</font> key<font color=#990000>;</font>
+        <b><font color=#000000>fscanf</font></b><font color=#990000>(</font>stdin<font color=#990000>,</font><font color=#FF0000>"%d"</font><font color=#990000>,</font><font color=#990000>&amp;</font>number<font color=#990000>)</font><font color=#990000>;</font>
+        
+        <i><font color=#9A1900>/* Now for the rounding */</font></i>
+        sentinel <font color=#990000>=</font> <font color=#993399>10</font><font color=#990000>;</font>
+        <b><font color=#0000FF>while</font></b> <font color=#990000>(</font>number <font color=#990000>&gt;</font> sentinel<font color=#990000>)</font> <font color=#FF0000>{</font>
+            key <font color=#990000>=</font> <font color=#990000>(</font>number <font color=#990000>/</font> <font color=#990000>(</font>sentinel<font color=#990000>/</font><font color=#993399>10</font><font color=#990000>)</font><font color=#990000>)</font> <font color=#990000>%</font> <font color=#993399>10</font><font color=#990000>;</font>
+            <b><font color=#0000FF>if</font></b> <font color=#990000>(</font>key <font color=#990000>&gt;</font><font color=#990000>=</font> <font color=#993399>5</font><font color=#990000>)</font> <font color=#FF0000>{</font>
+                 number <font color=#990000>+</font><font color=#990000>=</font> <font color=#990000>(</font><font color=#993399>10</font> <font color=#990000>-</font> key<font color=#990000>)</font> <font color=#990000>*</font> <font color=#990000>(</font>sentinel<font color=#990000>/</font><font color=#993399>10</font><font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            <b><font color=#0000FF>else</font></b> <font color=#FF0000>{</font>
+                 number <font color=#990000>-</font><font color=#990000>=</font> key <font color=#990000>*</font> <font color=#990000>(</font>sentinel<font color=#990000>/</font><font color=#993399>10</font><font color=#990000>)</font><font color=#990000>;</font>
+            <font color=#FF0000>}</font>
+            sentinel <font color=#990000>*</font><font color=#990000>=</font> <font color=#993399>10</font><font color=#990000>;</font>
+        <font color=#FF0000>}</font>
+
+        <i><font color=#9A1900>/* Now for the printing */</font></i>
+        <b><font color=#000000>printf</font></b><font color=#990000>(</font><font color=#FF0000>"%d\n"</font><font color=#990000>,</font>number<font color=#990000>)</font><font color=#990000>;</font>
+    <font color=#FF0000>}</font>
+
+    <b><font color=#0000FF>return</font></b> <font color=#993399>0</font><font color=#990000>;</font>
+
+<font color=#FF0000>}</font>
+</tt>
+</pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2006.scusa.lsu.edu/problems/1.c.html">https://acm2006.scusa.lsu.edu/problems/1.c.html (2021-09-19 15:10)</a> (Wayback snapshot 2021-09-19 15:10; website copy, 116 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2006.html">scusa-2006</a> &middot; <a href="https://web.archive.org/web/20210919151023/https://acm2006.scusa.lsu.edu/problems/1.c.html">wayback</a> &middot; <a href="https://acm2006.scusa.lsu.edu/problems/1.c.html">live</a></div>

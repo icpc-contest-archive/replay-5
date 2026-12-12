@@ -1,0 +1,75 @@
+<HTML>
+<HEAD>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://mcpc.cs.rockhurst.edu/potw/prob5.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<TITLE>Programming Problem #5: &quot;Fun with Numbers&quot;</TITLE>
+</HEAD>
+
+<BODY>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://mcpc.cs.rockhurst.edu/potw/prob5.html">http://mcpc.cs.rockhurst.edu/potw/prob5.html (2006-09-12 04:43)</a> (Wayback snapshot 2006-09-12 04:43; website copy, 35 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/mcpc-2006.html">mcpc-2006</a> &middot; <a href="https://web.archive.org/web/20060912044330/http://mcpc.cs.rockhurst.edu/potw/prob5.html">wayback</a> &middot; <a href="http://mcpc.cs.rockhurst.edu/potw/prob5.html">live</a></div>
+
+<H1>Programming Problem #5<BR>
+&quot;Fun with Numbers&quot;</H1>
+
+The input consists of a single line containing one or more positive
+integers separated by spaces.  No integer will be larger than 1000000000.
+For each input integer <I>n</I>, find all pairs of positive integers
+(<I>a</I>,<I>b</I>) such that
+
+<OL>
+<LI><I>a-b=n</I>, and
+<LI>together <I>a</I> and <I>b</I> have ten digits and
+use all of the digits between 0 and 9 exactly once.
+</OL>
+
+Numbers cannot have leading zeros.  All solutions for a particular value
+of <I>n</I> must be consecutive and in increasing order with respect to <I>a</I>.
+The output must be formatted exactly as shown below.  Note that
+numbers are right-justified in a field of width 9, and there is a space
+on each side of the &quot;-&quot; and &quot;=&quot; symbols.  Also note the output in
+case that an input integer has no pairs (<I>a</I>,<I>b</I>)
+satisfying the specification. <P>
+
+Input must be read from the file &quot;<CODE>prob5.in</CODE>&quot;, and output must be
+written to the file &quot;<CODE>prob5.out</CODE>&quot;.  All output to the screen will be
+ignored.
+
+<HR>
+<H2>Example Input</H2>
+
+<PRE>
+&lt;BOF&gt;
+3312 4
+&lt;EOF&gt;
+</PRE>
+
+<H2>Example Output</H2>
+
+<PRE>
+&#32;   23058 -     19746 =      3312
+&#32;   30159 -     26847 =      3312
+&#32;   30861 -     27549 =      3312
+&#32;   40581 -     37269 =      3312
+&#32;   41607 -     38295 =      3312
+&#32;   50139 -     46827 =      3312
+&#32;   50283 -     46971 =      3312
+&#32;   53028 -     49716 =      3312
+&#32;   53172 -     49860 =      3312
+&#32;   61704 -     58392 =      3312
+&#32;   62730 -     59418 =      3312
+&#32;   72450 -     69138 =      3312
+&#32;   73152 -     69840 =      3312
+&#32;   80253 -     76941 =      3312
+????????? - ????????? =         4
+</PRE>
+<HR>
+
+A version of this problem originally appeared in the 1986 North Central Regionals. <P>
+
+<ADDRESS>Dr. Eric Shade</ADDRESS>
+</BODY>
+</HTML>

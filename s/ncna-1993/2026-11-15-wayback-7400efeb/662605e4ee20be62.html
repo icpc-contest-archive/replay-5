@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0 Level 2//EN">
+<html>
+
+<head>
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://karrels.org/Ed/ACM/99/prob_e.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<title>1999 ACM Finals, Problem E - Trade on Verweggistan</title>
+<link rev=made href="mailto:Ed@Tool.com">
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://karrels.org/Ed/ACM/99/prob_e.html">http://karrels.org/Ed/ACM/99/prob_e.html (2023-10-03 11:50)</a> (Wayback snapshot 2023-10-03 11:50; website copy, 97 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/ncna-1993.html">ncna-1993</a> &middot; <a href="https://web.archive.org/web/20231003115043/http://karrels.org/Ed/ACM/99/prob_e.html">wayback</a> &middot; <a href="http://karrels.org/Ed/ACM/99/prob_e.html">live</a></div>
+
+
+<em>Not an official ACM page</em>
+<br>
+[<a href="7d2742ff4f61077e.html"> Problem F </a>
+ | <a href="b021c9b94fa3859e.html">1999 ACM Finals problem set</a>
+ | <a href="f8222c9c56674816.html">My ACM problem archive</a>
+ | <a href="https://web.archive.org/web/20231003115043/http://www.karrels.org/Ed/index.html">my home page</a>]
+<hr>
+
+<center>
+<font size=+1>The 23<sup>rd</sup> Annual</font><br>
+<font size=+2>ACM International Collegiate<br>
+Programming Contest<br>
+WORLD FINALS</font><br>
+sponsored by <img src="https://web.archive.org/web/20231003115043/http://karrels.org/Ed/ACM/99/bigblue.gif" width=91 height=40 alt="IBM" align=top>
+</center>
+<br>
+<br>
+
+<center>
+<h2>
+Problem E <br>
+Trade on Verweggistan
+</h2>
+</center>
+<br>
+
+Since the days of Peter Stuyvesant and Abel Tasman, Dutch merchants
+have been traveling all over the world to buy and sell goods. Once
+there was some trade on Verweggistan, but it ended after a short
+time. After reading this story you will understand why.
+<p>
+
+At that time Verweggistan was quite popular, because it was the only
+place in the world where people knew how to make a 'prul'. The end of
+the trade on Verweggistan meant the end of the trade in pruls (or
+'prullen', as the Dutch plural said), and very few people nowadays
+know what a prul actually is.
+<p>
+
+Pruls were manufactured in workyards. Whenever a prul was finished it
+was packed in a box, which was then placed on top of the pile of
+previously produced pruls. On the side of each box the price was
+written. The price depended on the time it took to manufacture the
+prul. If all went well, a prul would cost one or two florins, but on a
+bad day the price could easily rise to 15 florins or more. This had
+nothing to do with quality; all pruls had the same value.
+<p>
+
+In those days pruls sold for 10 florins each in
+Holland. Transportation costs were negligible since the pruls were
+taken as extra on ships that would sail anyway. When a Dutch merchant
+went to Verweggistan, he had a clear purpose: buy pruls, sell them in
+Holland, and maximize his profits. Unfortunately, the Verweggistan way
+of trading pruls made this more complicated than one would think.
+<p>
+
+One would expect that merchants would simply buy the cheapest pruls,
+and the pruls that cost more than 10 florins would remain
+unsold. Unfortunately, all workyards on Verweggistan sold their pruls
+in a particular order. The box on top of the pile was sold first, then
+the second one from the top, and so on. So even if the fifth box from
+the top was the cheapest one, a merchant would have to buy the other
+four boxes above to obtain it.
+<p>
+
+As you can imagine, this made it quite difficult for the merchants to
+maximize their profits by buying the right set of pruls. Not having
+computers to help with optimization, they quickly lost interest in
+trading pruls at all.
+<p>
+
+In this problem, you are given the description of several workyard
+piles. You have to calculate the maximum profit a merchant can obtain
+by buying pruls from the piles according to the restrictions given
+above. In addition, you have to determine the number of pruls he has
+to buy to achieve this profit.
+<p>
+
+<h3>Input</h3>
+
+The input describes several test cases. The first line of input for each test case contains a single integer <em>w</em>, the number of workyards in the test case (1 &lt;= <em>w</em> &lt;= 50).
+<p>
+
+This is followed by <em>w</em> lines, each describing a pile of
+pruls. The first number in each line is the number <em>b</em> of boxes
+in the pile (0 &lt;= <em>b</em> &lt;= 20). Following it are <em>b</em>
+positive integers, indicating the prices (in florins) of the pruls in
+the stack, given from top to bottom.
+<p>
+
+The input is terminated by a description starting with <em>w</em> =
+0. This description should not be processed.
+<p>
+
+<h3>Output</h3>
+
+For each test case, print the case number (1, 2, ...). Then print two
+lines, the first containing the maximum profit the merchant can
+achieve. The second line should specify the number of pruls the
+merchant has to buy to obtain this profit. If this number is not
+uniquely determined, print the possible values in increasing order. If
+there are more than ten possible values, print only the 10 smallest.
+<p>
+
+Display a blank line between test cases.
+<p>
+
+<h3>Sample Input</h3>
+<pre>
+1
+6 12 3 10 7 16 5
+2
+5 7 3 11 9 10
+9 1 2 3 4 10 16 10 4 16
+0
+</pre>
+
+<h3>Output for the Sample Input</h3>
+<pre>
+Workyards 1
+Maximum profit is 8.
+Number of pruls to buy: 4
+
+Workyards 2
+Maximum profit is 40.
+Number of pruls to buy: 6 7 8 9 10 12 13
+</pre>
+
+<hr>
+This page maintained by <a href="mailto:Ed@Tool.com">
+Ed Karrels</a>.<br>
+Last updated December 7, 1999
+</body>
+</html>

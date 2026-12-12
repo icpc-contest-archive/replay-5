@@ -1,0 +1,107 @@
+<html>
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://acm.xidian.edu.cn/problem.php?id=1007">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>易碎的鸟蛋</title>
+	<link rel=stylesheet href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/template/bs/hoj.css" type='text/css'>
+     <link rel="next" href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/submitpage.php?id=1007">
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://acm.xidian.edu.cn/problem.php?id=1007">http://acm.xidian.edu.cn/problem.php?id=1007 (2019-08-17 15:52)</a> (Wayback snapshot 2019-08-17 15:52; website copy, 148 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/xian-2006.html">xian-2006</a> &middot; <a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/problem.php?id=1007">wayback</a> &middot; <a href="http://acm.xidian.edu.cn/problem.php?id=1007">live</a></div>
+
+<div id="wrapper">
+	<div id=head>
+<h2><img id=logo src="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/template/bs/image/logo.png"><span class="red">Xidian Programming Contest Online Judge</span></h2>
+</div><!--end head-->
+<div id=subhead>
+	  <div id=menu class=navbar>
+	  		<a  class='btn'  href="9b9b054857d8438b.html"><i class="icon-home"></i>
+		主页						
+		</a>
+		
+		<a  class='btn '  href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/discuss/discuss.php">
+		<i class="icon-comment"></i>讨论版</a>
+		<a  class='btn ' href="53777a8691ec0e78.html">
+		<i class="icon-question-sign"></i>问题</a>
+		
+	  <!-- <a  class='btn </*?php if ($url=="submitpage.php") echo " $ACTIVE";?>' href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/submitpage.php">
+		<i class="icon-pencil"></i></*?php echo "编辑器"?></a>
+		-->
+		<a  class='btn ' href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/status.php">
+		<i class="icon-check"></i>状态</a>
+		
+		<a class='btn ' href="e7912f4e130a5ce3.html">
+		<i class="icon-signal"></i>排名</a>
+		
+		<a class='btn '  href="f42097f31394d527.html">
+		<i class="icon-fire"></i>竞赛&作业</a>
+		
+		<a class='btn ' href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/recent-contest.php">
+		<i class="icon-share"></i>名校联赛</a>
+		
+		
+		<a class='btn ' href="7041d7a0abbd9542.html">
+                <i class="icon-info-sign"></i>常见问答</a>
+
+		<!-- <a class='btn ' href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/wiki"> -->
+                <!-- <i class="icon-comment"></i>Wiki</a> -->
+							  
+		<span div class='btn '  style="color:1a5cc8" id="dict_status"></span>
+					 
+					  
+					  
+			</div><!--end menu-->
+<div id=profile >
+
+</div><!--end profile-->
+</div><!--end subhead-->
+<div id=broadcast class="container">
+<marquee id=broadcast scrollamount=1 direction=up scrolldelay=250 onMouseOver='this.stop()' onMouseOut='this.start()';>
+  </marquee>
+</div>
+<br>
+
+<div id=main>
+	
+	<title>问题 1007. -- 易碎的鸟蛋</title><center><h2>1007: 易碎的鸟蛋</h2><span class=green>时间限制: </span>1 Sec&nbsp;&nbsp;<span class=green>内存限制: </span>128 MB<br><span class=green>提交: </span>569&nbsp;&nbsp;<span class=green>解决: </span>129<br>[<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/submitpage.php?id=1007">提交</a>][<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/problemstatus.php?id=1007">状态</a>][<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1007">讨论版</a>]</center><h2>题目描述</h2><div class=content><p>&nbsp;你们知道吗？西电的跳楼塔上面有一个鸟巢。某SXBK的教授对这个鸟巢很感兴趣。经过仔细观察，他发现鸟巢中有若干枚蛋。于是他想利用这些蛋做一个试验。测试一下蛋的坚固程度。这些蛋应该是具有相同的坚硬度。存在一个非负整数E，如果从塔的第E层往下扔蛋，蛋不会破，但如果从第E＋1层（包括高于E＋1层）扔，蛋就会破。你要做一组试验，来找出E。最简单的方法是一层层试。但是你有多个蛋是，不必用笨方法，可以用更少的次数找出E。注意这里的次数都是指对你的方法的最坏情况且蛋破了就不能再用，还有E可以取0(直接放在地上蛋蛋是不会破的)。如果实验到了最高层蛋还不破，则认为E取最高层的层数。。</p></div><h2>输入</h2><div class=content><p>一行，蛋的个数n和楼的层数n，k&lt;=1000。（中间一个空格）。</p>
+<p>请一直处理到文件结束。</p>
+<p></p></div><h2>输出</h2><div class=content><p>最少实验次数。</p>
+<p></p></div><h2>样例输入</h2>
+			<pre class=content><span class=sampledata>1 10
+2 5</span></pre><h2>样例输出</h2>
+			<pre class=content><span class=sampledata>10
+3</span></pre><h2>提示</h2>
+			<div class=content><p><p>对于第二个样例，第一次把一个蛋从三楼扔下去，如果破了就把另一个蛋从一楼开始向上测试，如果没破就从四楼开始向上测试，最坏情况下需要测试三次。</p><br />
+<p></p></p></div><h2>来源</h2>
+			<div class=content><p><a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/problemset.php?search=腾讯2015复试面试题">腾讯2015复试面试题</a></p></div><center>[<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/submitpage.php?id=1007">提交</a>][<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/problemstatus.php?id=1007">状态</a>][<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/discuss/discuss.php?pid=1007">讨论版</a>]</center><div id=foot>
+	<span class=center>
+	
+			<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/setlang.php?lang=ko">한국어</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/setlang.php?lang=cn">中文</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/setlang.php?lang=fa">فارسی</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/setlang.php?lang=en">English</a>&nbsp;
+		<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/setlang.php?lang=th">ไทย</a>	<br>
+		
+	
+		Anything about the Problems, Please Contact Admin:<a href="mailto:greenty1208@foxmail.com">admin</a>
+		
+		
+		<br>
+		All Copyright Reserved 2010-2019 <a href="9b9b054857d8438b.html">Xidian Programming Contest Online Judge</a> TEAM<br>
+		<a href="https://web.archive.org/web/20190817155226/http://acm.xidian.edu.cn/gpl-2.0.txt"><span class=green>GPL2.0</span></a> 2003-2014 <a href="https://web.archive.org/web/20190817155226/https://github.com/zhblue/hustoj">HUSTOJ Project</a> TEAM<br>
+		
+     	
+	
+</span>
+
+</div><!--end foot-->
+</div><!--end main-->
+</div><!--end wrapper-->
+</body>
+</html>
+<!--not cached-->
+

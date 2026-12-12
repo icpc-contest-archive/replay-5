@@ -1,0 +1,466 @@
+<meta charset="utf-8">
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://acm2008.scusa.lsu.edu/results/problems/4.cpp.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+<!-- Generator: GNU source-highlight 2.4
+by Lorenzo Bettini
+http://www.lorenzobettini.it
+http://www.gnu.org/software/src-highlite -->
+<pre><tt><b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;string.h&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;algorithm&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iostream&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;iomanip&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;limits&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;vector&gt;</font>
+<b><font color="#000080">#include</font></b> <font color="#FF0000">&lt;set&gt;</font>
+
+<b><font color="#0000FF">using</font></b> <b><font color="#0000FF">namespace</font></b> std<font color="#990000">;</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: If compiled -DDEBUG, the program will print the computed water</font></i>
+<i><font color="#9A1900"> * layout to stderr for each of the four rotations. If compiled -DSTEP, it</font></i>
+<i><font color="#9A1900"> * will print an intermediate grid state showing the puddle id assignments</font></i>
+<i><font color="#9A1900"> * after scanning each row of the grid. The -DSTEP can be used to trace the</font></i>
+<i><font color="#9A1900"> * execution of the algorithm.</font></i>
+<i><font color="#9A1900"> */</font></i>
+
+<i><font color="#9A1900">/* SANITY CHECK: assertion macro for verifying input data and internal state */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>e<font color="#990000">)</font> <font color="#FF0000">{</font> <b><font color="#0000FF">if</font></b><font color="#990000">(!(</font>e<font color="#990000">))</font> <font color="#FF0000">{</font> cerr <font color="#990000">&lt;&lt;</font> #e <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font> <b><font color="#0000FF">throw</font></b><font color="#990000">;</font> <font color="#FF0000">}</font> <font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Maximum integer value used to represent closed walls in the grid */</font></i>
+<b><font color="#000080">#define</font></b> <b><font color="#000000">MAXINT </font></b><font color="#990000">(</font>numeric_limits<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;::</font><b><font color="#000000">max</font></b><font color="#990000">())</font>
+
+<i><font color="#9A1900">/* Max width/height of a Stick-Tite construction */</font></i>
+<b><font color="#000080">#define</font></b> MAXSIZE <font color="#993399">40</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * This array type holds the initial input layout and the intermediate states</font></i>
+<i><font color="#9A1900"> * of the board as the computation proceeds. A 0 indicates an empty space (</font></i>
+<i><font color="#9A1900"> * either one that can't hold water or one that hasn't been analyzed yet). A</font></i>
+<i><font color="#9A1900"> * MAXINT indicates a space with a Stick-Tite bock. Any number in between</font></i>
+<i><font color="#9A1900"> * identifies a puddle. The structure is scanned bottom to top and independant</font></i>
+<i><font color="#9A1900"> * puddles are assigned numbers starting from 1.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> <font color="#009900">int</font> grid_t<font color="#990000">[</font>MAXSIZE<font color="#990000">][</font>MAXSIZE<font color="#990000">];</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * This data structure maps each puddle id number to the maximum water height</font></i>
+<i><font color="#9A1900"> * the puddle can achieve. This is necessary to account for the effect of</font></i>
+<i><font color="#9A1900"> * static water pressure which causes all connected pools to drain down to the</font></i>
+<i><font color="#9A1900"> * same height as the lowest opening in any of the connected pools.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<b><font color="#0000FF">typedef</font></b> set<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> heightset_t<font color="#990000">;</font>
+
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font>
+<i><font color="#9A1900">/* </font></i>
+<i><font color="#9A1900"> * DEBUG ONLY: Print out (to stderr) the current state of the grid. In "water"</font></i>
+<i><font color="#9A1900"> * mode all the puddles that have a defined height (i.e. that are not totally</font></i>
+<i><font color="#9A1900"> * enclosed) are marked with a ~ character. If "water" is false then  it prints</font></i>
+<i><font color="#9A1900"> * the  numbers that show how puddles have been identified and grouped together.</font></i>
+<i><font color="#9A1900"> * The first 9 puddles are printed as ASCII digits. Any higher numbers than that</font></i>
+<i><font color="#9A1900"> * are printed as capital letters A-Z. Any higher than that is printed as a ?</font></i>
+<i><font color="#9A1900"> * since we would need two characters to represent the space.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">print_grid</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">bool</font> water<font color="#990000">,</font>
+    heightset_t <font color="#990000">&amp;</font>heightset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"   "</font><font color="#990000">;</font>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> col <font color="#990000">%</font> <font color="#993399">10</font><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <b><font color="#000000">setw</font></b><font color="#990000">(</font><font color="#993399">2</font><font color="#990000">)</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> id <font color="#990000">=</font> grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+            
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"."</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">==</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"X"</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>water<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>heightset<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>id<font color="#990000">)</font> <font color="#990000">!=</font> heightset<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">'~'</font><font color="#990000">;</font>
+                <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">'.'</font><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">&gt;=</font> <font color="#993399">1</font> <font color="#990000">&amp;&amp;</font> id <font color="#990000">&lt;=</font> <font color="#993399">9</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font><font color="#009900">char</font><font color="#990000">)</font> <font color="#990000">(</font><font color="#FF0000">'0'</font> <font color="#990000">+</font> id<font color="#990000">);</font>
+                <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">&gt;=</font> <font color="#993399">10</font> <font color="#990000">&amp;&amp;</font> id <font color="#990000">&lt;=</font> <font color="#993399">36</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#990000">(</font><font color="#009900">char</font><font color="#990000">)</font> <font color="#990000">(</font><font color="#FF0000">'A'</font> <font color="#990000">+</font> id <font color="#990000">-</font> <font color="#993399">10</font><font color="#990000">);</font>
+                <font color="#FF0000">}</font> <b><font color="#0000FF">else</font></b> <font color="#FF0000">{</font>
+                    cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">'?'</font><font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>                
+        <font color="#FF0000">}</font>
+        cerr <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+<b><font color="#000080">#endif</font></b>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Count and return the total number of grid cells that will hold water. This</font></i>
+<i><font color="#9A1900"> * function counts all cells marked as belonging to a puddle but only if that</font></i>
+<i><font color="#9A1900"> * puddle id has already reached its maximum height (i.e. it's not completely</font></i>
+<i><font color="#9A1900"> * enclosed).</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">count_water</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> height<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> heightset_t <font color="#990000">&amp;</font>heightset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> total <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> id <font color="#990000">=</font> grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+            
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">!=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> id <font color="#990000">!=</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>heightset<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>id<font color="#990000">)</font> <font color="#990000">!=</font> heightset<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                    total<font color="#990000">++;</font>
+                <font color="#FF0000">}</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> total<font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Since grid[row][col] contains an open space, this space sets the maximum</font></i>
+<i><font color="#9A1900"> * height of any pool below it (and to the lower left and right). Setting the</font></i>
+<i><font color="#9A1900"> * max height of the pool will prevent it from growing any further since it</font></i>
+<i><font color="#9A1900"> * would always drain out through this open space.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">check_height</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> col<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font>
+    heightset_t <font color="#990000">&amp;</font>heightset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> id<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Check directly below */</font></i>
+    id <font color="#990000">=</font> grid<font color="#990000">[</font>row <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font>col<font color="#990000">];</font>        
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">!=</font> MAXINT <font color="#990000">&amp;&amp;</font> id <font color="#990000">!=</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        heightset<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>id<font color="#990000">);</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Check in the lower left */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>col <font color="#990000">&gt;=</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        id <font color="#990000">=</font> grid<font color="#990000">[</font>row <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font>col <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">];</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">!=</font> MAXINT <font color="#990000">&amp;&amp;</font> id <font color="#990000">!=</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            heightset<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>id<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Check in the lower right */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>col <font color="#990000">&lt;</font> width <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        id <font color="#990000">=</font> grid<font color="#990000">[</font>row <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">][</font>col <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">];</font>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">!=</font> MAXINT <font color="#990000">&amp;&amp;</font> id <font color="#990000">!=</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+            heightset<font color="#990000">.</font><b><font color="#000000">insert</font></b><font color="#990000">(</font>id<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * When a puddle is being merged, this function helps with merging any other</font></i>
+<i><font color="#9A1900"> * previously separate puddles connected to us. Given a merge id and a location</font></i>
+<i><font color="#9A1900"> * in the grid to start merging from, this function uses a recursive flood</font></i>
+<i><font color="#9A1900"> * fill to merge any other connected puddles by assigning the merge id to them.</font></i>
+<i><font color="#9A1900"> * The recursion stops when a wall, empty space, or an already merged grid</font></i>
+<i><font color="#9A1900"> * cell is hit, and the recursion continues across any cells with puddle ids</font></i>
+<i><font color="#9A1900"> * that are not yet merged.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">merge_recursive</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> col<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> merge<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* The 8 possible adjacent locations encoded into row, col offsets */</font></i>
+    <font color="#009900">int</font> rowoff<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">0</font><font color="#990000">,</font>  <font color="#993399">0</font><font color="#990000">,</font>  <font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+    <font color="#009900">int</font> coloff<font color="#990000">[]</font> <font color="#990000">=</font> <font color="#FF0000">{</font> <font color="#993399">0</font><font color="#990000">,</font>  <font color="#993399">0</font><font color="#990000">,</font>  <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font>  <font color="#993399">1</font><font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font> <font color="#FF0000">}</font><font color="#990000">;</font>
+
+    <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">     * Stop recursion on out of bounds. There's no max height check here</font></i>
+<i><font color="#9A1900">     * because there will always be a floor beneath us; otherwise the puddle</font></i>
+<i><font color="#9A1900">     * above that initiated the merge in the first place would have never</font></i>
+<i><font color="#9A1900">     * formed.</font></i>
+<i><font color="#9A1900">     */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>row <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> col <font color="#990000">&lt;</font> <font color="#993399">0</font> <font color="#990000">||</font> col <font color="#990000">&gt;=</font> width<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <i><font color="#9A1900">/* Merge current grid cell */</font></i>
+    grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> merge<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Merge current grid cell and recurse in every direction */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> dir <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> dir <font color="#990000">&lt;</font> <font color="#993399">8</font><font color="#990000">;</font> dir<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> newrow <font color="#990000">=</font> row <font color="#990000">+</font> rowoff<font color="#990000">[</font>dir<font color="#990000">];</font>
+        <font color="#009900">int</font> newcol <font color="#990000">=</font> col <font color="#990000">+</font> coloff<font color="#990000">[</font>dir<font color="#990000">];</font>
+        <font color="#009900">int</font> id <font color="#990000">=</font> grid<font color="#990000">[</font>newrow<font color="#990000">][</font>newcol<font color="#990000">];</font>
+        
+        <i><font color="#9A1900">/* Stop recursion on wall, empty space, or already merged puddle */</font></i>
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">==</font> <font color="#993399">0</font> <font color="#990000">||</font> id <font color="#990000">==</font> MAXINT <font color="#990000">||</font> id <font color="#990000">==</font> merge<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">continue</font></b><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+        
+        <b><font color="#000000">merge_recursive</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> newrow<font color="#990000">,</font> newcol<font color="#990000">,</font> width<font color="#990000">,</font> merge<font color="#990000">);</font>
+    <font color="#FF0000">}</font>    
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* </font></i>
+<i><font color="#9A1900"> * Return true if the grid location (row, col) really is a hole that will let</font></i>
+<i><font color="#9A1900"> * water drain out. Return false if the location is a wall since a wall will</font></i>
+<i><font color="#9A1900"> * always support water. If the location is another pool, then return true</font></i>
+<i><font color="#9A1900"> * (can't hold water) if the other pool has already reached its max height;</font></i>
+<i><font color="#9A1900"> * otherwise return false (will hold water) because the other pool is still</font></i>
+<i><font color="#9A1900"> * allowed to increase in height. If another pool is present, we also set</font></i>
+<i><font color="#9A1900"> * the "merge" variable to its id so that the pool above can be assigned the</font></i>
+<i><font color="#9A1900"> * same id as this one. This merging behavior is necessary to "transfer"</font></i>
+<i><font color="#9A1900"> * max height information (i.e. static water pressure acts on all connected</font></i>
+<i><font color="#9A1900"> * pools).</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">bool</font> <b><font color="#000000">check_hole</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> col<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>merge<font color="#990000">,</font>
+    heightset_t <font color="#990000">&amp;</font>heightset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> id <font color="#990000">=</font> grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">];</font>
+
+    <i><font color="#9A1900">/* If hole drains into empty space, then this pool can't hold water */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If there is a solid wall beneath us, then it'll hold water */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">==</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* If pool beneath us reached it's max height, then it can't hold water */</font></i>
+    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>heightset<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>id<font color="#990000">)</font> <font color="#990000">!=</font> heightset<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">true</font></b><font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Since the pool beneath can still grow; merge and use common id */</font></i>     
+    merge <font color="#990000">=</font> id<font color="#990000">;</font>
+    <b><font color="#0000FF">return</font></b> <b><font color="#0000FF">false</font></b><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Rotate the entire grid 90 degrees to the right. While at it, all puddle</font></i>
+<i><font color="#9A1900"> * ids are reset back to 0 (i.e. empty spaces) to prepare for the next</font></i>
+<i><font color="#9A1900"> * analysis round. The width and height are also swapped to reflect the</font></i>
+<i><font color="#9A1900"> * new geometry. Finally, a local temporary grid copy is used while performing</font></i>
+<i><font color="#9A1900"> * the rotation.</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">rotate_grid</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>width<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>height<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    grid_t temp<font color="#990000">;</font>
+    <b><font color="#000000">swap</font></b><font color="#990000">(</font>width<font color="#990000">,</font> height<font color="#990000">);</font>
+    <b><font color="#000000">memcpy</font></b><font color="#990000">(</font>temp<font color="#990000">,</font> grid<font color="#990000">,</font> <b><font color="#0000FF">sizeof</font></b><font color="#990000">(</font>grid_t<font color="#990000">));</font>
+
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <font color="#009900">int</font> oldid <font color="#990000">=</font> temp<font color="#990000">[</font>width <font color="#990000">-</font> col <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">][</font>row<font color="#990000">];</font>                    
+            grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> oldid <font color="#990000">==</font> MAXINT <font color="#990000">?</font> MAXINT <font color="#990000">:</font> <font color="#993399">0</font><font color="#990000">;</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900"> * Scan across (from left to right) a single "row" in the "grid" and mark any</font></i>
+<i><font color="#9A1900"> * puddles that can potentially hold water. To hold water, the puddle must have</font></i>
+<i><font color="#9A1900"> * walls and it must not have any holes that drain into empty space. The grid</font></i>
+<i><font color="#9A1900"> * locations of the puddle are marked with "count" and the the global "count"</font></i>
+<i><font color="#9A1900"> * is incremented so the next puddle can get a unique number. If the puddle</font></i>
+<i><font color="#9A1900"> * does have holes but they drain into another puddle beneath, then this</font></i>
+<i><font color="#9A1900"> * puddle may or may not merge with the one below (see check_hole).</font></i>
+<i><font color="#9A1900"> */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">scan_line</font></b><font color="#990000">(</font>grid_t grid<font color="#990000">,</font> <font color="#009900">int</font> row<font color="#990000">,</font> <font color="#009900">int</font> width<font color="#990000">,</font> <font color="#009900">int</font> <font color="#990000">&amp;</font>count<font color="#990000">,</font>
+    heightset_t <font color="#990000">&amp;</font>heightset<font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> start<font color="#990000">,</font> end <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Keep running until the entire row is analyzed */</font></i>
+    <b><font color="#0000FF">while</font></b><font color="#990000">(</font>end <font color="#990000">&lt;</font> width<font color="#990000">)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> merge <font color="#990000">=</font> MAXINT<font color="#990000">;</font>
+
+        <i><font color="#9A1900">/* Skip over blank spaces that can't hold any water */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>start <font color="#990000">=</font> end<font color="#990000">;</font> start <font color="#990000">&lt;</font> width<font color="#990000">;</font> start<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>grid<font color="#990000">[</font>row<font color="#990000">][</font>start<font color="#990000">]</font> <font color="#990000">==</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            <b><font color="#000000">check_height</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row<font color="#990000">,</font> start<font color="#990000">,</font> width<font color="#990000">,</font> heightset<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/* Skip over the solid wall that will hold the water in */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(;</font> start <font color="#990000">&lt;</font> width<font color="#990000">;</font> start<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>grid<font color="#990000">[</font>row<font color="#990000">][</font>start<font color="#990000">]</font> <font color="#990000">==</font> <font color="#993399">0</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Check for any holes beneath this row. Note that we don't have to</font></i>
+<i><font color="#9A1900">         * check the lower-right space because the next loop iteration will</font></i>
+<i><font color="#9A1900">         * take care of that. If no holes are found and we find a wall to the</font></i>
+<i><font color="#9A1900">         * right of the pool, then we can mark the pool with either a new</font></i>
+<i><font color="#9A1900">         * "count" id or we can merge it with the pool beneath us.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font>end <font color="#990000">=</font> start<font color="#990000">;</font> end <font color="#990000">&lt;</font> width<font color="#990000">;</font> end<font color="#990000">++)</font> <font color="#FF0000">{</font>
+
+            <i><font color="#9A1900">/* Check for holes diretly beneath and to the lower left */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">check_hole</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> end<font color="#990000">,</font> merge<font color="#990000">,</font> heightset<font color="#990000">))</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font><b><font color="#000000">check_hole</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row <font color="#990000">+</font> <font color="#993399">1</font><font color="#990000">,</font> end <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">,</font> merge<font color="#990000">,</font> heightset<font color="#990000">))</font> <font color="#FF0000">{</font>
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">             * If new wall found to hold the right side of the puddle, then mark</font></i>
+<i><font color="#9A1900">             * the [start, end) interval on this as either a new or a merged</font></i>
+<i><font color="#9A1900">             * puddle. If merging this puddle with one below, there may also</font></i>
+<i><font color="#9A1900">             * be other unrelated puddles under this one, therefore we have to</font></i>
+<i><font color="#9A1900">             * descent and merge those to ourselves as well.</font></i>
+<i><font color="#9A1900">             */</font></i>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>grid<font color="#990000">[</font>row<font color="#990000">][</font>end<font color="#990000">]</font> <font color="#990000">==</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+                <font color="#009900">int</font> id <font color="#990000">=</font> merge<font color="#990000">;</font>
+            
+                <i><font color="#9A1900">/* If not merging, use the next higher "count" as puddle id */</font></i>
+                <b><font color="#0000FF">if</font></b><font color="#990000">(</font>merge <font color="#990000">==</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+                    count<font color="#990000">++;</font>
+                    id <font color="#990000">=</font> count<font color="#990000">;</font>
+                <font color="#FF0000">}</font>
+                
+                <i><font color="#9A1900">/* Mark this puddle as viable */</font></i>
+                <b><font color="#0000FF">for</font></b><font color="#990000">(;</font> start <font color="#990000">&lt;</font> end<font color="#990000">;</font> start<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                    grid<font color="#990000">[</font>row<font color="#990000">][</font>start<font color="#990000">]</font> <font color="#990000">=</font> id<font color="#990000">;</font>
+                    
+                    <i><font color="#9A1900">/* If merging, recursively merge all puddles below */</font></i>
+                    <b><font color="#0000FF">if</font></b><font color="#990000">(</font>merge <font color="#990000">==</font> id<font color="#990000">)</font> <font color="#FF0000">{</font>
+                        <b><font color="#000000">merge_recursive</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row<font color="#990000">,</font> start<font color="#990000">,</font> width<font color="#990000">,</font> id<font color="#990000">);</font>
+                    <font color="#FF0000">}</font>
+                <font color="#FF0000">}</font>
+                
+                <b><font color="#0000FF">break</font></b><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+        
+        <i><font color="#9A1900">/* If pool couldn't hold water, set max height for pools below */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> start<font color="#990000">;</font> i <font color="#990000">&lt;</font> end<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#000000">check_height</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row<font color="#990000">,</font> i<font color="#990000">,</font> width<font color="#990000">,</font> heightset<font color="#990000">);</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Correct any pools that may have grown too high too early */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> width<font color="#990000">;</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> id <font color="#990000">=</font> grid<font color="#990000">[</font>row<font color="#990000">][</font>i<font color="#990000">];</font>
+        
+        <b><font color="#0000FF">if</font></b><font color="#990000">(</font>id <font color="#990000">!=</font> <font color="#993399">0</font> <font color="#990000">&amp;&amp;</font> id <font color="#990000">!=</font> MAXINT<font color="#990000">)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">if</font></b><font color="#990000">(</font>heightset<font color="#990000">.</font><b><font color="#000000">find</font></b><font color="#990000">(</font>id<font color="#990000">)</font> <font color="#990000">!=</font> heightset<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">())</font> <font color="#FF0000">{</font>
+                grid<font color="#990000">[</font>row<font color="#990000">][</font>i<font color="#990000">]</font> <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+    <font color="#FF0000">}</font>
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Main body of program */</font></i>
+<font color="#009900">void</font> <b><font color="#000000">process</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <font color="#009900">int</font> data_num<font color="#990000">,</font> data_idx<font color="#990000">;</font>
+
+    <i><font color="#9A1900">/* Read how many data sets to process */</font></i>
+    cin <font color="#990000">&gt;&gt;</font> data_num<font color="#990000">;</font>
+    
+    <i><font color="#9A1900">/* Process each data set separately */</font></i>
+    <b><font color="#0000FF">for</font></b><font color="#990000">(</font>data_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> data_idx <font color="#990000">&lt;</font> data_num<font color="#990000">;</font> data_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+        <font color="#009900">int</font> height<font color="#990000">,</font> width<font color="#990000">,</font> count <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font>
+        vector<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;</font> results<font color="#990000">;</font>
+        grid_t grid<font color="#990000">;</font>
+                
+        cin <font color="#990000">&gt;&gt;</font> height <font color="#990000">&gt;&gt;</font> width<font color="#990000">;</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> height <font color="#990000">&amp;&amp;</font> height <font color="#990000">&lt;=</font> MAXSIZE<font color="#990000">);</font>
+        <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font><font color="#993399">1</font> <font color="#990000">&lt;=</font> width <font color="#990000">&amp;&amp;</font> width <font color="#990000">&lt;=</font> MAXSIZE<font color="#990000">);</font>
+        
+        <i><font color="#9A1900">/*</font></i>
+<i><font color="#9A1900">         * Read in the input layout but convert "." spacezs to 0 and "X" to</font></i>
+<i><font color="#9A1900">         * MAXINT. During the analysis phase, as puddles get identified they</font></i>
+<i><font color="#9A1900">         * are assigned integers starting from 1.</font></i>
+<i><font color="#9A1900">         */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> row <font color="#990000">&lt;</font> height<font color="#990000">;</font> row<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <font color="#009900">char</font> c<font color="#990000">;</font>
+                
+                cin <font color="#990000">&gt;&gt;</font> c<font color="#990000">;</font>
+                <b><font color="#000000">ASSERT</font></b><font color="#990000">(</font>c <font color="#990000">==</font> <font color="#FF0000">'.'</font> <font color="#990000">||</font> c <font color="#990000">==</font> <font color="#FF0000">'X'</font><font color="#990000">);</font>
+                grid<font color="#990000">[</font>row<font color="#990000">][</font>col<font color="#990000">]</font> <font color="#990000">=</font> c <font color="#990000">==</font> <font color="#FF0000">'.'</font> <font color="#990000">?</font> <font color="#993399">0</font> <font color="#990000">:</font> MAXINT<font color="#990000">;</font>                
+            <font color="#FF0000">}</font>
+        <font color="#FF0000">}</font>
+                
+        <i><font color="#9A1900">/* Analyze the grid from each of the four directions */</font></i>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> rot_idx <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> rot_idx <font color="#990000">&lt;</font> <font color="#993399">4</font><font color="#990000">;</font> rot_idx<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            heightset_t heightset<font color="#990000">;</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Initial layout (rotation "</font> <font color="#990000">&lt;&lt;</font> rot_idx <font color="#990000">&lt;&lt;</font> <font color="#FF0000">")"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">print_grid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">,</font> <b><font color="#0000FF">false</font></b><font color="#990000">,</font> heightset<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>        
+            <i><font color="#9A1900">/* Scan from bottom to top identifying all puddles */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> row <font color="#990000">=</font> height <font color="#990000">-</font> <font color="#993399">2</font><font color="#990000">;</font> row <font color="#990000">&gt;=</font> <font color="#993399">0</font><font color="#990000">;</font> row<font color="#990000">--)</font> <font color="#FF0000">{</font>
+                <b><font color="#000000">scan_line</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> row<font color="#990000">,</font> width<font color="#990000">,</font> count<font color="#990000">,</font> heightset<font color="#990000">);</font>
+<b><font color="#000080">#ifdef</font></b> STEP
+                cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Scanning row "</font> <font color="#990000">&lt;&lt;</font> row <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+                <b><font color="#000000">print_grid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">,</font> <b><font color="#0000FF">false</font></b><font color="#990000">,</font> heightset<font color="#990000">);</font>
+<b><font color="#000080">#endif</font></b>        
+            <font color="#FF0000">}</font>
+
+            <i><font color="#9A1900">/* Assign max heights to any puddles open at the top */</font></i>
+            <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> col <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> col <font color="#990000">&lt;</font> width<font color="#990000">;</font> col<font color="#990000">++)</font> <font color="#FF0000">{</font>
+                <b><font color="#000000">check_height</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> <font color="#990000">-</font><font color="#993399">1</font><font color="#990000">,</font> col<font color="#990000">,</font> width<font color="#990000">,</font> heightset<font color="#990000">);</font>
+            <font color="#FF0000">}</font>
+
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font>
+            cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Water layout (rotation "</font> <font color="#990000">&lt;&lt;</font> rot_idx <font color="#990000">&lt;&lt;</font> <font color="#FF0000">")"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+            <b><font color="#000000">print_grid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">,</font> <b><font color="#0000FF">true</font></b><font color="#990000">,</font> heightset<font color="#990000">);</font>        
+<b><font color="#000080">#endif</font></b>
+            <i><font color="#9A1900">/* Count retained water and add to result vector */</font></i>
+            results<font color="#990000">.</font><b><font color="#000000">push_back</font></b><font color="#990000">(</font><b><font color="#000000">count_water</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> height<font color="#990000">,</font> width<font color="#990000">,</font> heightset<font color="#990000">));</font>
+
+            <i><font color="#9A1900">/* Rotate and reset grid for next analysis */</font></i>
+            <b><font color="#000000">rotate_grid</font></b><font color="#990000">(</font>grid<font color="#990000">,</font> width<font color="#990000">,</font> height<font color="#990000">);</font>
+        <font color="#FF0000">}</font>        
+
+
+        <i><font color="#9A1900">/* Print out the results in descending sorted order */</font></i>
+        <b><font color="#000000">sort</font></b><font color="#990000">(</font>results<font color="#990000">.</font><b><font color="#000000">begin</font></b><font color="#990000">(),</font> results<font color="#990000">.</font><b><font color="#000000">end</font></b><font color="#990000">(),</font> greater<font color="#990000">&lt;</font><font color="#009900">int</font><font color="#990000">&gt;());</font>
+        <b><font color="#0000FF">for</font></b><font color="#990000">(</font><font color="#009900">int</font> i <font color="#990000">=</font> <font color="#993399">0</font><font color="#990000">;</font> i <font color="#990000">&lt;</font> results<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">();</font> i<font color="#990000">++)</font> <font color="#FF0000">{</font>
+            cout <font color="#990000">&lt;&lt;</font> results<font color="#990000">[</font>i<font color="#990000">];</font>
+            <b><font color="#0000FF">if</font></b> <font color="#990000">(</font>i <font color="#990000">&lt;</font> results<font color="#990000">.</font><b><font color="#000000">size</font></b><font color="#990000">()</font> <font color="#990000">-</font> <font color="#993399">1</font><font color="#990000">)</font> <font color="#FF0000">{</font>
+                cout <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+            <font color="#FF0000">}</font>
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font>
+            cerr <font color="#990000">&lt;&lt;</font> results<font color="#990000">[</font>i<font color="#990000">]</font> <font color="#990000">&lt;&lt;</font> <font color="#FF0000">" "</font><font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>        
+        <font color="#FF0000">}</font>
+            cout <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#if</font></b> <b><font color="#000000">defined</font></b><font color="#990000">(</font>DEBUG<font color="#990000">)</font> <font color="#990000">||</font> <b><font color="#000000">defined</font></b><font color="#990000">(</font>STEP<font color="#990000">)</font>
+            cerr <font color="#990000">&lt;&lt;</font> endl <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+<b><font color="#000080">#endif</font></b>        
+    <font color="#FF0000">}</font>    
+<font color="#FF0000">}</font>
+
+<i><font color="#9A1900">/* Run program and print out any exceptions that occur */</font></i>
+<font color="#009900">int</font> <b><font color="#000000">main</font></b><font color="#990000">(</font><font color="#009900">void</font><font color="#990000">)</font>
+<font color="#FF0000">{</font>
+    <i><font color="#9A1900">/* Throw exceptions on EOF or failed data extraction in &gt;&gt; operator */</font></i>
+    cin<font color="#990000">.</font><b><font color="#000000">exceptions</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>eofbit <font color="#990000">|</font> ios<font color="#990000">::</font>failbit<font color="#990000">);</font>
+
+    <i><font color="#9A1900">/* Run main body of code */</font></i>
+    <b><font color="#0000FF">try</font></b> <font color="#FF0000">{</font>
+        <b><font color="#000000">process</font></b><font color="#990000">();</font>
+    <font color="#FF0000">}</font>
+    
+    <i><font color="#9A1900">/* Catch unexpected EOF or bad input data */</font></i>
+    <b><font color="#0000FF">catch</font></b><font color="#990000">(</font>ios<font color="#990000">::</font>failure <b><font color="#0000FF">const</font></b> <font color="#990000">&amp;</font>e<font color="#990000">)</font> <font color="#FF0000">{</font>
+        cerr <font color="#990000">&lt;&lt;</font> <font color="#FF0000">"Unexpected EOF or data type mismatch on input"</font> <font color="#990000">&lt;&lt;</font> endl<font color="#990000">;</font>
+    <font color="#FF0000">}</font>
+
+    <b><font color="#0000FF">return</font></b> <font color="#993399">0</font><font color="#990000">;</font>
+<font color="#FF0000">}</font>
+</tt></pre>
+
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="https://acm2008.scusa.lsu.edu/results/problems/4.cpp.html">https://acm2008.scusa.lsu.edu/results/problems/4.cpp.html (2024-06-20 11:29)</a> (Wayback snapshot 2024-06-20 11:29; website copy, 115 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2008.html">scusa-2008</a> &middot; <a href="https://web.archive.org/web/20240620112931/https://acm2008.scusa.lsu.edu/results/problems/4.cpp.html">wayback</a> &middot; <a href="https://acm2008.scusa.lsu.edu/results/problems/4.cpp.html">live</a></div>

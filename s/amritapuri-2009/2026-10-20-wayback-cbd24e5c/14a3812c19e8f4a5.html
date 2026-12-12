@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://icpc.amrita.ac.in/2009/problems/C_Lap_time_in_a_racing_circuit.html">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://icpc.amrita.ac.in/2009/problems/C_Lap_time_in_a_racing_circuit.html">http://icpc.amrita.ac.in/2009/problems/C_Lap_time_in_a_racing_circuit.html (2011-11-27 02:22)</a> (Wayback snapshot 2011-11-27 02:22; website copy, 8 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/amritapuri-2009.html">amritapuri-2009</a> &middot; <a href="https://web.archive.org/web/20111127022223/http://icpc.amrita.ac.in/2009/problems/C_Lap_time_in_a_racing_circuit.html">wayback</a> &middot; <a href="http://icpc.amrita.ac.in/2009/problems/C_Lap_time_in_a_racing_circuit.html">live</a></div>
+
+<h2><strong>
+  <center>
+    ACM-ICPC Asia-Amritapuri Site 2009<br><br>
+    C: Lap time in a racing circuit
+  </center>
+</strong></h2>
+<strong>
+<center>
+  Time Limit :: 8 Seconds
+</center>
+</strong>
+<p> NK, India's lead racing driver, inspected the new race track being  prepared for India's first F1 race. In his notebook, he represented the  race track as consisting of a series of straight lines joined at  vertices. Each straight line represents a straight piece of the track  between successive corners and he noted down these distances. Each  vertex represents a corner and based on the grip of his team's car, he  noted down the maximum speed at which each corner could be taken. At  speeds less than or equal to this speed, when the driver turns the  steering wheel, the direction of velocity changes instantaneously  without any loss in magnitude. </p>
+<p> The track is cyclic and has N corners, numbered 0 to N-1. Ci  represents the maximum speed at which corner i can be taken. The  circuit also has N straight line segments, numbered 0 to N-1, between  these corners. Si represents the distance between corneri and corneri+1. SN-1 represents the distance between cornerN-1 and corner0.  Given the maximum acceleration(A) and maximum deceleration under  braking(B) of the car, NK wants to know what is the fastest lap time  possible if the car starts at rest at corner0. Lap time is measured as the time taken to once again cross corner0. When corner0  is crossed at the end of the lap, the speed of the car should be low  enough that it can be brought to a halt safely by travelling along the  circuit while braking continuously. (NK's team is not so cash filled  that they can crash a car every lap!) </p>
+<h3>Input</h3>
+<p>The first line contains a number T, the number of test cases. The  first line of each test case contains three space separated numbers, N,  A and B. The next line contains N space separated integers representing  C0 ... CN-1. The next line contains N space separated integers representing S0 ... SN-1. </p>
+<h3>Output</h3>
+<p> For each test case output a single line containing the fastest lap time  possible. The answer must have a relative/absolute error of less than 10-6. </p>
+<h3>Sample</h3>
+<p> <strong>Input</strong><br />
+  1<br />
+  3 10 10<br />
+  0 0 0<br />
+  10 10 10<br />
+  <strong>Output</strong><br />
+  6.0<br />
+</p>
+<h3>Constraints</h3>
+<p> 1&lt;= T &lt;=100<br />
+  2&lt;= N &lt;=100<br />
+  0&lt;= Ci &lt;=100 (unit: metre sec-1)<br />
+  1&lt;= Si &lt;=1000 (unit: metre)<br />
+  1&lt;= A, B &lt;= 20 (unit: metre sec-2)<br />
+</p>
+<h3>Notes</h3>
+<p> Do not bother about the values for Si not forming a closed  polygon. The track can curve and cross itself in many ways and NK only  uses straight lines as approximations. </p>
+<ol><li> Some useful equations of motion:<br />
+    v = u + at<br />
+    S = ut + 0.5at2<br />
+    v2 = u2 + 2aS<br />
+    <br />
+    u = initial speed,<br />
+    v = final speed,<br />
+    t = duration of acceleration,<br />
+    a = magnitude of acceleration,<br />
+    S = distance covered</li>
+</ol>
+<p>&nbsp;</p>
+<br><i>
+Problemsetter: Harsha Suryanarayana<br>
+Special thanks to: Nishant Redkar, Adrian Kuegel
+</i>
+</body>
+</html>

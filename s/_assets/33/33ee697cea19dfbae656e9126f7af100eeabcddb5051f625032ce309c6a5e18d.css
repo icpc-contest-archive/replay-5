@@ -1,0 +1,141 @@
+a { 	
+	text-decoration: none;
+	color: DarkRed;
+ }
+
+a:hover {
+	text-decoration: underline; 
+}
+
+body {
+	font-family: Georgia;
+	font-size: 16px;
+	margin: 40px;
+	margin-top: 30px;
+}
+
+.main {
+	margin-left: 2%;
+	margin-right: 2%;
+	padding: 30px;
+	padding-left: 40px;
+	padding-top: -10px;
+	font-size: 16px;
+	border: 1px solid black;
+	border-bottom: 1px solid gray;
+	text-align: justify;
+}
+
+.main_title {
+	margin-left: -15px;
+	margin-bottom: 15px;
+	margin-top: -5px;
+	font-size: 24px;
+	font-weight: bold;
+}
+
+.intro_txt {
+}
+
+.intro_pic {
+	float: right;
+	border: 0px;
+	margin-top: -40px;
+	margin-right: -20px;
+	margin-bottom: 10px;
+}
+
+.name {
+	font-size: 36px; 
+}
+
+.sig {
+	position:relative;
+	top:5px;
+}
+
+.inst {
+	font-size: 20px;
+}
+
+.bq {
+	font-size: 38px;
+	align: bottom;
+}
+
+.proj {
+	font-size: 20px;
+	font-weight: bold;	
+}
+
+.proj_cont {
+	margin: 2%;
+	padding: 2%;
+	background-color: #F0F0F0;	
+	border: 1px dashed black;
+}
+
+.proj_attrib {
+	font-size: 14px;
+}
+
+.sm {
+	font-size: 12px;
+	font-variant: normal;
+	margin-left: 385px;
+	margin-top: 80px;
+}
+
+
+.logo {
+	width: 100%;
+	text-align: right;
+	position:absolute;
+	top: 48px;
+	right: 32px;
+}
+
+.NULLbar {
+	width: 100%;
+	color: Black;
+	height: 2px;
+	margin-top: 1px;
+	background-color: Black;
+}
+
+.NULLwbar {
+	width: 100%;
+	color: Black;
+	height: 15px;
+	background-color: Black;
+}
+
+.nav_container {
+	margin-left: 2%;
+}
+
+.button {
+	margin-right: 4px;
+}
+
+.button_off {
+	padding-right: 20px;
+	padding-left: 20px;
+	border: 1px solid Black;
+	background-color: #F0F0F0;	
+}
+
+.button_on {
+	padding-right: 20px;
+	padding-left: 20px;
+	border: 1px solid black;
+	border-bottom: 1px dashed white;
+}
+
+.foot_txt {
+	width: 100%;
+	margin-top: 0px;
+	font-family: "Courier New" Courier monospace;
+	font-size: 12px;
+	text-align: right;
+}

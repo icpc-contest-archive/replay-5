@@ -1,0 +1,117 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"
+ lang="en" dir="ltr">
+<head>
+<!-- baked by icpc-contest-archive/replay (tools/bake_sites.py) -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/namespace">
+<style>#icpc-archive-banner{position:sticky;top:0;z-index:99999;background:#1a2634;color:#dfe7ee;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:2px solid #4a90d9;text-align:left}#icpc-archive-banner a{color:#8fc1f0}</style>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>keywords:namespace</title>
+<meta name="generator" content="DokuWiki Release 2009-12-25c &quot;Lemming&quot;" />
+<meta name="robots" content="index,follow" />
+<meta name="date" content="2010-09-21T20:04:52-0700" />
+<meta name="keywords" content="keywords,namespace" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/lib/exe/opensearch.php" title="C++ Reference" />
+<link rel="start" href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/index.html" />
+<link rel="contents" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/keywords/namespace?do=index" title="Index" />
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/feed.php" />
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/feed.php?mode=list&amp;ns=keywords" />
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/_export/xhtml/keywords/namespace" />
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="https://web.archive.org/web/20241202180006/http://www.cppreference.com/wiki/_export/raw/keywords/namespace" />
+<link rel="canonical" href="77e4c475743d7d1e.html" />
+<link rel="stylesheet" media="all" type="text/css" href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@s=all&amp;t=custom1&amp;tseed=1278096318" />
+<link rel="stylesheet" media="screen" type="text/css" href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@t=custom1&amp;tseed=1278096318" />
+<link rel="stylesheet" media="print" type="text/css" href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/lib/exe/css.php@s=print&amp;t=custom1&amp;tseed=1278096318" />
+
+
+</head>
+<body>
+<div id="icpc-archive-banner"><b><a href="https://icpc-contest-archive.github.io/contests/">ICPC contest archive</a></b> &mdash; archived copy of <a href="http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/namespace">http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/namespace (2024-12-02 18:00)</a> (Wayback snapshot 2024-12-02 18:00; website copy, 134 pages) &middot; catalogue: <a href="https://icpc-contest-archive.github.io/contests/contest/scusa-2010.html">scusa-2010</a> &middot; <a href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/namespace">wayback</a> &middot; <a href="http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/namespace">live</a></div>
+
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div class="toc">
+<div class="tocheader toctoggle" id="toc__header">Table of Contents</div>
+<div id="toc__inside">
+
+<ul class="toc">
+<li class="clear">
+
+<ul class="toc">
+<li class="level2"><div class="li"><span class="li"><a href="77e4c475743d7d1e.html#namespace" class="toc">namespace</a></span></div>
+<ul class="toc">
+<li class="level3"><div class="li"><span class="li"><a href="77e4c475743d7d1e.html#anonymous_namespace" class="toc">anonymous namespace</a></span></div></li>
+<li class="level3"><div class="li"><span class="li"><a href="77e4c475743d7d1e.html#namespace_alias" class="toc">namespace alias</a></span></div></li></ul>
+</li></ul>
+</li></ul>
+</div>
+</div>
+<!-- TOC END -->
+
+
+
+<h2><a name="namespace" id="namespace">namespace</a></h2>
+<div class="level2">
+
+<p>
+Syntax:
+</p>
+<pre class="c code c++" style="font-family:monospace;">    namespace name <span class="br0">&#123;</span>
+    declaration<span class="sy0">-</span>list<span class="sy0">;</span>
+    <span class="br0">&#125;</span></pre>
+<p>
+
+The namespace keyword allows you to create a new scope. The name is optional,
+and can be omitted to create an unnamed namespace. Once you create a namespace,
+you&#039;ll have to refer to it explicitly or use the using keyword.
+Example code:
+</p>
+<pre class="c code c++" style="font-family:monospace;">     <span class="co2">#include &lt;iostream&gt;</span>
+&nbsp;
+     namespace CartoonNameSpace <span class="br0">&#123;</span>
+       <span class="kw4">int</span> HomersAge<span class="sy0">;</span>
+       <span class="kw4">void</span> incrementHomersAge<span class="br0">&#40;</span><span class="br0">&#41;</span> <span class="br0">&#123;</span>
+         HomersAge<span class="sy0">++;</span>
+       <span class="br0">&#125;</span>
+     <span class="br0">&#125;</span>
+     <span class="kw4">int</span> main<span class="br0">&#40;</span><span class="br0">&#41;</span> <span class="br0">&#123;</span>
+       ...
+       <span class="me1">CartoonNameSpace</span><span class="sy0">::</span><span class="me2">HomersAge</span> <span class="sy0">=</span> <span class="nu0">39</span><span class="sy0">;</span>
+       CartoonNameSpace<span class="sy0">::</span><span class="me2">incrementHomersAge</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+       std<span class="sy0">::</span><a href="https://web.archive.org/web/20241202180006/http://www.opengroup.org/onlinepubs/009695399/functions/cout.html"><span class="kw3">cout</span></a> <span class="sy0">&lt;&lt;</span> CartoonNameSpace<span class="sy0">::</span><span class="me2">HomersAge</span> <span class="sy0">&lt;&lt;</span> std<span class="sy0">::</span><span class="me2">endl</span><span class="sy0">;</span>
+       ...
+     <span class="br0">&#125;</span></pre>
+</div>
+<!-- SECTION "namespace" [3-699] -->
+<h3><a name="anonymous_namespace" id="anonymous_namespace">anonymous namespace</a></h3>
+<div class="level3">
+
+<p>
+
+A namespace without a name is called an anonymous namespace. For such a namespace, a unique name will be generated for each translation unit. It is not possible to apply the <a href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/using" class="wikilink1" title="keywords:using">using</a> keyword to anonymous namespaces, so an anonymous namespace works as if the using keyword has been applied to it.
+</p>
+<pre class="c code c++" style="font-family:monospace;">    namespace <span class="br0">&#123;</span>
+    declaration<span class="sy0">-</span>list<span class="sy0">;</span>
+    <span class="br0">&#125;</span></pre>
+</div>
+<!-- SECTION "anonymous namespace" [700-1086] -->
+<h3><a name="namespace_alias" id="namespace_alias">namespace alias</a></h3>
+<div class="level3">
+
+<p>
+
+You can create new names (aliases) for namespaces, including nested namespaces.
+</p>
+<pre class="c code c++" style="font-family:monospace;">   namespace identifier <span class="sy0">=</span> namespace<span class="sy0">-</span>specifier<span class="sy0">;</span></pre>
+<p>
+Related Topics: <a href="https://web.archive.org/web/20241202180006/http://ld2010.scusa.lsu.edu/cppreference/wiki/keywords/using" class="wikilink1" title="keywords:using">using</a>
+
+</p>
+
+</div>
+<!-- SECTION "namespace alias" [1087-] --></div>
+</body>
+</html>
